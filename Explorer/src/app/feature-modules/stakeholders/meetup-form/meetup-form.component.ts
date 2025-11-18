@@ -63,7 +63,9 @@ export class MeetupFormComponent implements OnChanges {
       latitude: this.meetupForm.value.latitude || 0,
     };
     meetUp.id = this.meetUp.id;
-    if (this.meetUp.name === "" || 
+    if (this.meetUp.name === undefined ||
+        this.meetUp.description === undefined ||
+        this.meetUp.name === "" || 
         this.meetUp.description === "" || 
         this.meetUp.date === undefined || 
         this.meetUp.longitude === undefined ||
