@@ -4,17 +4,35 @@
   padding: 20px;
 }
 
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
 h1 {
   color: #333;
-  margin-bottom: 30px;
+  margin: 0;
+}
+
+.header-section button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .no-blogs {
   text-align: center;
-  padding: 40px;
+  padding: 60px 40px;
   background-color: #f5f5f5;
   border-radius: 8px;
   color: #666;
+}
+
+.no-blogs p {
+  margin-bottom: 20px;
+  font-size: 1.1em;
 }
 
 .blog-cards {
@@ -92,28 +110,7 @@ h1 {
 }
 
 .blog-actions button {
-  padding: 8px 16px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 0.9em;
-  transition: background-color 0.2s;
-}
-
-.btn-edit {
-  background-color: #3498db;
-  color: white;
-}
-
-.btn-edit:hover {
-  background-color: #2980b9;
-}
-
-.btn-view {
-  background-color: #95a5a6;
-  color: white;
-}
-
-.btn-view:hover {
-  background-color: #7f8c8d;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
