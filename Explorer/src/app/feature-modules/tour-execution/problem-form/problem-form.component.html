@@ -1,0 +1,59 @@
+<form [formGroup]="problemForm">
+    <div>
+        <mat-form-field>
+            <mat-label>Tour ID</mat-label>
+            <input matInput formControlName="tourId" type="number" min="1"/>
+            <mat-error *ngIf="problemForm.get('tourId')?.hasError('required')">
+                Tour ID is required
+            </mat-error>
+            <mat-error *ngIf="problemForm.get('tourId')?.hasError('min')">
+                Tour ID must be greater than 0
+            </mat-error>
+        </mat-form-field>
+        
+        <mat-form-field>
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="category">
+                <mat-option *ngFor="let category of categories" [value]="category.value">
+                    {{category.label}}
+                </mat-option>
+            </mat-select>
+            <mat-error *ngIf="problemForm.get('category')?.hasError('required')">
+                Category is required
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Priority</mat-label>
+            <mat-select formControlName="priority">
+                <mat-option *ngFor="let priority of priorities" [value]="priority.value">
+                    {{priority.label}}
+                </mat-option>
+            </mat-select>
+            <mat-error *ngIf="problemForm.get('priority')?.hasError('required')">
+                Priority is required
+            </mat-error>
+        </mat-form-field>
+        
+        <mat-form-field>
+            <mat-label>Problem Description</mat-label>
+            <textarea matInput
+            cdkTextareaAutosize
+            cdkAutosizeMinRows="3"
+            formControlName="description"
+            cdkAutosizeMaxRows="8"></textarea>
+            <mat-error *ngIf="problemForm.get('description')?.hasError('required')">
+                Description is required
+            </mat-error>
+        </mat-form-field>
+    
+    <button *ngIf="!shouldEdit" color="primary" type="submit" 
+            (click)="addProblem()" 
+            [disabled]="problemForm.invalid"
+            mat-raised-button>Report Problem</button>
+    <button *ngIf="shouldEdit" color="primary" type="submit" 
+            (click)="updateProblem()" 
+            [disabled]="problemForm.invalid"
+            mat-raised-button>Update Problem</button>
+    </div>
+</form>
