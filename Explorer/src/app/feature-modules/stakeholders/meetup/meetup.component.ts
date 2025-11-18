@@ -44,6 +44,16 @@ export class MeetupComponent implements OnInit {
         })
     }
 
+    onMeetUpUpdated(): void {
+        if (this.viewingMyMeetups) {
+            this.getMyMeetUps();
+            this.shouldRenderMeetUpForm = false;
+            return;
+        }
+        this.getMeetUps();
+        this.shouldRenderMeetUpForm = false;
+    }
+
     deleteMeetUp(id: number): void {
         this.service.deleteMeetUp(id).subscribe({
             next: () => {
