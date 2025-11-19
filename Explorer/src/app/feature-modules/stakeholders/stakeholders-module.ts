@@ -2,11 +2,13 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ProfileComponent } from './profile/profile.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
+import { ProfileFormComponent } from './profile-form/profile-form.component';
 import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
-    ProfileComponent
+    ProfileComponent,
+    ProfileFormComponent
   ],
   imports: [
     CommonModule,
@@ -14,7 +16,8 @@ import { ReactiveFormsModule } from '@angular/forms';
     ReactiveFormsModule
   ],
   exports: [
-    ProfileComponent
+    ProfileComponent,
+    ProfileFormComponent
   ]
 })
 export class StakeholdersModule { }

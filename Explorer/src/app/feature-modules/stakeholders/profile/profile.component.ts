@@ -12,7 +12,7 @@ import { ActivatedRoute } from '@angular/router';
 export class ProfileComponent implements OnInit {
 
     profile: Profile = {} as Profile
-    shouldEdit: boolean = false;
+    shouldRenderProfileForm: boolean = false;
   
     constructor(
         private service: StakeholdersService,
@@ -36,6 +36,6 @@ export class ProfileComponent implements OnInit {
     }
 
     onEditClicked(profile: Profile): void {
-        this.shouldEdit = true;
+        this.shouldRenderProfileForm = true;
     }
 }
