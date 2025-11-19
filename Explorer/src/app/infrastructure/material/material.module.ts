@@ -23,7 +23,7 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatTableModule,
     MatIconModule,
     MatSelectModule,
-    MatOptionModule
+    MatOptionModule,
     MatDatepickerModule,
     MatNativeDateModule
   ],
@@ -37,7 +37,7 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatIconButton,
     MatIcon,
     MatSelectModule,
-    MatOptionModule
+    MatOptionModule,
     MatDatepickerModule,
     MatNativeDateModule,
     MatFormFieldModule,

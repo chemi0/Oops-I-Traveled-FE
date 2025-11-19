@@ -15,7 +15,7 @@ const routes: Routes = [
   {path: 'login', component: LoginComponent},
   {path: 'register', component: RegistrationComponent},
   {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard],},
-  {path: 'users', component: UserManagementComponent, canActivate: [AuthGuard],}
+  {path: 'users', component: UserManagementComponent, canActivate: [AuthGuard],},
   {path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard]},
   {path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard]},
   {path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard]},  
