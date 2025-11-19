@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Equipment } from './model/equipment.model';
+import { Facility } from './model/facility.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
@@ -26,6 +27,22 @@ export class AdministrationService {
 
   updateEquipment(equipment: Equipment): Observable<Equipment> {
     return this.http.put<Equipment>(environment.apiHost + 'administration/equipment/' + equipment.id, equipment);
+  }
+
+  getFacilities(): Observable<PagedResults<Facility>> {
+    return this.http.get<PagedResults<Facility>>(environment.apiHost + 'administration/facility')
+  }
+
+  deleteFacility(id: number): Observable<Facility> {
+    return this.http.delete<Facility>(environment.apiHost + 'administration/facility/' + id);
+  }
+
+  addFacility(facility: Facility): Observable<Facility> {
+    return this.http.post<Facility>(environment.apiHost + 'administration/facility', facility);
+  }
+
+  updateFacility(facility: Facility): Observable<Facility> {
+    return this.http.put<Facility>(environment.apiHost + 'administration/facility/' + facility.id, facility);
   }
 
 }

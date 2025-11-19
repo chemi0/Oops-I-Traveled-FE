@@ -2,6 +2,8 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EquipmentFormComponent } from './equipment-form/equipment-form.component';
 import { EquipmentComponent } from './equipment/equipment.component';
+import { FacilityComponent } from './facility/facility.component';
+import { FacilityFormComponent } from './facility-form/facility-form.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { ReactiveFormsModule } from '@angular/forms';
 
@@ -10,7 +12,9 @@ import { ReactiveFormsModule } from '@angular/forms';
 @NgModule({
   declarations: [
     EquipmentFormComponent,
-    EquipmentComponent
+    EquipmentComponent,
+    FacilityComponent,
+    FacilityFormComponent
   ],
   imports: [
     CommonModule,
@@ -19,7 +23,9 @@ import { ReactiveFormsModule } from '@angular/forms';
   ],
   exports: [
     EquipmentComponent,
-    EquipmentFormComponent
+    EquipmentFormComponent,
+    FacilityComponent,
+    FacilityFormComponent
   ]
 })
 export class AdministrationModule { }
