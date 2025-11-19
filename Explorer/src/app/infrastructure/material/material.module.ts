@@ -8,6 +8,8 @@ import {MatTable, MatTableModule} from '@angular/material/table';
 import {MatIcon, MatIconModule} from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { MatOptionModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 
 
 @NgModule({
@@ -22,6 +24,8 @@ import { MatOptionModule } from '@angular/material/core';
     MatIconModule,
     MatSelectModule,
     MatOptionModule
+    MatDatepickerModule,
+    MatNativeDateModule
   ],
   exports: [
     MatToolbar,
@@ -34,6 +38,10 @@ import { MatOptionModule } from '@angular/material/core';
     MatIcon,
     MatSelectModule,
     MatOptionModule
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatFormFieldModule,
+    MatInputModule
   ]
 })
 export class MaterialModule { }
