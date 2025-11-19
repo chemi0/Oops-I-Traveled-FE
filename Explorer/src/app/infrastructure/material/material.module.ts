@@ -6,6 +6,8 @@ import {MatFormField, MatFormFieldModule, MatLabel} from '@angular/material/form
 import {MatInput, MatInputModule} from '@angular/material/input';
 import {MatTable, MatTableModule} from '@angular/material/table';
 import {MatIcon, MatIconModule} from '@angular/material/icon';
+import { MatSelectModule } from '@angular/material/select';
+import { MatOptionModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 
@@ -20,6 +22,8 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatInputModule,
     MatTableModule,
     MatIconModule,
+    MatSelectModule,
+    MatOptionModule
     MatDatepickerModule,
     MatNativeDateModule
   ],
@@ -32,6 +36,8 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatTable,
     MatIconButton,
     MatIcon,
+    MatSelectModule,
+    MatOptionModule
     MatDatepickerModule,
     MatNativeDateModule,
     MatFormFieldModule,
