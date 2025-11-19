@@ -2,10 +2,20 @@
     <div>
         <p>Explorer</p>
         <div id="buttons">
+            <a *ngIf="isLoggedIn && isAuthorOrTourist" routerLink="/ratings">My ratings</a>
+            <a *ngIf="isLoggedIn && isAdmin" routerLink="/ratings/admin">Admin ratings</a>
+
+            <button *ngIf="isLoggedIn && isAuthorOrTourist"
+                    color="primary" mat-raised-button
+                    [routerLink]="['/ratings/new']">
+                Rate the app
+            </button>
+
             <button *ngIf="user && user.username === ''" color="accent" mat-raised-button [routerLink]="['login']">Login</button>
             <button *ngIf="user && user.username !== ''" color="accent" mat-raised-button (click)="onLogout()">Logout</button>
             <button color="primary" mat-raised-button [routerLink]="['home']">Home</button>
             <button *ngIf="user && user.role === 'administrator'"color="primary" mat-raised-button [routerLink]="['equipment']">Manage equipment</button>
+
         </div>
     </div>
 </mat-toolbar>

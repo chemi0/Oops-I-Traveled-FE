@@ -7,10 +7,18 @@ import { AuthGuard } from '../auth/auth.guard';
 import { RegistrationComponent } from '../auth/registration/registration.component';
 
 const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'home' },
   {path: 'home', component: HomeComponent},
   {path: 'login', component: LoginComponent},
   {path: 'register', component: RegistrationComponent},
-  {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard],}
+  {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard],},
+  {
+    path: 'ratings',
+    loadChildren: () =>
+      import('src/app/feature-modules/stakeholders/ratings/ratings.module')
+        .then(m => m.RatingsModule)
+  },
+  { path: '**', redirectTo: 'home' }
 ];
 
 @NgModule({
