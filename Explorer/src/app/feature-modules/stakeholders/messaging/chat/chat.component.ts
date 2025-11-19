@@ -4,7 +4,8 @@ import { MessagingService, MessageDTO } from '../messaging.service';
 
 @Component({
   selector: 'app-chat',
-  templateUrl: './chat.component.html'
+  templateUrl: './chat.component.html',
+  styleUrls: ['./chat.component.css']   
 })
 export class ChatComponent implements OnInit {
 
@@ -24,17 +25,35 @@ export class ChatComponent implements OnInit {
   }
 
   load() {
-    this.messagingService.getConversationMessages(this.conversationId).subscribe({
-      next: (data) => this.messages = data,
-      error: (err) => console.error(err)
-    });
-  }
+  this.messagingService.getConversationMessages(this.conversationId).subscribe({
+    next: (data) => {
+      console.log("Loaded messages:", data);   // 👈 DODAJ OVO
+      this.messages = data;
+    },
+    error: (err) => console.error(err)
+  });
+}
+
+  deleteMessage(id: number, event: Event) {
+  event.stopPropagation(); // sprečava klik bubble-a
+
+  if (!confirm("Delete this message?")) return;
+
+  this.messagingService.deleteMessage(id).subscribe({
+    next: () => {
+      this.messages = this.messages.filter(m => m.id !== id);
+    },
+    error: (err) => console.error(err)
+  });
+}
+
 
   send() {
-    const receiverId =
-      this.messages[0].senderId === this.userId
-        ? this.messages[0].receiverId
-        : this.messages[0].senderId;
+    const receiverId = this.messages.length > 0
+      ? (this.messages[0].senderId === this.userId
+          ? this.messages[0].receiverId
+          : this.messages[0].senderId)
+      : Number(this.route.snapshot.queryParamMap.get("receiverId"));
 
     this.messagingService.sendMessage({
       senderId: this.userId,

@@ -54,7 +54,8 @@ export class MessagingService {
   return this.http.get<MessageDTO[]>(`${this.api}/${conversationId}/messages`);
 }
 
-  deleteMessage(messageId: number): Observable<void> {
-    return this.http.delete<void>(`${this.api}/${messageId}`);
-  }
+ deleteMessage(messageId: number): Observable<void> {
+  return this.http.delete<void>(`${this.api}/${messageId}`);
+}
+
 }
