@@ -8,6 +8,7 @@ import { RegistrationComponent } from '../auth/registration/registration.compone
 import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-list.component';
 import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
 
+import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/meetup.component';
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
@@ -18,6 +19,7 @@ const routes: Routes = [
   {path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard]},
   {path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard]}
   
+  {path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard],}
 ];
 
 @NgModule({
