@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 // Angular Material Modules
 import { MatCardModule } from '@angular/material/card';
@@ -22,7 +22,7 @@ import { TourService } from './services/tour.service';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    ToursFormComponent,
+    FormsModule,
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,
@@ -33,7 +33,8 @@ import { TourService } from './services/tour.service';
     MatChipsModule,
     MatSnackBarModule,
     MatTooltipModule,
-    MatDialogModule
+    MatDialogModule,
+    ToursFormComponent
   ],
   providers: [
     TourService
@@ -42,4 +43,4 @@ import { TourService } from './services/tour.service';
     ToursFormComponent
   ]
 })
-export class ToursModule { }
+export class TourAuthoringModule { }

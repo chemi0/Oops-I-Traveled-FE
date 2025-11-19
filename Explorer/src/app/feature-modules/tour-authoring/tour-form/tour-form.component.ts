@@ -1,16 +1,40 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatDialog } from '@angular/material/dialog';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { Tour, TourStatus } from '../model/tour.model';
 import { TourService } from '../services/tour.service';
-import { MatCardModule } from "@angular/material/card";
 
 @Component({
   selector: 'app-tours-form',
   templateUrl: './tour-form.component.html',
   styleUrls: ['./tour-form.component.css'],
-  imports: [MatCardModule]
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSelectModule,
+    MatTableModule,
+    MatChipsModule,
+    MatSnackBarModule,
+    MatTooltipModule,
+    MatDialogModule
+  ]
 })
 export class ToursFormComponent implements OnInit {
   tourForm: FormGroup;
@@ -20,6 +44,7 @@ export class ToursFormComponent implements OnInit {
   
   tourStatuses = Object.values(TourStatus);
   difficultyLevels = [1, 2, 3, 4, 5];
+  displayColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions'];
 
   constructor(
     private fb: FormBuilder,
