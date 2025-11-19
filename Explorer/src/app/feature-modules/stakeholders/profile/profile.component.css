@@ -1,0 +1,15 @@
+#profile {
+    margin-top: 20px;
+    margin-left: 20px;
+}
+
+#equipment-details {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+p {
+    font-size: 20px;
+}
