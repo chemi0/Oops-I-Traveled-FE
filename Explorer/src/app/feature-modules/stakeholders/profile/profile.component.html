@@ -1,0 +1,20 @@
+<div id="profile">
+    <p>Profile</p>
+    <hr>
+    <div id="profile-details">
+        <p>{{profile.name}}</p>
+        <p>{{profile.surname}}</p>
+        <p>{{profile.email}}</p>
+        <img [src]="profile.profileImagePath"/>
+        <p>{{profile.profileImagePath}}</p>
+        <p>{{profile.biography}}</p>
+        <p>{{profile.quote}}</p>
+        <br/>
+        <button color="primary" (click)="onEditClicked(profile)" mat-icon-button>
+            <mat-icon>edit</mat-icon>
+        </button>
+    </div>
+    <div>
+        <xp-profile-form *ngIf="shouldRenderProfileForm && profile.id != null" [profile]="profile" (profileUpdated)="getProfile(profile.id)"></xp-profile-form>
+    </div>
+</div>

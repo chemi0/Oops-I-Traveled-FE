@@ -4,6 +4,7 @@ import { MeetUp } from './model/meetup.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { Profile } from './model/profile.model';
 
 @Injectable({
   providedIn: 'root'
@@ -32,4 +33,11 @@ export class StakeholdersService {
     return this.http.put<MeetUp>(environment.apiHost + 'author/meetup/' + meetUp.id, meetUp);
   }
 
+  getProfile(id: number): Observable<Profile> {
+    return this.http.get<Profile>(environment.apiHost + 'users/profile/' + id);
+  }
+
+  updateProfile(profile: Profile): Observable<Profile> {
+    return this.http.put<Profile>(environment.apiHost + 'users/profile/', profile);
+  }
 }
