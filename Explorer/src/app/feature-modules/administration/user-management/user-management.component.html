@@ -1,0 +1,47 @@
+<section class="user-management">
+  <header>
+    <h1>{{ header }}</h1>
+  </header>
+
+  <article>
+    <h2>Users</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Email</th>
+          <th>First name</th>
+          <th>Last name</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.surname }}</td>
+          <td>{{ convertRoleToSting(user.role) }}</td>
+          <td>
+            <span>
+              {{ user.isActive ? 'Active' : 'Blocked' }}
+            </span>
+          </td>
+          <td>
+            <button
+              type="button"
+              class="block-btn"
+              [disabled]="!user.isActive"
+              (click)="blockUser(user)">
+              Block
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </article>
+</section>
+
