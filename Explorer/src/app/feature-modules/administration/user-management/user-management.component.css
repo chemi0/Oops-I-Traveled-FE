@@ -24,3 +24,11 @@ thead {
     width: 20px;
     border-radius: 0%;
 }
+
+.register-btn {
+    margin-top: 50px;
+    width: 200px;
+    height: 50px;
+    font-size: 16px;
+}
+
