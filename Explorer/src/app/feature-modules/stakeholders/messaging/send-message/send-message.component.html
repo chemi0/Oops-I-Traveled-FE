@@ -1,0 +1,11 @@
+<div class="send-message">
+  <h2>Pošalji poruku</h2>
+
+  <label>Primaoc (ID):</label>
+  <input type="number" [(ngModel)]="receiverId"/>
+
+  <label>Poruka:</label>
+  <textarea [(ngModel)]="content"></textarea>
+
+  <button (click)="sendMessage()">Pošalji</button>
+</div>

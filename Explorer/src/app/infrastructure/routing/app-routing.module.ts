@@ -7,11 +7,24 @@ import { AuthGuard } from '../auth/auth.guard';
 import { RegistrationComponent } from '../auth/registration/registration.component';
 
 const routes: Routes = [
-  {path: 'home', component: HomeComponent},
-  {path: 'login', component: LoginComponent},
-  {path: 'register', component: RegistrationComponent},
-  {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard],}
+  { path: 'home', component: HomeComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegistrationComponent },
+  { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
+
+  // 👇 DODAJ OVO
+  {
+    path: 'stakeholders',
+    loadChildren: () =>
+      import('../../feature-modules/stakeholders/stakeholders-module')
+        .then(m => m.StakeholdersModule)
+  },
+
+  // default redirect
+  { path: '', redirectTo: 'home', pathMatch: 'full' }
 ];
+
+
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
