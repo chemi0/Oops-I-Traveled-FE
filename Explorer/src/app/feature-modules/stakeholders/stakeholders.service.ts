@@ -1,0 +1,35 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { MeetUp } from './model/meetup.model';
+import { environment } from 'src/env/environment';
+import { Observable } from 'rxjs';
+import { PagedResults } from 'src/app/shared/model/paged-results.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class StakeholdersService {
+
+  constructor(private http: HttpClient) { }
+
+  getMeetUps(): Observable<PagedResults<MeetUp>> {
+    return this.http.get<PagedResults<MeetUp>>(environment.apiHost + 'author/meetup')
+  }
+
+  getMyMeetUps(): Observable<PagedResults<MeetUp>> {
+    return this.http.get<PagedResults<MeetUp>>(environment.apiHost + 'author/meetup/my')
+  }
+
+  deleteMeetUp(id: number): Observable<MeetUp> {
+    return this.http.delete<MeetUp>(environment.apiHost + 'author/meetup/' + id);
+  }
+
+  addMeetUp(meetUp: MeetUp): Observable<MeetUp> {
+    return this.http.post<MeetUp>(environment.apiHost + 'author/meetup', meetUp);
+  }
+
+  updateMeetUp(meetUp: MeetUp): Observable<MeetUp> {
+    return this.http.put<MeetUp>(environment.apiHost + 'author/meetup/' + meetUp.id, meetUp);
+  }
+
+}
