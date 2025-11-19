@@ -34,7 +34,8 @@ export class ProblemComponent implements OnInit {
       next: (result: PagedResults<Problem>) => {
         this.problems = result.results;
       },
-      error: () => {
+      error: (error) => {
+        console.error('Error loading problems:', error);
       }
     })
   }
@@ -48,6 +49,11 @@ export class ProblemComponent implements OnInit {
   onAddClicked(): void {
     this.shouldEdit = false;
     this.shouldRenderProblemForm = true;
+  }
+
+  onProblemUpdated(): void {
+    this.shouldRenderProblemForm = false;
+    this.getProblems();
   }
 
   getPriorityText(priority: number): string {

@@ -1,10 +1,10 @@
 export interface Problem {
     id?: number;
     tourId: number;
-    creatorId: number;
+    creatorId?: number;
     priority: number;
     description: string;
-    creationTime: Date;
+    creationTime?: Date;
     category: ProblemCategory;
 }
 

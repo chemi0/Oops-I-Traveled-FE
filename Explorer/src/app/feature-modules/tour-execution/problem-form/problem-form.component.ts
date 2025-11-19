@@ -51,33 +51,48 @@ export class ProblemFormComponent implements OnChanges {
   });
 
   addProblem(): void {
+    if (this.problemForm.invalid) {
+      return;
+    }
+
     const problem: Problem = {
       tourId: Number(this.problemForm.value.tourId) || 0,
-      creatorId: 1, // TODO: This should be taken from the currently logged in user
       category: Number(this.problemForm.value.category) as ProblemCategory || ProblemCategory.Other,
       priority: Number(this.problemForm.value.priority) || 1,
-      description: this.problemForm.value.description || "",
-      creationTime: new Date()
+      description: this.problemForm.value.description || ""
     };
+    
     this.service.addProblem(problem).subscribe({
-      next: () => { 
+      next: (response) => { 
+        this.problemForm.reset();
         this.problemUpdated.emit();
+      },
+      error: (error) => {
+        console.error('Error adding problem:', error);
       }
     });
   }
 
   updateProblem(): void {
+    if (this.problemForm.invalid) {
+      return;
+    }
+
     const problem: Problem = {
+      id: this.problem.id,
       tourId: Number(this.problemForm.value.tourId) || 0,
-      creatorId: this.problem.creatorId,
       category: Number(this.problemForm.value.category) as ProblemCategory || ProblemCategory.Other,
       priority: Number(this.problemForm.value.priority) || 1,
-      description: this.problemForm.value.description || "",
-      creationTime: this.problem.creationTime
+      description: this.problemForm.value.description || ""
     };
-    problem.id = this.problem.id;
+    
     this.service.updateProblem(problem).subscribe({
-      next: () => { this.problemUpdated.emit();}
+      next: (response) => { 
+        this.problemUpdated.emit();
+      },
+      error: (error) => {
+        console.error('Error updating problem:', error);
+      }
     });
   }
 }
