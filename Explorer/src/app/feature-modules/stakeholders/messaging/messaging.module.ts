@@ -1,21 +1,28 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SendMessageComponent } from './send-message/send-message.component';
-import { ConversationsComponent } from './conversations/conversations.component';
-import { MessagingRoutingModule } from './messaging-routing.module';
 import { FormsModule } from '@angular/forms';
 
+import { MessagingRoutingModule } from './messaging-routing.module';
 
+import { SendMessageComponent } from './send-message/send-message.component';
+import { ConversationsComponent } from './conversations/conversations.component';
+import { ChatComponent } from './chat/chat.component';
 
 @NgModule({
   declarations: [
     SendMessageComponent,
-    ConversationsComponent
+    ConversationsComponent,
+    ChatComponent
   ],
   imports: [
     CommonModule,
-    FormsModule, 
+    FormsModule,
     MessagingRoutingModule
+  ],
+  exports: [
+    ConversationsComponent,
+    ChatComponent,
+    SendMessageComponent  // nije obavezno, ali lepo je imati
   ]
 })
 export class MessagingModule { }

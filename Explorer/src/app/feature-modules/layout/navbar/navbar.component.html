@@ -12,9 +12,10 @@
                 *ngIf="user && user.username !== ''" 
                 color="primary" 
                 mat-raised-button 
-                [routerLink]="['/stakeholders/messaging/send']">
+                [routerLink]="['/stakeholders/messaging/conversations']">
                 Chat
             </button>
+
 
             <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['equipment']">
                 Manage equipment

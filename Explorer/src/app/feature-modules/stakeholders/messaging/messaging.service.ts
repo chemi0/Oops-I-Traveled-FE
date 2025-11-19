@@ -11,16 +11,28 @@ export interface SendMessageRequest {
 
 export interface MessageDTO {
   id: number;
+  senderId: number;
+  receiverId: number;
+  conversationId: number;
   content: string;
   timestamp: string;
+  editedAt?: string | null;
+  deletedAt?: string | null;
 }
 
 export interface ConversationDTO {
-  conversationId: number;
-  otherUserName: string;
-  lastMessage: string;
-  lastMessageAt: string;
+  id: number;
+  user1Id: number;
+  user1Username: string;
+  user2Id: number;
+  user2Username: string;
+  startedAt: string;
+  lastMessageAt: string | null;
+  otherUserName?: string; // Dodato polje za ime drugog korisnika
+  lastMessage?: string;   // Dodato polje za poslednju poruku
+  messages?: MessageDTO[]; // Dodato polje za poruke
 }
+
 
 @Injectable({
   providedIn: 'root'
@@ -38,6 +50,9 @@ export class MessagingService {
   getUserConversations(userId: number): Observable<ConversationDTO[]> {
     return this.http.get<ConversationDTO[]>(`${this.api}/conversations/${userId}`);
   }
+  getConversationMessages(conversationId: number) {
+  return this.http.get<MessageDTO[]>(`${this.api}/${conversationId}/messages`);
+}
 
   deleteMessage(messageId: number): Observable<void> {
     return this.http.delete<void>(`${this.api}/${messageId}`);
