@@ -9,6 +9,7 @@ import { UserManagementComponent } from 'src/app/feature-modules/administration/
 import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-list.component';
 import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
 import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/meetup.component';
+import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
@@ -18,6 +19,7 @@ const routes: Routes = [
   {path: 'users', component: UserManagementComponent, canActivate: [AuthGuard],}
   {path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard]},
   {path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard]},
+  {path: 'profile/:id', component: ProfileComponent}
   {path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard]},  
   {path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard],}
 ];
