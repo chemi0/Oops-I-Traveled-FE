@@ -5,9 +5,9 @@ import { LoginComponent } from '../auth/login/login.component';
 import { EquipmentComponent } from 'src/app/feature-modules/administration/equipment/equipment.component';
 import { AuthGuard } from '../auth/auth.guard';
 import { RegistrationComponent } from '../auth/registration/registration.component';
+import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
 import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-list.component';
 import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
-
 import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/meetup.component';
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
 
@@ -16,13 +16,12 @@ const routes: Routes = [
   {path: 'login', component: LoginComponent},
   {path: 'register', component: RegistrationComponent},
   {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard],},
+  {path: 'users', component: UserManagementComponent, canActivate: [AuthGuard],}
   {path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard]},
   {path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard]},
-  {path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard]},
-  
-  {path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard],},
-  {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard],},
   {path: 'profile/:id', component: ProfileComponent}
+  {path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard]},  
+  {path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard],}
 ];
 
 @NgModule({
