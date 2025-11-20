@@ -19,6 +19,18 @@ export class NavbarComponent implements OnInit {
     });
   }
 
+  // helperi za template
+  get isLoggedIn(): boolean {
+    return !!this.user && this.user.username !== '';
+  }
+  get isAdmin(): boolean {
+    return (this.user?.role || '').toLowerCase() === 'administrator';
+  }
+  get isAuthorOrTourist(): boolean {
+    const r = (this.user?.role || '').toLowerCase();
+    return r === 'author' || r === 'tourist';
+  }
+  
   onLogout(): void {
     this.authService.logout();
   }

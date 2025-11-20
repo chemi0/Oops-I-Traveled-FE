@@ -12,10 +12,20 @@ import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/mee
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
 
 const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'home' },
   {path: 'home', component: HomeComponent},
   {path: 'login', component: LoginComponent},
   {path: 'register', component: RegistrationComponent},
   {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard],},
+
+  {
+    path: 'ratings',
+    loadChildren: () =>
+      import('src/app/feature-modules/stakeholders/ratings/ratings.module')
+        .then(m => m.RatingsModule), canActivate: [AuthGuard]
+  },
+  { path: '**', redirectTo: 'home' },
+
   {path: 'users', component: UserManagementComponent, canActivate: [AuthGuard],},
   {path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard]},
   {path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard]},

@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+
 import { MeetupComponent } from './meetup/meetup.component';
 import { MeetupFormComponent } from './meetup-form/meetup-form.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
@@ -18,6 +19,7 @@ import { ProfileComponent } from './profile/profile.component';
   ],
   imports: [
     CommonModule,
+    ReactiveFormsModule,
     MaterialModule,
     ReactiveFormsModule
   ],
