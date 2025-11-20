@@ -14,6 +14,9 @@
             <button *ngIf="user && user.username === ''" color="accent" mat-raised-button [routerLink]="['login']">Login</button>
             <button *ngIf="user && user.username !== ''" color="accent" mat-raised-button (click)="onLogout()">Logout</button>
             <button color="primary" mat-raised-button [routerLink]="['home']">Home</button>
+            <button *ngIf="user && user.role === 'administrator'"color="primary" mat-raised-button [routerLink]="['users']">Manage users</button>
+            <button *ngIf="user && user.username !== ''" color="primary" mat-raised-button [routerLink]="['my-blogs']">My Blogs</button>
+            <button *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author')"  color="primary" mat-raised-button [routerLink]="['profile/', user.id]">Profile</button>
             <button *ngIf="user && user.role === 'administrator'"color="primary" mat-raised-button [routerLink]="['equipment']">Manage equipment</button>
 
         </div>
