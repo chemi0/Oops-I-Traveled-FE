@@ -5,6 +5,7 @@ import { LoginComponent } from '../auth/login/login.component';
 import { EquipmentComponent } from 'src/app/feature-modules/administration/equipment/equipment.component';
 import { AuthGuard } from '../auth/auth.guard';
 import { RegistrationComponent } from '../auth/registration/registration.component';
+import { ToursFormComponent } from 'src/app/feature-modules/tour-authoring/tour-form/tour-form.component';
 import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
 import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-list.component';
 import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
@@ -31,7 +32,8 @@ const routes: Routes = [
   {path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard]},
   {path: 'profile/:id', component: ProfileComponent},
   {path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard]},  
-  {path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard],}
+  {path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard]},
+  {path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard]}
 ];
 
 @NgModule({
