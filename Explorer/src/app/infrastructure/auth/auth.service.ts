@@ -16,11 +16,17 @@ import { Registration } from './model/registration.model';
 export class AuthService {
   user$ = new BehaviorSubject<User>({username: "", id: 0, role: "" });
 
+   get currentUser(): User {
+    return this.user$.value;
+  }
+  
   constructor(private http: HttpClient,
     private tokenStorage: TokenStorage,
     private router: Router) { }
 
   login(login: Login): Observable<AuthenticationResponse> {
+    console.log('LOGIN URL =', environment.apiHost + 'users/login');
+
     return this.http
       .post<AuthenticationResponse>(environment.apiHost + 'users/login', login)
       .pipe(

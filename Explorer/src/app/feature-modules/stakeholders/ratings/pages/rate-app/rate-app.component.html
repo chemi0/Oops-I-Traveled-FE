@@ -1,0 +1,16 @@
+<h2>Rate the application</h2>
+
+<!-- Forma za novu ocenu -->
+<form (ngSubmit)="save()" style="margin:12px 0;">
+  <label>Score (1–5):
+    <input type="number" min="1" max="5" [(ngModel)]="score" name="score" required />
+  </label>
+  <br />
+  <label>Comment:
+    <textarea [(ngModel)]="comment" name="comment" maxlength="500" rows="3"></textarea>
+  </label>
+  <br />
+  <button type="submit" [disabled]="score < 1 || score > 5 || saving">
+    {{ idForEdit ? 'Save changes' : 'Save' }}
+  </button>
+</form>

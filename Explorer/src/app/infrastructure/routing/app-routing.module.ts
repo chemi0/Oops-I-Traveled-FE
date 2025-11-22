@@ -6,14 +6,36 @@ import { EquipmentComponent } from 'src/app/feature-modules/administration/equip
 import { AuthGuard } from '../auth/auth.guard';
 import { RegistrationComponent } from '../auth/registration/registration.component';
 import { ProblemComponent } from 'src/app/feature-modules/tour-execution/problem/problem.component';
+import { ToursFormComponent } from 'src/app/feature-modules/tour-authoring/tour-form/tour-form.component';
+import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
+import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-list.component';
+import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
+import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/meetup.component';
+import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
 
 const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'home' },
   {path: 'home', component: HomeComponent},
   {path: 'login', component: LoginComponent},
   {path: 'register', component: RegistrationComponent},
   {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard]},
   {path: 'problems', component: ProblemComponent, canActivate: [AuthGuard]},
-  {path: '', redirectTo: '/home', pathMatch: 'full'}
+
+  {
+    path: 'ratings',
+    loadChildren: () =>
+      import('src/app/feature-modules/stakeholders/ratings/ratings.module')
+        .then(m => m.RatingsModule), canActivate: [AuthGuard]
+  },
+  { path: '**', redirectTo: 'home' },
+
+  {path: 'users', component: UserManagementComponent, canActivate: [AuthGuard],},
+  {path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard]},
+  {path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard]},
+  {path: 'profile/:id', component: ProfileComponent},
+  {path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard]},  
+  {path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard]},
+  {path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard]}
 ];
 
 @NgModule({
