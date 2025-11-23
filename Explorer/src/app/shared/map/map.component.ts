@@ -11,6 +11,20 @@ export class MapComponent implements AfterViewInit {
   private map: any;
 
   constructor(private mapService: MapService) {}
+  //45.239, 19.8227, 45.2439, 19.8408
+  setRoute(waypoints: L.LatLng[]): void {
+    const routeControl = L.Routing.control({
+      waypoints: waypoints,
+      router: L.routing.mapbox('pk.eyJ1IjoidmlkZHJhIiwiYSI6ImNtaWJ2MTN0YjE4NzYybnNlbnIwMXo1dWQifQ.vDOQ2OjfIdbcvfTwohQugA', {profile: 'mapbox/walking'})
+    }).addTo(this.map);
+
+    routeControl.on('routesfound', function(e) {
+      var routes = e.routes;
+      var summary = routes[0].summary;
+      alert('Total distance is ' + summary.totalDistance / 1000 + ' km and total time is ' + Math.round(summary.totalTime % 3600 / 60) + ' minutes');
+    });
+  }
+
 
   search(): void {
     this.mapService.search('Strazilovska 19, Novi Sad').subscribe({
@@ -52,6 +66,7 @@ export class MapComponent implements AfterViewInit {
     );
     tiles.addTo(this.map);
     this.registerOnClick();
+    this.setRoute([L.latLng(45.246362, 19.852179), L.latLng(45.264149, 19.830094)]);
   }
 
   ngAfterViewInit(): void {
