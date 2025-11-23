@@ -11,6 +11,18 @@ export class MapComponent implements AfterViewInit {
 
   constructor() {}
 
+  registerOnClick(): void {
+    this.map.on('click', (e: any) => {
+      const coord = e.latlng;
+      const lat = coord.lat;
+      const lng = coord.lng;
+      console.log(
+        'You clicked the map at latitude: ' + lat + ' and longitude: ' + lng
+      );
+      new L.Marker([lat, lng]).addTo(this.map);
+    });
+  }
+
   private initMap(): void {
     this.map = L.map('map', {
       center: [45.2396, 19.8227],
@@ -27,9 +39,15 @@ export class MapComponent implements AfterViewInit {
       }
     );
     tiles.addTo(this.map);
+    this.registerOnClick();
   }
 
   ngAfterViewInit(): void {
+    let DefaultIcon = L.icon({
+      iconUrl: 'https://unpkg.com/leaflet@1.6.0/dist/images/marker-icon.png',
+    });
+
+    L.Marker.prototype.options.icon = DefaultIcon;
     this.initMap();
   }
 }
