@@ -1,7 +1,10 @@
 .map-frame {
   border: 2px solid black;
+  height: 400px;
+  width: 700px;
 }
 
 #map {
-  height: 1200px;
+  height: 400px;
+  width: 700px;
 }
