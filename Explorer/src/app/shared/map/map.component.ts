@@ -46,7 +46,7 @@ export class MapComponent implements AfterViewInit {
     });
 
     routeControl.getContainer()?.setAttribute('style', 
-      'background-color: lightgray; padding: 6px; border-radius: 4px; font-size: 9px; overflow-y: auto; max-height: 300px; width: 260px;');
+      'background-color: lightgray; padding: 6px; border-radius: 4px; font-size: 9px; width: 260px;');
   }
 
   // not sure where this is used for now
