@@ -12,6 +12,7 @@ import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-l
 import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
 import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/meetup.component';
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
+import { TouristMapComponent } from 'src/app/feature-modules/tour-execution/tourist-map/tourist-map.component';
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
@@ -20,6 +21,7 @@ const routes: Routes = [
   {path: 'register', component: RegistrationComponent},
   {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard]},
   {path: 'problems', component: ProblemComponent, canActivate: [AuthGuard]},
+  {path: 'tourist-map', component: TouristMapComponent, canActivate: [AuthGuard]},
 
   {
     path: 'ratings',
@@ -35,7 +37,7 @@ const routes: Routes = [
   {path: 'profile/:id', component: ProfileComponent},
   {path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard]},  
   {path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard]},
-  {path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard]}
+  {path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard]},
 ];
 
 @NgModule({
