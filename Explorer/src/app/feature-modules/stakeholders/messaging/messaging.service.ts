@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { environment } from 'src/env/environment';
 
 export interface SendMessageRequest {
@@ -28,11 +28,10 @@ export interface ConversationDTO {
   user2Username: string;
   startedAt: string;
   lastMessageAt: string | null;
-  otherUserName?: string; // Dodato polje za ime drugog korisnika
-  lastMessage?: string;   // Dodato polje za poslednju poruku
-  messages?: MessageDTO[]; // Dodato polje za poruke
+  otherUserName?: string;
+  lastMessage?: string;
+  messages?: MessageDTO[];
 }
-
 
 @Injectable({
   providedIn: 'root'
@@ -41,21 +40,50 @@ export class MessagingService {
 
   private api = environment.apiHost + 'messages';
 
+  private _conversationChanged = new Subject<void>();
+  conversationChanged$ = this._conversationChanged.asObservable();
+
   constructor(private http: HttpClient) { }
 
   sendMessage(req: SendMessageRequest): Observable<MessageDTO> {
-    return this.http.post<MessageDTO>(this.api, req);
+    return new Observable(observer => {
+      this.http.post<MessageDTO>(this.api, req).subscribe({
+        next: (result) => {
+          this._conversationChanged.next();   
+          observer.next(result);
+          observer.complete();
+        },
+        error: (err) => observer.error(err)
+      });
+    });
   }
 
   getUserConversations(userId: number): Observable<ConversationDTO[]> {
     return this.http.get<ConversationDTO[]>(`${this.api}/conversations/${userId}`);
   }
+
   getConversationMessages(conversationId: number) {
-  return this.http.get<MessageDTO[]>(`${this.api}/${conversationId}/messages`);
+    return this.http.get<MessageDTO[]>(`${this.api}/${conversationId}/messages`);
+  }
+
+  deleteMessage(messageId: number): Observable<void> {
+    return new Observable(observer => {
+      this.http.delete<void>(`${this.api}/${messageId}`).subscribe({
+        next: () => {
+          this._conversationChanged.next();  
+          observer.next();
+          observer.complete();
+        },
+        error: (err) => observer.error(err)
+      });
+    });
+  }
+
+  editMessage(messageId: number, newContent: string) {
+  return this.http.put(environment.apiHost + 'messages/' + messageId, {
+    newContent: newContent
+  });
 }
 
- deleteMessage(messageId: number): Observable<void> {
-  return this.http.delete<void>(`${this.api}/${messageId}`);
-}
 
 }

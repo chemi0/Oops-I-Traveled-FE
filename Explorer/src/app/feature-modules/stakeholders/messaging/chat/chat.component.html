@@ -3,23 +3,54 @@
 <div class="chat-window">
 
   <div class="messages">
+
     <div *ngFor="let m of messages"
          [ngClass]="{ 'mine': m.senderId === userId, 'theirs': m.senderId !== userId }"
          class="msg">
 
       <div class="bubble">
-        <span>{{ m.content }}</span>
 
-        <button *ngIf="m.senderId === userId"
-                class="delete-btn"
-                (click)="deleteMessage(m.id, $event)">
-          ✖
-        </button>
+        <!-- ✔ Normal mode -->
+        <ng-container *ngIf="editingMessageId !== m.id; else editMode">
+          <span>{{ m.content }}</span>
+
+          <!-- ✏ Edit button -->
+          <button *ngIf="m.senderId === userId"
+                  class="edit-btn"
+                  (click)="startEdit(m, $event)">
+            ✎
+          </button>
+
+          <!-- ❌ Delete button -->
+          <button *ngIf="m.senderId === userId"
+                  class="delete-btn"
+                  (click)="deleteMessage(m.id, $event)">
+            ✖
+          </button>
+        </ng-container>
+
+        <!-- ✔ Edit mode -->
+        <ng-template #editMode>
+          <div class="edit-mode-wrapper">
+            <input [(ngModel)]="editText" class="edit-input" />
+
+            <button class="edit-save-btn" (click)="saveEdit(m.id)">💾</button>
+            <button class="edit-cancel-btn" (click)="cancelEdit()">✖</button>
+          </div>
+        </ng-template>
+
+      </div>
+
+      <!-- 🕒 Timestamp -->
+      <div class="timestamp">
+        {{ m.timestamp | date:'HH:mm' }}
       </div>
 
     </div>
+
   </div>
 
+  <!-- SEND NEW MESSAGE -->
   <div class="send-box">
     <input [(ngModel)]="newMessage" placeholder="Type a message..." />
     <button (click)="send()">Send</button>

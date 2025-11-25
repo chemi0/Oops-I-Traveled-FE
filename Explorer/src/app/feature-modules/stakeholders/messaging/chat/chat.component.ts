@@ -5,7 +5,7 @@ import { MessagingService, MessageDTO } from '../messaging.service';
 @Component({
   selector: 'app-chat',
   templateUrl: './chat.component.html',
-  styleUrls: ['./chat.component.css']   
+  styleUrls: ['./chat.component.css']
 })
 export class ChatComponent implements OnInit {
 
@@ -13,6 +13,10 @@ export class ChatComponent implements OnInit {
   messages: MessageDTO[] = [];
   userId: number = Number(localStorage.getItem("userId"));
   newMessage: string = '';
+
+  // 🔥 polja za EDIT poruke
+  editingMessageId: number | null = null;
+  editText: string = "";
 
   constructor(
     private route: ActivatedRoute,
@@ -25,29 +29,54 @@ export class ChatComponent implements OnInit {
   }
 
   load() {
-  this.messagingService.getConversationMessages(this.conversationId).subscribe({
-    next: (data) => {
-      console.log("Loaded messages:", data);   // 👈 DODAJ OVO
-      this.messages = data;
-    },
-    error: (err) => console.error(err)
-  });
-}
+    this.messagingService.getConversationMessages(this.conversationId).subscribe({
+      next: (data) => {
+        console.log("Loaded messages:", data);
+        this.messages = data;
+      },
+      error: (err) => console.error(err)
+    });
+  }
 
+  // 🔥 START EDIT
+  startEdit(m: MessageDTO, event: Event) {
+    event.stopPropagation();
+    this.editingMessageId = m.id;
+    this.editText = m.content;
+  }
+
+  // 🔥 SAVE EDIT
+  saveEdit(messageId: number) {
+    this.messagingService.editMessage(messageId, this.editText).subscribe({
+      next: () => {
+        const msg = this.messages.find(m => m.id === messageId);
+        if (msg) msg.content = this.editText;
+        this.editingMessageId = null;
+      },
+      error: (e) => console.error(e)
+    });
+  }
+
+  // 🔥 CANCEL EDIT
+  cancelEdit() {
+    this.editingMessageId = null;
+  }
+
+  // 🗑 DELETE
   deleteMessage(id: number, event: Event) {
-  event.stopPropagation(); // sprečava klik bubble-a
+    event.stopPropagation();
 
-  if (!confirm("Delete this message?")) return;
+    if (!confirm("Delete this message?")) return;
 
-  this.messagingService.deleteMessage(id).subscribe({
-    next: () => {
-      this.messages = this.messages.filter(m => m.id !== id);
-    },
-    error: (err) => console.error(err)
-  });
-}
+    this.messagingService.deleteMessage(id).subscribe({
+      next: () => {
+        this.messages = this.messages.filter(m => m.id !== id);
+      },
+      error: (err) => console.error(err)
+    });
+  }
 
-
+  // ✉ SEND MESSAGE
   send() {
     const receiverId = this.messages.length > 0
       ? (this.messages[0].senderId === this.userId

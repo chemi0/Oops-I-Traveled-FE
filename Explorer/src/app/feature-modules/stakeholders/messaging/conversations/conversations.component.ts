@@ -19,7 +19,12 @@ export class ConversationsComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadConversations();
-  }
+
+    this.messagingService.conversationChanged$.subscribe(() => {
+      this.loadConversations();
+    });
+}
+
 
 loadConversations() {
   this.messagingService.getUserConversations(this.userId).subscribe({

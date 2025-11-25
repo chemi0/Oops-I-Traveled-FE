@@ -7,12 +7,14 @@ import { MessagingRoutingModule } from './messaging-routing.module';
 import { SendMessageComponent } from './send-message/send-message.component';
 import { ConversationsComponent } from './conversations/conversations.component';
 import { ChatComponent } from './chat/chat.component';
+import { MessagingHomeComponent } from './messaging-home/messaging-home.component';
 
 @NgModule({
   declarations: [
     SendMessageComponent,
     ConversationsComponent,
-    ChatComponent
+    ChatComponent,
+    MessagingHomeComponent
   ],
   imports: [
     CommonModule,
@@ -22,7 +24,8 @@ import { ChatComponent } from './chat/chat.component';
   exports: [
     ConversationsComponent,
     ChatComponent,
-    SendMessageComponent  // nije obavezno, ali lepo je imati
+    SendMessageComponent,
+     MessagingHomeComponent 
   ]
 })
 export class MessagingModule { }

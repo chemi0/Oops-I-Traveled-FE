@@ -35,7 +35,7 @@ import { ConversationsComponent } from './feature-modules/feature-modules/stakeh
     TourAuthoringModule,
     TourExecutionModule,
     AuthModule,
-      StakeholdersModule, 
+    StakeholdersModule, 
     HttpClientModule,
     RouterModule
   ],

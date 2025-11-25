@@ -1,19 +1,22 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { SendMessageComponent } from './send-message/send-message.component';
-import { ConversationsComponent } from './conversations/conversations.component';
+import { MessagingHomeComponent } from './messaging-home/messaging-home.component';
 import { ChatComponent } from './chat/chat.component';
 
 const routes: Routes = [
-  { path: 'send', component: SendMessageComponent },
-  { path: 'conversations', component: ConversationsComponent },
-
-  // ⬇⬇⬇ NOVO — prikaz poruka u jednoj konverzaciji
-  { path: 'chat/:id', component: ChatComponent },
-
-  // ⬇⬇⬇ Default redirect za messaging
-  { path: '', redirectTo: 'conversations', pathMatch: 'full' }
+  {
+    path: '',
+    component: MessagingHomeComponent
+  },
+  {
+    path: 'conversations',
+    component: MessagingHomeComponent
+  },
+  {
+    path: 'chat/:id',
+    component: ChatComponent
+  }
 ];
 
 @NgModule({
