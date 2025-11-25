@@ -3,7 +3,6 @@ import { TourExecutionService } from '../tour-execution.service';
 import { Facility } from '../model/facility.model';
 import * as L from 'leaflet';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
-import { timer } from 'rxjs';
 
 @Component({
   selector: 'xp-tourist-map',
@@ -15,6 +14,7 @@ export class TouristMapComponent implements OnInit{
   facilities: L.LatLng[] = [];
   facilityNames: string[] = [];
   showMap: boolean = false;
+  mapType = 'default';
 
   constructor(private service: TourExecutionService) { 
   }
@@ -36,6 +36,9 @@ export class TouristMapComponent implements OnInit{
 
     setTimeout(() => {
       this.showMap = true;
+      if (this.facilities.length > 0) {
+        this.mapType = 'showWaypoints';
+      }
     }, 500);
   }
 }
