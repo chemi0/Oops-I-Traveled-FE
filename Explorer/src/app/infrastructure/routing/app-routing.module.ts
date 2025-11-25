@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from 'src/app/feature-modules/layout/home/home.component';
 import { LoginComponent } from '../auth/login/login.component';
 import { EquipmentComponent } from 'src/app/feature-modules/administration/equipment/equipment.component';
+import { FacilityComponent } from 'src/app/feature-modules/administration/facility/facility.component';
 import { AuthGuard } from '../auth/auth.guard';
 import { RegistrationComponent } from '../auth/registration/registration.component';
 import { ProblemComponent } from 'src/app/feature-modules/tour-execution/problem/problem.component';
@@ -16,11 +17,12 @@ import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
-  { path: 'home', component: HomeComponent },
-  { path: 'login', component: LoginComponent },
-  { path: 'register', component: RegistrationComponent },
-  { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
-  { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
+  {path: 'home', component: HomeComponent},
+  {path: 'login', component: LoginComponent},
+  {path: 'register', component: RegistrationComponent},
+  {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard]},
+  {path: 'facility', component: FacilityComponent, canActivate: [AuthGuard]}
+  {path: 'problems', component: ProblemComponent, canActivate: [AuthGuard]},
 
   {
     path: 'ratings',
