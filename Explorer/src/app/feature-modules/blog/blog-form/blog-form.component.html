@@ -1,0 +1,58 @@
+<div class="blog-form-container">
+  <h1>{{ isEditMode ? 'Edit Blog' : 'Create New Blog' }}</h1>
+
+  <form [formGroup]="blogForm" (ngSubmit)="onSubmit()">
+    
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Title</mat-label>
+      <input matInput formControlName="title" placeholder="Enter blog title..">
+    </mat-form-field>
+    <div class="error-message" *ngIf="blogForm.get('title')?.invalid && blogForm.get('title')?.touched">
+      <span *ngIf="blogForm.get('title')?.hasError('required')">Title is required</span>
+      <span *ngIf="blogForm.get('title')?.hasError('minlength')">Title must be at least 3 characters long</span>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea 
+        matInput 
+        formControlName="description" 
+        placeholder="Enter the description of the blog.."
+        rows="10">
+      </textarea>
+    </mat-form-field>
+    <div class="error-message" *ngIf="blogForm.get('description')?.invalid && blogForm.get('description')?.touched">
+      <span *ngIf="blogForm.get('description')?.hasError('required')">Description is required</span>
+      <span *ngIf="blogForm.get('description')?.hasError('minlength')">Description must be at least 10 characters long</span>
+    </div>
+
+    <div class="images-section">
+      <h3>Images (Optional)</h3>
+      
+      <div class="add-image">
+        <mat-form-field appearance="outline" class="image-input">
+          <mat-label>Image URL..</mat-label>
+          <input matInput [(ngModel)]="imageUrl" [ngModelOptions]="{standalone: true}" placeholder="https://example.com/image.jpg">
+        </mat-form-field>
+        <button mat-raised-button color="accent" type="button" (click)="addImage()">Add Image</button>
+      </div>
+
+      <div class="image-list" *ngIf="blogForm.value.images && blogForm.value.images.length > 0">
+        <div *ngFor="let image of blogForm.value.images; let i = index" class="image-item">
+          <img [src]="image" [alt]="'Image ' + (i + 1)">
+          <button mat-icon-button color="warn" type="button" (click)="removeImage(i)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button mat-raised-button type="button" (click)="onCancel()">Cancel</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="!blogForm.valid">
+        {{ isEditMode ? 'Update Blog' : 'Create Blog' }}
+      </button>
+    </div>
+
+  </form>
+</div>

@@ -6,6 +6,7 @@ import { FacilityComponent } from './facility/facility.component';
 import { FacilityFormComponent } from './facility-form/facility-form.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { ReactiveFormsModule } from '@angular/forms';
+import { UserManagementComponent } from './user-management/user-management.component';
 
 
 
@@ -15,6 +16,7 @@ import { ReactiveFormsModule } from '@angular/forms';
     EquipmentComponent,
     FacilityComponent,
     FacilityFormComponent
+    UserManagementComponent
   ],
   imports: [
     CommonModule,
@@ -26,6 +28,7 @@ import { ReactiveFormsModule } from '@angular/forms';
     EquipmentFormComponent,
     FacilityComponent,
     FacilityFormComponent
+    UserManagementComponent
   ]
 })
 export class AdministrationModule { }
