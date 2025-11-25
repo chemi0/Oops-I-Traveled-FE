@@ -1,0 +1,65 @@
+<div id="equipment-management">
+    <div class="equipment-section">
+        <h2>Available Equipment</h2>
+        <p>Select equipment you want to add or remove from your collection</p>
+        <hr>
+        
+        <div class="equipment-grid" *ngIf="availableEquipment.length > 0; else noEquipment">
+            <div *ngFor="let equipment of availableEquipment" 
+                 class="equipment-card" 
+                 [class.selected]="isEquipmentSelected(equipment.id)"
+                 (click)="toggleEquipment(equipment)">
+                <div class="equipment-header">
+                    <h3>{{equipment.name}}</h3>
+                    <mat-icon *ngIf="isEquipmentSelected(equipment.id)" class="selected-icon">check_circle</mat-icon>
+                    <mat-icon *ngIf="!isEquipmentSelected(equipment.id)" class="unselected-icon">radio_button_unchecked</mat-icon>
+                </div>
+                <p class="equipment-description">{{equipment.description}}</p>
+                <div class="equipment-status">
+                    <span *ngIf="isEquipmentSelected(equipment.id)" class="status-owned">In Your Collection</span>
+                    <span *ngIf="!isEquipmentSelected(equipment.id)" class="status-available">Click to Add</span>
+                </div>
+            </div>
+        </div>
+        
+        <ng-template #noEquipment>
+            <p class="no-data">No equipment available</p>
+        </ng-template>
+    </div>
+
+    <div class="equipment-section">
+        <h2>My Equipment</h2>
+        <p>Equipment you currently own</p>
+        <hr>
+        
+        <div *ngIf="myEquipment.length > 0; else noMyEquipment">
+            <table class="equipment-table">
+                <thead>
+                    <tr>
+                        <th>Equipment Name</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let personEquipment of myEquipment">
+                        <td>{{personEquipment.equipment?.name || 'Unknown'}}</td>
+                        <td>{{personEquipment.equipment?.description || 'No description'}}</td>
+                        <td>
+                            <button color="warn" 
+                                    (click)="removeEquipmentFromMyList(personEquipment.id || 0)" 
+                                    mat-icon-button
+                                    matTooltip="Remove from my equipment">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <ng-template #noMyEquipment>
+            <p class="no-data">You don't have any equipment yet. Select some from the available equipment above!</p>
+        </ng-template>
+    </div>
+</div>
