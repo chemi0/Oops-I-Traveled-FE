@@ -1,0 +1,49 @@
+<div id="meetups">
+    <p *ngIf="!viewingMyMeetups">All MeetUps</p>
+    <p *ngIf="viewingMyMeetups">My MeetUps</p>
+
+    <hr>
+    <div id="meetups-details">
+    <div>
+        <table *ngIf="meetUps.length > 0">
+            <thead>
+                <tr>
+                    <th>Naziv</th>
+                    <th>Opis</th>
+                    <th>Datum</th>
+                    <th>Longituda</th>
+                    <th>Latituda</th>
+                    <th *ngIf="viewingMyMeetups"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let mu of meetUps">
+                    <td>{{mu.name}}</td>
+                    <td>{{mu.description}}</td>
+                    <td>{{mu.date | date:'medium'}}</td>
+                    <td>{{mu.longitude}}</td>
+                    <td>{{mu.latitude}}</td>
+                    <td *ngIf="viewingMyMeetups">
+                        <button color="accent" (click)="deleteMeetUp(mu.id || 0)" mat-icon-button>
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                        <button color="primary" (click)="onEditClicked(mu)" mat-icon-button>
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                    </td>
+                </tr>
+                
+            </tbody>
+        </table>
+        <div *ngIf="meetUps.length === 0">No meetups available.</div>
+        <div id="add-meetup-button">
+            <button class="buttons" color="primary" (click)="onAddClicked()" mat-flat-button>Add MeetUp</button>
+            <button class="buttons" color="primary" (click)="getMyMeetUps()" mat-flat-button>View My MeetUps</button>
+            <button class="buttons" color="primary" (click)="getMeetUps()" mat-flat-button>View All MeetUps</button>
+        </div>
+    </div>
+    <div>
+        <xp-meetup-form *ngIf="shouldRenderMeetUpForm" [shouldEdit]="shouldEdit" [meetUp]="selectedMeetUp" (meetUpUpdated)="onMeetUpUpdated()"></xp-meetup-form>
+    </div>
+    </div>
+</div>
