@@ -8,8 +8,6 @@ import {MatTable, MatTableModule} from '@angular/material/table';
 import {MatIcon, MatIconModule} from '@angular/material/icon';
 import {MatSelect, MatSelectModule} from '@angular/material/select';
 import {MatOption} from '@angular/material/core';
-import {MatSelect} from '@angular/material/select';
-import { MatSelectModule } from '@angular/material/select';
 import { MatOptionModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -25,7 +23,7 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatInputModule,
     MatTableModule,
     MatIconModule,
-    MatSelectModule
+    MatSelectModule,
     MatSelectModule,
     MatOptionModule,
     MatDatepickerModule,
@@ -41,7 +39,7 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatIconButton,
     MatIcon,
     MatSelect,
-    MatOption
+    MatOption,
     MatError,
     MatSelect,
     MatSelectModule,
