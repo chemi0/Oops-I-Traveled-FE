@@ -37,4 +37,7 @@ export class TourExecutionService {
     return this.http.post<UserLocation>(environment.apiHost + 'tourist/location', location);
   }
 
+  getLocation(): Observable<UserLocation> {
+    return this.http.get<UserLocation>(environment.apiHost + 'tourist/location');
+  }
 }
