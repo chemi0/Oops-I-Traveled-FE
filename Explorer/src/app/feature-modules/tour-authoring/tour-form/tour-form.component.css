@@ -1,0 +1,153 @@
+.tours-container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.form-card, .tours-list-card {
+  margin-bottom: 24px;
+}
+
+mat-card-header {
+  margin-bottom: 16px;
+}
+
+mat-card-title {
+  font-size: 24px;
+  font-weight: 500;
+  color: #3f51b5;
+}
+
+.form-row {
+  margin-bottom: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.button-row button {
+  min-width: 150px;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.tours-table {
+  width: 100%;
+  background: white;
+}
+
+.tours-table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  color: #424242;
+}
+
+.tours-table td {
+  padding: 12px 8px;
+}
+
+.description-cell {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+mat-chip {
+  font-size: 12px;
+}
+
+.status-draft {
+  background-color: #ffd54f;
+  color: #000;
+}
+
+.status-published {
+  background-color: #66bb6a;
+  color: white;
+}
+
+.status-archived {
+  background-color: #bdbdbd;
+  color: white;
+}
+
+mat-chip-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px;
+  color: #757575;
+}
+
+.no-data mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+}
+
+.no-data p {
+  margin: 0;
+  font-size: 16px;
+}
+
+::ng-deep .success-snackbar {
+  background-color: #4caf50;
+  color: white;
+}
+
+::ng-deep .error-snackbar {
+  background-color: #f44336;
+  color: white;
+}
+
+mat-form-field {
+  font-size: 14px;
+}
+
+button mat-icon {
+  margin-right: 8px;
+}
+
+@media (max-width: 768px) {
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .tours-container {
+    padding: 12px;
+  }
+
+  .button-row {
+    flex-direction: column;
+  }
+
+  .button-row button {
+    width: 100%;
+  }
+
+  .table-container {
+    font-size: 12px;
+  }
+}

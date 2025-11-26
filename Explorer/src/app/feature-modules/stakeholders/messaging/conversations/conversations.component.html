@@ -1,0 +1,14 @@
+<h2>Razgovori</h2>
+
+<div class="conversation-item" *ngFor="let c of conversations" (click)="openChat(c)">
+
+  <div class="avatar">
+    {{ c.otherUserName?.[0] | uppercase }}
+  </div>
+
+  <div class="text-block">
+    <div class="name">{{ c.otherUserName }}</div>
+    <div class="last-message">{{ c.lastMessage }}</div>
+  </div>
+
+</div>

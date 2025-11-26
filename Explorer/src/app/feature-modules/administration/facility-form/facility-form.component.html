@@ -1,0 +1,32 @@
+<form [formGroup]="facilityForm">
+    <div>
+        <mat-form-field>
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name" type="text"/>
+        </mat-form-field>
+        
+        <div id="map"></div>
+        
+        <mat-form-field>
+            <mat-label>Latitude</mat-label>
+            <input matInput formControlName="latitude" type="number" step="any"/>
+        </mat-form-field>
+        
+        <mat-form-field>
+            <mat-label>Longitude</mat-label>
+            <input matInput formControlName="longitude" type="number" step="any"/>
+        </mat-form-field>
+        
+        <mat-form-field>
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="category">
+                <mat-option *ngFor="let cat of categories" [value]="cat.value">
+                    {{cat.label}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        
+        <button *ngIf="!shouldEdit" color="primary" type="submit" (click)="addFacility()" mat-raised-button>Add</button>
+        <button *ngIf="shouldEdit" color="primary" type="submit" (click)="updateFacility()" mat-raised-button>Update</button>
+    </div>
+</form>

@@ -1,0 +1,36 @@
+<div *ngIf="loading">Loading...</div>
+
+<form *ngIf="!loading" [formGroup]="prefForm" (ngSubmit)="save()">
+
+  <label>
+    Difficulty:
+    <input type="number" formControlName="difficulty" step="0.1" min="0" max="5">
+  </label>
+
+  <label>
+    Walk Rating (0-3):
+    <input type="number" formControlName="walkRating" min="0" max="3">
+  </label>
+
+  <label>
+    Bicycle Rating (0-3):
+    <input type="number" formControlName="bicycleRating" min="0" max="3">
+  </label>
+
+  <label>
+    Car Rating (0-3):
+    <input type="number" formControlName="carRating" min="0" max="3">
+  </label>
+
+  <label>
+    Boat Rating (0-3):
+    <input type="number" formControlName="boatRating" min="0" max="3">
+  </label>
+
+  <label>
+    Tags (comma separated):
+    <input type="text" formControlName="preferedTags">
+  </label>
+
+  <button type="submit">Save</button>
+</form>

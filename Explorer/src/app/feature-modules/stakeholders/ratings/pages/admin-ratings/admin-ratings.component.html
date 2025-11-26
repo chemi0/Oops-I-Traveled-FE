@@ -1,0 +1,25 @@
+<h2>Admin – all ratings</h2>
+<div *ngIf="error" class="error">{{ error }}</div>
+<div *ngIf="loading">Loading...</div>
+
+<table *ngIf="items?.length">
+  <thead>
+    <tr><th>UserId</th><th>Score</th><th>Comment</th><th>CreatedAt</th></tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let r of items">
+      <td>{{ r.userId }}</td>
+      <td>{{ r.score }}</td>
+      <td>{{ r.comment || '-' }}</td>
+      <td>{{ r.createdAt | date:'short' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!loading && !items?.length">No data.</div>
+
+<div style="margin-top:8px;">
+  <button (click)="prev()" [disabled]="page===1">Previous</button>
+  <span style="margin:0 8px;">Page {{page}}</span>
+  <button (click)="next()" [disabled]="page * size >= total">Next</button>
+</div>

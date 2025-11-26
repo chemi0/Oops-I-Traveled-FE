@@ -22,17 +22,27 @@ export class LoginComponent {
   });
 
   login(): void {
-    const login: Login = {
-      username: this.loginForm.value.username || "",
-      password: this.loginForm.value.password || "",
-    };
+  const login: Login = {
+    username: this.loginForm.value.username || "",
+    password: this.loginForm.value.password || "",
+  };
 
-    if (this.loginForm.valid) {
-      this.authService.login(login).subscribe({
-        next: () => {
-          this.router.navigate(['/']);
-        },
-      });
-    }
+  if (this.loginForm.valid) {
+    this.authService.login(login).subscribe({
+      next: (response) => {
+
+        // ⬇⬇⬇ DODAJ OVO
+        localStorage.setItem("userId", response.id.toString());
+        localStorage.setItem("token", response.accessToken);
+
+        this.router.navigate(['/']);
+      },
+      error: (e) => {
+        console.error(e);
+        alert("Login failed");
+      }
+    });
   }
+}
+
 }

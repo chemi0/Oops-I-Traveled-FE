@@ -2,10 +2,30 @@
     <div>
         <p>Explorer</p>
         <div id="buttons">
+            <a *ngIf="isLoggedIn && isAuthorOrTourist" routerLink="/ratings">My ratings</a>
+            <a *ngIf="isLoggedIn && isAdmin" routerLink="/ratings/admin">Admin ratings</a>
+
+            <button *ngIf="isLoggedIn && isAuthorOrTourist"
+                    color="primary" mat-raised-button
+                    [routerLink]="['/ratings/new']">
+                Rate the app
+            </button>
+
             <button *ngIf="user && user.username === ''" color="accent" mat-raised-button [routerLink]="['login']">Login</button>
             <button *ngIf="user && user.username !== ''" color="accent" mat-raised-button (click)="onLogout()">Logout</button>
+
             <button color="primary" mat-raised-button [routerLink]="['home']">Home</button>
+
+
+            <button *ngIf="user && user.username !== ''" color="primary" mat-raised-button [routerLink]="['/stakeholders/messaging/conversations']"> Chat </button>
+            <button *ngIf="user && user.role === 'administrator'"color="primary" mat-raised-button [routerLink]="['users']">Manage users</button>
+            <button *ngIf="user && user.username !== ''" color="primary" mat-raised-button [routerLink]="['my-blogs']">My Blogs</button>
+            <button *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author')"  color="primary" mat-raised-button [routerLink]="['profile/', user.id]">Profile</button>
             <button *ngIf="user && user.role === 'administrator'"color="primary" mat-raised-button [routerLink]="['equipment']">Manage equipment</button>
+            <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['facility']">Manage facilities</button>
+            <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['problems']">My Problems</button>
+            <button *ngIf="user && user.role === 'author'" color="primary" mat-raised-button [routerLink]="['tour']">Manage tours</button>
+            <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['tourist-location']">My Location</button>
         </div>
     </div>
 </mat-toolbar>
