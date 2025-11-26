@@ -18,6 +18,7 @@
             <button *ngIf="user && user.username !== ''" color="primary" mat-raised-button [routerLink]="['my-blogs']">My Blogs</button>
             <button *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author')"  color="primary" mat-raised-button [routerLink]="['profile/', user.id]">Profile</button>
             <button *ngIf="user && user.role === 'administrator'"color="primary" mat-raised-button [routerLink]="['equipment']">Manage equipment</button>
+            <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['facility']">Manage facilities</button>
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['problems']">My Problems</button>
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['my-equipment']">My Equipments</button>
             <button *ngIf="user && user.role === 'author'" color="primary" mat-raised-button [routerLink]="['tour']">Manage tours</button>
