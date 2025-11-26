@@ -47,7 +47,7 @@
                         <td>{{personEquipment.equipment?.description || 'No description'}}</td>
                         <td>
                             <button color="warn" 
-                                    (click)="removeEquipmentFromMyList(personEquipment.id || 0)" 
+                                    (click)="removeEquipmentFromMyList(personEquipment.equipmentId || 0)" 
                                     mat-icon-button
                                     matTooltip="Remove from my equipment">
                                 <mat-icon>delete</mat-icon>
