@@ -17,6 +17,12 @@ import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/p
 const routes: Routes = [
   // Default redirect
   { path: '', pathMatch: 'full', redirectTo: 'home' },
+  {path: 'home', component: HomeComponent},
+  {path: 'login', component: LoginComponent},
+  {path: 'register', component: RegistrationComponent},
+  {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard]},
+  {path: 'facility', component: FacilityComponent, canActivate: [AuthGuard]},
+  {path: 'problems', component: ProblemComponent, canActivate: [AuthGuard]},
 
   // Basic routes
   { path: 'home', component: HomeComponent },
