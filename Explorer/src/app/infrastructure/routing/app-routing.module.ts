@@ -13,6 +13,7 @@ import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-l
 import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
 import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/meetup.component';
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
+import { TourPreferenceComponent } from 'src/app/feature-modules/stakeholders/tour-preference/tour-preference-form/tour-preference.component';
 import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution/tourist-location/tourist-location.component';
 
 const routes: Routes = [
@@ -59,6 +60,9 @@ const routes: Routes = [
       import('../../feature-modules/stakeholders/stakeholders-module')
         .then(m => m.StakeholdersModule)
   },
+
+  // Tour Preferences
+  {path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
 
   // Fallback
   { path: '**', redirectTo: 'home' }
