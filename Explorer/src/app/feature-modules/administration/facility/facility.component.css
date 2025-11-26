@@ -2,6 +2,37 @@
     padding: 20px;
 }
 
+#map-container {
+    margin: 20px 0;
+}
+
+#facilityMap {
+    height: 400px;
+    width: 100%;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+#route-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+#route-controls p {
+    margin: 0;
+    font-weight: 500;
+}
+
+#route-controls mat-form-field {
+    width: 200px;
+}
+
 #facility-details {
     display: grid;
     grid-template-columns: 2fr 1fr;
