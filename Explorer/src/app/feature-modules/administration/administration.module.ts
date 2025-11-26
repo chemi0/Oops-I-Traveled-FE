@@ -15,7 +15,7 @@ import { UserManagementComponent } from './user-management/user-management.compo
     EquipmentFormComponent,
     EquipmentComponent,
     FacilityComponent,
-    FacilityFormComponent
+    FacilityFormComponent,
     UserManagementComponent
   ],
   imports: [
@@ -27,7 +27,7 @@ import { UserManagementComponent } from './user-management/user-management.compo
     EquipmentComponent,
     EquipmentFormComponent,
     FacilityComponent,
-    FacilityFormComponent
+    FacilityFormComponent,
     UserManagementComponent
   ]
 })

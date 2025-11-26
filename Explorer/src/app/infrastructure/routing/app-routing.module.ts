@@ -20,7 +20,7 @@ const routes: Routes = [
   {path: 'login', component: LoginComponent},
   {path: 'register', component: RegistrationComponent},
   {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard]},
-  {path: 'facility', component: FacilityComponent, canActivate: [AuthGuard]}
+  {path: 'facility', component: FacilityComponent, canActivate: [AuthGuard]},
   {path: 'problems', component: ProblemComponent, canActivate: [AuthGuard]},
 
   {
