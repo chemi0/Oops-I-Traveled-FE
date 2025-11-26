@@ -1,7 +1,7 @@
 import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
+import { StakeholdersModule } from './feature-modules/stakeholders/stakeholders-module';
 import { AppRoutingModule } from './infrastructure/routing/app-routing.module';
 import { AppComponent } from './app.component';
 import { LayoutModule } from './feature-modules/layout/layout.module';
@@ -15,7 +15,6 @@ import { TourExecutionModule } from './feature-modules/tour-execution/tour-execu
 import { AuthModule } from './infrastructure/auth/auth.module';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { JwtInterceptor } from './infrastructure/auth/jwt/jwt.interceptor';
-import { StakeholdersModule } from './feature-modules/stakeholders/stakeholders-module';
 import { ConversationsComponent } from './feature-modules/feature-modules/stakeholders/messaging/conversations/conversations.component';
 
 @NgModule({
@@ -38,6 +37,7 @@ import { ConversationsComponent } from './feature-modules/feature-modules/stakeh
     StakeholdersModule, 
     HttpClientModule,
     RouterModule
+
   ],
   providers: [
     {

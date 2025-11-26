@@ -1,0 +1,34 @@
+section.user-management {
+  margin: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+table {
+  width: 800px;
+}
+
+thead {
+  height: 40px;
+  background: #b8c8da;
+  text-align: center;
+}
+
+.block-button{
+    width: 20px;
+    border-radius: 0%;
+}
+
+.register-btn {
+    margin-top: 50px;
+    width: 200px;
+    height: 50px;
+    font-size: 16px;
+}
+
