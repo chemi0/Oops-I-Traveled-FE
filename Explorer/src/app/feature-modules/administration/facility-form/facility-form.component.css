@@ -11,3 +11,12 @@ form div {
 mat-form-field {
     width: 100%;
 }
+
+#map {
+    height: 400px;
+    width: 100%;
+    margin: 10px 0;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    z-index: 1;
+}
