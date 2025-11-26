@@ -25,6 +25,7 @@
             <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['facility']">Manage facilities</button>
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['problems']">My Problems</button>
             <button *ngIf="user && user.role === 'author'" color="primary" mat-raised-button [routerLink]="['tour']">Manage tours</button>
+            <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['tourist-location']">My Location</button>
         </div>
     </div>
 </mat-toolbar>

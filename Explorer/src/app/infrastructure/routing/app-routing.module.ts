@@ -13,29 +13,25 @@ import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-l
 import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
 import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/meetup.component';
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
+import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution/tourist-location/tourist-location.component';
 
 const routes: Routes = [
   // Default redirect
   { path: '', pathMatch: 'full', redirectTo: 'home' },
-  {path: 'home', component: HomeComponent},
-  {path: 'login', component: LoginComponent},
-  {path: 'register', component: RegistrationComponent},
-  {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard]},
-  {path: 'facility', component: FacilityComponent, canActivate: [AuthGuard]},
-  {path: 'problems', component: ProblemComponent, canActivate: [AuthGuard]},
-
+  
   // Basic routes
   { path: 'home', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegistrationComponent },
 
-  // Admin
+  // Admin routes
   { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
   { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard] },
   { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
 
-  // Tourist
+  // Tourist routes
   { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
+  { path: 'tourist-location', component: TouristLocationComponent, canActivate: [AuthGuard] },
 
   // Author / Blogs
   { path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard] },
@@ -49,7 +45,7 @@ const routes: Routes = [
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
   { path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard] },
 
-  // Ratings lazy loaded (DEVELOPMENT)
+  // Lazy loaded modules
   {
     path: 'ratings',
     loadChildren: () =>
@@ -57,8 +53,6 @@ const routes: Routes = [
         .then(m => m.RatingsModule),
     canActivate: [AuthGuard]
   },
-
-  // ⭐ YOUR MESSAGING MODULE (lazy load)
   {
     path: 'stakeholders',
     loadChildren: () =>
