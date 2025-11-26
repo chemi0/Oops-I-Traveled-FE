@@ -24,6 +24,7 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatTableModule,
     MatIconModule,
     MatSelectModule,
+    MatSelectModule,
     MatOptionModule,
     MatDatepickerModule,
     MatNativeDateModule
@@ -37,6 +38,7 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatTable,
     MatIconButton,
     MatIcon,
+    MatSelect,
     MatOption,
     MatError,
     MatSelect,

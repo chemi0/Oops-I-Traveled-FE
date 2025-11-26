@@ -16,6 +16,7 @@ import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/p
 import { TourPreferenceComponent } from 'src/app/feature-modules/stakeholders/tour-preference/tour-preference-form/tour-preference.component';
 
 const routes: Routes = [
+  // Default redirect
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   {path: 'home', component: HomeComponent},
   {path: 'login', component: LoginComponent},
@@ -24,22 +25,53 @@ const routes: Routes = [
   {path: 'facility', component: FacilityComponent, canActivate: [AuthGuard]},
   {path: 'problems', component: ProblemComponent, canActivate: [AuthGuard]},
 
+  // Basic routes
+  { path: 'home', component: HomeComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegistrationComponent },
+
+  // Admin
+  { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
+  { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard] },
+  { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
+
+  // Tourist
+  { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
+
+  // Author / Blogs
+  { path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard] },
+  { path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard] },
+  { path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard] },
+
+  // Profile
+  { path: 'profile/:id', component: ProfileComponent },
+
+  // Meetup & Tours
+  { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
+  { path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard] },
+
+  // Ratings lazy loaded (DEVELOPMENT)
   {
     path: 'ratings',
     loadChildren: () =>
       import('src/app/feature-modules/stakeholders/ratings/ratings.module')
-        .then(m => m.RatingsModule), canActivate: [AuthGuard]
+        .then(m => m.RatingsModule),
+    canActivate: [AuthGuard]
   },
 
-  {path: 'users', component: UserManagementComponent, canActivate: [AuthGuard],},
-  {path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard]},
-  {path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard]},
-  {path: 'profile/:id', component: ProfileComponent},
-  {path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard]},  
-  {path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard]},
-  {path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard] },
-  { path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
-  { path: '**', redirectTo: 'home' },
+  // ⭐ YOUR MESSAGING MODULE (lazy load)
+  {
+    path: 'stakeholders',
+    loadChildren: () =>
+      import('../../feature-modules/stakeholders/stakeholders-module')
+        .then(m => m.StakeholdersModule)
+  },
+
+  // Tour Preferences
+  {path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
+
+  // Fallback
+  { path: '**', redirectTo: 'home' }
 ];
 
 @NgModule({
