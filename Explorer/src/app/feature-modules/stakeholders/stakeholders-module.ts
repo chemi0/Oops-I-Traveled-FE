@@ -8,7 +8,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { ProfileFormComponent } from './profile-form/profile-form.component';
 import { ProfileComponent } from './profile/profile.component';
 
-
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -19,9 +19,17 @@ import { ProfileComponent } from './profile/profile.component';
   ],
   imports: [
     CommonModule,
-    ReactiveFormsModule,
     MaterialModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    RouterModule.forChild([
+      {
+        path: 'messaging',
+        loadChildren: () =>
+          import('./messaging/messaging.module').then(
+            m => m.MessagingModule
+          )
+      }
+    ])
   ],
   exports: [
     MeetupComponent,
@@ -30,4 +38,4 @@ import { ProfileComponent } from './profile/profile.component';
     ProfileFormComponent
   ]
 })
-export class StakeholdersModule { }
+export class StakeholdersModule {}

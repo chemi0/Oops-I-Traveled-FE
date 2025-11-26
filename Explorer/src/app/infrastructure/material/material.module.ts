@@ -37,6 +37,7 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatTable,
     MatIconButton,
     MatIcon,
+    MatSelect,
     MatOption,
     MatError,
     MatSelect,
