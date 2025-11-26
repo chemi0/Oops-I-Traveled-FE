@@ -13,6 +13,7 @@ import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-l
 import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
 import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/meetup.component';
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
+import { TourPreferenceComponent } from 'src/app/feature-modules/stakeholders/tour-preference/tour-preference-form/tour-preference.component';
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
@@ -29,7 +30,6 @@ const routes: Routes = [
       import('src/app/feature-modules/stakeholders/ratings/ratings.module')
         .then(m => m.RatingsModule), canActivate: [AuthGuard]
   },
-  { path: '**', redirectTo: 'home' },
 
   {path: 'users', component: UserManagementComponent, canActivate: [AuthGuard],},
   {path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard]},
@@ -37,7 +37,9 @@ const routes: Routes = [
   {path: 'profile/:id', component: ProfileComponent},
   {path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard]},  
   {path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard]},
-  {path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard]}
+  {path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard] },
+  { path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
+  { path: '**', redirectTo: 'home' },
 ];
 
 @NgModule({

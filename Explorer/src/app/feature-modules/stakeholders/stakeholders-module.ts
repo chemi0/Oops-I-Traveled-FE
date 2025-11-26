@@ -7,6 +7,7 @@ import { MaterialModule } from 'src/app/infrastructure/material/material.module'
 import { ReactiveFormsModule } from '@angular/forms';
 import { ProfileFormComponent } from './profile-form/profile-form.component';
 import { ProfileComponent } from './profile/profile.component';
+import { TourPreferenceComponent } from './tour-preference/tour-preference-form/tour-preference.component';
 
 
 
@@ -15,7 +16,8 @@ import { ProfileComponent } from './profile/profile.component';
     MeetupComponent,
     MeetupFormComponent,
     ProfileComponent,
-    ProfileFormComponent
+    ProfileFormComponent,
+    TourPreferenceComponent
   ],
   imports: [
     CommonModule,
@@ -27,7 +29,8 @@ import { ProfileComponent } from './profile/profile.component';
     MeetupComponent,
     MeetupFormComponent,
     ProfileComponent,
-    ProfileFormComponent
+    ProfileFormComponent,
+    TourPreferenceComponent
   ]
 })
 export class StakeholdersModule { }
