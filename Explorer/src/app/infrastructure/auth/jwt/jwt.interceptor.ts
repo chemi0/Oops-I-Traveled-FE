@@ -11,11 +11,19 @@ export class JwtInterceptor implements HttpInterceptor {
     request: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
-    const accessTokenRequest = request.clone({
-      setHeaders: {
-        Authorization: `Bearer ` + localStorage.getItem(ACCESS_TOKEN),
-      },
-    });
-    return next.handle(accessTokenRequest);
+    const token = localStorage.getItem(ACCESS_TOKEN);
+    
+    if (token) {
+      console.log('JWT Interceptor - Adding token to request:', request.url);
+      const accessTokenRequest = request.clone({
+        setHeaders: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      return next.handle(accessTokenRequest);
+    }
+    
+    console.log('JWT Interceptor - No token found for request:', request.url);
+    return next.handle(request);
   }
 }

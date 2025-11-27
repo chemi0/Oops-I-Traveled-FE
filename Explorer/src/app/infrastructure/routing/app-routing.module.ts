@@ -7,6 +7,7 @@ import { FacilityComponent } from 'src/app/feature-modules/administration/facili
 import { AuthGuard } from '../auth/auth.guard';
 import { RegistrationComponent } from '../auth/registration/registration.component';
 import { ProblemComponent } from 'src/app/feature-modules/tour-execution/problem/problem.component';
+import { PersonEquipmentComponent } from 'src/app/feature-modules/tour-execution/personEquipment/personEquipment.component';
 import { ToursFormComponent } from 'src/app/feature-modules/tour-authoring/tour-form/tour-form.component';
 import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
 import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-list.component';
@@ -19,11 +20,13 @@ import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution
 const routes: Routes = [
   // Default redirect
   { path: '', pathMatch: 'full', redirectTo: 'home' },
-  
-  // Basic routes
-  { path: 'home', component: HomeComponent },
-  { path: 'login', component: LoginComponent },
-  { path: 'register', component: RegistrationComponent },
+  {path: 'home', component: HomeComponent},
+  {path: 'login', component: LoginComponent},
+  {path: 'register', component: RegistrationComponent},
+  {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard]},
+  {path: 'facility', component: FacilityComponent, canActivate: [AuthGuard]}
+  {path: 'problems', component: ProblemComponent, canActivate: [AuthGuard]},
+  {path: 'my-equipment', component: PersonEquipmentComponent, canActivate: [AuthGuard]},
 
   // Admin routes
   { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
