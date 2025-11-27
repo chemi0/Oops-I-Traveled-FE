@@ -7,27 +7,38 @@ import { MaterialModule } from 'src/app/infrastructure/material/material.module'
 import { ReactiveFormsModule } from '@angular/forms';
 import { ProfileFormComponent } from './profile-form/profile-form.component';
 import { ProfileComponent } from './profile/profile.component';
+import { TourPreferenceComponent } from './tour-preference/tour-preference-form/tour-preference.component';
 
-
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   declarations: [
     MeetupComponent,
     MeetupFormComponent,
     ProfileComponent,
-    ProfileFormComponent
+    ProfileFormComponent,
+    TourPreferenceComponent
   ],
   imports: [
     CommonModule,
-    ReactiveFormsModule,
     MaterialModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    RouterModule.forChild([
+      {
+        path: 'messaging',
+        loadChildren: () =>
+          import('./messaging/messaging.module').then(
+            m => m.MessagingModule
+          )
+      }
+    ])
   ],
   exports: [
     MeetupComponent,
     MeetupFormComponent,
     ProfileComponent,
-    ProfileFormComponent
+    ProfileFormComponent,
+    TourPreferenceComponent
   ]
 })
-export class StakeholdersModule { }
+export class StakeholdersModule {}

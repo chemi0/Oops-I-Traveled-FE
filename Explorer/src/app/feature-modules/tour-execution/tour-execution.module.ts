@@ -5,22 +5,28 @@ import { ProblemComponent } from './problem/problem.component';
 import { PersonEquipmentComponent } from './personEquipment/personEquipment.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { ReactiveFormsModule } from '@angular/forms';
+import { TouristLocationComponent } from './tourist-location/tourist-location.component';
+import { SharedModule } from 'src/app/shared/shared.module';
+
 
 @NgModule({
   declarations: [
     ProblemFormComponent,
     ProblemComponent,
-    PersonEquipmentComponent
+    PersonEquipmentComponent,
+    TouristLocationComponent
   ],
   imports: [
     CommonModule,
     MaterialModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    SharedModule
   ],
   exports: [
     ProblemComponent,
     ProblemFormComponent,
-    PersonEquipmentComponent
+    PersonEquipmentComponent,
+    TouristLocationComponent
   ]
 })
 export class TourExecutionModule { }

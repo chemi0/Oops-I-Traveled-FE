@@ -1,0 +1,19 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs/psw-fe-ra-2025-group-1/CopilotIndices/17.14.1431.25910/CodeChunks.db
+/.vs/psw-fe-ra-2025-group-1/CopilotIndices/17.14.1431.25910/CodeChunks.db-shm
+/.vs/psw-fe-ra-2025-group-1/CopilotIndices/17.14.1431.25910/CodeChunks.db-wal
+/.vs/psw-fe-ra-2025-group-1/CopilotIndices/17.14.1431.25910/SemanticSymbols.db
+/.vs/psw-fe-ra-2025-group-1/CopilotIndices/17.14.1431.25910/SemanticSymbols.db-shm
+/.vs/psw-fe-ra-2025-group-1/CopilotIndices/17.14.1431.25910/SemanticSymbols.db-wal
+/.vs/psw-fe-ra-2025-group-1/FileContentIndex/10a428aa-1638-4f0d-8e3b-0b457454a690.vsidx
+/.vs/psw-fe-ra-2025-group-1/FileContentIndex/2015d6dc-9246-4da0-961e-18caccb4cebf.vsidx
+/.vs/psw-fe-ra-2025-group-1/FileContentIndex/4ae5eaab-ef91-465b-90eb-d13c2208fc87.vsidx
+/.vs/psw-fe-ra-2025-group-1/FileContentIndex/f06686a9-edc4-45f8-930d-081b25908cf1.vsidx
+/.vs/psw-fe-ra-2025-group-1/FileContentIndex/f27b9a1c-3966-4b56-8446-1068fe822c88.vsidx
+/.vs/psw-fe-ra-2025-group-1
+/.vs/slnx.sqlite
+/.vs/slnx.sqlite-journal
+/.vs/VSWorkspaceState.json

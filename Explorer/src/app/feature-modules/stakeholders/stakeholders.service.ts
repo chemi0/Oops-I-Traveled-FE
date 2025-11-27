@@ -5,6 +5,7 @@ import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Profile } from './model/profile.model';
+import { TourPreference } from './tour-preference/model/tour-preference.model';
 
 @Injectable({
   providedIn: 'root'
@@ -39,5 +40,13 @@ export class StakeholdersService {
 
   updateProfile(profile: Profile): Observable<Profile> {
     return this.http.put<Profile>(environment.apiHost + 'users/profile/', profile);
+  }
+
+  getPreferences(): Observable<TourPreference> {
+    return this.http.get<TourPreference>(environment.apiHost + 'tourist/preferences/');
+  }
+
+  updatePreferences(pref: TourPreference): Observable<TourPreference> {
+    return this.http.put<TourPreference>(environment.apiHost + 'tourist/preferences/', pref);
   }
 }

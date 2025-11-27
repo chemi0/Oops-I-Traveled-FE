@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Problem } from './model/problem.model';
 import { PersonEquipment, Equipment } from './model/personEquipment.model';
+import { UserLocation } from './model/userLocation.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
@@ -51,4 +52,11 @@ export class TourExecutionService {
 
 
 
+  addLocation(location: UserLocation): Observable<UserLocation> {
+    return this.http.post<UserLocation>(environment.apiHost + 'tourist/location', location);
+  }
+
+  getLocation(): Observable<UserLocation> {
+    return this.http.get<UserLocation>(environment.apiHost + 'tourist/location');
+  }
 }

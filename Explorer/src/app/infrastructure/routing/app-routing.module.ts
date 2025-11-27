@@ -14,8 +14,11 @@ import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-l
 import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
 import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/meetup.component';
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
+import { TourPreferenceComponent } from 'src/app/feature-modules/stakeholders/tour-preference/tour-preference-form/tour-preference.component';
+import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution/tourist-location/tourist-location.component';
 
 const routes: Routes = [
+  // Default redirect
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   {path: 'home', component: HomeComponent},
   {path: 'login', component: LoginComponent},
@@ -25,21 +28,47 @@ const routes: Routes = [
   {path: 'problems', component: ProblemComponent, canActivate: [AuthGuard]},
   {path: 'my-equipment', component: PersonEquipmentComponent, canActivate: [AuthGuard]},
 
+  // Admin routes
+  { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
+  { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard] },
+  { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
+
+  // Tourist routes
+  { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
+  { path: 'tourist-location', component: TouristLocationComponent, canActivate: [AuthGuard] },
+
+  // Author / Blogs
+  { path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard] },
+  { path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard] },
+  { path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard] },
+
+  // Profile
+  { path: 'profile/:id', component: ProfileComponent },
+
+  // Meetup & Tours
+  { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
+  { path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard] },
+
+  // Lazy loaded modules
   {
     path: 'ratings',
     loadChildren: () =>
       import('src/app/feature-modules/stakeholders/ratings/ratings.module')
-        .then(m => m.RatingsModule), canActivate: [AuthGuard]
+        .then(m => m.RatingsModule),
+    canActivate: [AuthGuard]
   },
-  { path: '**', redirectTo: 'home' },
+  {
+    path: 'stakeholders',
+    loadChildren: () =>
+      import('../../feature-modules/stakeholders/stakeholders-module')
+        .then(m => m.StakeholdersModule)
+  },
 
-  {path: 'users', component: UserManagementComponent, canActivate: [AuthGuard],},
-  {path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard]},
-  {path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard]},
-  {path: 'profile/:id', component: ProfileComponent},
-  {path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard]},  
-  {path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard]},
-  {path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard]}
+  // Tour Preferences
+  {path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
+
+  // Fallback
+  { path: '**', redirectTo: 'home' }
 ];
 
 @NgModule({

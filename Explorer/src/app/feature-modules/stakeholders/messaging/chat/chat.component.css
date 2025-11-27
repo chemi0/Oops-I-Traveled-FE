@@ -1,0 +1,205 @@
+/* HEADER */
+.title {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+/* CHAT WINDOW */
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  height: 75vh;
+  max-width: 600px;
+  margin: 0 auto;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f7fb;
+}
+
+/* MESSAGES */
+.messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* MESSAGE ALIGNMENT */
+.msg {
+  display: flex;
+  position: relative;
+}
+
+.msg.mine {
+  justify-content: flex-end;
+}
+
+.msg.theirs {
+  justify-content: flex-start;
+}
+
+/* BUBBLE */
+.bubble {
+  position: relative;
+  max-width: 65%;
+  padding: 10px 15px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mine .bubble {
+  background: #3f51b5;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.theirs .bubble {
+  background: #e0e0e0;
+  color: #222;
+  border-bottom-left-radius: 4px;
+}
+
+/* SEND MESSAGE BOX */
+.send-box {
+  display: flex;
+  padding: 12px;
+  border-top: 1px solid #ccc;
+  background: white;
+}
+
+.send-box input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  margin-right: 10px;
+  font-size: 15px;
+}
+
+.send-box button {
+  padding: 10px 20px;
+  background: #3f51b5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.send-box button:hover {
+  background: #2c3eaa;
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: #ffffffcc;
+  font-size: 16px;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.mine .delete-btn {
+  color: #fff;
+}
+
+.bubble:hover .delete-btn {
+  opacity: 1;
+}
+
+.delete-btn:hover {
+  color: #ff4444;
+}
+
+/* EDIT BUTTON */
+.edit-btn {
+  background: transparent;
+  border: none;
+  color: #ffffffcc;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.bubble:hover .edit-btn {
+  opacity: 1;
+}
+
+.edit-btn:hover {
+  color: #00ff9f;
+}
+
+/* EDIT MODE */
+.edit-mode-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  border: none;
+}
+
+/* More readable when you are editing your own message */
+.mine .edit-input {
+  background: #ffffff22;
+  color: white;
+}
+
+/* SAVE BUTTON */
+.edit-save-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #00ff99;
+  transition: 0.2s;
+}
+
+.edit-save-btn:hover {
+  color: #00cc88;
+}
+
+/* CANCEL BUTTON */
+.edit-cancel-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #ff6666;
+  transition: 0.2s;
+}
+
+.edit-cancel-btn:hover {
+  color: #ff3333;
+}
+.timestamp {
+  font-size: 11px;
+  color: #777;
+  margin-top: 2px;
+  padding: 0 5px;
+}
+
+.msg.mine .timestamp {
+  text-align: right;
+}
+
+.msg.theirs .timestamp {
+  text-align: left;
+}

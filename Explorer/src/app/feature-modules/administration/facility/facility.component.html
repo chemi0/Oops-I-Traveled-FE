@@ -1,6 +1,38 @@
 <div id="facility">
     <p>Facilities</p>
     <hr>
+    
+    <div id="map-container">
+        <div id="facilityMap"></div>
+        <div id="route-controls" *ngIf="facilities.length >= 2">
+            <p>Show route between facilities:</p>
+            <mat-form-field>
+                <mat-label>From</mat-label>
+                <mat-select #fromSelect>
+                    <mat-option *ngFor="let f of facilities" [value]="f">
+                        {{f.name}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>To</mat-label>
+                <mat-select #toSelect>
+                    <mat-option *ngFor="let f of facilities" [value]="f">
+                        {{f.name}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            <button mat-raised-button color="primary" 
+                    (click)="showRouteBetweenFacilities(fromSelect.value, toSelect.value)"
+                    [disabled]="!fromSelect.value || !toSelect.value">
+                Show Route
+            </button>
+            <button mat-raised-button color="warn" (click)="clearRoute()">
+                Clear Route
+            </button>
+        </div>
+    </div>
+    
     <div id="facility-details">
         <div>
             <table>
