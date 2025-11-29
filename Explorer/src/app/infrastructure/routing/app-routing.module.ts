@@ -14,6 +14,7 @@ import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-l
 import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
 import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/meetup.component';
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
+import { TouristMapComponent } from 'src/app/feature-modules/tour-execution/tourist-map/tourist-map.component';
 import { TourPreferenceComponent } from 'src/app/feature-modules/stakeholders/tour-preference/tour-preference-form/tour-preference.component';
 import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution/tourist-location/tourist-location.component';
 
@@ -26,6 +27,7 @@ const routes: Routes = [
   {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard]},
   {path: 'facility', component: FacilityComponent, canActivate: [AuthGuard]},
   {path: 'problems', component: ProblemComponent, canActivate: [AuthGuard]},
+  {path: 'tourist-map', component: TouristMapComponent, canActivate: [AuthGuard]},
   {path: 'my-equipment', component: PersonEquipmentComponent, canActivate: [AuthGuard]},
 
   // Admin routes
@@ -68,7 +70,7 @@ const routes: Routes = [
   {path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
 
   // Fallback
-  { path: '**', redirectTo: 'home' }
+  { path: '**', redirectTo: 'home' },
 ];
 
 @NgModule({
