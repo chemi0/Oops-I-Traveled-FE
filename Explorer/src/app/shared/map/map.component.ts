@@ -14,6 +14,8 @@ export class MapComponent implements AfterViewInit {
   @Input() waypoints: L.LatLng[] = [L.latLng(45.246362, 19.852179), L.latLng(45.264149, 19.830094)];
   @Input() waypointNames : string[] = [];
   @Input() waypointToUpdate: L.LatLng = L.latLng(45.246362, 19.852179);
+  @Input() width: string = '700px';
+  @Input() height: string = '400px';
   @Output() newWaypoint = new EventEmitter<L.LatLng>();
 
   private currentMarker: L.Marker | null = null;
