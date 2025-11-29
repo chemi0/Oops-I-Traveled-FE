@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Problem } from './model/problem.model';
+import { Facility } from './model/facility.model';
 import { PersonEquipment, Equipment } from './model/personEquipment.model';
 import { UserLocation } from './model/userLocation.model';
 import { environment } from 'src/env/environment';
@@ -32,6 +33,10 @@ export class TourExecutionService {
 
   updateProblem(problem: Problem): Observable<Problem> {
     return this.http.put<Problem>(environment.apiHost + 'tourist/problems/' + problem.id, problem);
+  }
+
+  getFacilities(): Observable<PagedResults<Facility>> {
+    return this.http.get<PagedResults<Facility>>(environment.apiHost + 'tourist/facility?page=0&pageSize=1000');
   }
 
   getAvailableEquipment(): Observable<PagedResults<Equipment>> {
