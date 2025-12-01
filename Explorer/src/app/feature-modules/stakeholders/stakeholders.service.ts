@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Profile } from './model/profile.model';
 import { TourPreference } from './tour-preference/model/tour-preference.model';
+import { Problem } from './model/problem.model';
 
 @Injectable({
   providedIn: 'root'
@@ -48,5 +49,25 @@ export class StakeholdersService {
 
   updatePreferences(pref: TourPreference): Observable<TourPreference> {
     return this.http.put<TourPreference>(environment.apiHost + 'tourist/preferences/', pref);
+  }
+
+  getProblems(): Observable<PagedResults<Problem>> {
+    return this.http.get<PagedResults<Problem>>(environment.apiHost + 'tourist/problems/my-problems?page=0&pageSize=10')
+  }
+
+  getProblemsByCreator(creatorId: number): Observable<PagedResults<Problem>> {
+    return this.http.get<PagedResults<Problem>>(environment.apiHost + 'tourist/problems/my-problems?page=0&pageSize=10')
+  }
+
+  deleteProblem(id: number): Observable<Problem> {
+    return this.http.delete<Problem>(environment.apiHost + 'tourist/problems/' + id);
+  }
+
+  addProblem(problem: Problem): Observable<Problem> {
+    return this.http.post<Problem>(environment.apiHost + 'tourist/problems', problem);
+  }
+
+  updateProblem(problem: Problem): Observable<Problem> {
+    return this.http.put<Problem>(environment.apiHost + 'tourist/problems/' + problem.id, problem);
   }
 }

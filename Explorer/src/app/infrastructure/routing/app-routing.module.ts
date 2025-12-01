@@ -6,7 +6,7 @@ import { EquipmentComponent } from 'src/app/feature-modules/administration/equip
 import { FacilityComponent } from 'src/app/feature-modules/administration/facility/facility.component';
 import { AuthGuard } from '../auth/auth.guard';
 import { RegistrationComponent } from '../auth/registration/registration.component';
-import { ProblemComponent } from 'src/app/feature-modules/tour-execution/problem/problem.component';
+import { ProblemComponent } from 'src/app/feature-modules/stakeholders/problem/problem.component';
 import { PersonEquipmentComponent } from 'src/app/feature-modules/tour-execution/personEquipment/personEquipment.component';
 import { ToursFormComponent } from 'src/app/feature-modules/tour-authoring/tour-form/tour-form.component';
 import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
