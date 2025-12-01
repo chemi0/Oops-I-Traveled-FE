@@ -15,7 +15,7 @@ export class PersonEquipmentComponent implements OnInit {
   myEquipment: PersonEquipment[] = [];
   selectedEquipment: Set<number> = new Set();
   personId: number = 0;
-  
+
   constructor(
     private service: TourExecutionService,
     private authService: AuthService
@@ -25,9 +25,9 @@ export class PersonEquipmentComponent implements OnInit {
     // Subscribe to user changes to get the authenticated user's person ID
     this.authService.user$.subscribe(user => {
       console.log('PersonEquipment - User data received:', user);
-      if (user && user.personId && user.personId > 0) {
+      if (user) {
         console.log('PersonEquipment - Loading equipment for person ID:', user.personId);
-        this.personId = user.personId;
+        this.personId = user.personId ?? 0;
         this.loadAvailableEquipment();
         this.loadMyEquipment();
       } else {
@@ -42,7 +42,7 @@ export class PersonEquipmentComponent implements OnInit {
         // Store all equipment temporarily
         const allEquipment = result.results;
         console.log('All equipment loaded:', allEquipment);
-        
+
         // Filter to show only equipment NOT owned by the user
         this.filterAvailableEquipment(allEquipment);
       },
@@ -59,7 +59,7 @@ export class PersonEquipmentComponent implements OnInit {
         console.log('My equipment loaded:', this.myEquipment);
         console.log('My equipment detailed:', JSON.stringify(this.myEquipment, null, 2));
         this.initializeSelectedEquipment();
-        
+
         // Reload available equipment to update the filtered list
         this.service.getAvailableEquipment().subscribe({
           next: (equipResult: PagedResults<Equipment>) => {
@@ -76,12 +76,12 @@ export class PersonEquipmentComponent implements OnInit {
   filterAvailableEquipment(allEquipment: Equipment[]): void {
     // Get IDs of equipment the user already owns
     const ownedEquipmentIds = new Set(this.myEquipment.map(pe => pe.equipmentId));
-    
+
     // Filter to show only equipment not owned by the user
-    this.availableEquipment = allEquipment.filter(equipment => 
+    this.availableEquipment = allEquipment.filter(equipment =>
       equipment.id !== undefined && !ownedEquipmentIds.has(equipment.id)
     );
-    
+
     console.log('Filtered available equipment:', this.availableEquipment);
   }
 
@@ -126,10 +126,10 @@ export class PersonEquipmentComponent implements OnInit {
   removeEquipment(equipmentId: number): void {
     console.log('Attempting to remove equipment with equipmentId:', equipmentId);
     console.log('My equipment list:', this.myEquipment);
-    
+
     const personEquipment = this.myEquipment.find(pe => pe.equipmentId === equipmentId);
     console.log('Found personEquipment:', personEquipment);
-    
+
     if (!personEquipment?.id) {
       console.error('PersonEquipment ID not found!');
       return;
@@ -148,7 +148,7 @@ export class PersonEquipmentComponent implements OnInit {
 
   removeEquipmentFromMyList(equipmentId: number): void {
     console.log('Removing equipment with equipmentId:', equipmentId);
-    
+
     this.service.RemoveEquipmentFromPerson(equipmentId).subscribe({
       next: () => {
         // Reload my equipment list (this will also reload and filter available equipment)
