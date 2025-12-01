@@ -8,6 +8,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { ProfileFormComponent } from './profile-form/profile-form.component';
 import { ProfileComponent } from './profile/profile.component';
 import { TourPreferenceComponent } from './tour-preference/tour-preference-form/tour-preference.component';
+import { ProblemComponent } from './problem/problem.component';
+import { ProblemFormComponent } from './problem-form/problem-form.component';
 
 import { RouterModule } from '@angular/router';
 
@@ -17,7 +19,9 @@ import { RouterModule } from '@angular/router';
     MeetupFormComponent,
     ProfileComponent,
     ProfileFormComponent,
-    TourPreferenceComponent
+    TourPreferenceComponent,
+    ProblemComponent,
+    ProblemFormComponent
   ],
   imports: [
     CommonModule,
@@ -38,7 +42,9 @@ import { RouterModule } from '@angular/router';
     MeetupFormComponent,
     ProfileComponent,
     ProfileFormComponent,
-    TourPreferenceComponent
+    TourPreferenceComponent,
+    ProblemComponent,
+    ProblemFormComponent
   ]
 })
 export class StakeholdersModule {}
