@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Blog } from '../model/blog.model';
+import { Blog, BlogStatus } from '../model/blog.model';
 import { BlogService } from '../blog.service';
 
 @Component({
@@ -9,6 +9,8 @@ import { BlogService } from '../blog.service';
 })
 export class BlogListComponent implements OnInit {
   blogs: Blog[] = [];
+
+  BlogStatus = BlogStatus; // exposing the enum again, to make it available to HTML to show the Blog status on the actual card (no need to press edit to check what status it's in)
 
   constructor(private blogService: BlogService) { }
 

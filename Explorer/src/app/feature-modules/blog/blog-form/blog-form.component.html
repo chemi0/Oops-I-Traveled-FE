@@ -1,5 +1,15 @@
 <div class="blog-form-container">
+  
+  <div class="header-container"> <!-- Header changed depending on the status (shows a different badge showcasing the current status of the blog)-->
   <h1>{{ isEditMode ? 'Edit Blog' : 'Create New Blog' }}</h1>
+  <span *ngIf="isEditMode" class="status-badge" [ngClass]="{
+    'status-draft': blogStatus === BlogStatus.Draft,
+    'status-published': blogStatus === BlogStatus.Published,
+    'status-archived': blogStatus === BlogStatus.Archived
+  }">
+    {{ blogStatus === BlogStatus.Draft ? 'Draft' : (blogStatus === BlogStatus.Published ? 'Published' : 'Archived') }}
+  </span>
+</div>
 
   <form [formGroup]="blogForm" (ngSubmit)="onSubmit()">
     
@@ -29,7 +39,7 @@
     <div class="images-section">
       <h3>Images (Optional)</h3>
       
-      <div class="add-image">
+      <div class="add-image"> <!-- Add input -->
         <mat-form-field appearance="outline" class="image-input">
           <mat-label>Image URL..</mat-label>
           <input matInput [(ngModel)]="imageUrl" [ngModelOptions]="{standalone: true}" placeholder="https://example.com/image.jpg">
@@ -37,20 +47,33 @@
         <button mat-raised-button color="accent" type="button" (click)="addImage()">Add Image</button>
       </div>
 
-      <div class="image-list" *ngIf="blogForm.value.images && blogForm.value.images.length > 0">
-        <div *ngFor="let image of blogForm.value.images; let i = index" class="image-item">
+      <div class="image-list" *ngIf="blogForm.getRawValue().images && blogForm.getRawValue().images.length > 0"> <!-- Images list -->
+        <div *ngFor="let image of blogForm.getRawValue().images; let i = index" class="image-item">
           <img [src]="image" [alt]="'Image ' + (i + 1)">
-          <button mat-icon-button color="warn" type="button" (click)="removeImage(i)">
+
+          <button *ngIf="blogStatus === BlogStatus.Draft" mat-icon-button color="warn" type="button" (click)="removeImage(i)"> <!-- Delete button -->
             <mat-icon>delete</mat-icon>
           </button>
         </div>
       </div>
+      <p *ngIf="blogStatus !== BlogStatus.Draft && (!blogForm.getRawValue().images || blogForm.getRawValue().images.length === 0)" style="color: #888; font-style: italic;">
+        No images attached.
+      </p>
     </div>
 
     <div class="form-actions">
       <button mat-raised-button type="button" (click)="onCancel()">Cancel</button>
-      <button mat-raised-button color="primary" type="submit" [disabled]="!blogForm.valid">
-        {{ isEditMode ? 'Update Blog' : 'Create Blog' }}
+  
+      <button *ngIf="blogStatus !== BlogStatus.Archived" mat-raised-button color="primary" type="submit" [disabled]="!blogForm.valid && blogStatus === BlogStatus.Draft"> <!-- Save button --> 
+        {{ isEditMode ? 'Save Changes' : 'Create Blog' }}
+      </button>
+
+      <button *ngIf="isEditMode && blogStatus === BlogStatus.Draft" mat-raised-button color="accent" type="button" (click)="onPublish()"> <!-- Publish button -->
+        Publish
+      </button>
+
+      <button *ngIf="blogStatus === BlogStatus.Published" mat-raised-button color="warn" type="button" (click)="onArchive()"> <!-- Archive Button -->
+        Archive
       </button>
     </div>
 

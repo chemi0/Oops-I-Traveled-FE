@@ -24,4 +24,12 @@ export class BlogService {
   updateBlog(id: number, blog: BlogUpdate): Observable<Blog> { // updateBLog()
     return this.http.put<Blog>(environment.apiHost + 'blog/' + id, blog);
   }
+
+  publishBlog(id: number): Observable<Blog> {
+    return this.http.put<Blog>(environment.apiHost + 'blog/' + id + '/publish', {});
+  }
+
+  archiveBlog(id: number): Observable<Blog> {
+    return this.http.put<Blog>(environment.apiHost + 'blog/' + id + '/archive', {});
+  }
 }

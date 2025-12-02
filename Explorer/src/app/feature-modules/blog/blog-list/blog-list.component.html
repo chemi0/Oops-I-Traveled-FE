@@ -16,6 +16,7 @@
     <div *ngFor="let blog of blogs" class="blog-card">
       <div class="blog-header">
         <h2>{{ blog.title }}</h2>
+        
         <span class="blog-date">{{ blog.creationDate | date:'medium' }}</span>
       </div>
 
@@ -32,6 +33,21 @@
           <mat-icon>edit</mat-icon>
           Edit
         </button>
+      </div>
+
+      <div class="blog-footer">
+
+        <!-- Showcasing the blog status on the card -->
+        <span class="status-badge" [ngClass] = "{
+          'status-draft': blog.status === BlogStatus.Draft || blog.status.toString() === 'Draft',
+          'status-published': blog.status === BlogStatus.Published || blog.status.toString() === 'Published',
+          'status-archived': blog.status === BlogStatus.Archived|| blog.status.toString() === 'Archived',
+        }">
+        {{ blog.status === BlogStatus.Draft || blog.status.toString() === 'Draft' ? 'Draft' : 
+           (blog.status === BlogStatus.Published || blog.status.toString() === 'Published' ? 'Published' : 'Archived') }}
+        </span>
+
+        <span class="last-modified" *ngIf="blog.lastModifiedDate">Last edited: {{ blog.lastModifiedDate | date: 'medium' }}</span>
       </div>
     </div>
   </div>

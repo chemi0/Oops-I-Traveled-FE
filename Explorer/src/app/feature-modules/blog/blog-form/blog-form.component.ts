@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { BlogService } from '../blog.service';
-import { Blog } from '../model/blog.model';
+import { Blog, BlogStatus } from '../model/blog.model';
 import { BlogCreate } from '../model/blog-create.model';
 import { BlogUpdate } from '../model/blog-update.model';
 
@@ -16,6 +16,9 @@ export class BlogFormComponent implements OnInit {
   isEditMode: boolean = false;
   blogId: number | null = null;
   imageUrl: string = '';
+
+  blogStatus: BlogStatus = BlogStatus.Draft; // Initially always draft
+  BlogStatus = BlogStatus; // Exposing the enum to the template
 
   constructor(
     private blogService: BlogService,
@@ -44,11 +47,17 @@ export class BlogFormComponent implements OnInit {
       next: (blogs: Blog[]) => {
         const blog = blogs.find(b => b.id === id);
         if (blog) {
+
+          //this.blogStatus = blog.status; // Saving the status
+
+          this.blogStatus = this.resolveStatus(blog.status); // helper function to save the status of the blog
+
           this.blogForm.patchValue({
             title: blog.title,
             description: blog.description,
             images: blog.images
           });
+          this.applyStatusConstraints(); // based on which status the blog is in, the constraints are applied
         }
       },
       error: (err) => {
@@ -57,7 +66,28 @@ export class BlogFormComponent implements OnInit {
     });
   }
 
+  private resolveStatus(status: any): BlogStatus { // helper function to catch the correct status of the blog, because FOR SOME REASON, it automatically gives the made blog status archived
+    if (typeof status === 'number') {
+      return status;
+    }
+    switch (status.toString()) { // also properly converts the string
+      case 'Draft': return BlogStatus.Draft;
+      case 'Published': return BlogStatus.Published;
+      case 'Archived': return BlogStatus.Archived;
+      default: return BlogStatus.Draft;
+    }
+  }
+
+  applyStatusConstraints(): void {
+    if (this.blogStatus === BlogStatus.Published) {
+      this.blogForm.get('title')?.disable(); // when the blog is published, you can only edit the description
+    } else if (this.blogStatus === BlogStatus.Archived) {
+      this.blogForm.disable(); // when the blog is archived, it's basically read-only, you can't edit anything about it
+    }
+  }
+
   addImage(): void {
+    if (this.blogStatus !== BlogStatus.Draft) return; // if the blog is published or arhived, you can't add images
     if (this.imageUrl.trim()) {
       const currentImages = this.blogForm.value.images || [];
       this.blogForm.patchValue({
@@ -68,6 +98,7 @@ export class BlogFormComponent implements OnInit {
   }
 
   removeImage(index: number): void {
+    if (this.blogStatus !== BlogStatus.Draft) return; // same things as adding images when the blog isn't a draft
     const currentImages = this.blogForm.value.images || [];
     currentImages.splice(index, 1);
     this.blogForm.patchValue({
@@ -105,11 +136,13 @@ export class BlogFormComponent implements OnInit {
 
   updateBlog(): void {
     if (!this.blogId) return;
+    // since particular fields are getting disabled, but we still might need their values, I think it's the best to just run getRawValue since it includes disabled fields
+    const formValues = this.blogForm.getRawValue();
 
     const blogData: BlogUpdate = {
-      title: this.blogForm.value.title,
-      description: this.blogForm.value.description,
-      images: this.blogForm.value.images || []
+      title: formValues.title,
+      description: formValues.description,
+      images: formValues.images || []
     };
 
     this.blogService.updateBlog(this.blogId, blogData).subscribe({
@@ -121,6 +154,30 @@ export class BlogFormComponent implements OnInit {
         console.error('Error updating blog:', err);
       }
     });
+  }
+
+  onPublish(): void {
+    if (this.blogId) {
+      this.blogService.publishBlog(this.blogId).subscribe({
+        next: (blog) => {
+          this.blogStatus = this.resolveStatus(blog.status);
+          this.applyStatusConstraints();
+        },
+        error: (err) => console.error(err)
+      });
+    }
+  }
+
+  onArchive(): void {
+    if (this.blogId) {
+      this.blogService.archiveBlog(this.blogId).subscribe({
+        next: (blog) => {
+          this.blogStatus = this.resolveStatus(blog.status);
+          this.applyStatusConstraints();
+        },
+        error: (err) => console.error(err)
+      });
+    }
   }
 
   onCancel(): void {
