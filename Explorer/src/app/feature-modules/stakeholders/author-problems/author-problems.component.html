@@ -1,0 +1,134 @@
+<div id="author-problems">
+    <div class="header">
+        <h2>Problems Reported for My Tours</h2>
+        <p class="subtitle">View and respond to problems reported by tourists</p>
+    </div>
+    <hr>
+    
+    <!-- Filters Section -->
+    <div class="filters-section">
+        <h3>Filters</h3>
+        <div class="filters">
+            <mat-form-field appearance="outline" class="filter-field">
+                <mat-label>Category</mat-label>
+                <mat-select [(ngModel)]="selectedCategory" (selectionChange)="applyFilters()">
+                    <mat-option [value]="null">All</mat-option>
+                    <mat-option [value]="0">Safety</mat-option>
+                    <mat-option [value]="1">Maintenance</mat-option>
+                    <mat-option [value]="2">Other</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="filter-field">
+                <mat-label>Priority</mat-label>
+                <mat-select [(ngModel)]="selectedPriority" (selectionChange)="applyFilters()">
+                    <mat-option [value]="null">All</mat-option>
+                    <mat-option [value]="1">Low</mat-option>
+                    <mat-option [value]="2">Medium</mat-option>
+                    <mat-option [value]="3">High</mat-option>
+                    <mat-option [value]="4">Critical</mat-option>
+                    <mat-option [value]="5">Urgent</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="filter-field">
+                <mat-label>Status</mat-label>
+                <mat-select [(ngModel)]="selectedStatus" (selectionChange)="applyFilters()">
+                    <mat-option [value]="null">All</mat-option>
+                    <mat-option [value]="0">Pending</mat-option>
+                    <mat-option [value]="1">In Progress</mat-option>
+                    <mat-option [value]="2">Resolved</mat-option>
+                    <mat-option [value]="3">Rejected</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <button mat-raised-button color="accent" (click)="clearFilters()">
+                Clear Filters
+            </button>
+        </div>
+    </div>
+
+    <!-- Problems Table -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tour</th>
+                    <th>Reporter</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Description</th>
+                    <th>Reported</th>
+                    <th>Days Old</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngIf="filteredProblems.length === 0">
+                    <td colspan="9" class="no-data">No problems found</td>
+                </tr>
+                <tr *ngFor="let problem of filteredProblems" 
+                    [ngClass]="{'warning-row': isOlderThanFiveDays(problem.creationTime) && problem.status !== 2}">
+                    <td>
+                        <strong>{{problem.tourName || 'Tour #' + problem.tourId}}</strong>
+                    </td>
+                    <td>{{problem.creatorName || 'User #' + problem.creatorId}}</td>
+                    <td>
+                        <span class="category-badge">
+                            {{getCategoryText(problem.category)}}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="priority-badge" [ngClass]="getPriorityClass(problem.priority)">
+                            {{getPriorityText(problem.priority)}}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="status-badge" [ngClass]="getStatusClass(problem.status)">
+                            {{getStatusText(problem.status)}}
+                        </span>
+                    </td>
+                    <td class="description-cell">{{problem.description}}</td>
+                    <td>{{problem.creationTime | date:'dd/MM/yyyy HH:mm'}}</td>
+                    <td>
+                        <span [ngClass]="{'days-warning': isOlderThanFiveDays(problem.creationTime) && problem.status !== 2}">
+                            {{getDaysOld(problem.creationTime)}} days
+                        </span>
+                    </td>
+                    <td>
+                        <button mat-icon-button color="primary" 
+                                (click)="viewProblemDetails(problem.id)"
+                                matTooltip="View Details & Respond">
+                            <mat-icon>forum</mat-icon>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="stats-section">
+        <div class="stat-card">
+            <mat-icon>error_outline</mat-icon>
+            <div class="stat-content">
+                <h4>{{filteredProblems.length}}</h4>
+                <p>Total Problems</p>
+            </div>
+        </div>
+        <div class="stat-card pending">
+            <mat-icon>schedule</mat-icon>
+            <div class="stat-content">
+                <h4>{{pendingProblemsCount}}</h4>
+                <p>Pending</p>
+            </div>
+        </div>
+        <div class="stat-card resolved">
+            <mat-icon>check_circle</mat-icon>
+            <div class="stat-content">
+                <h4>{{resolvedProblemsCount}}</h4>
+                <p>Resolved</p>
+            </div>
+        </div>
+    </div>
+</div>
