@@ -16,38 +16,27 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialogModule } from '@angular/material/dialog';
 
 import { ToursFormComponent } from './tour-form/tour-form.component';
-import { TourService } from './services/tour.service';
 import { ToursListComponent } from './tours-list/tours-list.component';
 import { MyToursComponent } from './my-tours/my-tours.component';
 import { TourViewComponent } from './tour-view/tour-view.component';
+import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 
 @NgModule({
+  declarations: [
+    MyToursComponent,
+    TourViewComponent,
+    MyToursComponent,
+    ToursListComponent,
+    ToursFormComponent
+  ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     FormsModule,
-    MatCardModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    MatIconModule,
-    MatSelectModule,
-    MatTableModule,
-    MatChipsModule,
-    MatSnackBarModule,
-    MatTooltipModule,
-    MatDialogModule,
-    ToursFormComponent,
-    MyToursComponent
-  ],
-  providers: [
-    TourService
+    MaterialModule
   ],
   exports: [
     MyToursComponent
   ],
-  declarations: [
-    TourViewComponent
-  ]
 })
 export class TourAuthoringModule { }

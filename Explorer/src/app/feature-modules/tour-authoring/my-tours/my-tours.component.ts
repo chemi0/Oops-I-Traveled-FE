@@ -5,8 +5,8 @@ import { ToursListComponent } from '../tours-list/tours-list.component';
   selector: 'xp-my-tours',
   templateUrl: './my-tours.component.html',
   styleUrls: ['./my-tours.component.css'],
-  standalone: true,
-  imports: [
+  // standalone: true,
+  // imports: [
     // CommonModule,
     // ReactiveFormsModule,
     // MatCardModule,
@@ -20,8 +20,8 @@ import { ToursListComponent } from '../tours-list/tours-list.component';
     // MatSnackBarModule,
     // MatTooltipModule,
     // MatDialogModule,
-    ToursListComponent
-  ]
+  //   ToursListComponent
+  // ]
 })
 export class MyToursComponent {
 
