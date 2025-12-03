@@ -7,27 +7,31 @@ import { MaterialModule } from 'src/app/infrastructure/material/material.module'
 import { ReactiveFormsModule } from '@angular/forms';
 import { ProfileFormComponent } from './profile-form/profile-form.component';
 import { ProfileComponent } from './profile/profile.component';
-
-
+import { JournalComponent } from './journals/journals.component';
+import { JournalFormComponent } from './journals/journal-form/journal-form.component';
 
 @NgModule({
   declarations: [
     MeetupComponent,
     MeetupFormComponent,
     ProfileComponent,
-    ProfileFormComponent
+    ProfileFormComponent,
+    JournalComponent,
+    JournalFormComponent,
   ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     MaterialModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
   ],
   exports: [
     MeetupComponent,
     MeetupFormComponent,
     ProfileComponent,
-    ProfileFormComponent
-  ]
+    ProfileFormComponent,
+    JournalComponent,
+    JournalFormComponent,
+  ],
 })
-export class StakeholdersModule { }
+export class StakeholdersModule {}

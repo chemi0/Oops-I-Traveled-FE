@@ -8,27 +8,21 @@ import { MaterialModule } from 'src/app/infrastructure/material/material.module'
 import { ReactiveFormsModule } from '@angular/forms';
 import { UserManagementComponent } from './user-management/user-management.component';
 
-
-
 @NgModule({
   declarations: [
     EquipmentFormComponent,
     EquipmentComponent,
     FacilityComponent,
-    FacilityFormComponent
-    UserManagementComponent
+    FacilityFormComponent,
+    UserManagementComponent,
   ],
-  imports: [
-    CommonModule,
-    MaterialModule,
-    ReactiveFormsModule
-  ],
+  imports: [CommonModule, MaterialModule, ReactiveFormsModule],
   exports: [
     EquipmentComponent,
     EquipmentFormComponent,
     FacilityComponent,
-    FacilityFormComponent
-    UserManagementComponent
-  ]
+    FacilityFormComponent,
+    UserManagementComponent,
+  ],
 })
-export class AdministrationModule { }
+export class AdministrationModule {}

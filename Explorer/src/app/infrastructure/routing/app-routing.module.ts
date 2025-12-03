@@ -13,35 +13,67 @@ import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-l
 import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
 import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/meetup.component';
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
+import { JournalComponent } from 'src/app/feature-modules/stakeholders/journals/journals.component';
+import { JournalFormComponent } from 'src/app/feature-modules/stakeholders/journals/journal-form/journal-form.component';
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
-  {path: 'home', component: HomeComponent},
-  {path: 'login', component: LoginComponent},
-  {path: 'register', component: RegistrationComponent},
-  {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard]},
-  {path: 'facility', component: FacilityComponent, canActivate: [AuthGuard]}
-  {path: 'problems', component: ProblemComponent, canActivate: [AuthGuard]},
+  { path: 'home', component: HomeComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegistrationComponent },
+  {
+    path: 'equipment',
+    component: EquipmentComponent,
+    canActivate: [AuthGuard],
+  },
+  { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard] },
+  { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
+
+  { path: 'journals', component: JournalComponent, canActivate: [AuthGuard] },
+  {
+    path: 'journals/new',
+    component: JournalFormComponent, // Nova komponenta
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'journals/edit/:id',
+    component: JournalFormComponent, // Ista komponenta za edit
+    canActivate: [AuthGuard],
+  },
 
   {
     path: 'ratings',
     loadChildren: () =>
-      import('src/app/feature-modules/stakeholders/ratings/ratings.module')
-        .then(m => m.RatingsModule), canActivate: [AuthGuard]
+      import(
+        'src/app/feature-modules/stakeholders/ratings/ratings.module'
+      ).then((m) => m.RatingsModule),
+    canActivate: [AuthGuard],
   },
   { path: '**', redirectTo: 'home' },
 
-  {path: 'users', component: UserManagementComponent, canActivate: [AuthGuard],},
-  {path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard]},
-  {path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard]},
-  {path: 'profile/:id', component: ProfileComponent},
-  {path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard]},  
-  {path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard]},
-  {path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard]}
+  {
+    path: 'users',
+    component: UserManagementComponent,
+    canActivate: [AuthGuard],
+  },
+  { path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard] },
+  {
+    path: 'create-blog',
+    component: BlogFormComponent,
+    canActivate: [AuthGuard],
+  },
+  { path: 'profile/:id', component: ProfileComponent },
+  {
+    path: 'edit-blog/:id',
+    component: BlogFormComponent,
+    canActivate: [AuthGuard],
+  },
+  { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
+  { path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard] },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

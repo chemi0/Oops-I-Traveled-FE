@@ -5,32 +5,67 @@ import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Profile } from './model/profile.model';
+import { Journal } from './model/journal.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class StakeholdersService {
+  constructor(private http: HttpClient) {}
 
-  constructor(private http: HttpClient) { }
+  getMyJournals(): Observable<PagedResults<Journal>> {
+    return this.http.get<PagedResults<Journal>>(
+      environment.apiHost + 'tourist/journal/mine'
+    );
+  }
+  addJournal(journal: Journal): Observable<Journal> {
+    return this.http.post<Journal>(
+      environment.apiHost + 'tourist/journal',
+      journal
+    );
+  }
+  editJournal(journal: Journal): Observable<Journal> {
+    return this.http.put<Journal>(
+      environment.apiHost + 'tourist/journal/' + journal.id,
+      journal
+    );
+  }
+  deleteJournal(id: number): Observable<Journal> {
+    return this.http.delete<Journal>(
+      environment.apiHost + 'tourist/journal/' + id
+    );
+  }
 
   getMeetUps(): Observable<PagedResults<MeetUp>> {
-    return this.http.get<PagedResults<MeetUp>>(environment.apiHost + 'author/meetup')
+    return this.http.get<PagedResults<MeetUp>>(
+      environment.apiHost + 'author/meetup'
+    );
   }
 
   getMyMeetUps(): Observable<PagedResults<MeetUp>> {
-    return this.http.get<PagedResults<MeetUp>>(environment.apiHost + 'author/meetup/my')
+    return this.http.get<PagedResults<MeetUp>>(
+      environment.apiHost + 'author/meetup/my'
+    );
   }
 
   deleteMeetUp(id: number): Observable<MeetUp> {
-    return this.http.delete<MeetUp>(environment.apiHost + 'author/meetup/' + id);
+    return this.http.delete<MeetUp>(
+      environment.apiHost + 'author/meetup/' + id
+    );
   }
 
   addMeetUp(meetUp: MeetUp): Observable<MeetUp> {
-    return this.http.post<MeetUp>(environment.apiHost + 'author/meetup', meetUp);
+    return this.http.post<MeetUp>(
+      environment.apiHost + 'author/meetup',
+      meetUp
+    );
   }
 
   updateMeetUp(meetUp: MeetUp): Observable<MeetUp> {
-    return this.http.put<MeetUp>(environment.apiHost + 'author/meetup/' + meetUp.id, meetUp);
+    return this.http.put<MeetUp>(
+      environment.apiHost + 'author/meetup/' + meetUp.id,
+      meetUp
+    );
   }
 
   getProfile(id: number): Observable<Profile> {
@@ -38,6 +73,9 @@ export class StakeholdersService {
   }
 
   updateProfile(profile: Profile): Observable<Profile> {
-    return this.http.put<Profile>(environment.apiHost + 'users/profile/', profile);
+    return this.http.put<Profile>(
+      environment.apiHost + 'users/profile/',
+      profile
+    );
   }
 }

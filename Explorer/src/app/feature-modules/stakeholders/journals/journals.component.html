@@ -1,0 +1,15 @@
+<h2>Moji dnevnici putovanja</h2>
+
+<div *ngFor="let j of journals" class="journal-card">
+  <h3>{{ j.title }}</h3>
+  <p>Lokacija: {{ j.location }}</p>
+  <p>Status: {{ j.status }}</p>
+  <p>Kreirano: {{ j.createdAt | date }}</p>
+
+  <div class="journal-actions">
+    <button (click)="editJournal(j)" class="btn-edit">Izmeni</button>
+    <button (click)="deleteJournal(j.id)" class="btn-delete">Obriši</button>
+  </div>
+</div>
+
+<button (click)="addJournal()" class="btn-add">Kreiraj novi dnevnik</button>
