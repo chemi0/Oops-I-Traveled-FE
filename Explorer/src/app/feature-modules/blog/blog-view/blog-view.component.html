@@ -1,0 +1,59 @@
+<div *ngIf="blog; else loading" class="blog-view-container">
+  <div class="blog-header">
+    <h1>{{ blog.title }}</h1>
+    <span class="blog-date">
+      {{ blog.creationDate | date: 'medium' }}
+    </span>
+  </div>
+
+  <div class="blog-meta">
+    <span class="status-badge"
+          [ngClass]="{
+            'status-draft': blog.status === 0 || blog.status.toString() === 'Draft',
+            'status-published': blog.status === 1 || blog.status.toString() === 'Published',
+            'status-archived': blog.status === 2 || blog.status.toString() === 'Archived'
+          }">
+      {{ blog.status.toString() }}
+    </span>
+
+    <span class="last-modified" *ngIf="blog.lastModifiedDate">
+      Last edited: {{ blog.lastModifiedDate | date: 'medium' }}
+    </span>
+  </div>
+
+  <div class="blog-images"
+       *ngIf="blog.images && blog.images.length > 0">
+    <img *ngFor="let img of blog.images"
+         [src]="img"
+         [alt]="blog.title">
+  </div>
+
+  <div class="blog-description">
+    <p>{{ blog.description }}</p>
+  </div>
+
+  <!-- KOMENTARI -->
+  <section class="comments-section">
+    <h2>Comments</h2>
+
+    <p *ngIf="!blog.comments || blog.comments.length === 0"
+       class="no-comments">
+      No comments yet.
+    </p>
+
+    <div *ngFor="let c of blog.comments"
+         class="comment-card">
+      <div class="comment-header">
+        <strong>{{ c.authorName }}</strong>
+        <span>{{ c.createdAt | date:'short' }}</span>
+      </div>
+      <p class="comment-text">
+        {{ c.text }}
+      </p>
+    </div>
+  </section>
+</div>
+
+<ng-template #loading>
+  <p style="padding: 20px;">Loading blog...</p>
+</ng-template>

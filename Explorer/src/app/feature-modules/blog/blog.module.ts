@@ -6,12 +6,14 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { RouterModule } from '@angular/router';
 import { BlogFeedComponent } from './blog-feed/blog-feed.component';
+import { BlogViewComponent } from './blog-view/blog-view.component';
 
 @NgModule({
   declarations: [
     BlogListComponent,
     BlogFormComponent,
-    BlogFeedComponent
+    BlogFeedComponent,
+    BlogViewComponent
   ],
   imports: [
     CommonModule,
@@ -22,7 +24,8 @@ import { BlogFeedComponent } from './blog-feed/blog-feed.component';
   ],
   exports: [
     BlogListComponent,
-    BlogFeedComponent
+    BlogFeedComponent,
+    BlogViewComponent
   ]
 })
 export class BlogModule { }

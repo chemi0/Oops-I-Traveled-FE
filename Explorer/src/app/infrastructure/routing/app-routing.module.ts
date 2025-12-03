@@ -13,6 +13,7 @@ import { UserManagementComponent } from 'src/app/feature-modules/administration/
 import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-list.component';
 import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
 import { BlogFeedComponent } from 'src/app/feature-modules/blog/blog-feed/blog-feed.component';
+import { BlogViewComponent } from 'src/app/feature-modules/blog/blog-view/blog-view.component';
 import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/meetup.component';
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
 import { TouristMapComponent } from 'src/app/feature-modules/tour-execution/tourist-map/tourist-map.component';
@@ -45,6 +46,7 @@ const routes: Routes = [
   { path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard] },
   { path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard] },
   { path: 'blogs', component: BlogFeedComponent, canActivate: [AuthGuard] },          //list of visible blogs
+  { path: 'blogs/:id', component: BlogViewComponent, canActivate: [AuthGuard] },
 
   // Profile
   { path: 'profile/:id', component: ProfileComponent },
