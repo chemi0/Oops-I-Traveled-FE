@@ -12,6 +12,7 @@ import { ToursFormComponent } from 'src/app/feature-modules/tour-authoring/tour-
 import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
 import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-list.component';
 import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
+import { BlogFeedComponent } from 'src/app/feature-modules/blog/blog-feed/blog-feed.component';
 import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/meetup.component';
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
 import { TouristMapComponent } from 'src/app/feature-modules/tour-execution/tourist-map/tourist-map.component';
@@ -43,6 +44,7 @@ const routes: Routes = [
   { path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard] },
   { path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard] },
   { path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard] },
+  { path: 'blogs', component: BlogFeedComponent, canActivate: [AuthGuard] },          //list of visible blogs
 
   // Profile
   { path: 'profile/:id', component: ProfileComponent },

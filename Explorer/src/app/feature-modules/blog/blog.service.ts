@@ -32,4 +32,9 @@ export class BlogService {
   archiveBlog(id: number): Observable<Blog> {
     return this.http.put<Blog>(environment.apiHost + 'blog/' + id + '/archive', {});
   }
+
+  getVisibleBlogs(): Observable<Blog[]> {
+    return this.http.get<Blog[]>(environment.apiHost + 'blog');
+  }
+
 }
