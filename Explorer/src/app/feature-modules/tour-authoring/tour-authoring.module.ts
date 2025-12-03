@@ -17,6 +17,9 @@ import { MatDialogModule } from '@angular/material/dialog';
 
 import { ToursFormComponent } from './tour-form/tour-form.component';
 import { TourService } from './services/tour.service';
+import { ToursListComponent } from './tours-list/tours-list.component';
+import { MyToursComponent } from './my-tours/my-tours.component';
+import { TourViewComponent } from './tour-view/tour-view.component';
 
 @NgModule({
   imports: [
@@ -34,13 +37,17 @@ import { TourService } from './services/tour.service';
     MatSnackBarModule,
     MatTooltipModule,
     MatDialogModule,
-    ToursFormComponent
+    ToursFormComponent,
+    MyToursComponent
   ],
   providers: [
     TourService
   ],
   exports: [
-    ToursFormComponent
+    MyToursComponent
+  ],
+  declarations: [
+    TourViewComponent
   ]
 })
 export class TourAuthoringModule { }

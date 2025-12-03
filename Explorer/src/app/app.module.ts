@@ -36,8 +36,7 @@ import { ConversationsComponent } from './feature-modules/feature-modules/stakeh
     AuthModule,
     StakeholdersModule, 
     HttpClientModule,
-    RouterModule
-
+    RouterModule,
   ],
   providers: [
     {

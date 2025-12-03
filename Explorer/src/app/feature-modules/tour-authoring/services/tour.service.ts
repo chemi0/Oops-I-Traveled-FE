@@ -16,8 +16,8 @@ export class TourService {
     return this.http.get<PagedResults<Tour>>(environment.apiHost + 'author/tours/?page=0&pageSize=10')
   }
 
-  getToursByCreator(creatorId: number): Observable<PagedResults<Tour>> {
-    return this.http.get<PagedResults<Tour>>(environment.apiHost + 'author/tours/?page=0&pageSize=10')
+  getToursByCreator(): Observable<PagedResults<Tour>> {
+    return this.http.get<PagedResults<Tour>>(environment.apiHost + 'author/tours/my/?page=0&pageSize=10')
   }
 
   deleteTour(id: number): Observable<Tour> {
