@@ -24,10 +24,13 @@ export class StakeholdersService {
       journal
     );
   }
-  editJournal(journal: Journal): Observable<Journal> {
+  editJournal(
+    id: number,
+    dto: { title: string; content: string }
+  ): Observable<Journal> {
     return this.http.put<Journal>(
-      environment.apiHost + 'tourist/journal/' + journal.id,
-      journal
+      environment.apiHost + 'tourist/journal/' + id,
+      dto
     );
   }
   deleteJournal(id: number): Observable<Journal> {

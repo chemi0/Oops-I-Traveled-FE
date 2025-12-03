@@ -1,15 +1,35 @@
-<h2>Moji dnevnici putovanja</h2>
+<!-- journals.component.html -->
+<div class="journals-container">
+  <div class="header">
+    <h2>Moji dnevnici</h2>
+    <button (click)="addJournal()" class="btn-add">+ Novi dnevnik</button>
+  </div>
 
-<div *ngFor="let j of journals" class="journal-card">
-  <h3>{{ j.title }}</h3>
-  <p>Lokacija: {{ j.location }}</p>
-  <p>Status: {{ j.status }}</p>
-  <p>Kreirano: {{ j.createdAt | date }}</p>
+  <div *ngIf="journals.length === 0" class="no-journals">
+    <p>Nemate dnevnika. Kreirajte prvi!</p>
+  </div>
 
-  <div class="journal-actions">
-    <button (click)="editJournal(j)" class="btn-edit">Izmeni</button>
-    <button (click)="deleteJournal(j.id)" class="btn-delete">Obriši</button>
+  <div class="journals-list">
+    <div *ngFor="let journal of journals" class="journal-item">
+      <div class="journal-info">
+        <h3 class="journal-title">{{ journal.title }}</h3>
+        <div class="journal-meta">
+          <span class="location">{{ journal.location }}</span>
+          <span class="date">{{
+            journal.createdAt | date : "dd.MM.yyyy."
+          }}</span>
+        </div>
+      </div>
+
+      <div class="journal-actions">
+        <button (click)="viewJournal(journal)" class="btn-view">
+          Pogledaj
+        </button>
+        <button (click)="editJournal(journal)" class="btn-edit">Izmeni</button>
+        <button (click)="deleteJournal(journal.id)" class="btn-delete">
+          Obriši
+        </button>
+      </div>
+    </div>
   </div>
 </div>
-
-<button (click)="addJournal()" class="btn-add">Kreiraj novi dnevnik</button>

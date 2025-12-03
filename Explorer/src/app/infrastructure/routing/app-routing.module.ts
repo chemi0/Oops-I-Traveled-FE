@@ -32,12 +32,12 @@ const routes: Routes = [
   { path: 'journals', component: JournalComponent, canActivate: [AuthGuard] },
   {
     path: 'journals/new',
-    component: JournalFormComponent, // Nova komponenta
+    component: JournalFormComponent,
     canActivate: [AuthGuard],
   },
   {
     path: 'journals/edit/:id',
-    component: JournalFormComponent, // Ista komponenta za edit
+    component: JournalFormComponent,
     canActivate: [AuthGuard],
   },
 

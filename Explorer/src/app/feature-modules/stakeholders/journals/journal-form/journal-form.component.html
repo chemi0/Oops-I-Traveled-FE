@@ -2,6 +2,7 @@
   <h2>{{ isEditMode ? "Izmeni dnevnik" : "Kreiraj novi dnevnik" }}</h2>
 
   <form [formGroup]="journalForm" (ngSubmit)="onSubmit()">
+    <!-- Naslov -->
     <div class="form-group">
       <label for="title">Naslov *</label>
       <input
@@ -10,92 +11,31 @@
         formControlName="title"
         class="form-control"
         placeholder="Unesite naslov dnevnika"
-        [class.is-invalid]="
-          journalForm.get('title')?.invalid && journalForm.get('title')?.touched
-        "
       />
-      <div
-        *ngIf="
-          journalForm.get('title')?.invalid && journalForm.get('title')?.touched
-        "
-        class="error-message"
-      >
-        <small *ngIf="journalForm.get('title')?.errors?.['required']"
-          >Naslov je obavezan</small
-        >
-        <small *ngIf="journalForm.get('title')?.errors?.['minlength']"
-          >Minimalno 3 karaktera</small
-        >
-      </div>
     </div>
 
-    <div class="form-group">
+    <!-- Lokacija - samo za kreiranje -->
+    <div *ngIf="!isEditMode" class="form-group">
       <label for="location">Lokacija *</label>
       <input
         type="text"
         id="location"
         formControlName="location"
         class="form-control"
-        placeholder="Unesite lokaciju (grad, država, region...)"
-        [class.is-invalid]="
-          journalForm.get('location')?.invalid &&
-          journalForm.get('location')?.touched
-        "
+        placeholder="Unesite lokaciju"
       />
-      <div
-        *ngIf="
-          journalForm.get('location')?.invalid &&
-          journalForm.get('location')?.touched
-        "
-        class="error-message"
-      >
-        <small *ngIf="journalForm.get('location')?.errors?.['required']"
-          >Lokacija je obavezna</small
-        >
-      </div>
     </div>
 
+    <!-- Sadržaj -->
     <div class="form-group">
-      <label for="status">Status</label>
-      <select id="status" formControlName="status" class="form-control">
-        <option value="DRAFT">Skica</option>
-        <option value="FINISHED">Završeno</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="content">Sadržaj dnevnika</label>
+      <label for="content">Sadržaj *</label>
       <textarea
         id="content"
         formControlName="content"
         class="form-control journal-content"
-        rows="15"
-        placeholder="Opisite svoje iskustvo, utiske, događaje...&#10;Možete da pišete slobodno, ovaj dnevnik je vaša lična priča o putovanju."
-        [class.is-invalid]="
-          journalForm.get('content')?.invalid &&
-          journalForm.get('content')?.touched
-        "
+        rows="10"
+        placeholder="Napišite sadržaj dnevnika..."
       ></textarea>
-      <div
-        *ngIf="
-          journalForm.get('content')?.invalid &&
-          journalForm.get('content')?.touched
-        "
-        class="error-message"
-      >
-        <small *ngIf="journalForm.get('content')?.errors?.['required']"
-          >Sadržaj je obavezan</small
-        >
-        <small *ngIf="journalForm.get('content')?.errors?.['minlength']"
-          >Minimalno 50 karaktera</small
-        >
-      </div>
-      <div class="character-count">
-        <small
-          >Broj karaktera:
-          {{ journalForm.get("content")?.value?.length || 0 }}</small
-        >
-      </div>
     </div>
 
     <div class="form-actions">
@@ -107,7 +47,7 @@
         class="btn btn-primary"
         [disabled]="journalForm.invalid"
       >
-        {{ isEditMode ? "Sačuvaj izmene" : "Kreiraj dnevnik" }}
+        {{ isEditMode ? "Sačuvaj izmene" : "Kreiraj" }}
       </button>
     </div>
   </form>
