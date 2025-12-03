@@ -3,6 +3,8 @@ import { Injectable } from '@angular/core';
 import { Facility } from './model/facility.model';
 import { PersonEquipment, Equipment } from './model/personEquipment.model';
 import { UserLocation } from './model/userLocation.model';
+import { TourExecution, KeyPoint, TourProgress, Position } from './model/tour-execution.model';
+import { TourReview, CreateTourReview } from './model/tour-review.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
@@ -42,5 +44,42 @@ export class TourExecutionService {
 
   getLocation(): Observable<UserLocation> {
     return this.http.get<UserLocation>(environment.apiHost + 'tourist/location');
+  }
+
+  // Tour Execution methods
+  startTour(tourId: number, latitude: number, longitude: number): Observable<TourExecution> {
+    return this.http.post<TourExecution>(environment.apiHost + 'tourist/tour-execution/start', {
+      tourId: tourId,
+      initialLatitude: latitude,
+      initialLongitude: longitude
+    });
+  }
+
+  getActiveTourExecution(): Observable<TourExecution> {
+    return this.http.get<TourExecution>(environment.apiHost + 'tourist/tour-execution/active');
+  }
+
+  completeTour(executionId: number): Observable<TourExecution> {
+    return this.http.put<TourExecution>(
+      environment.apiHost + 'tourist/tour-execution/' + executionId + '/complete',
+      {}
+    );
+  }
+
+  abandonTour(executionId: number): Observable<TourExecution> {
+    return this.http.put<TourExecution>(
+      environment.apiHost + 'tourist/tour-execution/' + executionId + '/abandon',
+      {}
+    );
+  }
+
+  getTouristHistory(): Observable<TourExecution[]> {
+    return this.http.get<TourExecution[]>(environment.apiHost + 'tourist/tour-execution/history');
+  }
+
+  canLeaveReview(tourId: number): Observable<{ canReview: boolean }> {
+    return this.http.get<{ canReview: boolean }>(
+      environment.apiHost + 'tourist/tour-execution/can-review/' + tourId
+    );
   }
 }
