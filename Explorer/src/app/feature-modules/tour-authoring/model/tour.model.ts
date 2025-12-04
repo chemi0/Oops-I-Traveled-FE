@@ -1,6 +1,6 @@
 export interface Tour {
     id: number;
-    cretorId: number;
+    creatorId: number;
     title: string;
     description: string;
     difficulty: number;
@@ -10,7 +10,7 @@ export interface Tour {
 }
 
 export enum TourStatus {
-    Draft="Draft",
-    Published="Published",
-    Archived="Archived",
+    Draft = 0,
+    Published = 1,
+    Archived = 2,
 }

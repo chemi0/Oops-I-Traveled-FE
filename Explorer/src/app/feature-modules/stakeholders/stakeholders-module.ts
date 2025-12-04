@@ -21,9 +21,17 @@ import { JournalFormComponent } from './journals/journal-form/journal-form.compo
   ],
   imports: [
     CommonModule,
-    ReactiveFormsModule,
     MaterialModule,
     ReactiveFormsModule,
+    RouterModule.forChild([
+      {
+        path: 'messaging',
+        loadChildren: () =>
+          import('./messaging/messaging.module').then(
+            m => m.MessagingModule
+          )
+      }
+    ])
   ],
   exports: [
     MeetupComponent,

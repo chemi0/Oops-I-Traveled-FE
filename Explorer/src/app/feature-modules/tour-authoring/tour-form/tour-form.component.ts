@@ -41,7 +41,7 @@ export class ToursFormComponent implements OnInit {
   tours: Tour[] = [];
   isEditMode = false;
   editingTourId: number | null = null;
-  
+
   tourStatuses = Object.values(TourStatus);
   difficultyLevels = [1, 2, 3, 4, 5];
   displayColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions'];
@@ -80,7 +80,7 @@ export class ToursFormComponent implements OnInit {
   onSubmit(): void {
     if (this.tourForm.valid) {
       const tourData = this.prepareTourData();
-      
+
       if (this.isEditMode && this.editingTourId) {
         this.updateTour(tourData);
       } else {
@@ -94,15 +94,17 @@ export class ToursFormComponent implements OnInit {
   prepareTourData(): Tour {
     const formValue = this.tourForm.value;
     const tagsArray = formValue.tags.split(',').map((tag: string) => tag.trim()).filter((tag: string) => tag);
-    
+
+    var index: number = formValue.status;
+
     return {
       id: this.editingTourId || 0,
-      cretorId: 1,
+      creatorId: 1,
       title: formValue.title,
       description: formValue.description,
       difficulty: formValue.difficulty,
       tags: tagsArray,
-      status: formValue.status,
+      status: index,
       price: formValue.price
     };
   }
@@ -139,7 +141,7 @@ export class ToursFormComponent implements OnInit {
   editTour(tour: Tour): void {
     this.isEditMode = true;
     this.editingTourId = tour.id;
-    
+
     this.tourForm.patchValue({
       title: tour.title,
       description: tour.description,

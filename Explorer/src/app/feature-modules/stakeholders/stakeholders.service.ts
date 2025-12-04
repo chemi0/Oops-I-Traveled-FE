@@ -81,4 +81,32 @@ export class StakeholdersService {
       profile
     );
   }
+
+  getPreferences(): Observable<TourPreference> {
+    return this.http.get<TourPreference>(environment.apiHost + 'tourist/preferences/');
+  }
+
+  updatePreferences(pref: TourPreference): Observable<TourPreference> {
+    return this.http.put<TourPreference>(environment.apiHost + 'tourist/preferences/', pref);
+  }
+
+  getProblems(): Observable<PagedResults<Problem>> {
+    return this.http.get<PagedResults<Problem>>(environment.apiHost + 'tourist/problems/my-problems?page=0&pageSize=10')
+  }
+
+  getProblemsByCreator(creatorId: number): Observable<PagedResults<Problem>> {
+    return this.http.get<PagedResults<Problem>>(environment.apiHost + 'tourist/problems/my-problems?page=0&pageSize=10')
+  }
+
+  deleteProblem(id: number): Observable<Problem> {
+    return this.http.delete<Problem>(environment.apiHost + 'tourist/problems/' + id);
+  }
+
+  addProblem(problem: Problem): Observable<Problem> {
+    return this.http.post<Problem>(environment.apiHost + 'tourist/problems', problem);
+  }
+
+  updateProblem(problem: Problem): Observable<Problem> {
+    return this.http.put<Problem>(environment.apiHost + 'tourist/problems/' + problem.id, problem);
+  }
 }
