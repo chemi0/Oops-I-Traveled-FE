@@ -1,0 +1,11 @@
+<div class="tourist-location-page">
+    <h2 class="page-title">Select Your Location</h2>
+    <p class="instructions">
+        Use the map below to set your current location. Click on the map.
+    </p>
+    <div class="map-container">
+        <xp-map *ngIf="showMap" [mapType]="mapType" [waypointToUpdate]="waypointToUpdate"
+            (newWaypoint)="addLocation($event)">
+        </xp-map>
+    </div>
+</div>

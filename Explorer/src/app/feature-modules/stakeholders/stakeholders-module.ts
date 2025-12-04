@@ -21,7 +21,6 @@ import { JournalFormComponent } from './journals/journal-form/journal-form.compo
   ],
   imports: [
     CommonModule,
-    ReactiveFormsModule,
     MaterialModule,
     ReactiveFormsModule,
   ],

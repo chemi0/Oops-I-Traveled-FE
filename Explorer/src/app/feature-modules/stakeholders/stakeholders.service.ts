@@ -81,4 +81,12 @@ export class StakeholdersService {
       profile
     );
   }
+
+  getPreferences(): Observable<TourPreference> {
+    return this.http.get<TourPreference>(environment.apiHost + 'tourist/preferences/');
+  }
+
+  updatePreferences(pref: TourPreference): Observable<TourPreference> {
+    return this.http.put<TourPreference>(environment.apiHost + 'tourist/preferences/', pref);
+  }
 }

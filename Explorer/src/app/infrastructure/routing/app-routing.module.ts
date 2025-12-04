@@ -7,6 +7,7 @@ import { FacilityComponent } from 'src/app/feature-modules/administration/facili
 import { AuthGuard } from '../auth/auth.guard';
 import { RegistrationComponent } from '../auth/registration/registration.component';
 import { ProblemComponent } from 'src/app/feature-modules/tour-execution/problem/problem.component';
+import { PersonEquipmentComponent } from 'src/app/feature-modules/tour-execution/personEquipment/personEquipment.component';
 import { ToursFormComponent } from 'src/app/feature-modules/tour-authoring/tour-form/tour-form.component';
 import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
 import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-list.component';
@@ -17,6 +18,7 @@ import { JournalComponent } from 'src/app/feature-modules/stakeholders/journals/
 import { JournalFormComponent } from 'src/app/feature-modules/stakeholders/journals/journal-form/journal-form.component';
 
 const routes: Routes = [
+  // Default redirect
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   { path: 'home', component: HomeComponent },
   { path: 'login', component: LoginComponent },
@@ -41,6 +43,28 @@ const routes: Routes = [
     canActivate: [AuthGuard],
   },
 
+  // Admin routes
+  { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
+  { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard] },
+  { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
+
+  // Tourist routes
+  { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
+  { path: 'tourist-location', component: TouristLocationComponent, canActivate: [AuthGuard] },
+
+  // Author / Blogs
+  { path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard] },
+  { path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard] },
+  { path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard] },
+
+  // Profile
+  { path: 'profile/:id', component: ProfileComponent },
+
+  // Meetup & Tours
+  { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
+  { path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard] },
+
+  // Lazy loaded modules
   {
     path: 'ratings',
     loadChildren: () =>
@@ -49,7 +73,6 @@ const routes: Routes = [
       ).then((m) => m.RatingsModule),
     canActivate: [AuthGuard],
   },
-  { path: '**', redirectTo: 'home' },
 
   {
     path: 'users',
