@@ -17,7 +17,11 @@ export class ToursFormComponent implements OnInit {
   isEditMode = false;
   editingTourId: number | null = null;
 
-  tourStatuses = Object.values(TourStatus);
+  statusOptions = [
+    { label: 'Draft', value: TourStatus.Draft },
+    { label: 'Published', value: TourStatus.Published },
+    { label: 'Archived', value: TourStatus.Archived }
+  ];
   difficultyLevels = [1, 2, 3, 4, 5];
   displayColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions'];
 
