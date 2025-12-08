@@ -68,4 +68,17 @@ export class ToursListComponent implements OnInit {
   getDifficultyStars(difficulty: number): string {
     return '⭐'.repeat(difficulty);
   }
+
+  getStatusLabel(status: TourStatus): string {
+    switch (status) {
+      case TourStatus.Draft:
+        return 'Draft';
+      case TourStatus.Published:
+        return 'Published';
+      case TourStatus.Archived:
+        return 'Archived';
+      default:
+        return 'Unknown';
+    }
+  }
 }
