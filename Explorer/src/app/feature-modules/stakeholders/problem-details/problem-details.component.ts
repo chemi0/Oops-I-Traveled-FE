@@ -175,4 +175,12 @@ export class ProblemDetailsComponent implements OnInit {
     if (!date) return '';
     return new Date(date).toLocaleString();
   }
+
+  isDeadlinePassed(): boolean {
+    if (!this.problem?.deadline) return false;
+    const now = new Date();
+    const deadline = new Date(this.problem.deadline);
+    return now > deadline;
+  }
 }
+

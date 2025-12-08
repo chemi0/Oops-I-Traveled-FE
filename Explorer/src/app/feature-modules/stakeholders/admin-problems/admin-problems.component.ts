@@ -4,6 +4,8 @@ import { Problem, ProblemCategory, ProblemStatus } from '../model/problem.model'
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Router, NavigationEnd } from '@angular/router';
 import { Subscription, filter } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
+import { SetDeadlineDialogComponent } from '../set-deadline-dialog/set-deadline-dialog.component';
 
 @Component({
   selector: 'xp-admin-problems',
@@ -22,7 +24,8 @@ export class AdminProblemsComponent implements OnInit, OnDestroy {
   
   constructor(
     private service: StakeholdersService,
-    private router: Router
+    private router: Router,
+    private dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
@@ -46,21 +49,16 @@ export class AdminProblemsComponent implements OnInit, OnDestroy {
 
   getProblems(): void {
     this.service.getProblemsForAdmin().subscribe({
-      next: (result: PagedResults<Problem>) => {
-        this.problems = result.results;
-        this.filteredProblems = result.results;
-        console.log('✅ Admin problems loaded:', result.results.length, 'problems');
-        console.log('Problems data:', result.results);
+      next: (result: PagedResults<any>) => {
+        this.problems = result.results.map((p: any) => ({
+          ...p,
+          deadline: p.adminDeadline || p.deadline
+        }));
+        this.filteredProblems = this.problems;
       },
       error: (error) => {
-        console.error('❌ Error loading admin problems:', error);
-        console.error('Error status:', error.status);
-        console.error('Error message:', error.message);
         
-        if (error.status === 401 || error.status === 403) {
-          console.error('🚫 AUTHORIZATION ERROR: Admin nema pristup /api/tourist/problems endpoint-u');
-          console.error('Backend treba da implementira /api/admin/problems endpoint sa administratorPolicy');
-        }
+        
         
         // Set empty array so UI doesn't crash
         this.problems = [];
@@ -93,23 +91,97 @@ export class AdminProblemsComponent implements OnInit, OnDestroy {
     }
   }
 
-  setDeadline(problemId: number | undefined): void {
-    if (problemId) {
-      console.log('Set deadline for problem:', problemId);
-      // Open dialog to set deadline
-    }
+  setDeadline(problem: Problem): void {
+    if (!problem.id) return;
+
+    const dialogRef = this.dialog.open(SetDeadlineDialogComponent, {
+      width: '500px',
+      data: { 
+        problemId: problem.id, 
+        tourName: problem.tourName || `Tour #${problem.tourId}` 
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result && problem.id) {
+        this.service.setProblemDeadline(problem.id, result).subscribe({
+          next: (updatedProblem: any) => {
+            
+            const deadlineValue = updatedProblem.adminDeadline;
+            
+            const problemsIndex = this.problems.findIndex(p => p.id === problem.id);
+            if (problemsIndex !== -1) {
+              this.problems[problemsIndex].deadline = deadlineValue;
+            }
+            const filteredIndex = this.filteredProblems.findIndex(p => p.id === problem.id);
+            if (filteredIndex !== -1) {
+              this.filteredProblems[filteredIndex].deadline = deadlineValue;
+            }
+            alert('Deadline set successfully!');
+          },
+          error: (error) => {
+            alert('Error setting deadline. Please try again.');
+          }
+        });
+      }
+    });
   }
 
   closeProblem(problemId: number | undefined): void {
-    if (problemId) {
-      console.log('Close problem:', problemId);
-      // Implement close problem logic
+    if (!problemId) return;
+
+    const comment = prompt('Enter a comment for closing this problem (optional):');
+    if (comment === null) return; // User cancelled
+
+    if (confirm('Are you sure you want to close this problem?')) {
+      this.service.closeProblem(problemId, comment || undefined).subscribe({
+        next: (updatedProblem: any) => {
+          console.log('✅ Problem closed successfully');
+          // Update the problem status in both arrays
+          const problemsIndex = this.problems.findIndex(p => p.id === problemId);
+          if (problemsIndex !== -1) {
+            this.problems[problemsIndex].status = updatedProblem.status;
+          }
+          const filteredIndex = this.filteredProblems.findIndex(p => p.id === problemId);
+          if (filteredIndex !== -1) {
+            this.filteredProblems[filteredIndex].status = updatedProblem.status;
+          }
+          alert('Problem closed successfully!');
+          this.applyFilters();
+        },
+        error: (error) => {
+          console.error('❌ Error closing problem:', error);
+          alert('Error closing problem. Please try again.');
+        }
+      });
     }
   }
 
   penalizeAuthor(problem: Problem): void {
-    console.log('Penalize author for problem:', problem.id);
-    // Implement penalize author logic (e.g., disable tour)
+    if (!problem.id) return;
+
+    const confirmation = confirm(
+      `Are you sure you want to penalize the author?\n\n` +
+      `This will:\n` +
+      `- Archive the tour "${problem.tourName || 'Tour #' + problem.tourId}"\n` +
+      `- Send a notification to the author\n\n` +
+      `This action cannot be undone.`
+    );
+
+    if (confirmation) {
+      this.service.penalizeAuthor(problem.id).subscribe({
+        next: (response) => {
+          console.log('✅ Author penalized successfully:', response);
+          alert('Author penalized and tour archived successfully!');
+          // Refresh the problems list
+          this.getProblems();
+        },
+        error: (error) => {
+          console.error('❌ Error penalizing author:', error);
+          alert('Error penalizing author. Please try again.');
+        }
+      });
+    }
   }
 
   getPriorityText(priority: number): string {
@@ -202,6 +274,6 @@ export class AdminProblemsComponent implements OnInit, OnDestroy {
   }
 
   get oldProblemsCount(): number {
-    return this.filteredProblems.filter(p => this.isOlderThanFiveDays(p.creationTime) && p.status !== ProblemStatus.ResolvedByTourist).length;
+    return this.filteredProblems.filter(p => this.isOlderThanFiveDays(p.creationTime) && (p.status === ProblemStatus.Open || p.status === undefined)).length;
   }
 }

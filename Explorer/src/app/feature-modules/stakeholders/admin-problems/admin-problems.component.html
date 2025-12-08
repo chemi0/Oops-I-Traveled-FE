@@ -77,8 +77,10 @@
                     <td colspan="11" class="no-data">No problems found</td>
                 </tr>
                 <tr *ngFor="let problem of filteredProblems" 
-                    [ngClass]="{'warning-row': isOlderThanFiveDays(problem.creationTime) && problem.status !== 2,
-                                'critical-row': hasDeadlinePassed(problem.deadline) && problem.status !== 2}">
+                    [ngClass]="{'warning-row': isOlderThanFiveDays(problem.creationTime) && (problem.status === 0 || problem.status === undefined),
+                                'critical-row': hasDeadlinePassed(problem.deadline) && (problem.status === 0 || problem.status === undefined)}"
+                    [matTooltip]="isOlderThanFiveDays(problem.creationTime) && (problem.status === 0 || problem.status === undefined) ? 'Unresolved longer than 5 days' : ''"
+                    matTooltipPosition="above">
                     <td>
                         <strong>{{problem.tourName || 'Tour #' + problem.tourId}}</strong>
                     </td>
@@ -102,8 +104,13 @@
                     <td class="description-cell">{{problem.description}}</td>
                     <td>{{problem.creationTime | date:'dd/MM/yyyy HH:mm'}}</td>
                     <td>
-                        <span [ngClass]="{'days-warning': isOlderThanFiveDays(problem.creationTime) && problem.status !== 2}">
-                            {{getDaysOld(problem.creationTime)}} days
+                        <span [ngClass]="{'days-warning': isOlderThanFiveDays(problem.creationTime) && (problem.status === 0 || problem.status === undefined)}">
+                            <mat-icon *ngIf="isOlderThanFiveDays(problem.creationTime) && (problem.status === 0 || problem.status === undefined)" 
+                                      class="warning-icon" 
+                                      matTooltip="Unresolved longer than 5 days">
+                                warning
+                            </mat-icon>
+                            {{getDaysOld(problem.creationTime)}} dana
                         </span>
                     </td>
                     <td>
@@ -123,21 +130,23 @@
                                 <mat-icon>visibility</mat-icon>
                             </button>
                             <button mat-icon-button color="accent" 
-                                    (click)="setDeadline(problem.id)"
+                                    (click)="setDeadline(problem)"
                                     matTooltip="Set Deadline"
-                                    [disabled]="problem.status === 1 || problem.status === 2">
+                                    [disabled]="problem.status === 1 || problem.status === 2"
+                                    *ngIf="!problem.deadline || !hasDeadlinePassed(problem.deadline)">
                                 <mat-icon>event</mat-icon>
                             </button>
                             <button mat-icon-button 
+                                    color="primary"
                                     (click)="closeProblem(problem.id)"
-                                    matTooltip="Close Problem"
-                                    [disabled]="problem.status === 1 || problem.status === 2">
+                                    matTooltip="Close Problem (only after deadline expires)"
+                                    [disabled]="!hasDeadlinePassed(problem.deadline) || problem.status === 1 || problem.status === 2">
                                 <mat-icon>close</mat-icon>
                             </button>
                             <button mat-icon-button color="warn" 
                                     (click)="penalizeAuthor(problem)"
-                                    matTooltip="Penalize Author"
-                                    *ngIf="hasDeadlinePassed(problem.deadline) && problem.status !== 2">
+                                    matTooltip="Penalize Author (Archive Tour)"
+                                    *ngIf="hasDeadlinePassed(problem.deadline) && (problem.status === 0 || problem.status === undefined)">
                                 <mat-icon>warning</mat-icon>
                             </button>
                         </div>

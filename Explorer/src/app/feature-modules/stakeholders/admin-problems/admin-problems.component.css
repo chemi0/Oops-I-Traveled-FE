@@ -92,11 +92,12 @@ tbody tr:hover {
 }
 
 tbody tr.warning-row {
-    background-color: #fff3cd !important;
+    background-color: #ffebee !important;
+    border-left: 4px solid #d32f2f;
 }
 
 tbody tr.warning-row:hover {
-    background-color: #ffe69c !important;
+    background-color: #ffcdd2 !important;
 }
 
 tbody tr.critical-row {
@@ -198,6 +199,17 @@ tbody tr.critical-row:hover {
 .days-warning {
     color: #d32f2f;
     font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.warning-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #d32f2f;
+    vertical-align: middle;
 }
 
 .deadline-passed {

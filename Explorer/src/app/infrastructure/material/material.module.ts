@@ -17,6 +17,8 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatBadgeModule } from '@angular/material/badge';
 
 
 @NgModule({
@@ -39,7 +41,9 @@ import { MatDividerModule } from '@angular/material/divider';
     MatCheckboxModule,
     MatTooltipModule,
     MatChipsModule,
-    MatDividerModule
+    MatDividerModule,
+    MatDialogModule,
+    MatBadgeModule
   ],
   exports: [
     MatToolbar,
@@ -65,7 +69,9 @@ import { MatDividerModule } from '@angular/material/divider';
     MatCheckboxModule,
     MatTooltipModule,
     MatChipsModule,
-    MatDividerModule
+    MatDividerModule,
+    MatDialogModule,
+    MatBadgeModule
   ]
 })
 export class MaterialModule { }
