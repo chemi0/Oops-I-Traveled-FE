@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 import { MeetupComponent } from './meetup/meetup.component';
 import { MeetupFormComponent } from './meetup-form/meetup-form.component';
@@ -13,8 +14,6 @@ import { TourPreferenceComponent } from './tour-preference/tour-preference-form/
 import { ProblemComponent } from './problem/problem.component';
 import { ProblemFormComponent } from './problem-form/problem-form.component';
 
-import { RouterModule } from '@angular/router';
-
 @NgModule({
   declarations: [
     MeetupComponent,
@@ -25,7 +24,7 @@ import { RouterModule } from '@angular/router';
     JournalFormComponent,
     TourPreferenceComponent,
     ProblemComponent,
-    ProblemFormComponent
+    ProblemFormComponent,
   ],
   imports: [
     CommonModule,
@@ -41,7 +40,7 @@ import { RouterModule } from '@angular/router';
     JournalFormComponent,
     TourPreferenceComponent,
     ProblemComponent,
-    ProblemFormComponent
-  ]
+    ProblemFormComponent,
+  ],
 })
-export class StakeholdersModule {}
+export class StakeholdersModule { }

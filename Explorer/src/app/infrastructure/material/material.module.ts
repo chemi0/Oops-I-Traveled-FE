@@ -36,7 +36,6 @@ import { MatCardModule } from '@angular/material/card';
     MatOptionModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    MatCardModule
   ],
   exports: [
     MatToolbar,
@@ -57,7 +56,6 @@ import { MatCardModule } from '@angular/material/card';
     MatNativeDateModule,
     MatFormFieldModule,
     MatInputModule,
-    MatCardModule
-  ]
+  ],
 })
 export class MaterialModule {}
