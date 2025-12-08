@@ -22,14 +22,14 @@ import { MyToursComponent } from 'src/app/feature-modules/tour-authoring/my-tour
 const routes: Routes = [
   // Default redirect
   { path: '', pathMatch: 'full', redirectTo: 'home' },
-  {path: 'home', component: HomeComponent},
-  {path: 'login', component: LoginComponent},
-  {path: 'register', component: RegistrationComponent},
-  {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard]},
-  {path: 'facility', component: FacilityComponent, canActivate: [AuthGuard]},
-  {path: 'problems', component: ProblemComponent, canActivate: [AuthGuard]},
-  {path: 'tourist-map', component: TouristMapComponent, canActivate: [AuthGuard]},
-  {path: 'my-equipment', component: PersonEquipmentComponent, canActivate: [AuthGuard]},
+  { path: 'home', component: HomeComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegistrationComponent },
+  { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
+  { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard] },
+  { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
+  { path: 'tourist-map', component: TouristMapComponent, canActivate: [AuthGuard] },
+  { path: 'my-equipment', component: PersonEquipmentComponent, canActivate: [AuthGuard] },
 
   // Admin routes
   { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
@@ -50,6 +50,7 @@ const routes: Routes = [
 
   // Meetup & Tours
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
+  { path: 'tour/:id', component: ToursFormComponent, canActivate: [AuthGuard] },
   { path: 'tour', component: MyToursComponent, canActivate: [AuthGuard] },
 
   // Lazy loaded modules
@@ -68,7 +69,7 @@ const routes: Routes = [
   },
 
   // Tour Preferences
-  {path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
+  { path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
 
   // Fallback
   { path: '**', redirectTo: 'home' },

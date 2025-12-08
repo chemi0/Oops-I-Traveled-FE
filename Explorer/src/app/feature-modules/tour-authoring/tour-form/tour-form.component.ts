@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { ActivatedRoute } from '@angular/router';
 import { Tour, TourStatus } from '../model/tour.model';
 import { TourService } from '../tour-authoring.service';
 
@@ -24,7 +25,8 @@ export class ToursFormComponent implements OnInit {
     private fb: FormBuilder,
     private tourService: TourService,
     private snackBar: MatSnackBar,
-    public dialog: MatDialog
+    public dialog: MatDialog,
+    private route: ActivatedRoute
   ) {
     this.tourForm = this.fb.group({
       title: ['', [Validators.required, Validators.minLength(3)]],
@@ -38,6 +40,24 @@ export class ToursFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadTours();
+
+    this.route.params.subscribe(params => {
+      const tourId = params['id'];
+      if (tourId) {
+        this.loadTourForEdit(+tourId);
+      }
+    });
+  }
+
+  loadTourForEdit(tourId: number): void {
+    this.tourService.getTourById(tourId).subscribe({
+      next: (tour) => {
+        this.editTour(tour);
+      },
+      error: (err) => {
+        this.showMessage('Error loading tour: ' + err.message, 'error');
+      }
+    });
   }
 
   loadTours(): void {
@@ -73,13 +93,14 @@ export class ToursFormComponent implements OnInit {
 
     return {
       id: this.editingTourId || 0,
-      creatorId: 1,
+      creatorId: 1, //fixed on other branch
       title: formValue.title,
       description: formValue.description,
       difficulty: formValue.difficulty,
       tags: tagsArray,
       status: index,
-      price: formValue.price
+      price: formValue.price,
+      keypoints: []
     };
   }
 

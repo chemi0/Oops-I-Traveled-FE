@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 import { Tour, TourStatus } from '../model/tour.model';
 import { TourService } from '../tour-authoring.service';
 @Component({
@@ -16,7 +17,8 @@ export class ToursListComponent implements OnInit {
 
   constructor(
     private tourService: TourService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private router: Router
   ) {
   }
 
@@ -36,7 +38,10 @@ export class ToursListComponent implements OnInit {
   }
 
   viewTour(tour: Tour): void {
+  }
 
+  editTour(tour: Tour): void {
+    this.router.navigate(['/tour', tour.id]);
   }
 
   deleteTour(id: number): void {
