@@ -6,12 +6,14 @@ import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Profile } from './model/profile.model';
 import { Journal } from './model/journal.model';
+import { TourPreference } from './tour-preference/model/tour-preference.model';
+import { Problem } from './model/problem.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class StakeholdersService {
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getMyJournals(): Observable<PagedResults<Journal>> {
     return this.http.get<PagedResults<Journal>>(

@@ -18,7 +18,6 @@ import { JwtInterceptor } from './infrastructure/auth/jwt/jwt.interceptor';
 import { ConversationsComponent } from './feature-modules/feature-modules/stakeholders/messaging/conversations/conversations.component';
 
 @NgModule({
-  declarations: [AppComponent],
   declarations: [
     AppComponent,
     ConversationsComponent
@@ -35,7 +34,7 @@ import { ConversationsComponent } from './feature-modules/feature-modules/stakeh
     TourAuthoringModule,
     TourExecutionModule,
     AuthModule,
-    StakeholdersModule, 
+    StakeholdersModule,
     HttpClientModule,
     RouterModule
 
@@ -49,4 +48,4 @@ import { ConversationsComponent } from './feature-modules/feature-modules/stakeh
   ],
   bootstrap: [AppComponent],
 })
-export class AppModule {}
+export class AppModule { }
