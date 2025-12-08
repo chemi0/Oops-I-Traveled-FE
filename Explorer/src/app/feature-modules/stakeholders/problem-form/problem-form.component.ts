@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Problem, ProblemCategory } from '../model/problem.model';
-import { TourExecutionService } from '../tour-execution.service';
+import { StakeholdersService } from '../stakeholders.service';
 
 @Component({
   selector: 'xp-problem-form',
@@ -28,7 +28,7 @@ export class ProblemFormComponent implements OnChanges {
     { value: 5, label: 'Urgent' }
   ];
 
-  constructor(private service: TourExecutionService) {
+  constructor(private service: StakeholdersService) {
   }
 
   ngOnChanges(): void {
@@ -59,7 +59,7 @@ export class ProblemFormComponent implements OnChanges {
 
     const problem: Problem = {
       tourId: Number(this.problemForm.value.tourId) || 0,
-      category: Number(this.problemForm.value.category) as ProblemCategory || ProblemCategory.Other,
+      category: this.problemForm.value.category as ProblemCategory ?? ProblemCategory.Other,
       priority: Number(this.problemForm.value.priority) || 1,
       description: this.problemForm.value.description || ""
     };
@@ -83,7 +83,7 @@ export class ProblemFormComponent implements OnChanges {
     const problem: Problem = {
       id: this.problem.id,
       tourId: Number(this.problemForm.value.tourId) || 0,
-      category: Number(this.problemForm.value.category) as ProblemCategory,
+      category: this.problemForm.value.category as ProblemCategory ?? ProblemCategory.Other,
       priority: Number(this.problemForm.value.priority) || 1,
       description: this.problemForm.value.description || ""
     };

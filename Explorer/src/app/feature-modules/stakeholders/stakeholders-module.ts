@@ -9,6 +9,11 @@ import { ProfileFormComponent } from './profile-form/profile-form.component';
 import { ProfileComponent } from './profile/profile.component';
 import { JournalComponent } from './journals/journals.component';
 import { JournalFormComponent } from './journals/journal-form/journal-form.component';
+import { TourPreferenceComponent } from './tour-preference/tour-preference-form/tour-preference.component';
+import { ProblemComponent } from './problem/problem.component';
+import { ProblemFormComponent } from './problem-form/problem-form.component';
+
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -18,6 +23,9 @@ import { JournalFormComponent } from './journals/journal-form/journal-form.compo
     ProfileFormComponent,
     JournalComponent,
     JournalFormComponent,
+    TourPreferenceComponent,
+    ProblemComponent,
+    ProblemFormComponent
   ],
   imports: [
     CommonModule,
@@ -31,6 +39,9 @@ import { JournalFormComponent } from './journals/journal-form/journal-form.compo
     ProfileFormComponent,
     JournalComponent,
     JournalFormComponent,
-  ],
+    TourPreferenceComponent,
+    ProblemComponent,
+    ProblemFormComponent
+  ]
 })
 export class StakeholdersModule {}

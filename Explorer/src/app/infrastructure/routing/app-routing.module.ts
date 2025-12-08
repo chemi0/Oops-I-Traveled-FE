@@ -6,7 +6,7 @@ import { EquipmentComponent } from 'src/app/feature-modules/administration/equip
 import { FacilityComponent } from 'src/app/feature-modules/administration/facility/facility.component';
 import { AuthGuard } from '../auth/auth.guard';
 import { RegistrationComponent } from '../auth/registration/registration.component';
-import { ProblemComponent } from 'src/app/feature-modules/tour-execution/problem/problem.component';
+import { ProblemComponent } from 'src/app/feature-modules/stakeholders/problem/problem.component';
 import { PersonEquipmentComponent } from 'src/app/feature-modules/tour-execution/personEquipment/personEquipment.component';
 import { ToursFormComponent } from 'src/app/feature-modules/tour-authoring/tour-form/tour-form.component';
 import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
@@ -17,6 +17,7 @@ import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/p
 import { JournalComponent } from 'src/app/feature-modules/stakeholders/journals/journals.component';
 import { JournalFormComponent } from 'src/app/feature-modules/stakeholders/journals/journal-form/journal-form.component';
 import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution/tourist-location/tourist-location.component';
+import { ActiveTourComponent } from 'src/app/feature-modules/tour-execution/active-tour/active-tour.component';
 
 const routes: Routes = [
   // Default redirect
@@ -52,6 +53,8 @@ const routes: Routes = [
   // Tourist routes
   { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
   { path: 'tourist-location', component: TouristLocationComponent, canActivate: [AuthGuard] },
+  { path: 'active-tour', component: ActiveTourComponent, canActivate: [AuthGuard] },
+  { path: 'active-tour/:tourId', component: ActiveTourComponent, canActivate: [AuthGuard] },
 
   // Author / Blogs
   { path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard] },
