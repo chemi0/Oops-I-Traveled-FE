@@ -11,6 +11,7 @@ import {MatOption} from '@angular/material/core';
 import { MatOptionModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
+import { MatCardModule } from '@angular/material/card';
 
 @NgModule({
   declarations: [],
@@ -26,6 +27,7 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatOptionModule,
     MatDatepickerModule,
     MatNativeDateModule,
+    MatCardModule
   ],
   exports: [
     MatToolbar,
@@ -46,6 +48,7 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatNativeDateModule,
     MatFormFieldModule,
     MatInputModule,
-  ],
+    MatCardModule
+  ]
 })
 export class MaterialModule {}

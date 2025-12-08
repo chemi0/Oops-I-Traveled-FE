@@ -16,6 +16,10 @@ import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/mee
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
 import { JournalComponent } from 'src/app/feature-modules/stakeholders/journals/journals.component';
 import { JournalFormComponent } from 'src/app/feature-modules/stakeholders/journals/journal-form/journal-form.component';
+import { TouristMapComponent } from 'src/app/feature-modules/tour-execution/tourist-map/tourist-map.component';
+import { TourPreferenceComponent } from 'src/app/feature-modules/stakeholders/tour-preference/tour-preference-form/tour-preference.component';
+import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution/tourist-location/tourist-location.component';
+import { ActiveTourComponent } from 'src/app/feature-modules/tour-execution/active-tour/active-tour.component';
 
 const routes: Routes = [
   // Default redirect
@@ -51,6 +55,8 @@ const routes: Routes = [
   // Tourist routes
   { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
   { path: 'tourist-location', component: TouristLocationComponent, canActivate: [AuthGuard] },
+  { path: 'active-tour', component: ActiveTourComponent, canActivate: [AuthGuard] },
+  { path: 'active-tour/:tourId', component: ActiveTourComponent, canActivate: [AuthGuard] },
 
   // Author / Blogs
   { path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard] },
