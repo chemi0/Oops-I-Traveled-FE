@@ -14,6 +14,7 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Tour, TourStatus } from '../model/tour.model';
 import { TourService } from '../services/tour.service';
+import { AuthService } from '../../../infrastructure/auth/auth.service';
 
 @Component({
   selector: 'app-tours-form',
@@ -50,7 +51,8 @@ export class ToursFormComponent implements OnInit {
     private fb: FormBuilder,
     private tourService: TourService,
     private snackBar: MatSnackBar,
-    public dialog: MatDialog
+    public dialog: MatDialog,
+    private authService: AuthService
   ) {
     this.tourForm = this.fb.group({
       title: ['', [Validators.required, Validators.minLength(3)]],
@@ -79,7 +81,7 @@ export class ToursFormComponent implements OnInit {
 
   onSubmit(): void {
     if (this.tourForm.valid) {
-      const tourData = this.prepareTourData();
+      var tourData = this.prepareTourData();
 
       if (this.isEditMode && this.editingTourId) {
         this.updateTour(tourData);
@@ -99,7 +101,7 @@ export class ToursFormComponent implements OnInit {
 
     return {
       id: this.editingTourId || 0,
-      creatorId: 1,
+      creatorId: this.authService.currentUser.id,
       title: formValue.title,
       description: formValue.description,
       difficulty: formValue.difficulty,
