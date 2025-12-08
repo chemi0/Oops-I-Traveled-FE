@@ -1,18 +1,26 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {MatToolbar, MatToolbarModule,} from '@angular/material/toolbar';
-import {MatButton, MatButtonModule, MatIconButton} from '@angular/material/button';
-import {MatFormField, MatFormFieldModule, MatLabel, MatError} from '@angular/material/form-field';
-import {MatInput, MatInputModule} from '@angular/material/input';
-import {MatTable, MatTableModule} from '@angular/material/table';
-import {MatIcon, MatIconModule} from '@angular/material/icon';
-import {MatSelect, MatSelectModule} from '@angular/material/select';
-import {MatOption} from '@angular/material/core';
+import { MatToolbar, MatToolbarModule } from '@angular/material/toolbar';
+import {
+  MatButton,
+  MatButtonModule,
+  MatIconButton,
+} from '@angular/material/button';
+import {
+  MatFormField,
+  MatFormFieldModule,
+  MatLabel,
+  MatError,
+} from '@angular/material/form-field';
+import { MatInput, MatInputModule } from '@angular/material/input';
+import { MatTable, MatTableModule } from '@angular/material/table';
+import { MatIcon, MatIconModule } from '@angular/material/icon';
+import { MatSelect, MatSelectModule } from '@angular/material/select';
+import { MatOption } from '@angular/material/core';
 import { MatOptionModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatCardModule } from '@angular/material/card';
-
 
 @NgModule({
   declarations: [],
@@ -24,7 +32,6 @@ import { MatCardModule } from '@angular/material/card';
     MatInputModule,
     MatTableModule,
     MatIconModule,
-    MatSelectModule,
     MatSelectModule,
     MatOptionModule,
     MatDatepickerModule,
@@ -53,4 +60,4 @@ import { MatCardModule } from '@angular/material/card';
     MatCardModule
   ]
 })
-export class MaterialModule { }
+export class MaterialModule {}
