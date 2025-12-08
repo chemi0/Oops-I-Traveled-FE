@@ -69,15 +69,10 @@ const routes: Routes = [
   {
     path: 'ratings',
     loadChildren: () =>
-      import('src/app/feature-modules/stakeholders/ratings/ratings.module')
-        .then(m => m.RatingsModule),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'stakeholders',
-    loadChildren: () =>
-      import('../../feature-modules/stakeholders/stakeholders-module')
-        .then(m => m.StakeholdersModule)
+      import(
+        'src/app/feature-modules/stakeholders/ratings/ratings.module'
+      ).then((m) => m.RatingsModule),
+    canActivate: [AuthGuard],
   },
 
   {

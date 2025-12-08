@@ -10,6 +10,7 @@ import { ProfileFormComponent } from './profile-form/profile-form.component';
 import { ProfileComponent } from './profile/profile.component';
 import { JournalComponent } from './journals/journals.component';
 import { JournalFormComponent } from './journals/journal-form/journal-form.component';
+import { TourPreferenceComponent } from './tour-preference/tour-preference-form/tour-preference.component';
 import { ProblemComponent } from './problem/problem.component';
 import { ProblemFormComponent } from './problem-form/problem-form.component';
 
@@ -21,6 +22,7 @@ import { ProblemFormComponent } from './problem-form/problem-form.component';
     ProfileFormComponent,
     JournalComponent,
     JournalFormComponent,
+    TourPreferenceComponent,
     ProblemComponent,
     ProblemFormComponent,
   ],
@@ -28,15 +30,6 @@ import { ProblemFormComponent } from './problem-form/problem-form.component';
     CommonModule,
     MaterialModule,
     ReactiveFormsModule,
-    RouterModule.forChild([
-      {
-        path: 'messaging',
-        loadChildren: () =>
-          import('./messaging/messaging.module').then(
-            m => m.MessagingModule
-          )
-      }
-    ])
   ],
   exports: [
     MeetupComponent,
@@ -45,6 +38,7 @@ import { ProblemFormComponent } from './problem-form/problem-form.component';
     ProfileFormComponent,
     JournalComponent,
     JournalFormComponent,
+    TourPreferenceComponent,
     ProblemComponent,
     ProblemFormComponent,
   ],
