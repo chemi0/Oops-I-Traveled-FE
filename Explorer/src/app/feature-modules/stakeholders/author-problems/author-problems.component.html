@@ -68,8 +68,7 @@
                 <tr *ngIf="filteredProblems.length === 0">
                     <td colspan="9" class="no-data">No problems found</td>
                 </tr>
-                <tr *ngFor="let problem of filteredProblems" 
-                    [ngClass]="{'warning-row': isOlderThanFiveDays(problem.creationTime) && problem.status !== 2}">
+                <tr *ngFor="let problem of filteredProblems">
                     <td>
                         <strong>{{problem.tourName || 'Tour #' + problem.tourId}}</strong>
                     </td>
@@ -92,9 +91,7 @@
                     <td class="description-cell">{{problem.description}}</td>
                     <td>{{problem.creationTime | date:'dd/MM/yyyy HH:mm'}}</td>
                     <td>
-                        <span [ngClass]="{'days-warning': isOlderThanFiveDays(problem.creationTime) && problem.status !== 2}">
-                            {{getDaysOld(problem.creationTime)}} days
-                        </span>
+                        {{getDaysOld(problem.creationTime)}} days
                     </td>
                     <td>
                         <button mat-icon-button color="primary" 

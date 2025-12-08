@@ -15,7 +15,10 @@ export interface Notification {
 export enum NotificationType {
   ProblemReportMessage = 0,
   ProblemReportDeadline = 1,
-  Other = 2
+  ProblemDeadlineExpired = 2,
+  ProblemClosedByAdmin = 3,
+  AuthorPenalized = 4,
+  Other = 5
 }
 
 @Component({
@@ -66,7 +69,7 @@ export class NotificationsComponent implements OnInit {
   openNotification(notification: Notification): void {
     this.markAsRead(notification);
     
-    if (notification.linkId && notification.type === NotificationType.ProblemReportMessage) {
+    if (notification.linkId) {
       this.router.navigate(['/problem-details', notification.linkId]);
     }
   }
@@ -83,7 +86,7 @@ export class NotificationsComponent implements OnInit {
           }
         },
         error: (error: any) => {
-          console.error('❌ Error deleting notification:', error);
+          
         }
       });
     }
@@ -95,6 +98,12 @@ export class NotificationsComponent implements OnInit {
         return 'chat_bubble';
       case NotificationType.ProblemReportDeadline:
         return 'schedule';
+      case NotificationType.ProblemDeadlineExpired:
+        return 'alarm';
+      case NotificationType.ProblemClosedByAdmin:
+        return 'check_circle';
+      case NotificationType.AuthorPenalized:
+        return 'warning';
       default:
         return 'notifications';
     }

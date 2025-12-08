@@ -30,6 +30,13 @@
         <div class="meta-item">
           <strong>Reporter:</strong> {{problem.creatorName || 'User #' + problem.creatorId}}
         </div>
+        <div class="meta-item" *ngIf="problem.deadline">
+          <strong>Deadline:</strong> 
+          <span [ngClass]="{'deadline-warning': isDeadlinePassed()}">
+            {{formatDate(problem.deadline)}}
+            <mat-icon *ngIf="isDeadlinePassed()" class="warning-icon">warning</mat-icon>
+          </span>
+        </div>
       </div>
       <div class="problem-description">
         <h4>Description:</h4>

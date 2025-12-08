@@ -14,6 +14,7 @@ import { AuthorProblemsComponent } from './author-problems/author-problems.compo
 import { AdminProblemsComponent } from './admin-problems/admin-problems.component';
 import { ProblemDetailsComponent } from './problem-details/problem-details.component';
 import { NotificationsComponent } from './notifications/notifications.component';
+import { SetDeadlineDialogComponent } from './set-deadline-dialog/set-deadline-dialog.component';
 import { SharedModule } from 'src/app/shared/shared.module';
 
 import { RouterModule } from '@angular/router';
@@ -30,7 +31,8 @@ import { RouterModule } from '@angular/router';
     AuthorProblemsComponent,
     AdminProblemsComponent,
     ProblemDetailsComponent,
-    NotificationsComponent
+    NotificationsComponent,
+    SetDeadlineDialogComponent
   ],
   imports: [
     CommonModule,

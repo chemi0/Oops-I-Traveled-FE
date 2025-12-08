@@ -89,7 +89,24 @@ export class StakeholdersService {
 
   // Set deadline for problem (Admin)
   setProblemDeadline(problemId: number, deadline: Date): Observable<Problem> {
-    return this.http.put<Problem>(environment.apiHost + 'admin/problems/' + problemId + '/deadline', { deadline });
+    return this.http.put<Problem>(
+      environment.apiHost + 'admin/problems/' + problemId + '/deadline', 
+      { Deadline: deadline }
+    );
+  }
+
+  closeProblem(problemId: number, comment?: string): Observable<Problem> {
+    return this.http.put<Problem>(
+      environment.apiHost + 'admin/problems/' + problemId + '/close',
+      { Comment: comment }
+    );
+  }
+
+  penalizeAuthor(problemId: number): Observable<any> {
+    return this.http.post(
+      environment.apiHost + 'admin/problems/' + problemId + '/penalize',
+      {}
+    );
   }
 
   // Get single problem by ID (works for all roles)
