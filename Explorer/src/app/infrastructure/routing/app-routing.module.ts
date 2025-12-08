@@ -16,6 +16,7 @@ import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/mee
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
 import { JournalComponent } from 'src/app/feature-modules/stakeholders/journals/journals.component';
 import { JournalFormComponent } from 'src/app/feature-modules/stakeholders/journals/journal-form/journal-form.component';
+import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution/tourist-location/tourist-location.component';
 
 const routes: Routes = [
   // Default redirect
@@ -99,4 +100,4 @@ const routes: Routes = [
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule],
 })
-export class AppRoutingModule {}
+export class AppRoutingModule { }
