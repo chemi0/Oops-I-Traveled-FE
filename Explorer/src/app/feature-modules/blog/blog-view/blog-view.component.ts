@@ -49,14 +49,41 @@ export class BlogViewComponent implements OnInit {
       case 'Draft': return BlogStatus.Draft;
       case 'Published': return BlogStatus.Published;
       case 'Archived': return BlogStatus.Archived;
+      case 'Closed': return BlogStatus.Closed;
+      case 'Active': return BlogStatus.Active;
+      case 'Famous': return BlogStatus.Famous;
       default: return BlogStatus.Draft;
     }
   }
+  
+  getStatusLabel(status: BlogStatus): string {
+    switch (status) {
+      case BlogStatus.Draft:   return 'DRAFT';
+      case BlogStatus.Published: return 'PUBLISHED';
+      case BlogStatus.Archived:  return 'ARCHIVED';
+      case BlogStatus.Closed:    return 'CLOSED';
+      case BlogStatus.Active:    return 'ACTIVE';
+      case BlogStatus.Famous:    return 'FAMOUS';
+      default: return '';
+    }
+  }
+
+  isInteractiveStatus(): boolean {
+    if (!this.blog) return false;
+    return (
+      this.blog.status === BlogStatus.Published ||
+      this.blog.status === BlogStatus.Active ||
+      this.blog.status === BlogStatus.Famous
+    );
+  }
+
+  isClosed(): boolean {
+    return !!this.blog && this.blog.status === BlogStatus.Closed;
+  }
+
 
   onUpvote(): void {
-    if (!this.blog || this.blog.status !== BlogStatus.Published) return;
-
-
+    if (!this.blog || !this.isInteractiveStatus()) return;
     
     const previous = this.blog.currentUserVote;
 
@@ -75,7 +102,7 @@ export class BlogViewComponent implements OnInit {
   }
 
   onDownvote(): void {
-    if (!this.blog || this.blog.status !== BlogStatus.Published) return;
+    if (!this.blog || !this.isInteractiveStatus()) return;
     
     const previous = this.blog.currentUserVote;
 

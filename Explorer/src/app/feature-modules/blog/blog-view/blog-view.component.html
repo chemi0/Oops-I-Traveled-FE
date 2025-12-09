@@ -11,9 +11,12 @@
           [ngClass]="{
             'status-draft': blog.status === BlogStatus.Draft,
             'status-published': blog.status === BlogStatus.Published,
-            'status-archived': blog.status === BlogStatus.Archived
+            'status-archived': blog.status === BlogStatus.Archived,
+            'status-closed': blog.status === BlogStatus.Closed,
+            'status-active': blog.status === BlogStatus.Active,
+            'status-famous': blog.status === BlogStatus.Famous
           }">
-      {{ blog.status === BlogStatus.Draft ? 'DRAFT' : (blog.status === BlogStatus.Published ? 'PUBLISHED' : 'ARCHIVED') }}
+      {{ getStatusLabel(blog.status) }}
     </span>
 
     <span class="last-modified" *ngIf="blog.lastModifiedDate">
@@ -33,7 +36,7 @@
   </div>
 
   <!-- VOTING SECTION -->
-  <div class="voting-section" *ngIf="blog.status === BlogStatus.Published">
+  <div class="voting-section" *ngIf="isInteractiveStatus()">
     <button 
       mat-icon-button 
       class="vote-button upvote"
@@ -58,6 +61,10 @@
       <mat-icon>arrow_downward</mat-icon>
     </button>
   </div>
+
+  <p *ngIf="isClosed()" class="closed-hint">
+    This blog is closed because of low rating and can only be viewed.
+  </p>
 
   <!-- KOMENTARI -->
   <section class="comments-section">
