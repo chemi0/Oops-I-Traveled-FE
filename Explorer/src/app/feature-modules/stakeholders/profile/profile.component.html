@@ -2,11 +2,10 @@
     <p>Profile</p>
     <hr>
     <div id="profile-details">
+        <img [src]="profile.profileImageUrl"/>
         <p>{{profile.name}}</p>
         <p>{{profile.surname}}</p>
         <p>{{profile.email}}</p>
-        <img [src]="profile.profileImagePath"/>
-        <p>{{profile.profileImagePath}}</p>
         <p>{{profile.biography}}</p>
         <p>{{profile.quote}}</p>
         <br/>
