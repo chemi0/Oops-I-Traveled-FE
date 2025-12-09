@@ -1,3 +1,6 @@
+import { Vote, VoteType } from './vote.model';
+export { Vote, VoteType };
+
 export interface Blog {
     id: number;
     userId: number;
@@ -9,6 +12,11 @@ export interface Blog {
     lastModifiedDate?: Date;
     
     comments?: BlogComment[];
+
+    votes?: Vote[];
+    voteScore?: number;
+    currentUserVote?: VoteType | null;
+
 }
 
 export enum BlogStatus {

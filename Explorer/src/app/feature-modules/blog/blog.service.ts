@@ -5,6 +5,7 @@ import { environment } from 'src/env/environment';
 import { Blog } from './model/blog.model';
 import { BlogCreate } from './model/blog-create.model';
 import { BlogUpdate } from './model/blog-update.model';
+import { Vote, VoteRequest } from './model/vote.model';
 
 @Injectable({
   providedIn: 'root'
@@ -15,6 +16,12 @@ export class BlogService {
 
   getMyBlogs(): Observable<Blog[]> {
     return this.http.get<Blog[]>(environment.apiHost + 'blog/my'); // getMyBlogs()
+  }
+
+  getBlog(id: number): Observable<Blog> {
+    const url = environment.apiHost + 'blog/' + id;
+    console.log('Calling API:', url);
+    return this.http.get<Blog>(url);
   }
 
   createBlog(blog: BlogCreate): Observable<Blog> {
@@ -37,4 +44,13 @@ export class BlogService {
     return this.http.get<Blog[]>(environment.apiHost + 'blog');
   }
 
+  addOrChangeVote(blogId: number, voteRequest: VoteRequest): Observable<Vote> {
+    return this.http.post<Vote>(environment.apiHost + 'blog/' + blogId + '/votes', voteRequest)
+  }
+
+  removeVote(blogId: number): Observable<void> {
+    return this.http.delete<void>(environment.apiHost + 'blog/' + blogId + '/votes');
+  }
+
 }
+
