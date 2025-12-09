@@ -56,31 +56,60 @@ export class BlogViewComponent implements OnInit {
   onUpvote(): void {
     if (!this.blog || this.blog.status !== BlogStatus.Published) return;
 
-    if (this.blog.currentUserVote === VoteType.Upvote) {
-      this.removeVote();
+
+    
+    const previous = this.blog.currentUserVote;
+
+    // Ako je već upvote -> skini glas
+    if (previous === VoteType.Upvote) {
+      this.blogService.removeVote(this.blog.id).subscribe({
+        next: () => {
+          this.blog!.currentUserVote = undefined;
+          this.blog!.voteScore = (this.blog!.voteScore || 0) - 1;
+        },
+        error: (err) => console.error('Error removing vote:', err)
+      });
     } else {
-      this.addOrChangeVote(VoteType.Upvote);
+      this.addOrChangeVote(VoteType.Upvote, previous);
     }
   }
 
   onDownvote(): void {
     if (!this.blog || this.blog.status !== BlogStatus.Published) return;
+    
+    const previous = this.blog.currentUserVote;
 
-    if (this.blog.currentUserVote === VoteType.Downvote) {
-      this.removeVote();
+    if (previous === VoteType.Downvote) {
+      this.blogService.removeVote(this.blog.id).subscribe({
+        next: () => {
+          this.blog!.currentUserVote = undefined;
+          this.blog!.voteScore = (this.blog!.voteScore || 0) + 1;
+        },
+        error: (err) => console.error('Error removing vote:', err)
+      });
     } else {
-      this.addOrChangeVote(VoteType.Downvote);
+      this.addOrChangeVote(VoteType.Downvote, previous);
     }
   }
 
-  private addOrChangeVote(voteType: VoteType): void {
+  private addOrChangeVote(voteType: VoteType, previous?: VoteType | null): void {
     if (!this.blog) return;
 
     const voteRequest: VoteRequest = { voteType };
     
     this.blogService.addOrChangeVote(this.blog.id, voteRequest).subscribe({
       next: () => {
-        this.loadBlog(this.blog!.id);
+        const score = this.blog!.voteScore || 0;
+
+        if (!previous) {
+          this.blog!.voteScore = score + (voteType === VoteType.Upvote ? 1 : -1);
+        } else if (previous === VoteType.Upvote && voteType === VoteType.Downvote) {
+          this.blog!.voteScore = score - 2;
+        } else if (previous === VoteType.Downvote && voteType === VoteType.Upvote) {
+          this.blog!.voteScore = score + 2;
+        }
+
+        this.blog!.currentUserVote = voteType;
       },
       error: (err) => console.error('Error voting:', err)
     });
