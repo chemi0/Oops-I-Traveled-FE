@@ -9,11 +9,11 @@
   <div class="blog-meta">
     <span class="status-badge"
           [ngClass]="{
-            'status-draft': blog.status === 0 || blog.status.toString() === 'Draft',
-            'status-published': blog.status === 1 || blog.status.toString() === 'Published',
-            'status-archived': blog.status === 2 || blog.status.toString() === 'Archived'
+            'status-draft': blog.status === BlogStatus.Draft,
+            'status-published': blog.status === BlogStatus.Published,
+            'status-archived': blog.status === BlogStatus.Archived
           }">
-      {{ blog.status.toString() }}
+      {{ blog.status === BlogStatus.Draft ? 'DRAFT' : (blog.status === BlogStatus.Published ? 'PUBLISHED' : 'ARCHIVED') }}
     </span>
 
     <span class="last-modified" *ngIf="blog.lastModifiedDate">
@@ -30,6 +30,33 @@
 
   <div class="blog-description">
     <p>{{ blog.description }}</p>
+  </div>
+
+  <!-- VOTING SECTION -->
+  <div class="voting-section" *ngIf="blog.status === BlogStatus.Published">
+    <button 
+      mat-icon-button 
+      class="vote-button upvote"
+      [ngStyle]="{
+        'background-color': blog.currentUserVote === VoteType.Upvote ? '#3f51b5' : 'transparent',
+        'color': blog.currentUserVote === VoteType.Upvote ? 'white' : '#888'
+      }"
+      (click)="onUpvote()">
+      <mat-icon>arrow_upward</mat-icon>
+    </button>
+    
+    <span class="vote-score">{{ blog.voteScore || 0 }}</span>
+    
+    <button 
+      mat-icon-button 
+      class="vote-button downvote"
+      [ngStyle]="{
+        'background-color': blog.currentUserVote === VoteType.Downvote ? '#3f51b5' : 'transparent',
+        'color': blog.currentUserVote === VoteType.Downvote ? 'white' : '#888'
+      }"
+      (click)="onDownvote()">
+      <mat-icon>arrow_downward</mat-icon>
+    </button>
   </div>
 
   <!-- KOMENTARI -->

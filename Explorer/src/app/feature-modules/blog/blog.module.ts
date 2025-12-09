@@ -13,7 +13,7 @@ import { BlogViewComponent } from './blog-view/blog-view.component';
     BlogListComponent,
     BlogFormComponent,
     BlogFeedComponent,
-    BlogViewComponent
+    BlogViewComponent,
   ],
   imports: [
     CommonModule,
@@ -25,7 +25,7 @@ import { BlogViewComponent } from './blog-view/blog-view.component';
   exports: [
     BlogListComponent,
     BlogFeedComponent,
-    BlogViewComponent
+    BlogViewComponent,
   ]
 })
 export class BlogModule { }

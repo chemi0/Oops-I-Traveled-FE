@@ -110,3 +110,54 @@
 .comment-text {
   margin: 0;
 }
+
+/* Voting Section */
+.voting-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  margin: 30px 0;
+}
+
+.vote-button {
+  width: 48px !important;
+  height: 48px !important;
+  transition: all 0.2s ease;
+  border-radius: 50% !important;
+}
+
+.vote-button:hover {
+  transform: scale(1.1);
+}
+
+.vote-button mat-icon {
+  color: #888;
+}
+
+.vote-button.upvote.active {
+  background-color: #3f51b5 !important;
+}
+
+.vote-button.upvote.active mat-icon {
+  color: white !important;
+}
+
+.vote-button.downvote.active {
+  background-color: #3f51b5 !important;
+}
+
+.vote-button.downvote.active mat-icon {
+  color: white !important;
+}
+
+.vote-score {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  min-width: 60px;
+  text-align: center;
+}
