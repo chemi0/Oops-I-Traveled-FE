@@ -92,6 +92,14 @@ const routes: Routes = [
     component: BlogFormComponent,
     canActivate: [AuthGuard],
   },
+  {
+  path: 'stakeholders/messaging',
+  loadChildren: () =>
+    import('src/app/feature-modules/stakeholders/messaging/messaging.module')
+      .then((m) => m.MessagingModule),
+  canActivate: [AuthGuard],
+},
+
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
   { path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard] },
 ];
