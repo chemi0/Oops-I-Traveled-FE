@@ -5,6 +5,7 @@ import { LoginComponent } from '../auth/login/login.component';
 import { EquipmentComponent } from 'src/app/feature-modules/administration/equipment/equipment.component';
 import { FacilityComponent } from 'src/app/feature-modules/administration/facility/facility.component';
 import { AuthGuard } from '../auth/auth.guard';
+
 import { RegistrationComponent } from '../auth/registration/registration.component';
 import { ProblemComponent } from 'src/app/feature-modules/stakeholders/problem/problem.component';
 import { PersonEquipmentComponent } from 'src/app/feature-modules/tour-execution/personEquipment/personEquipment.component';
@@ -98,6 +99,12 @@ const routes: Routes = [
     import('src/app/feature-modules/stakeholders/messaging/messaging.module')
       .then((m) => m.MessagingModule),
   canActivate: [AuthGuard],
+},
+{
+  path: 'cart',
+  loadChildren: () =>
+    import('../../feature-modules/shopping-cart/shopping-cart.module')
+      .then(m => m.ShoppingCartModule),
 },
 
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
