@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Tour } from '../model/tour.model';
+import { Tour } from './model/tour.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
@@ -16,8 +16,8 @@ export class TourService {
     return this.http.get<PagedResults<Tour>>(environment.apiHost + 'author/tours/?page=0&pageSize=10')
   }
 
-  getToursByCreator(creatorId: number): Observable<PagedResults<Tour>> {
-    return this.http.get<PagedResults<Tour>>(environment.apiHost + 'author/tours/?page=0&pageSize=10')
+  getToursByCreator(): Observable<PagedResults<Tour>> {
+    return this.http.get<PagedResults<Tour>>(environment.apiHost + 'author/tours/my/?page=0&pageSize=10')
   }
 
   deleteTour(id: number): Observable<Tour> {
