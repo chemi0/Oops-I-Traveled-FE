@@ -18,16 +18,16 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { ToursFormComponent } from './tour-form/tour-form.component';
 import { ToursListComponent } from './tours-list/tours-list.component';
 import { MyToursComponent } from './my-tours/my-tours.component';
-import { TourViewComponent } from './tour-view/tour-view.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
+import { TourKeypointsFormComponent } from './tour-keypoints-form/tour-keypoints-form.component';
 
 @NgModule({
   declarations: [
     MyToursComponent,
-    TourViewComponent,
     MyToursComponent,
     ToursListComponent,
-    ToursFormComponent
+    ToursFormComponent,
+    TourKeypointsFormComponent
   ],
   imports: [
     CommonModule,
