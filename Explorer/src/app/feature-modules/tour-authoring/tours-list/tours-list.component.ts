@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 import { Tour, TourStatus } from '../model/tour.model';
 import { TourService } from '../tour-authoring.service';
-import { Router } from '@angular/router';
 @Component({
   selector: 'xp-tours-list',
   templateUrl: './tours-list.component.html',
@@ -38,6 +38,9 @@ export class ToursListComponent implements OnInit {
   }
 
   viewTour(tour: Tour): void {
+  }
+
+  editTour(tour: Tour): void {
     this.router.navigate(['/tour', tour.id]);
   }
 
@@ -64,5 +67,18 @@ export class ToursListComponent implements OnInit {
 
   getDifficultyStars(difficulty: number): string {
     return '⭐'.repeat(difficulty);
+  }
+
+  getStatusLabel(status: TourStatus): string {
+    switch (status) {
+      case TourStatus.Draft:
+        return 'Draft';
+      case TourStatus.Published:
+        return 'Published';
+      case TourStatus.Archived:
+        return 'Archived';
+      default:
+        return 'Unknown';
+    }
   }
 }

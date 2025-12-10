@@ -5,7 +5,7 @@
         {{ isEditMode ? 'Edit Tour' : 'Create New Tour' }}
       </mat-card-title>
     </mat-card-header>
-    
+
     <mat-card-content>
       <form [formGroup]="tourForm" (ngSubmit)="onSubmit()">
         <div class="form-row">
@@ -52,8 +52,8 @@
           <mat-form-field appearance="outline">
             <mat-label>Status</mat-label>
             <mat-select formControlName="status">
-              <mat-option *ngFor="let status of tourStatuses" [value]="status">
-                {{ status }}
+              <mat-option *ngFor="let status of statusOptions" [value]="status.value">
+                {{ status.label }}
               </mat-option>
             </mat-select>
             <mat-error *ngIf="tourForm.get('status')?.hasError('required')">
@@ -65,8 +65,8 @@
         <div class="form-row">
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>Tags</mat-label>
-            <input matInput formControlName="tags" 
-                   placeholder="Enter tags separated by commas (e.g., adventure, nature, hiking)">
+            <input matInput formControlName="tags"
+              placeholder="Enter tags separated by commas (e.g., adventure, nature, hiking)">
             <mat-hint>Separate tags with commas</mat-hint>
             <mat-error *ngIf="tourForm.get('tags')?.hasError('required')">
               At least one tag is required
@@ -77,8 +77,7 @@
         <div class="form-row">
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>Price</mat-label>
-            <input matInput type="number" formControlName="price" 
-                   placeholder="Enter price" min="0" step="0.01">
+            <input matInput type="number" formControlName="price" placeholder="Enter price" min="0" step="0.01">
             <span matPrefix>$ &nbsp;</span>
             <mat-error *ngIf="tourForm.get('price')?.hasError('required')">
               Price is required
@@ -90,14 +89,12 @@
         </div>
 
         <div class="button-row">
-          <button mat-raised-button color="primary" type="submit" 
-                  [disabled]="tourForm.invalid">
+          <button mat-raised-button color="primary" type="submit" [disabled]="tourForm.invalid">
             <mat-icon>{{ isEditMode ? 'save' : 'add' }}</mat-icon>
             {{ isEditMode ? 'Update Tour' : 'Create Tour' }}
           </button>
-          
-          <button mat-raised-button type="button" (click)="resetForm()" 
-                  *ngIf="isEditMode">
+
+          <button mat-raised-button type="button" (click)="resetForm()" *ngIf="isEditMode">
             <mat-icon>cancel</mat-icon>
             Cancel
           </button>
