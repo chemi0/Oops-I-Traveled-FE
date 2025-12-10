@@ -1,1 +1,9 @@
 @import '../blog-list/blog-list.component.css';
+
+.filter-section {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 5px;
+  font-size: large;
+  align-items: center;
+}
