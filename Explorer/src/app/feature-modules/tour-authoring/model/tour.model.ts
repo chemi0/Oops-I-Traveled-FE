@@ -1,3 +1,5 @@
+import { Keypoint } from "./keypoint.model";
+
 export interface Tour {
     id: number;
     creatorId: number;
@@ -7,7 +9,7 @@ export interface Tour {
     tags: string[];
     status: TourStatus;
     price: number;
-    keypoints: any[];
+    keypoints: Keypoint[];
 }
 
 export enum TourStatus {
