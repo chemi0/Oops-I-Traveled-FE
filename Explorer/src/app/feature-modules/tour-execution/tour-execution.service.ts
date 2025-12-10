@@ -6,6 +6,7 @@ import { UserLocation } from './model/userLocation.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { Tour } from '../tour-authoring/model/tour.model';
 
 @Injectable({
   providedIn: 'root'
@@ -14,10 +15,12 @@ export class TourExecutionService {
 
   constructor(private http: HttpClient) { }
 
+  // Facility methods
   getFacilities(): Observable<PagedResults<Facility>> {
     return this.http.get<PagedResults<Facility>>(environment.apiHost + 'tourist/facility?page=0&pageSize=1000');
   }
 
+  // Equipment methods
   getAvailableEquipment(): Observable<PagedResults<Equipment>> {
     return this.http.get<PagedResults<Equipment>>(environment.apiHost + 'tourist/person-equipment/available-equipment?page=0&pageSize=10');
   }
@@ -34,13 +37,56 @@ export class TourExecutionService {
     return this.http.delete<PersonEquipment>(environment.apiHost + 'tourist/person-equipment/' + id);
   }
 
-
-
+  // Location methods
   addLocation(location: UserLocation): Observable<UserLocation> {
     return this.http.post<UserLocation>(environment.apiHost + 'tourist/location', location);
   }
 
   getLocation(): Observable<UserLocation> {
     return this.http.get<UserLocation>(environment.apiHost + 'tourist/location');
+  }
+
+  // Tour Execution methods
+  startTour(tourId: number, latitude: number, longitude: number): Observable<any> {
+    return this.http.post<any>(environment.apiHost + 'tourist/tour-execution/start', {
+      tourId: tourId,
+      initialLatitude: latitude,
+      initialLongitude: longitude
+    });
+  }
+
+  getActiveTourExecution(): Observable<any> {
+    return this.http.get<any>(environment.apiHost + 'tourist/tour-execution/active');
+  }
+
+  completeTour(executionId: number): Observable<any> {
+    return this.http.put<any>(
+      environment.apiHost + 'tourist/tour-execution/' + executionId + '/complete',
+      {}
+    );
+  }
+
+  abandonTour(executionId: number): Observable<any> {
+    return this.http.put<any>(
+      environment.apiHost + 'tourist/tour-execution/' + executionId + '/abandon',
+      {}
+    );
+  }
+
+  getTouristHistory(): Observable<any[]> {
+    return this.http.get<any[]>(environment.apiHost + 'tourist/tour-execution/history');
+  }
+
+  canLeaveReview(tourId: number): Observable<{ canReview: boolean }> {
+    return this.http.get<{ canReview: boolean }>(
+      environment.apiHost + 'tourist/tour-execution/can-review/' + tourId
+    );
+  }
+
+  // Get available tours for tourists (published and archived)
+  getAvailableTours(): Observable<PagedResults<Tour>> {
+    return this.http.get<PagedResults<Tour>>(
+      environment.apiHost + 'tourist/tours?page=0&pageSize=100'
+    );
   }
 }
