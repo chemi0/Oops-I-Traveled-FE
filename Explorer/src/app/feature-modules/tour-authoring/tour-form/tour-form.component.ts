@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Tour, TourStatus } from '../model/tour.model';
 import { TourService } from '../tour-authoring.service';
 import { AuthService } from '../../../infrastructure/auth/auth.service';
@@ -32,7 +32,8 @@ export class ToursFormComponent implements OnInit {
     private snackBar: MatSnackBar,
     public dialog: MatDialog,
     private route: ActivatedRoute,
-    private authService: AuthService
+    private authService: AuthService,
+    private router: Router
   ) {
     this.tourForm = this.fb.group({
       title: ['', [Validators.required, Validators.minLength(3)]],
@@ -116,6 +117,7 @@ export class ToursFormComponent implements OnInit {
         this.tours.push(createdTour);
         this.showMessage('Tour created successfully!', 'success');
         this.resetForm();
+        this.router.navigate(['/tour', createdTour.id]);
       },
       error: (err) => {
         this.showMessage('Error creating tour: ' + err.message, 'error');

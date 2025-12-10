@@ -60,6 +60,7 @@ const routes: Routes = [
 
   // Meetup & Tours
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
+  { path: 'tour/new', component: ToursFormComponent, canActivate: [AuthGuard] },
   { path: 'tour/:id', component: ToursFormComponent, canActivate: [AuthGuard] },
   { path: 'manage-tours', component: MyToursComponent, canActivate: [AuthGuard] },
   // Lazy loaded modules
