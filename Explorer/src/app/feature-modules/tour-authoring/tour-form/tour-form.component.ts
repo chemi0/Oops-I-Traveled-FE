@@ -17,6 +17,7 @@ export class ToursFormComponent implements OnInit {
   tours: Tour[] = [];
   isEditMode = false;
   editingTourId: number | null = null;
+  currentTour: Tour;
 
   statusOptions = [
     { label: 'Draft', value: TourStatus.Draft },
@@ -59,6 +60,7 @@ export class ToursFormComponent implements OnInit {
   loadTourForEdit(tourId: number): void {
     this.tourService.getTourById(tourId).subscribe({
       next: (tour) => {
+        this.currentTour = tour;
         this.editTour(tour);
       },
       error: (err) => {
