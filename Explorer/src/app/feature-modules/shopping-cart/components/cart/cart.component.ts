@@ -14,18 +14,16 @@ export class CartComponent implements OnInit {
   constructor(private cartService: ShoppingCartService) {}
 
   ngOnInit(): void {
-    this.loadCart();
-  }
-
-  loadCart(): void {
-    this.cartService.getCart().subscribe(cart => {
-      this.cart = cart;
+    // Slusaj globalne podatke o korpi
+    this.cartService.cart$.subscribe(cart => {
+      this.cart = cart ?? undefined;
     });
+
+    // Ucitaj korpu pri prvom ulasku
+    this.cartService.getCart().subscribe();
   }
 
   removeItem(tourId: number): void {
-    this.cartService.removeFromCart(tourId).subscribe(() => {
-      this.loadCart();
-    });
+    this.cartService.removeFromCart(tourId).subscribe();
   }
 }

@@ -10,6 +10,7 @@ import { ShoppingCartService } from '../../services/shopping-cart.service';
 export class ToursBrowserComponent implements OnInit {
 
   tours: Tour[] = [];
+  cartItems: number[] = [];
 
   constructor(
     private publishedToursService: PublishedToursService,
@@ -17,16 +18,27 @@ export class ToursBrowserComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    // Ucitavanje tura
     this.publishedToursService.getPublished().subscribe({
-      next: (res) => this.tours = res.results,
+      next: (res) => (this.tours = res.results),
       error: (err) => console.error(err)
     });
+
+    // Slusaj promene u korpi
+    this.cart.cart$.subscribe(cart => {
+      if (cart) this.cartItems = cart.items.map(i => i.tourId);
+    });
+
+    // inicijalno ucitavanje korpe
+    this.cart.getCart().subscribe();
+  }
+
+  isInCart(tourId: number): boolean {
+    return this.cartItems.includes(tourId);
   }
 
   addToCart(tour: Tour): void {
-    this.cart.addToCart(tour.id).subscribe({
-      next: () => console.log("Added to cart:", tour.title),
-      error: err => console.error(err)
-    });
+    if (this.isInCart(tour.id)) return;
+    this.cart.addToCart(tour.id).subscribe();
   }
 }
