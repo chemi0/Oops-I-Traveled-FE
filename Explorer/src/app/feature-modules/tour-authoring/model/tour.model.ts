@@ -7,6 +7,7 @@ export interface Tour {
     tags: string[];
     status: TourStatus;
     price: number;
+    keypoints: any[];
 }
 
 export enum TourStatus {
