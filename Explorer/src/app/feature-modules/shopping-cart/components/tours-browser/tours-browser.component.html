@@ -1,0 +1,16 @@
+<div>
+  <h2>Available Tours</h2>
+
+  <div *ngIf="tours.length === 0">
+    No tours available.
+  </div>
+
+  <div *ngFor="let tour of tours"
+       style="border: 1px solid #ccc; padding: 12px; margin: 8px 0;">
+
+    <h3>{{ tour.title }}</h3>
+    <p>Price: {{ tour.price }}</p>
+
+    <button (click)="addToCart(tour)">Add to cart</button>
+  </div>
+</div>
