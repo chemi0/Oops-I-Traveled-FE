@@ -39,7 +39,7 @@ export class TransportTimeComponent implements OnInit {
     addTransportTime(): void {
         if (this.transportTimeForm.valid) {
             const newTransportTime: TransportTime = {
-                Id: this.transportTimes.length + 1,
+                Id: -1,
                 Type: this.transportTimeForm.value.type,
                 Duration: this.transportTimeForm.value.duration,
                 TourId: this.tourId
@@ -59,6 +59,10 @@ export class TransportTimeComponent implements OnInit {
         return transportType ? transportType.label : 'Unknown';
     }
 
+    convertToTransportType(value: number): TransportType {
+        return value as TransportType;
+    }
+
     getTransportTimes(): TransportTime[] {
         return this.transportTimes;
     }
@@ -73,5 +77,14 @@ export class TransportTimeComponent implements OnInit {
     reset(): void {
         this.transportTimes = [];
         this.resetForm();
+    }
+
+    setTransportTimes(times: TransportTime[]): void {
+        this.transportTimes = times.map((t: any) => ({
+            Id: t.id !== undefined ? t.id : t.Id,
+            Type: (t.type !== undefined ? t.type : t.Type) as TransportType,
+            Duration: t.duration !== undefined ? t.duration : t.Duration,
+            TourId: t.tourId !== undefined ? t.tourId : t.TourId
+        }));
     }
 }

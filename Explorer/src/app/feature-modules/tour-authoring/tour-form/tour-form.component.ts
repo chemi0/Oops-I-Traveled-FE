@@ -8,6 +8,7 @@ import { TourService } from '../tour-authoring.service';
 import { AuthService } from '../../../infrastructure/auth/auth.service';
 import { TransportTimeComponent } from '../transport-time-form/transport-time.component';
 import { forkJoin } from 'rxjs';
+import { TransportTime } from '../model/transport-time.model';
 
 @Component({
   selector: 'app-tours-form',
@@ -28,6 +29,7 @@ export class ToursFormComponent implements OnInit {
   ];
   difficultyLevels = [1, 2, 3, 4, 5];
   displayColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions'];
+  transportTimes: TransportTime[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -65,6 +67,18 @@ export class ToursFormComponent implements OnInit {
       },
       error: (err) => {
         this.showMessage('Error loading tour: ' + err.message, 'error');
+      }
+    });
+    this.tourService.getTransportTimes(tourId).subscribe({
+      next: (result) => {
+        this.transportTimes = result;
+        debugger;
+        if (this.transportTimeComponent) {
+          this.transportTimeComponent.setTransportTimes(this.transportTimes);
+        }
+      },
+      error: (err) => {
+        this.showMessage('Error loading transport times: ' + err.message, 'error');
       }
     });
   }
@@ -153,8 +167,50 @@ export class ToursFormComponent implements OnInit {
         if (index !== -1) {
           this.tours[index] = updatedTour;
         }
-        this.showMessage('Tour updated successfully!', 'success');
-        this.resetForm();
+
+        const currentTransportTimes = this.transportTimeComponent.getTransportTimes();
+        const originalTransportTimes = this.transportTimes;
+
+        const observables = [];
+
+        // Add new transport times
+        const output = currentTransportTimes
+          .filter(tt => tt.Id === -1)
+          .map(tt => {
+            tt.TourId = updatedTour.id!;
+            return this.tourService.addTransportTime(tt);
+          });
+        observables.push(...output);
+
+        // Update existing transport times
+        const toUpdate = currentTransportTimes
+          .filter(tt => tt.Id !== -1)
+          .map(tt => {
+            return this.tourService.updateTransportTime(tt);
+          });
+        observables.push(...toUpdate);
+
+        // Delete removed transport times
+        const toDelete = originalTransportTimes
+          .filter(ott => !currentTransportTimes.some(ctt => ctt.Id === ott.Id))
+          .map(tt => this.tourService.deleteTransportTime(tt.TourId, tt.Id));
+        observables.push(...toDelete);
+
+        if (observables.length > 0) {
+          forkJoin(observables).subscribe({
+            next: () => {
+              this.showMessage('Tour and transport times updated successfully!', 'success');
+              this.resetForm();
+            },
+            error: (err) => {
+              this.showMessage('Tour updated but error updating transport times: ' + err.message, 'error');
+              this.resetForm();
+            }
+          });
+        } else {
+          this.showMessage('Tour updated successfully!', 'success');
+          this.resetForm();
+        }
       },
       error: (err) => {
         this.showMessage('Error updating tour: ' + err.message, 'error');
