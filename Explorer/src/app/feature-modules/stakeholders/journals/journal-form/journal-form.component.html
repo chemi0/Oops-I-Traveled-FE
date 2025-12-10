@@ -1,0 +1,54 @@
+<div class="journal-form-container">
+  <h2>{{ isEditMode ? "Izmeni dnevnik" : "Kreiraj novi dnevnik" }}</h2>
+
+  <form [formGroup]="journalForm" (ngSubmit)="onSubmit()">
+    <!-- Naslov -->
+    <div class="form-group">
+      <label for="title">Naslov *</label>
+      <input
+        type="text"
+        id="title"
+        formControlName="title"
+        class="form-control"
+        placeholder="Unesite naslov dnevnika"
+      />
+    </div>
+
+    <!-- Lokacija - samo za kreiranje -->
+    <div *ngIf="!isEditMode" class="form-group">
+      <label for="location">Lokacija *</label>
+      <input
+        type="text"
+        id="location"
+        formControlName="location"
+        class="form-control"
+        placeholder="Unesite lokaciju"
+      />
+    </div>
+
+    <!-- Sadržaj -->
+    <div class="form-group">
+      <label for="content">Sadržaj *</label>
+      <textarea
+        id="content"
+        formControlName="content"
+        class="form-control journal-content"
+        rows="10"
+        placeholder="Napišite sadržaj dnevnika..."
+      ></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        Otkaži
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="journalForm.invalid"
+      >
+        {{ isEditMode ? "Sačuvaj izmene" : "Kreiraj" }}
+      </button>
+    </div>
+  </form>
+</div>
