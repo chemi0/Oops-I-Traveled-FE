@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -6,6 +6,8 @@ import { ActivatedRoute } from '@angular/router';
 import { Tour, TourStatus } from '../model/tour.model';
 import { TourService } from '../tour-authoring.service';
 import { AuthService } from '../../../infrastructure/auth/auth.service';
+import { TransportTimeComponent } from '../transport-time-form/transport-time.component';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-tours-form',
@@ -13,6 +15,7 @@ import { AuthService } from '../../../infrastructure/auth/auth.service';
   styleUrls: ['./tour-form.component.css'],
 })
 export class ToursFormComponent implements OnInit {
+  @ViewChild(TransportTimeComponent) transportTimeComponent!: TransportTimeComponent;
   tourForm: FormGroup;
   tours: Tour[] = [];
   isEditMode = false;
@@ -114,8 +117,28 @@ export class ToursFormComponent implements OnInit {
     this.tourService.addTour(tour).subscribe({
       next: (createdTour) => {
         this.tours.push(createdTour);
-        this.showMessage('Tour created successfully!', 'success');
-        this.resetForm();
+
+        const transportTimes = this.transportTimeComponent.getTransportTimes();
+        if (transportTimes.length > 0) {
+          const transportTimeObservables = transportTimes.map(tt => {
+            tt.TourId = createdTour.id!;
+            return this.tourService.addTransportTime(tt);
+          });
+
+          forkJoin(transportTimeObservables).subscribe({
+            next: () => {
+              this.showMessage('Tour and transport times created successfully!', 'success');
+              this.resetForm();
+            },
+            error: (err) => {
+              this.showMessage('Tour created but error adding transport times: ' + err.message, 'error');
+              this.resetForm();
+            }
+          });
+        } else {
+          this.showMessage('Tour created successfully!', 'success');
+          this.resetForm();
+        }
       },
       error: (err) => {
         this.showMessage('Error creating tour: ' + err.message, 'error');
@@ -178,6 +201,9 @@ export class ToursFormComponent implements OnInit {
     });
     this.isEditMode = false;
     this.editingTourId = null;
+    if (this.transportTimeComponent) {
+      this.transportTimeComponent.reset();
+    }
   }
 
   showMessage(message: string, type: 'success' | 'error'): void {

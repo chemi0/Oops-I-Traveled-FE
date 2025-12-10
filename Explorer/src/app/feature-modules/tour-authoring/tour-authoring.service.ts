@@ -4,6 +4,7 @@ import { Tour } from './model/tour.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { TransportTime } from './model/transport-time.model';
 
 @Injectable({
   providedIn: 'root'
@@ -36,4 +37,19 @@ export class TourService {
     return this.http.get<Tour>(environment.apiHost + 'author/tours/' + id);
   }
 
+  getTransportTimes(tourId: number): Observable<PagedResults<TransportTime>> {
+    return this.http.get<PagedResults<TransportTime>>(environment.apiHost + 'tourist/tours/transport-times' + tourId);
+  }
+
+  addTransportTime(transportTime: TransportTime): Observable<TransportTime> {
+    return this.http.post<TransportTime>(environment.apiHost + 'author/tours/' + transportTime.TourId + '/transport-times', transportTime);
+  }
+
+  updateTransportTime(transportTime: TransportTime): Observable<TransportTime> {
+    return this.http.put<TransportTime>(environment.apiHost + 'author/tours/transport-times/' + transportTime.Id, transportTime);
+  }
+
+  deleteTransportTime(id: number): Observable<TransportTime> {
+    return this.http.delete<TransportTime>(environment.apiHost + 'author/tours/transport-times/' + id);
+  }
 }

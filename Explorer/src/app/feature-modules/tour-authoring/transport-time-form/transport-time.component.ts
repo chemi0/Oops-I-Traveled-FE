@@ -69,4 +69,9 @@ export class TransportTimeComponent implements OnInit {
             duration: 0
         });
     }
+
+    reset(): void {
+        this.transportTimes = [];
+        this.resetForm();
+    }
 }
