@@ -49,38 +49,94 @@ export class BlogViewComponent implements OnInit {
       case 'Draft': return BlogStatus.Draft;
       case 'Published': return BlogStatus.Published;
       case 'Archived': return BlogStatus.Archived;
+      case 'Closed': return BlogStatus.Closed;
+      case 'Active': return BlogStatus.Active;
+      case 'Famous': return BlogStatus.Famous;
       default: return BlogStatus.Draft;
     }
   }
+  
+  getStatusLabel(status: BlogStatus): string {
+    switch (status) {
+      case BlogStatus.Draft:   return 'DRAFT';
+      case BlogStatus.Published: return 'PUBLISHED';
+      case BlogStatus.Archived:  return 'ARCHIVED';
+      case BlogStatus.Closed:    return 'CLOSED';
+      case BlogStatus.Active:    return 'ACTIVE';
+      case BlogStatus.Famous:    return 'FAMOUS';
+      default: return '';
+    }
+  }
+
+  isInteractiveStatus(): boolean {
+    if (!this.blog) return false;
+    return (
+      this.blog.status === BlogStatus.Published ||
+      this.blog.status === BlogStatus.Active ||
+      this.blog.status === BlogStatus.Famous
+    );
+  }
+
+  isClosed(): boolean {
+    return !!this.blog && this.blog.status === BlogStatus.Closed;
+  }
+
 
   onUpvote(): void {
-    if (!this.blog || this.blog.status !== BlogStatus.Published) return;
+    if (!this.blog || !this.isInteractiveStatus()) return;
+    
+    const previous = this.blog.currentUserVote;
 
-    if (this.blog.currentUserVote === VoteType.Upvote) {
-      this.removeVote();
+    // Ako je već upvote -> skini glas
+    if (previous === VoteType.Upvote) {
+      this.blogService.removeVote(this.blog.id).subscribe({
+        next: () => {
+          this.blog!.currentUserVote = undefined;
+          this.blog!.voteScore = (this.blog!.voteScore || 0) - 1;
+        },
+        error: (err) => console.error('Error removing vote:', err)
+      });
     } else {
-      this.addOrChangeVote(VoteType.Upvote);
+      this.addOrChangeVote(VoteType.Upvote, previous);
     }
   }
 
   onDownvote(): void {
-    if (!this.blog || this.blog.status !== BlogStatus.Published) return;
+    if (!this.blog || !this.isInteractiveStatus()) return;
+    
+    const previous = this.blog.currentUserVote;
 
-    if (this.blog.currentUserVote === VoteType.Downvote) {
-      this.removeVote();
+    if (previous === VoteType.Downvote) {
+      this.blogService.removeVote(this.blog.id).subscribe({
+        next: () => {
+          this.blog!.currentUserVote = undefined;
+          this.blog!.voteScore = (this.blog!.voteScore || 0) + 1;
+        },
+        error: (err) => console.error('Error removing vote:', err)
+      });
     } else {
-      this.addOrChangeVote(VoteType.Downvote);
+      this.addOrChangeVote(VoteType.Downvote, previous);
     }
   }
 
-  private addOrChangeVote(voteType: VoteType): void {
+  private addOrChangeVote(voteType: VoteType, previous?: VoteType | null): void {
     if (!this.blog) return;
 
     const voteRequest: VoteRequest = { voteType };
     
     this.blogService.addOrChangeVote(this.blog.id, voteRequest).subscribe({
       next: () => {
-        this.loadBlog(this.blog!.id);
+        const score = this.blog!.voteScore || 0;
+
+        if (!previous) {
+          this.blog!.voteScore = score + (voteType === VoteType.Upvote ? 1 : -1);
+        } else if (previous === VoteType.Upvote && voteType === VoteType.Downvote) {
+          this.blog!.voteScore = score - 2;
+        } else if (previous === VoteType.Downvote && voteType === VoteType.Upvote) {
+          this.blog!.voteScore = score + 2;
+        }
+
+        this.blog!.currentUserVote = voteType;
       },
       error: (err) => console.error('Error voting:', err)
     });
