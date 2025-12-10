@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Tour, TourStatus } from '../model/tour.model';
 import { TourService } from '../tour-authoring.service';
+import { Router } from '@angular/router';
 @Component({
   selector: 'xp-tours-list',
   templateUrl: './tours-list.component.html',
@@ -16,7 +17,8 @@ export class ToursListComponent implements OnInit {
 
   constructor(
     private tourService: TourService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private router: Router
   ) {
   }
 
@@ -36,7 +38,7 @@ export class ToursListComponent implements OnInit {
   }
 
   viewTour(tour: Tour): void {
-
+    this.router.navigate(['/tour', tour.id]);
   }
 
   deleteTour(id: number): void {

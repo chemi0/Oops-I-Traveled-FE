@@ -18,6 +18,7 @@ import { TouristMapComponent } from 'src/app/feature-modules/tour-execution/tour
 import { TourPreferenceComponent } from 'src/app/feature-modules/stakeholders/tour-preference/tour-preference-form/tour-preference.component';
 import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution/tourist-location/tourist-location.component';
 import { MyToursComponent } from 'src/app/feature-modules/tour-authoring/my-tours/my-tours.component';
+import { TourViewComponent } from 'src/app/feature-modules/tour-authoring/tour-view/tour-view.component';
 
 const routes: Routes = [
   // Default redirect
@@ -50,8 +51,8 @@ const routes: Routes = [
 
   // Meetup & Tours
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
-  { path: 'tour', component: MyToursComponent, canActivate: [AuthGuard] },
-
+  { path: 'manage-tours', component: MyToursComponent, canActivate: [AuthGuard] },
+  { path: 'tour/:id', component: TourViewComponent, canActivate: [AuthGuard]},
   // Lazy loaded modules
   {
     path: 'ratings',
