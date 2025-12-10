@@ -7,6 +7,7 @@ import { TouristMapComponent } from './tourist-map/tourist-map.component';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { TouristLocationComponent } from './tourist-location/tourist-location.component';
 import { ActiveTourComponent } from './active-tour/active-tour.component';
+import { AvailableToursComponent } from './available-tours/available-tours.component';
 
 
 @NgModule({
@@ -14,7 +15,8 @@ import { ActiveTourComponent } from './active-tour/active-tour.component';
     TouristMapComponent,
     PersonEquipmentComponent,
     TouristLocationComponent,
-    ActiveTourComponent
+    ActiveTourComponent,
+    AvailableToursComponent
   ],
   imports: [
     CommonModule,
@@ -25,7 +27,8 @@ import { ActiveTourComponent } from './active-tour/active-tour.component';
   exports: [
     PersonEquipmentComponent,
     TouristLocationComponent,
-    ActiveTourComponent
+    ActiveTourComponent,
+    AvailableToursComponent
   ]
 })
 export class TourExecutionModule { }

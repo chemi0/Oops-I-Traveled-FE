@@ -7,6 +7,7 @@ import { TourExecution, Position } from './model/tour-execution.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { Tour } from '../tour-authoring/model/tour.model';
 
 @Injectable({
   providedIn: 'root'
@@ -79,6 +80,14 @@ export class TourExecutionService {
   canLeaveReview(tourId: number): Observable<{ canReview: boolean }> {
     return this.http.get<{ canReview: boolean }>(
       environment.apiHost + 'tourist/tour-execution/can-review/' + tourId
+    );
+  }
+
+  // Get available tours for tourists (published and archived)
+  getAvailableTours(): Observable<PagedResults<Tour>> {
+    // TODO: Backend needs to implement endpoint: tourist/tours/available
+    return this.http.get<PagedResults<Tour>>(
+      environment.apiHost + 'tourist/tours?page=0&pageSize=100'
     );
   }
 }

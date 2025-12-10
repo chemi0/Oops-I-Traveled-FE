@@ -42,14 +42,24 @@ export class ActiveTourComponent implements OnInit, OnDestroy {
     // Get position from position simulator first
     this.service.getLocation().subscribe({
       next: (location) => {
-        this.currentLatitude = location.latitude;
-        this.currentLongitude = location.longitude;
-        this.startTour(tourId);
+        if (location && location.latitude && location.longitude) {
+          this.currentLatitude = location.latitude;
+          this.currentLongitude = location.longitude;
+          this.startTour(tourId);
+        } else {
+          // Fallback to default location if no location set
+          console.warn('No saved location found, using default location');
+          this.currentLatitude = 45.2396;  // Default: Novi Sad
+          this.currentLongitude = 19.8227;
+          this.startTour(tourId);
+        }
       },
       error: (err) => {
         console.error('Failed to get position:', err);
-        alert('Failed to get your location. Please try again.');
-        this.loading = false;
+        // Use default location on error
+        this.currentLatitude = 45.2396;  // Default: Novi Sad
+        this.currentLongitude = 19.8227;
+        this.startTour(tourId);
       }
     });
   }

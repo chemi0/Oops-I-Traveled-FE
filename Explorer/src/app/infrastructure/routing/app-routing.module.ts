@@ -18,6 +18,7 @@ import { TouristMapComponent } from 'src/app/feature-modules/tour-execution/tour
 import { TourPreferenceComponent } from 'src/app/feature-modules/stakeholders/tour-preference/tour-preference-form/tour-preference.component';
 import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution/tourist-location/tourist-location.component';
 import { ActiveTourComponent } from 'src/app/feature-modules/tour-execution/active-tour/active-tour.component';
+import { AvailableToursComponent } from 'src/app/feature-modules/tour-execution/available-tours/available-tours.component';
 
 const routes: Routes = [
   // Default redirect
@@ -39,6 +40,7 @@ const routes: Routes = [
   // Tourist routes
   { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
   { path: 'tourist-location', component: TouristLocationComponent, canActivate: [AuthGuard] },
+  { path: 'available-tours', component: AvailableToursComponent, canActivate: [AuthGuard] },
   { path: 'active-tour', component: ActiveTourComponent, canActivate: [AuthGuard] },
   { path: 'active-tour/:tourId', component: ActiveTourComponent, canActivate: [AuthGuard] },
 

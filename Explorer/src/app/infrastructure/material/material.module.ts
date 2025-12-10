@@ -50,7 +50,8 @@ import { MatCardModule } from '@angular/material/card';
     MatNativeDateModule,
     MatFormFieldModule,
     MatInputModule,
-    MatCardModule
+    MatCardModule,
+    MatTableModule
   ]
 })
 export class MaterialModule { }
