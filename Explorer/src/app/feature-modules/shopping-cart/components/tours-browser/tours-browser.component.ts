@@ -5,8 +5,10 @@ import { ShoppingCartService } from '../../services/shopping-cart.service';
 
 @Component({
   selector: 'app-tours-browser',
-  templateUrl: './tours-browser.component.html'
+  templateUrl: './tours-browser.component.html',
+  styleUrls: ['./tours-browser.component.css']   //
 })
+
 export class ToursBrowserComponent implements OnInit {
 
   tours: Tour[] = [];

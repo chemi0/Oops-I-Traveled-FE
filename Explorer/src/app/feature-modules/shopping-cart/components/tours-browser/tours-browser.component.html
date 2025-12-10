@@ -1,27 +1,31 @@
-<div>
-  <h2>Available Tours</h2>
+<div class="shop-container">
 
-  <div *ngIf="tours.length === 0">
-    No tours available.
+  <!-- LEFT SIDE: TOURS -->
+  <div class="tours-column">
+    <h2>Available Tours</h2>
+
+    <div *ngIf="tours.length === 0" class="empty-message">
+      No tours available.
+    </div>
+
+    <div *ngFor="let tour of tours" class="tour-card">
+      <h3 class="tour-title">{{ tour.title }}</h3>
+      <p class="tour-price">{{ tour.price }} €</p>
+
+      <button 
+        class="add-btn"
+        [class.in-cart]="isInCart(tour.id)"
+        [disabled]="isInCart(tour.id)"
+        (click)="addToCart(tour)"
+      >
+        {{ isInCart(tour.id) ? 'Already in cart' : 'Add to cart' }}
+      </button>
+    </div>
   </div>
 
-  <div *ngFor="let tour of tours"
-       style="border: 1px solid #ccc; padding: 12px; margin: 8px 0; border-radius: 6px;">
-
-    <h3>{{ tour.title }}</h3>
-    <p>Price: {{ tour.price }} €</p>
-
-    <button 
-      (click)="addToCart(tour)" 
-      [disabled]="isInCart(tour.id)"
-      style="margin-top: 8px;">
-      
-      {{ isInCart(tour.id) ? 'Already in cart' : 'Add to cart' }}
-    </button>
+  <!-- RIGHT SIDE: CART -->
+  <div class="cart-column">
+    <app-cart></app-cart>
   </div>
 
-  <hr style="margin: 32px 0;">
-  
-  <h2>Your Cart</h2>
-  <app-cart></app-cart>
 </div>

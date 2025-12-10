@@ -18,6 +18,7 @@ import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/p
 import { JournalComponent } from 'src/app/feature-modules/stakeholders/journals/journals.component';
 import { JournalFormComponent } from 'src/app/feature-modules/stakeholders/journals/journal-form/journal-form.component';
 import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution/tourist-location/tourist-location.component';
+import { ToursBrowserComponent } from 'src/app/feature-modules/shopping-cart/components/tours-browser/tours-browser.component';
 
 const routes: Routes = [
   // Default redirect
@@ -94,19 +95,19 @@ const routes: Routes = [
     canActivate: [AuthGuard],
   },
   {
+  path: 'browse',
+  component: ToursBrowserComponent
+},
+{ path: '**', redirectTo: 'browse' },
+
+
+  {
   path: 'stakeholders/messaging',
   loadChildren: () =>
     import('src/app/feature-modules/stakeholders/messaging/messaging.module')
       .then((m) => m.MessagingModule),
   canActivate: [AuthGuard],
 },
-{
-  path: 'cart',
-  loadChildren: () =>
-    import('../../feature-modules/shopping-cart/shopping-cart.module')
-      .then(m => m.ShoppingCartModule),
-},
-
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
   { path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard] },
 ];

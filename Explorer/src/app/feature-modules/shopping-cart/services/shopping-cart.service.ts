@@ -10,8 +10,6 @@ import { ShoppingCart } from '../models/shopping-cart.model';
 export class ShoppingCartService {
 
   private api = environment.apiHost + 'tourist/cart';
-
-  // GLOBALNI STORE ZA KORPU
   private cartSubject = new BehaviorSubject<ShoppingCart | null>(null);
   cart$ = this.cartSubject.asObservable();
 
