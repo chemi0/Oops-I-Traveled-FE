@@ -1,0 +1,31 @@
+<div class="shop-container">
+
+  <!-- LEFT SIDE: TOURS -->
+  <div class="tours-column">
+    <h2>Available Tours</h2>
+
+    <div *ngIf="tours.length === 0" class="empty-message">
+      No tours available.
+    </div>
+
+    <div *ngFor="let tour of tours" class="tour-card">
+      <h3 class="tour-title">{{ tour.title }}</h3>
+      <p class="tour-price">{{ tour.price }} €</p>
+
+      <button 
+        class="add-btn"
+        [class.in-cart]="isInCart(tour.id)"
+        [disabled]="isInCart(tour.id)"
+        (click)="addToCart(tour)"
+      >
+        {{ isInCart(tour.id) ? 'Already in cart' : 'Add to cart' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE: CART -->
+  <div class="cart-column">
+    <app-cart></app-cart>
+  </div>
+
+</div>

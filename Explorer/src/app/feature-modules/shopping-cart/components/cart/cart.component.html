@@ -1,0 +1,25 @@
+<h2>Shopping Cart</h2>
+
+<div *ngIf="cart">
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th>Tour</th>
+        <th>Price</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of cart.items">
+        <td>{{ item.tourName }}</td>
+        <td>{{ item.price }} €</td>
+        <td>
+          <button class="delete-btn" (click)="removeItem(item.tourId)">Remove</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="total">Total: {{ cart.totalPrice }} €</h3>
+</div>
