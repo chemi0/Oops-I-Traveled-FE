@@ -103,6 +103,7 @@
 .comment-header {
   display: flex;
   justify-content: space-between;
+  height: auto;
   margin-bottom: 4px;
   font-size: 0.9em;
 }

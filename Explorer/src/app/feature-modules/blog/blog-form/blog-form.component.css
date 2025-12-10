@@ -126,3 +126,18 @@ h1 {
 .status-archived {
   background-color: #e74c3c;
 }
+
+.status-closed {
+  background-color: #7f8c8d;
+  color: #fff;
+}
+
+.status-active {
+  background-color: #3498db;
+  color: #fff;
+}
+
+.status-famous {
+  background-color: #9b59b6;
+  color: #fff;
+}

@@ -56,7 +56,7 @@ export class BlogViewComponent implements OnInit {
     }
   }
   
-  getStatusLabel(status: BlogStatus): string {
+public getStatusLabel(status: BlogStatus): string {
     switch (status) {
       case BlogStatus.Draft:   return 'DRAFT';
       case BlogStatus.Published: return 'PUBLISHED';

@@ -66,14 +66,17 @@ export class BlogFormComponent implements OnInit {
     });
   }
 
-  private resolveStatus(status: any): BlogStatus { // helper function to catch the correct status of the blog, because FOR SOME REASON, it automatically gives the made blog status archived
+   private resolveStatus(status: any): BlogStatus {
     if (typeof status === 'number') {
       return status;
     }
-    switch (status.toString()) { // also properly converts the string
+    switch (status.toString()) {
       case 'Draft': return BlogStatus.Draft;
       case 'Published': return BlogStatus.Published;
       case 'Archived': return BlogStatus.Archived;
+      case 'Closed': return BlogStatus.Closed;
+      case 'Active': return BlogStatus.Active;
+      case 'Famous': return BlogStatus.Famous;
       default: return BlogStatus.Draft;
     }
   }
@@ -182,5 +185,17 @@ export class BlogFormComponent implements OnInit {
 
   onCancel(): void {
     this.router.navigate(['/my-blogs']);
+  }
+
+  public getStatusLabel(status: BlogStatus): string {
+    switch (status) {
+      case BlogStatus.Draft:   return 'DRAFT';
+      case BlogStatus.Published: return 'PUBLISHED';
+      case BlogStatus.Archived:  return 'ARCHIVED';
+      case BlogStatus.Closed:    return 'CLOSED';
+      case BlogStatus.Active:    return 'ACTIVE';
+      case BlogStatus.Famous:    return 'FAMOUS';
+      default: return '';
+    }
   }
 }

@@ -38,13 +38,15 @@
       <div class="blog-footer">
 
         <!-- Showcasing the blog status on the card -->
-        <span class="status-badge" [ngClass] = "{
-          'status-draft': blog.status === BlogStatus.Draft || blog.status.toString() === 'Draft',
-          'status-published': blog.status === BlogStatus.Published || blog.status.toString() === 'Published',
-          'status-archived': blog.status === BlogStatus.Archived|| blog.status.toString() === 'Archived',
-        }">
-        {{ blog.status === BlogStatus.Draft || blog.status.toString() === 'Draft' ? 'Draft' : 
-           (blog.status === BlogStatus.Published || blog.status.toString() === 'Published' ? 'Published' : 'Archived') }}
+        <span class="status-badge"[ngClass]="{
+            'status-draft': blog.status === BlogStatus.Draft || blog.status.toString() === 'Draft',
+            'status-published': blog.status === BlogStatus.Published || blog.status.toString() === 'Published',
+            'status-archived': blog.status === BlogStatus.Archived || blog.status.toString() === 'Archived',
+            'status-closed': blog.status === BlogStatus.Closed || blog.status.toString() === 'Closed',
+            'status-active': blog.status === BlogStatus.Active || blog.status.toString() === 'Active',
+            'status-famous': blog.status === BlogStatus.Famous || blog.status.toString() === 'Famous'
+          }">
+          {{ blog.status }}
         </span>
 
         <span class="last-modified" *ngIf="blog.lastModifiedDate">Last edited: {{ blog.lastModifiedDate | date: 'medium' }}</span>
