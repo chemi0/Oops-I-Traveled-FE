@@ -1,1 +1,59 @@
-<p><b>Home component</b></p>
+<div class="home-container">
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Putuj. Doživi. Zapiši.</h1>
+      <p class="hero-subtitle">Tvoj lični vodič za najbolje uspomene</p>
+
+      <div class="hero-actions">
+        <button class="btn-primary">
+          <i class="fas fa-plus"></i> Pronađi najbolju turu za sebe
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <!-- Slajder slika -->
+      <div class="slideshow-container">
+        <div
+          class="slides"
+          [style.transform]="'translateX(-' + currentSlide * 100 + '%)'"
+        >
+          <div *ngFor="let slide of slides; let i = index" class="slide">
+            <img
+              [src]="slide"
+              [alt]="'Travel image ' + (i + 1)"
+              class="hero-pic"
+            />
+          </div>
+        </div>
+
+        <!-- Navigacione tačke -->
+        <div class="slide-dots">
+          <button
+            *ngFor="let slide of slides; let i = index"
+            class="dot"
+            [class.active]="i === currentSlide"
+            (click)="goToSlide(i)"
+            [attr.aria-label]="'Go to slide ' + (i + 1)"
+          ></button>
+        </div>
+
+        <!-- Strelice za navigaciju (opciono) -->
+        <button
+          class="slide-nav prev"
+          (click)="prevSlide()"
+          aria-label="Previous slide"
+        >
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button
+          class="slide-nav next"
+          (click)="nextSlide()"
+          aria-label="Next slide"
+        >
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
