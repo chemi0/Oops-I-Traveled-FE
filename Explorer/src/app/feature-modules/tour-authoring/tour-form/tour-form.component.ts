@@ -72,7 +72,6 @@ export class ToursFormComponent implements OnInit {
     this.tourService.getTransportTimes(tourId).subscribe({
       next: (result) => {
         this.transportTimes = result;
-        debugger;
         if (this.transportTimeComponent) {
           this.transportTimeComponent.setTransportTimes(this.transportTimes);
         }
