@@ -18,17 +18,42 @@ export class BlogFeedComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.loadBlogs();
+    this.loadBlogs('All');
   }
 
-  loadBlogs(): void {
+  loadBlogs(filter: string): void {
     this.blogService.getVisibleBlogs().subscribe({
-      next: (blogs) => this.blogs = blogs,
+      next: (blogs) => { if (filter === 'All') {
+        this.blogs = blogs;
+      } else if (filter === 'Active') {
+        this.blogs = blogs.filter(blog => 
+          blog.status === BlogStatus.Active || blog.status.toString() === 'Active'
+        );
+      } else if (filter === 'Famous') {
+        this.blogs = blogs.filter(blog => 
+          blog.status === BlogStatus.Famous || blog.status.toString() === 'Famous'
+        );
+      } },
       error: (err) => console.error('Error loading visible blogs:', err)
     });
   }
 
   openDetails(blog: Blog): void {
     this.router.navigate(['/blogs', blog.id]);
+  }
+
+  changeFilter(status: string): void {
+    if (status === 'All') {
+      this.loadBlogs(status);
+      return;
+    }
+    if (status === 'Active') {
+      this.loadBlogs(status);
+      return;
+    }
+    if (status === 'Famous') {
+      this.loadBlogs(status);
+      return;
+    }
   }
 }

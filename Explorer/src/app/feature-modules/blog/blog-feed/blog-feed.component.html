@@ -3,6 +3,25 @@
     <h1>Blogs</h1>
   </div>
 
+  <div class="filter-section">
+    <span>Filter by Status:</span>
+    <input type="radio" 
+           name="statusFilter" 
+           value="null" 
+           (click)="changeFilter('All')"/>
+    <span class="status-badge status-draft">All</span>
+    <input type="radio"
+           name="statusFilter"
+           value="Active" 
+           (click)="changeFilter('Active')" />
+    <span class="status-badge status-active">Active</span>
+    <input type="radio" 
+           name="statusFilter" 
+           value="Famous" 
+           (click)="changeFilter('Famous')" />
+    <span class="status-badge status-famous">Famous</span>
+  </div>
+
   <div *ngIf="blogs.length === 0" class="no-blogs">
     <p>No blogs to show.</p>
   </div>
