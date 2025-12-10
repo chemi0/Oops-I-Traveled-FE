@@ -70,6 +70,21 @@
   <section class="comments-section">
     <h2>Comments</h2>
 
+    <div class="add-comment-form">
+      <textarea class="comment-textarea"
+        matInput 
+        placeholder="Leave a comment..."
+        [(ngModel)]="newCommentText"
+        [ngModelOptions]="{standalone: true}"
+        autocomplete="off">
+
+      </textarea>
+      <button mat-raised-button color="primary" 
+              [disabled]="!newCommentText.trim()"
+              class="post-comment-button"
+              (click)="addComment()">Post Comment</button>
+    </div>
+
     <p *ngIf="!blog.comments || blog.comments.length === 0"
        class="no-comments">
       No comments yet.
@@ -78,12 +93,47 @@
     <div *ngFor="let c of blog.comments"
          class="comment-card">
       <div class="comment-header">
-        <strong>{{ c.authorName }}</strong>
-        <span>{{ c.createdAt | date:'short' }}</span>
+        <strong class="comment-author">{{ c.authorName }}</strong>
+        <div class="comment-dates">
+          <span class="comment-last-modified" *ngIf="c.lastModifiedDate !== null">Edited: {{ c.lastModifiedDate | date:'short' }}</span>
+          <span>Added: {{ c.creationDate| date:'short' }}</span>
+        </div>
       </div>
-      <p class="comment-text">
-        {{ c.text }}
+      <p *ngIf="c.id !== editCommentId" class="comment-text">
+        {{ c.content }}
       </p>
+
+      <div *ngIf="editCommentId === c.id" class="edit-comment-section">
+        <textarea class="comment-textarea"
+                  matInput 
+                  [(ngModel)]="editCommentText"
+                  [ngModelOptions]="{standalone: true}"
+                  autocomplete="off">
+        </textarea>
+
+        <div class="edit-comment-actions">
+          <button mat-raised-button 
+                  color="primary"
+                  (click)="saveEditedComment(c.id, c.userId)">Save</button>
+
+          <button mat-raised-button 
+                  color="warn"
+                  (click)="editCommentId = null; editCommentText = ''">Cancel</button>
+        </div>
+      </div>
+
+      <div class="comment-footer">
+        <button mat-stroked-button 
+                color="primary"
+                [disabled]="!canManipulateComment(c.creationDate)"
+                *ngIf="user?.id === c.userId && c.id !== editCommentId"
+                (click)="onEditComment(c.id, c.content)">Edit</button>
+        <button mat-stroked-button
+                color="primary"
+                [disabled]="!canManipulateComment(c.creationDate)"
+                *ngIf="user?.id === c.userId && c.id !== editCommentId"
+                (click)="deleteComment(c.id)">Delete</button>
+      </div>
     </div>
   </section>
 </div>

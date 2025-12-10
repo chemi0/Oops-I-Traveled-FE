@@ -3,6 +3,10 @@ import { ActivatedRoute } from '@angular/router';
 import { Blog, BlogStatus, VoteType } from '../model/blog.model';
 import { BlogService } from '../blog.service';
 import { VoteRequest } from '../model/vote.model';
+import { BlogCommentCreate } from '../model/comment-create.model';
+import { BlogCommentUpdate } from '../model/comment-update.model';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { User } from 'src/app/infrastructure/auth/model/user.model';
 
 @Component({
   selector: 'xp-blog-view',
@@ -14,14 +18,24 @@ export class BlogViewComponent implements OnInit {
   BlogStatus = BlogStatus;
   VoteType = VoteType;
 
+  newCommentText: string = '';
+  editCommentText: string = '';
+  editCommentId: number | null = null;
+
+  user?: User;
+
   constructor(
     private route: ActivatedRoute,
-    private blogService: BlogService
+    private blogService: BlogService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     if (id) {
+        this.authService.user$.subscribe(user => {
+          this.user = user;
+        });
         this.loadBlog(id);
     }
   }
@@ -56,7 +70,7 @@ export class BlogViewComponent implements OnInit {
     }
   }
   
-  getStatusLabel(status: BlogStatus): string {
+public getStatusLabel(status: BlogStatus): string {
     switch (status) {
       case BlogStatus.Draft:   return 'DRAFT';
       case BlogStatus.Published: return 'PUBLISHED';
@@ -150,6 +164,60 @@ export class BlogViewComponent implements OnInit {
         this.loadBlog(this.blog!.id);
       },
       error: (err) => console.error('Error removing vote:', err)
+    });
+  }
+
+  addComment(): void {
+    if (!this.blog || !this.newCommentText.trim()) return;
+    const newComment: BlogCommentCreate = {
+      userId: 0,
+      content: this.newCommentText.trim()
+    };
+    this.blogService.addComment(newComment, this.blog.id).subscribe({
+      next: () => {
+        this.newCommentText = '';
+        this.loadBlog(this.blog!.id);
+      },
+      error: (err) => console.error('Error adding comment:', err)
+    });
+  }
+
+  canManipulateComment(creationTime: Date): boolean {
+    const fifteenMinutesInMs = 15 * 60 * 1000;
+    const targetTime = new Date(creationTime).getTime() + fifteenMinutesInMs;
+    const currentTime = new Date().getTime();
+    return currentTime <= targetTime;
+  }
+
+  onEditComment(id: number, content: string): void {
+    this.editCommentId = id;
+    this.editCommentText = content;
+  }
+
+  saveEditedComment(id: number, userId: number): void {
+    if (!this.blog || !this.editCommentText.trim()) return;
+    const updatedComment: BlogCommentUpdate = {
+      id: id,
+      userId: userId,
+      content: this.editCommentText.trim()
+    };
+    this.blogService.updateComment(updatedComment, this.blog.id, id).subscribe({
+      next: () => {
+        this.editCommentId = null;
+        this.editCommentText = '';
+        this.loadBlog(this.blog!.id);
+      },
+      error: (err) => console.error('Error updating comment:', err)
+    });
+  }
+
+  deleteComment(id: number): void {
+    if (!this.blog) return;
+    this.blogService.deleteComment(this.blog.id, id).subscribe({
+      next: () => {
+        this.loadBlog(this.blog!.id);
+      },
+      error: (err) => console.error('Error deleting comment:', err)
     });
   }
 }

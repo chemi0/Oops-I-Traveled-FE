@@ -5,9 +5,12 @@
   <span *ngIf="isEditMode" class="status-badge" [ngClass]="{
     'status-draft': blogStatus === BlogStatus.Draft,
     'status-published': blogStatus === BlogStatus.Published,
-    'status-archived': blogStatus === BlogStatus.Archived
+    'status-archived': blogStatus === BlogStatus.Archived,
+    'status-closed': blogStatus === BlogStatus.Closed,
+    'status-active': blogStatus === BlogStatus.Active,
+    'status-famous': blogStatus === BlogStatus.Famous
   }">
-    {{ blogStatus === BlogStatus.Draft ? 'Draft' : (blogStatus === BlogStatus.Published ? 'Published' : 'Archived') }}
+    {{ getStatusLabel(blogStatus) }}
   </span>
 </div>
 

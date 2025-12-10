@@ -95,14 +95,16 @@
 .comment-card {
   border: 1px solid #ddd;
   border-radius: 6px;
-  padding: 10px 12px;
+  padding: 20px 22px;
   margin-bottom: 10px;
   background-color: #fafafa;
+  overflow-wrap: break-word;
 }
 
 .comment-header {
   display: flex;
   justify-content: space-between;
+  height: auto;
   margin-bottom: 4px;
   font-size: 0.9em;
 }
@@ -181,4 +183,67 @@
   margin-top: 10px;
   color: #c0392b;
   font-style: italic;
+}
+
+.add-comment-form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.comment-textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  resize: none;
+  font-family: inherit;
+}
+
+.post-comment-button {
+  align-self: flex-end;
+}
+
+.comment-footer {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.edit-comment-section {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.edit-comment-actions {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+}
+
+.comment-author {
+  font-weight: 600;
+  font-size: large;
+}
+
+.comment-last-modified {
+  font-size: 0.85em;
+  color: #888;
+  font-style: italic;
+  vertical-align: middle;
+}
+
+.comment-dates {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  vertical-align: middle;
+  gap: 10px;
 }
