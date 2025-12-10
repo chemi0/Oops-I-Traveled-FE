@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { TourService } from '../tour-authoring.service';
 import { TransportTime, TransportType } from '../model/transport-time.model';
 
 @Component({
@@ -25,7 +26,7 @@ export class TransportTimeComponent implements OnInit {
         );
     }
 
-    constructor(private fb: FormBuilder) {
+    constructor(private fb: FormBuilder, private service: TourService) {
         this.transportTimeForm = this.fb.group({
             type: [TransportType.Unknown, Validators.required],
             duration: [0, [Validators.required, Validators.min(0)]]
@@ -51,7 +52,17 @@ export class TransportTimeComponent implements OnInit {
     }
 
     removeTransportTime(index: number): void {
-        this.transportTimes.splice(index, 1);
+        const time = this.transportTimes[index];
+        if (time.Id && time.Id !== -1) {
+            debugger;
+            this.service.deleteTransportTime(this.tourId, time.Id).subscribe({
+                next: () => {
+                    this.transportTimes.splice(index, 1);
+                }
+            });
+        } else {
+            this.transportTimes.splice(index, 1);
+        }
     }
 
     getTransportTypeName(type: TransportType): string {
