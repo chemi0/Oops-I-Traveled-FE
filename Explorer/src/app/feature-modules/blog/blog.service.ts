@@ -6,6 +6,8 @@ import { Blog } from './model/blog.model';
 import { BlogCreate } from './model/blog-create.model';
 import { BlogUpdate } from './model/blog-update.model';
 import { Vote, VoteRequest } from './model/vote.model';
+import { BlogCommentCreate } from './model/comment-create.model';
+import { BlogCommentUpdate } from './model/comment-update.model';
 
 @Injectable({
   providedIn: 'root'
@@ -52,5 +54,16 @@ export class BlogService {
     return this.http.delete<void>(environment.apiHost + 'blog/' + blogId + '/votes');
   }
 
+  addComment(newComment: BlogCommentCreate, blogId: number): Observable<void> {
+    return this.http.put<void>(environment.apiHost + 'blog/comments/add/blogId=' + blogId, newComment);
+  }
+
+  updateComment(updatedComment: BlogCommentUpdate, blogId: number, commentId: number): Observable<void> {
+    return this.http.put<void>(environment.apiHost + 'blog/comments/update/blogId=' + blogId + '/commentId=' + commentId, updatedComment);
+  }
+
+  deleteComment(blogId: number, commentId: number): Observable<void> {
+    return this.http.delete<void>(environment.apiHost + 'blog/comments/delete/blogId=' + blogId + '/commentId=' + commentId);
+  }
 }
 

@@ -1,4 +1,5 @@
 import { Vote, VoteType } from './vote.model';
+import { BlogComment } from './comment.model';
 export { Vote, VoteType };
 
 export interface Blog {
@@ -26,12 +27,4 @@ export enum BlogStatus {
     Closed = 3,
     Active = 4,
     Famous = 5
-}
-
-export interface BlogComment {
-  id: number;
-  authorId: number;
-  authorName: string;
-  text: string;
-  createdAt: Date;
 }
