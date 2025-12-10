@@ -36,6 +36,7 @@ import { ConversationsComponent } from './feature-modules/feature-modules/stakeh
     StakeholdersModule,
     HttpClientModule,
     ShoppingCartModule
+    RouterModule,
   ],
   providers: [
     {

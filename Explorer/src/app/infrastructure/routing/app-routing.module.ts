@@ -19,6 +19,7 @@ import { JournalComponent } from 'src/app/feature-modules/stakeholders/journals/
 import { JournalFormComponent } from 'src/app/feature-modules/stakeholders/journals/journal-form/journal-form.component';
 import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution/tourist-location/tourist-location.component';
 import { ToursBrowserComponent } from 'src/app/feature-modules/shopping-cart/components/tours-browser/tours-browser.component';
+import { MyToursComponent } from 'src/app/feature-modules/tour-authoring/my-tours/my-tours.component';
 
 const routes: Routes = [
   // Default redirect
@@ -65,7 +66,7 @@ const routes: Routes = [
 
   // Meetup & Tours
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
-  { path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard] },
+  { path: 'tour', component: MyToursComponent, canActivate: [AuthGuard] },
 
   // Lazy loaded modules
   {
