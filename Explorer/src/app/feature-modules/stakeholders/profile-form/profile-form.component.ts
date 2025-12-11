@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Inject, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { StakeholdersService } from '../stakeholders.service';
+import { UploadService } from '../../../shared/upload.service';
 import { Profile } from '../model/profile.model';
 import { ActivatedRoute } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
@@ -14,8 +15,10 @@ export class ProfileFormComponent implements OnChanges {
   @Output() profileUpdated = new EventEmitter<null>();
   @Input() profile: Profile;
   error: boolean = false;
+  selectedImageFile: File | null = null;
 
-  constructor(private service: StakeholdersService){
+
+  constructor(private stakeholdersService: StakeholdersService, private uploadService: UploadService){
 
   }
 
@@ -28,7 +31,7 @@ export class ProfileFormComponent implements OnChanges {
     name: new FormControl('', [Validators.required]),
     surname: new FormControl('', [Validators.required]),
     email: new FormControl('', [Validators.required, Validators.email]),
-    profileImagePath: new FormControl(''),
+    profileImageUrl: new FormControl(''),
     biography: new FormControl(''),
     quote: new FormControl(''),
   });
@@ -40,18 +43,41 @@ export class ProfileFormComponent implements OnChanges {
       this.error = true;
       return;
     }
+
     const profile: Profile = {
       name: this.profileForm.value.name!,
       surname: this.profileForm.value.surname!,
       email: this.profileForm.value.email!,
-      profileImagePath: this.profileForm.value.profileImagePath || "",
+      profileImageUrl: this.profileForm.value.profileImageUrl || "",
       biography: this.profileForm.value.biography || "",
       quote: this.profileForm.value.quote || "",
     };
     profile.id = this.profile.id;
     profile.userId = this.profile.userId;
-    this.service.updateProfile(profile).subscribe({
-      next: () => { this.profileUpdated.emit(); }
-    });
+    
+    if(this.selectedImageFile){
+      this.uploadService.uploadImage(this.selectedImageFile).subscribe({
+        next: res => {
+          profile.profileImageUrl = res.imageUrl;
+
+          this.stakeholdersService.updateProfile(profile).subscribe({
+            next: () => { this.profileUpdated.emit(); }
+          });
+        }
+      });
+    }
+    else{
+      this.stakeholdersService.updateProfile(profile).subscribe({
+        next: () => { this.profileUpdated.emit(); }
+      });
+    }
+  }
+
+  onImageSelected(event: any){
+    const file = event.target.files[0] ?? null;
+    if (file) { 
+      this.selectedImageFile = file;
+      console.log(file.name);
+    }
   }
 }
