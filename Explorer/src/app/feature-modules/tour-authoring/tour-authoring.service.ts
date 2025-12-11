@@ -4,6 +4,7 @@ import { Tour } from './model/tour.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { Keypoint } from './model/keypoint.model';
 
 @Injectable({
   providedIn: 'root'
@@ -36,4 +37,11 @@ export class TourService {
     return this.http.get<Tour>(environment.apiHost + 'author/tours/' + id);
   }
 
+  addKeypoint(tourId: number, keypoint: Keypoint): Observable<Keypoint> {
+    return this.http.post<Keypoint>(environment.apiHost + 'author/tours/' + tourId + "/keypoints", keypoint);
+  }
+
+  updateKeypoint(tourId: number, keypoint: Keypoint): Observable<Keypoint> {
+    return this.http.put<Keypoint>(environment.apiHost + 'author/tours/' + tourId + "/keypoints/" + keypoint.id, keypoint);
+  }
 }

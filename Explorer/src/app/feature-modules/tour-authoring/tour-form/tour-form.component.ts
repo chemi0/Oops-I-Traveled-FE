@@ -47,6 +47,7 @@ export class ToursFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.initNewTour();
     this.loadTours();
 
     this.route.params.subscribe(params => {
@@ -194,4 +195,18 @@ export class ToursFormComponent implements OnInit {
   getDifficultyStars(difficulty: number): string {
     return '⭐'.repeat(difficulty);
   }
+  
+  initNewTour(): void {
+  this.currentTour = {
+    id: 0,
+    creatorId: this.authService.currentUser.id,
+    title: '',
+    description: '',
+    difficulty: 1,
+    tags: [],
+    status: TourStatus.Draft,
+    price: 0,
+    keypoints: []
+  };
+}
 }

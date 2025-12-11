@@ -1,5 +1,5 @@
 export interface Keypoint {
-  id: number,
+  id?: number,
   tourId?: number,
   title: string,
   description?: string,
@@ -7,5 +7,5 @@ export interface Keypoint {
   secret?: string,
   latitude: number,
   longitude: number,
-  sequenceNumber: number
+  sequenceNumber?: number
 }
