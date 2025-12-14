@@ -40,8 +40,8 @@
         <h4>Added Transport Times:</h4>
         <div class="transport-item" *ngFor="let transport of transportTimes; let i = index">
             <div class="transport-info">
-                <span class="transport-type">{{ getTransportTypeName(transport.Type) }}</span>
-                <span class="transport-duration">{{ transport.Duration }} minutes</span>
+                <span class="transport-type">{{ getTransportTypeName(transport.type) }}</span>
+                <span class="transport-duration">{{ transport.duration }} minutes</span>
             </div>
             <button mat-icon-button color="warn" (click)="removeTransportTime(i)" class="delete-button">
                 <mat-icon>delete</mat-icon>

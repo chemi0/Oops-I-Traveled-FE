@@ -42,7 +42,7 @@ export class TourService {
   }
 
   updateTransportTime(tourId: number,transportTime: TransportTime): Observable<TransportTime> {
-    return this.http.put<TransportTime>(environment.apiHost + 'author/tours/' + tourId + '/transport-times/' + transportTime.Id, transportTime);
+    return this.http.put<TransportTime>(environment.apiHost + 'author/tours/' + tourId + '/transport-times/' + transportTime.id, transportTime);
   }
 
   deleteTransportTime(tourId: number, transportTimeId: number): Observable<void> {
