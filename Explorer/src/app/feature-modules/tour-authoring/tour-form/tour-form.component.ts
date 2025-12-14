@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { ActivatedRoute } from '@angular/router';
 import { Tour, TourStatus } from '../model/tour.model';
 import { TourService } from '../tour-authoring.service';
 import { AuthService } from '../../../infrastructure/auth/auth.service';
@@ -17,7 +18,11 @@ export class ToursFormComponent implements OnInit {
   isEditMode = false;
   editingTourId: number | null = null;
 
-  tourStatuses = Object.values(TourStatus);
+  statusOptions = [
+    { label: 'Draft', value: TourStatus.Draft },
+    { label: 'Published', value: TourStatus.Published },
+    { label: 'Archived', value: TourStatus.Archived }
+  ];
   difficultyLevels = [1, 2, 3, 4, 5];
   displayColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions'];
 
@@ -26,6 +31,7 @@ export class ToursFormComponent implements OnInit {
     private tourService: TourService,
     private snackBar: MatSnackBar,
     public dialog: MatDialog,
+    private route: ActivatedRoute,
     private authService: AuthService
   ) {
     this.tourForm = this.fb.group({
@@ -33,13 +39,31 @@ export class ToursFormComponent implements OnInit {
       description: ['', [Validators.required, Validators.minLength(10)]],
       difficulty: [1, [Validators.required, Validators.min(1), Validators.max(5)]],
       tags: ['', Validators.required],
-      status: [TourStatus.Draft, Validators.required],
+      status: [0, Validators.required],
       price: [0, [Validators.required, Validators.min(0)]]
     });
   }
 
   ngOnInit(): void {
     this.loadTours();
+
+    this.route.params.subscribe(params => {
+      const tourId = params['id'];
+      if (tourId) {
+        this.loadTourForEdit(+tourId);
+      }
+    });
+  }
+
+  loadTourForEdit(tourId: number): void {
+    this.tourService.getTourById(tourId).subscribe({
+      next: (tour) => {
+        this.editTour(tour);
+      },
+      error: (err) => {
+        this.showMessage('Error loading tour: ' + err.message, 'error');
+      }
+    });
   }
 
   loadTours(): void {
@@ -81,7 +105,8 @@ export class ToursFormComponent implements OnInit {
       difficulty: formValue.difficulty,
       tags: tagsArray,
       status: index,
-      price: formValue.price
+      price: formValue.price,
+      keypoints: []
     };
   }
 

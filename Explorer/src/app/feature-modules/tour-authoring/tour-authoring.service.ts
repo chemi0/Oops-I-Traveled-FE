@@ -32,4 +32,8 @@ export class TourService {
     return this.http.put<Tour>(environment.apiHost + 'author/tours/' + Tour.id, Tour);
   }
 
+  getTourById(id: number): Observable<Tour> {
+    return this.http.get<Tour>(environment.apiHost + 'author/tours/' + id);
+  }
+
 }

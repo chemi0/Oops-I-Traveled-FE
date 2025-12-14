@@ -21,6 +21,8 @@ import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution
 import { ToursBrowserComponent } from 'src/app/feature-modules/shopping-cart/components/tours-browser/tours-browser.component';
 import { MyToursComponent } from 'src/app/feature-modules/tour-authoring/my-tours/my-tours.component';
 import { TokensComponent } from 'src/app/feature-modules/shopping-cart/components/tokens/tokens.component';
+import { TouristMapComponent } from 'src/app/feature-modules/tour-execution/tourist-map/tourist-map.component';
+import { TourPreferenceComponent } from 'src/app/feature-modules/stakeholders/tour-preference/tour-preference-form/tour-preference.component';
 
 const routes: Routes = [
   // Default redirect
@@ -28,14 +30,8 @@ const routes: Routes = [
   { path: 'home', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegistrationComponent },
-  {
-    path: 'equipment',
-    component: EquipmentComponent,
-    canActivate: [AuthGuard],
-  },
-  { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard] },
-  { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
-
+  { path: 'tourist-map', component: TouristMapComponent, canActivate: [AuthGuard] },
+  { path: 'my-equipment', component: PersonEquipmentComponent, canActivate: [AuthGuard] },
   { path: 'journals', component: JournalComponent, canActivate: [AuthGuard] },
   {
     path: 'journals/new',
@@ -87,6 +83,7 @@ const routes: Routes = [
 
   // Meetup & Tours
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
+  { path: 'tour/:id', component: ToursFormComponent, canActivate: [AuthGuard] },
   { path: 'tour', component: MyToursComponent, canActivate: [AuthGuard] },
 
   // Lazy loaded modules
@@ -104,6 +101,12 @@ const routes: Routes = [
     component: UserManagementComponent,
     canActivate: [AuthGuard],
   },
+
+  // Tour Preferences
+  { path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
+
+  // Fallback
+  { path: '**', redirectTo: 'home' },
   { path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard] },
   {
     path: 'create-blog',
