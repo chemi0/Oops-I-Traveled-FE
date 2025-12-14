@@ -32,6 +32,7 @@ export class TouristLocationComponent implements OnInit {
             },
             error: (err) => {
                 console.error("Error fetching location", err);
+                this.showMap = true;
             }
         });
     }
