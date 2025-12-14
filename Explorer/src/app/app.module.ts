@@ -18,6 +18,8 @@ import { AuthModule } from './infrastructure/auth/auth.module';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { JwtInterceptor } from './infrastructure/auth/jwt/jwt.interceptor';
 import { ConversationsComponent } from './feature-modules/feature-modules/stakeholders/messaging/conversations/conversations.component';
+import { Token } from '@angular/compiler';
+import { TokensModule } from './feature-modules/shopping-cart/tokens.module';
 
 @NgModule({
   declarations: [AppComponent],
@@ -35,7 +37,8 @@ import { ConversationsComponent } from './feature-modules/feature-modules/stakeh
     AuthModule,
     StakeholdersModule,
     HttpClientModule,
-    ShoppingCartModule
+    ShoppingCartModule,
+    TokensModule,
     RouterModule,
   ],
   providers: [

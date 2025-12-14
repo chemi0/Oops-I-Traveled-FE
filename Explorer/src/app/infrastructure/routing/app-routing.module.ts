@@ -20,6 +20,7 @@ import { JournalFormComponent } from 'src/app/feature-modules/stakeholders/journ
 import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution/tourist-location/tourist-location.component';
 import { ToursBrowserComponent } from 'src/app/feature-modules/shopping-cart/components/tours-browser/tours-browser.component';
 import { MyToursComponent } from 'src/app/feature-modules/tour-authoring/my-tours/my-tours.component';
+import { TokensComponent } from 'src/app/feature-modules/shopping-cart/components/tokens/tokens.component';
 
 const routes: Routes = [
   // Default redirect
@@ -48,18 +49,38 @@ const routes: Routes = [
   },
 
   // Admin routes
-  { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
+  {
+    path: 'equipment',
+    component: EquipmentComponent,
+    canActivate: [AuthGuard],
+  },
   { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard] },
-  { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
+  {
+    path: 'users',
+    component: UserManagementComponent,
+    canActivate: [AuthGuard],
+  },
 
   // Tourist routes
   { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
-  { path: 'tourist-location', component: TouristLocationComponent, canActivate: [AuthGuard] },
+  {
+    path: 'tourist-location',
+    component: TouristLocationComponent,
+    canActivate: [AuthGuard],
+  },
 
   // Author / Blogs
   { path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard] },
-  { path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard] },
-  { path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard] },
+  {
+    path: 'create-blog',
+    component: BlogFormComponent,
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'edit-blog/:id',
+    component: BlogFormComponent,
+    canActivate: [AuthGuard],
+  },
 
   // Profile
   { path: 'profile/:id', component: ProfileComponent },
@@ -96,19 +117,21 @@ const routes: Routes = [
     canActivate: [AuthGuard],
   },
   {
-  path: 'browse',
-  component: ToursBrowserComponent
-},
-{ path: '**', redirectTo: 'browse' },
+    path: 'browse',
+    component: ToursBrowserComponent,
+  },
+  { path: 'tokens', component: TokensComponent },
 
+  { path: '**', redirectTo: 'browse' },
 
   {
-  path: 'stakeholders/messaging',
-  loadChildren: () =>
-    import('src/app/feature-modules/stakeholders/messaging/messaging.module')
-      .then((m) => m.MessagingModule),
-  canActivate: [AuthGuard],
-},
+    path: 'stakeholders/messaging',
+    loadChildren: () =>
+      import(
+        'src/app/feature-modules/stakeholders/messaging/messaging.module'
+      ).then((m) => m.MessagingModule),
+    canActivate: [AuthGuard],
+  },
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
   { path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard] },
 ];
