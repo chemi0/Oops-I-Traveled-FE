@@ -1,40 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatCardModule } from '@angular/material/card';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatSelectModule } from '@angular/material/select';
-import { MatTableModule } from '@angular/material/table';
-import { MatChipsModule } from '@angular/material/chips';
-import { MatTooltipModule } from '@angular/material/tooltip';
+import { ActivatedRoute } from '@angular/router';
 import { Tour, TourStatus } from '../model/tour.model';
-import { TourService } from '../services/tour.service';
+import { TourService } from '../tour-authoring.service';
+import { AuthService } from '../../../infrastructure/auth/auth.service';
 
 @Component({
   selector: 'app-tours-form',
   templateUrl: './tour-form.component.html',
   styleUrls: ['./tour-form.component.css'],
-  standalone: true,
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    MatCardModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    MatIconModule,
-    MatSelectModule,
-    MatTableModule,
-    MatChipsModule,
-    MatSnackBarModule,
-    MatTooltipModule,
-    MatDialogModule
-  ]
 })
 export class ToursFormComponent implements OnInit {
   tourForm: FormGroup;
@@ -42,7 +18,11 @@ export class ToursFormComponent implements OnInit {
   isEditMode = false;
   editingTourId: number | null = null;
 
-  tourStatuses = Object.values(TourStatus);
+  statusOptions = [
+    { label: 'Draft', value: TourStatus.Draft },
+    { label: 'Published', value: TourStatus.Published },
+    { label: 'Archived', value: TourStatus.Archived }
+  ];
   difficultyLevels = [1, 2, 3, 4, 5];
   displayColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions'];
 
@@ -50,7 +30,9 @@ export class ToursFormComponent implements OnInit {
     private fb: FormBuilder,
     private tourService: TourService,
     private snackBar: MatSnackBar,
-    public dialog: MatDialog
+    public dialog: MatDialog,
+    private route: ActivatedRoute,
+    private authService: AuthService
   ) {
     this.tourForm = this.fb.group({
       title: ['', [Validators.required, Validators.minLength(3)]],
@@ -64,6 +46,24 @@ export class ToursFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadTours();
+
+    this.route.params.subscribe(params => {
+      const tourId = params['id'];
+      if (tourId) {
+        this.loadTourForEdit(+tourId);
+      }
+    });
+  }
+
+  loadTourForEdit(tourId: number): void {
+    this.tourService.getTourById(tourId).subscribe({
+      next: (tour) => {
+        this.editTour(tour);
+      },
+      error: (err) => {
+        this.showMessage('Error loading tour: ' + err.message, 'error');
+      }
+    });
   }
 
   loadTours(): void {
@@ -79,7 +79,7 @@ export class ToursFormComponent implements OnInit {
 
   onSubmit(): void {
     if (this.tourForm.valid) {
-      const tourData = this.prepareTourData();
+      var tourData = this.prepareTourData();
 
       if (this.isEditMode && this.editingTourId) {
         this.updateTour(tourData);
@@ -99,13 +99,14 @@ export class ToursFormComponent implements OnInit {
 
     return {
       id: this.editingTourId || 0,
-      creatorId: 1,
+      creatorId: this.authService.currentUser.id,
       title: formValue.title,
       description: formValue.description,
       difficulty: formValue.difficulty,
       tags: tagsArray,
       status: index,
-      price: formValue.price
+      price: formValue.price,
+      keypoints: []
     };
   }
 

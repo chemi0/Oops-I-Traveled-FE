@@ -5,7 +5,7 @@
         {{ isEditMode ? 'Edit Tour' : 'Create New Tour' }}
       </mat-card-title>
     </mat-card-header>
-    
+
     <mat-card-content>
       <form [formGroup]="tourForm" (ngSubmit)="onSubmit()">
         <div class="form-row">
@@ -52,8 +52,8 @@
           <mat-form-field appearance="outline">
             <mat-label>Status</mat-label>
             <mat-select formControlName="status">
-              <mat-option *ngFor="let status of tourStatuses" [value]="status">
-                {{ status }}
+              <mat-option *ngFor="let status of statusOptions" [value]="status.value">
+                {{ status.label }}
               </mat-option>
             </mat-select>
             <mat-error *ngIf="tourForm.get('status')?.hasError('required')">
@@ -65,8 +65,8 @@
         <div class="form-row">
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>Tags</mat-label>
-            <input matInput formControlName="tags" 
-                   placeholder="Enter tags separated by commas (e.g., adventure, nature, hiking)">
+            <input matInput formControlName="tags"
+              placeholder="Enter tags separated by commas (e.g., adventure, nature, hiking)">
             <mat-hint>Separate tags with commas</mat-hint>
             <mat-error *ngIf="tourForm.get('tags')?.hasError('required')">
               At least one tag is required
@@ -77,8 +77,7 @@
         <div class="form-row">
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>Price</mat-label>
-            <input matInput type="number" formControlName="price" 
-                   placeholder="Enter price" min="0" step="0.01">
+            <input matInput type="number" formControlName="price" placeholder="Enter price" min="0" step="0.01">
             <span matPrefix>$ &nbsp;</span>
             <mat-error *ngIf="tourForm.get('price')?.hasError('required')">
               Price is required
@@ -90,102 +89,17 @@
         </div>
 
         <div class="button-row">
-          <button mat-raised-button color="primary" type="submit" 
-                  [disabled]="tourForm.invalid">
+          <button mat-raised-button color="primary" type="submit" [disabled]="tourForm.invalid">
             <mat-icon>{{ isEditMode ? 'save' : 'add' }}</mat-icon>
             {{ isEditMode ? 'Update Tour' : 'Create Tour' }}
           </button>
-          
-          <button mat-raised-button type="button" (click)="resetForm()" 
-                  *ngIf="isEditMode">
+
+          <button mat-raised-button type="button" (click)="resetForm()" *ngIf="isEditMode">
             <mat-icon>cancel</mat-icon>
             Cancel
           </button>
         </div>
       </form>
-    </mat-card-content>
-  </mat-card>
-
-  <mat-card class="tours-list-card">
-    <mat-card-header>
-      <mat-card-title>Tours List</mat-card-title>
-    </mat-card-header>
-    
-    <mat-card-content>
-      <div class="table-container">
-        <table mat-table [dataSource]="tours" class="tours-table">
-          
-          <ng-container matColumnDef="title">
-            <th mat-header-cell *matHeaderCellDef>Title</th>
-            <td mat-cell *matCellDef="let tour">{{ tour.title }}</td>
-          </ng-container>
-
-          <ng-container matColumnDef="description">
-            <th mat-header-cell *matHeaderCellDef>Description</th>
-            <td mat-cell *matCellDef="let tour" class="description-cell">
-              {{ tour.description }}
-            </td>
-          </ng-container>
-
-          <ng-container matColumnDef="difficulty">
-            <th mat-header-cell *matHeaderCellDef>Difficulty</th>
-            <td mat-cell *matCellDef="let tour">
-              {{ getDifficultyStars(tour.difficulty) }}
-            </td>
-          </ng-container>
-
-          <ng-container matColumnDef="status">
-            <th mat-header-cell *matHeaderCellDef>Status</th>
-            <td mat-cell *matCellDef="let tour">
-              <mat-chip [class]="'status-' + tour.status.toLowerCase()">
-                {{ tour.status }}
-              </mat-chip>
-            </td>
-          </ng-container>
-
-          <ng-container matColumnDef="price">
-            <th mat-header-cell *matHeaderCellDef>Price</th>
-            <td mat-cell *matCellDef="let tour">${{ tour.price }}</td>
-          </ng-container>
-
-          <ng-container matColumnDef="tags">
-            <th mat-header-cell *matHeaderCellDef>Tags</th>
-            <td mat-cell *matCellDef="let tour">
-              <mat-chip-set>
-                <mat-chip *ngFor="let tag of tour.tags">{{ tag }}</mat-chip>
-              </mat-chip-set>
-            </td>
-          </ng-container>
-
-          <ng-container matColumnDef="actions">
-            <th mat-header-cell *matHeaderCellDef>Actions</th>
-            <td mat-cell *matCellDef="let tour">
-              <button mat-icon-button color="primary" 
-                      (click)="editTour(tour)" 
-                      matTooltip="Edit">
-                <mat-icon>edit</mat-icon>
-              </button>
-              <button mat-icon-button color="warn" 
-                      (click)="deleteTour(tour.id)" 
-                      matTooltip="Delete">
-                <mat-icon>delete</mat-icon>
-              </button>
-            </td>
-          </ng-container>
-
-          <tr mat-header-row *matHeaderRowDef="['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions']"></tr>
-          <tr mat-row *matRowDef="let row; columns: ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions']"></tr>
-          
-          <tr class="mat-row" *matNoDataRow>
-            <td class="mat-cell" colspan="7">
-              <div class="no-data">
-                <mat-icon>info</mat-icon>
-                <p>No tours found. Create your first tour above!</p>
-              </div>
-            </td>
-          </tr>
-        </table>
-      </div>
     </mat-card-content>
   </mat-card>
 </div>

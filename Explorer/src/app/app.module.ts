@@ -1,5 +1,7 @@
 import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
+import { ShoppingCartModule } from './feature-modules/shopping-cart/shopping-cart.module';
+
 import { BrowserModule } from '@angular/platform-browser';
 import { StakeholdersModule } from './feature-modules/stakeholders/stakeholders-module';
 import { AppRoutingModule } from './infrastructure/routing/app-routing.module';
@@ -18,10 +20,7 @@ import { JwtInterceptor } from './infrastructure/auth/jwt/jwt.interceptor';
 import { ConversationsComponent } from './feature-modules/feature-modules/stakeholders/messaging/conversations/conversations.component';
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    ConversationsComponent
-  ],
+  declarations: [AppComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,
@@ -34,10 +33,10 @@ import { ConversationsComponent } from './feature-modules/feature-modules/stakeh
     TourAuthoringModule,
     TourExecutionModule,
     AuthModule,
-    StakeholdersModule, 
+    StakeholdersModule,
     HttpClientModule,
-    RouterModule
-
+    ShoppingCartModule,
+    RouterModule,
   ],
   providers: [
     {
@@ -46,6 +45,6 @@ import { ConversationsComponent } from './feature-modules/feature-modules/stakeh
       multi: true,
     },
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

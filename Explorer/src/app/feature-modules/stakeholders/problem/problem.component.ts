@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { TourExecutionService } from '../tour-execution.service';
-import { Problem } from '../model/problem.model';
+import { StakeholdersService } from '../stakeholders.service';
+import { Problem, ProblemCategory } from '../model/problem.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 
 @Component({
@@ -15,7 +15,7 @@ export class ProblemComponent implements OnInit {
   shouldRenderProblemForm: boolean = false;
   shouldEdit: boolean = false;
   
-  constructor(private service: TourExecutionService) { }
+  constructor(private service: StakeholdersService) { }
 
   ngOnInit(): void {
     this.getProblems();
@@ -34,7 +34,8 @@ export class ProblemComponent implements OnInit {
       next: (result: PagedResults<Problem>) => {
         this.problems = result.results;
       },
-      error: () => {
+      error: (error) => {
+        console.error('Error loading problems:', error);
       }
     })
   }
@@ -50,23 +51,28 @@ export class ProblemComponent implements OnInit {
     this.shouldRenderProblemForm = true;
   }
 
+  onProblemUpdated(): void {
+    this.shouldRenderProblemForm = false;
+    this.getProblems();
+  }
+
   getPriorityText(priority: number): string {
     switch(priority) {
-      case 1: return 'Nizak';
-      case 2: return 'Srednji';
-      case 3: return 'Visok';
-      case 4: return 'Kritičan';
-      case 5: return 'Hitno';
-      default: return 'Nepoznat';
+      case 1: return 'Low';
+      case 2: return 'Medium';
+      case 3: return 'High';
+      case 4: return 'Critical';
+      case 5: return 'Urgent';
+      default: return 'Unknown';
     }
   }
 
-  getCategoryText(category: string): string {
+  getCategoryText(category: ProblemCategory): string {
     switch(category) {
-      case 'Safety': return 'Bezbednost';
-      case 'Maintenance': return 'Održavanje';
-      case 'Other': return 'Ostalo';
-      default: return category;
+      case ProblemCategory.Safety: return 'Safety';
+      case ProblemCategory.Maintenance: return 'Maintenance';
+      case ProblemCategory.Other: return 'Other';
+      default: return 'Unknown';
     }
   }
 }
