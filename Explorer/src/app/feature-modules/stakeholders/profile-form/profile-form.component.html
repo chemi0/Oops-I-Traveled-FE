@@ -1,5 +1,14 @@
 <form [formGroup]="profileForm">
     <div>
+        <button mat-raised-button color="primary" (click)="fileInput.click()">
+            Upload Profile image
+        </button>
+
+        <input type="file"
+            #fileInput
+            style="display:none"
+            accept="image/*"
+            (change)="onImageSelected($event)">
         <mat-form-field>
             <mat-label>Name</mat-label>
             <input matInput formControlName="name" type="text"/>
@@ -11,10 +20,6 @@
         <mat-form-field>
             <mat-label>Email</mat-label>
             <input matInput formControlName="email" type="text"/>
-        </mat-form-field>
-        <mat-form-field>
-            <mat-label>ProfileImagePath</mat-label>
-            <input matInput formControlName="profileImagePath" type="text"/>
         </mat-form-field>
         <mat-form-field>
             <mat-label>Biography</mat-label>
