@@ -37,16 +37,12 @@ export class TourService {
     return this.http.get<Tour>(environment.apiHost + 'author/tours/' + id);
   }
 
-  getTransportTimes(tourId: number): Observable<TransportTime[]> {
-    return this.http.get<TransportTime[]>(environment.apiHost + 'author/tours/' + tourId + '/transport-times');
+  addTransportTime(tourId:number,transportTime: TransportTime): Observable<TransportTime> {
+    return this.http.post<TransportTime>(environment.apiHost + 'author/tours/' + tourId + '/transport-times', transportTime);
   }
 
-  addTransportTime(transportTime: TransportTime): Observable<TransportTime> {
-    return this.http.post<TransportTime>(environment.apiHost + 'author/tours/' + transportTime.TourId + '/transport-times', transportTime);
-  }
-
-  updateTransportTime(transportTime: TransportTime): Observable<TransportTime> {
-    return this.http.put<TransportTime>(environment.apiHost + 'author/tours/' + transportTime.TourId + '/transport-times/' + transportTime.Id, transportTime);
+  updateTransportTime(tourId: number,transportTime: TransportTime): Observable<TransportTime> {
+    return this.http.put<TransportTime>(environment.apiHost + 'author/tours/' + tourId + '/transport-times/' + transportTime.Id, transportTime);
   }
 
   deleteTransportTime(tourId: number, transportTimeId: number): Observable<void> {

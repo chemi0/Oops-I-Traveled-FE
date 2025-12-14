@@ -18,7 +18,6 @@ import { TransportTime } from '../model/transport-time.model';
 export class ToursFormComponent implements OnInit {
   @ViewChild(TransportTimeComponent) transportTimeComponent!: TransportTimeComponent;
   tourForm: FormGroup;
-  tours: Tour[] = [];
   isEditMode = false;
   editingTourId: number | null = null;
 
@@ -50,8 +49,6 @@ export class ToursFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.loadTours();
-
     this.route.params.subscribe(params => {
       const tourId = params['id'];
       if (tourId) {
@@ -63,32 +60,16 @@ export class ToursFormComponent implements OnInit {
   loadTourForEdit(tourId: number): void {
     this.tourService.getTourById(tourId).subscribe({
       next: (tour) => {
+
+        this.transportTimes = tour.transportTimes;
+        if (this.transportTimeComponent) {
+          this.transportTimeComponent.setTransportTimes(this.transportTimes);
+        }
+
         this.editTour(tour);
       },
       error: (err) => {
         this.showMessage('Error loading tour: ' + err.message, 'error');
-      }
-    });
-    this.tourService.getTransportTimes(tourId).subscribe({
-      next: (result) => {
-        this.transportTimes = result;
-        if (this.transportTimeComponent) {
-          this.transportTimeComponent.setTransportTimes(this.transportTimes);
-        }
-      },
-      error: (err) => {
-        this.showMessage('Error loading transport times: ' + err.message, 'error');
-      }
-    });
-  }
-
-  loadTours(): void {
-    this.tourService.getTours().subscribe({
-      next: (result) => {
-        this.tours = result.results;
-      },
-      error: (err) => {
-        this.showMessage('Error loading tours: ' + err.message, 'error');
       }
     });
   }
@@ -122,20 +103,20 @@ export class ToursFormComponent implements OnInit {
       tags: tagsArray,
       status: index,
       price: formValue.price,
-      keypoints: []
+      keypoints: [],
+      transportTimes: this.transportTimeComponent.getTransportTimes()
     };
   }
 
   createTour(tour: Tour): void {
+    debugger;
     this.tourService.addTour(tour).subscribe({
       next: (createdTour) => {
-        this.tours.push(createdTour);
-
+        debugger;
         const transportTimes = this.transportTimeComponent.getTransportTimes();
         if (transportTimes.length > 0) {
           const transportTimeObservables = transportTimes.map(tt => {
-            tt.TourId = createdTour.id!;
-            return this.tourService.addTransportTime(tt);
+            return this.tourService.addTransportTime(tour.id,tt);
           });
 
           forkJoin(transportTimeObservables).subscribe({
@@ -162,10 +143,7 @@ export class ToursFormComponent implements OnInit {
   updateTour(tour: Tour): void {
     this.tourService.updateTour(tour).subscribe({
       next: (updatedTour) => {
-        const index = this.tours.findIndex(t => t.id === updatedTour.id);
-        if (index !== -1) {
-          this.tours[index] = updatedTour;
-        }
+        debugger;
 
         const currentTransportTimes = this.transportTimeComponent.getTransportTimes();
         const originalTransportTimes = this.transportTimes;
@@ -176,8 +154,7 @@ export class ToursFormComponent implements OnInit {
         const output = currentTransportTimes
           .filter(tt => tt.Id === -1)
           .map(tt => {
-            tt.TourId = updatedTour.id!;
-            return this.tourService.addTransportTime(tt);
+            return this.tourService.addTransportTime(tour.id,tt);
           });
         observables.push(...output);
 
@@ -185,14 +162,14 @@ export class ToursFormComponent implements OnInit {
         const toUpdate = currentTransportTimes
           .filter(tt => tt.Id !== -1)
           .map(tt => {
-            return this.tourService.updateTransportTime(tt);
+            return this.tourService.updateTransportTime(tour.id,tt);
           });
         observables.push(...toUpdate);
 
         // Delete removed transport times
         const toDelete = originalTransportTimes
           .filter(ott => !currentTransportTimes.some(ctt => ctt.Id === ott.Id))
-          .map(tt => this.tourService.deleteTransportTime(tt.TourId, tt.Id));
+          .map(tt => this.tourService.deleteTransportTime(tour.id, tt.Id));
         observables.push(...toDelete);
 
         if (observables.length > 0) {
@@ -235,7 +212,6 @@ export class ToursFormComponent implements OnInit {
     if (confirm('Are you sure you want to delete this tour?')) {
       this.tourService.deleteTour(id).subscribe({
         next: () => {
-          this.tours = this.tours.filter(t => t.id !== id);
           this.showMessage('Tour deleted successfully!', 'success');
           if (this.editingTourId === id) {
             this.resetForm();

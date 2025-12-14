@@ -42,8 +42,7 @@ export class TransportTimeComponent implements OnInit {
             const newTransportTime: TransportTime = {
                 Id: -1,
                 Type: this.transportTimeForm.value.type,
-                Duration: this.transportTimeForm.value.duration,
-                TourId: this.tourId
+                Duration: this.transportTimeForm.value.duration
             };
 
             this.transportTimes.push(newTransportTime);

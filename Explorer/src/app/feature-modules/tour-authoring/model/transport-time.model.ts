@@ -2,7 +2,6 @@ export interface TransportTime {
     Id: number;
     Type: TransportType;
     Duration: number;
-    TourId: number;
 }
 
 export enum TransportType {
