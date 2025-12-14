@@ -39,7 +39,7 @@ export class ToursFormComponent implements OnInit {
       description: ['', [Validators.required, Validators.minLength(10)]],
       difficulty: [1, [Validators.required, Validators.min(1), Validators.max(5)]],
       tags: ['', Validators.required],
-      status: [TourStatus.Draft, Validators.required],
+      status: [0, Validators.required],
       price: [0, [Validators.required, Validators.min(0)]]
     });
   }
