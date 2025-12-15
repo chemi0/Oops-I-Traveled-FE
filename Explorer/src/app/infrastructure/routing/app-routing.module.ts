@@ -8,6 +8,10 @@ import { AuthGuard } from '../auth/auth.guard';
 
 import { RegistrationComponent } from '../auth/registration/registration.component';
 import { ProblemComponent } from 'src/app/feature-modules/stakeholders/problem/problem.component';
+import { AuthorProblemsComponent } from 'src/app/feature-modules/stakeholders/author-problems/author-problems.component';
+import { AdminProblemsComponent } from 'src/app/feature-modules/stakeholders/admin-problems/admin-problems.component';
+import { ProblemDetailsComponent } from 'src/app/feature-modules/stakeholders/problem-details/problem-details.component';
+import { NotificationsComponent } from 'src/app/feature-modules/stakeholders/notifications/notifications.component';
 import { PersonEquipmentComponent } from 'src/app/feature-modules/tour-execution/personEquipment/personEquipment.component';
 import { ToursFormComponent } from 'src/app/feature-modules/tour-authoring/tour-form/tour-form.component';
 import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
@@ -51,21 +55,17 @@ const routes: Routes = [
     canActivate: [AuthGuard],
   },
   { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard] },
-  {
-    path: 'users',
-    component: UserManagementComponent,
-    canActivate: [AuthGuard],
-  },
+  { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
+  { path: 'admin-problems', component: AdminProblemsComponent, canActivate: [AuthGuard] },
 
   // Tourist routes
   { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
-  {
-    path: 'tourist-location',
-    component: TouristLocationComponent,
-    canActivate: [AuthGuard],
-  },
+  { path: 'problem-details/:id', component: ProblemDetailsComponent, canActivate: [AuthGuard] },
+  { path: 'notifications', component: NotificationsComponent, canActivate: [AuthGuard] },
+  { path: 'tourist-location', component: TouristLocationComponent, canActivate: [AuthGuard] },
 
-  // Author / Blogs
+  // Author routes
+  { path: 'author-problems', component: AuthorProblemsComponent, canActivate: [AuthGuard] },
   { path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard] },
   {
     path: 'create-blog',
