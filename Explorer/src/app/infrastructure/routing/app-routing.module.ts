@@ -40,6 +40,8 @@ import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution
 import { PersonEquipmentComponent } from 'src/app/feature-modules/tour-execution/personEquipment/personEquipment.component';
 import { ActiveTourComponent } from 'src/app/feature-modules/tour-execution/active-tour/active-tour.component';
 import { AvailableToursComponent } from 'src/app/feature-modules/tour-execution/available-tours/available-tours.component';
+import { AdminProblemsComponent } from 'src/app/feature-modules/stakeholders/admin-problems/admin-problems.component';
+import { ProblemDetailsComponent } from 'src/app/feature-modules/stakeholders/problem-details/problem-details.component';
 
 const routes: Routes = [
   // Default
@@ -70,12 +72,13 @@ const routes: Routes = [
   { path: 'blogs', component: BlogFeedComponent, canActivate: [AuthGuard] },          //list of visible blogs
   { path: 'blogs/:id', component: BlogViewComponent, canActivate: [AuthGuard] },
 
-  // Profile
-  { path: 'profile/:id', component: ProfileComponent },
-
   // Meetup & Tours
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
   { path: 'profile/:id', component: ProfileComponent, canActivate: [AuthGuard] },
+
+  // Problems
+  { path: 'admin-problems', component: AdminProblemsComponent, canActivate: [AuthGuard]},
+  { path: 'problem-details/:id', component: ProblemDetailsComponent, canActivate: [AuthGuard]},
 
   // Journals
   { path: 'journals', component: JournalComponent, canActivate: [AuthGuard] },
