@@ -22,7 +22,7 @@ export class TransportTimeComponent implements OnInit {
 
     get availableTransportTypes() {
         return this.transportTypes.filter(t =>
-            !this.transportTimes.some(x => x.Type === t.value)
+            !this.transportTimes.some(x => x.type === t.value)
         );
     }
 
@@ -40,9 +40,8 @@ export class TransportTimeComponent implements OnInit {
     addTransportTime(): void {
         if (this.transportTimeForm.valid) {
             const newTransportTime: TransportTime = {
-                Id: -1,
-                Type: this.transportTimeForm.value.type,
-                Duration: this.transportTimeForm.value.duration
+                type: this.transportTimeForm.value.type,
+                duration: this.transportTimeForm.value.duration
             };
 
             this.transportTimes.push(newTransportTime);
@@ -52,9 +51,9 @@ export class TransportTimeComponent implements OnInit {
 
     removeTransportTime(index: number): void {
         const time = this.transportTimes[index];
-        if (time.Id && time.Id !== -1) {
+        if (time.id && time.id !== -1) {
             debugger;
-            this.service.deleteTransportTime(this.tourId, time.Id).subscribe({
+            this.service.deleteTransportTime(this.tourId, time.id).subscribe({
                 next: () => {
                     this.transportTimes.splice(index, 1);
                 }
@@ -91,10 +90,10 @@ export class TransportTimeComponent implements OnInit {
 
     setTransportTimes(times: TransportTime[]): void {
         this.transportTimes = times.map((t: any) => ({
-            Id: t.id !== undefined ? t.id : t.Id,
-            Type: (t.type !== undefined ? t.type : t.Type) as TransportType,
-            Duration: t.duration !== undefined ? t.duration : t.Duration,
-            TourId: t.tourId !== undefined ? t.tourId : t.TourId
+            id: t.id !== undefined ? t.id : t.Id,
+            type: (t.type !== undefined ? t.type : t.Type) as TransportType,
+            duration: t.duration !== undefined ? t.duration : t.Duration,
+            tourId: t.tourId !== undefined ? t.tourId : t.TourId
         }));
     }
 }

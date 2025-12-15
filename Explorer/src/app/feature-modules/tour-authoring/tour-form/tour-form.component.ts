@@ -61,7 +61,8 @@ export class ToursFormComponent implements OnInit {
     this.tourService.getTourById(tourId).subscribe({
       next: (tour) => {
 
-        this.transportTimes = tour.transportTimes;
+        // Clone instead of making this.transportTimes point to the same list
+        this.transportTimes = tour.transportTimes.map(tt => ({ ...tt }));
         if (this.transportTimeComponent) {
           this.transportTimeComponent.setTransportTimes(this.transportTimes);
         }
@@ -109,10 +110,10 @@ export class ToursFormComponent implements OnInit {
   }
 
   createTour(tour: Tour): void {
-    debugger;
+    // debugger;
     this.tourService.addTour(tour).subscribe({
       next: (createdTour) => {
-        debugger;
+        // debugger;
         const transportTimes = this.transportTimeComponent.getTransportTimes();
         if (transportTimes.length > 0) {
           const transportTimeObservables = transportTimes.map(tt => {
@@ -143,33 +144,48 @@ export class ToursFormComponent implements OnInit {
   updateTour(tour: Tour): void {
     this.tourService.updateTour(tour).subscribe({
       next: (updatedTour) => {
-        debugger;
+        // debugger;
 
         const currentTransportTimes = this.transportTimeComponent.getTransportTimes();
         const originalTransportTimes = this.transportTimes;
 
+        // Build a set of original IDs
+        const originalIds = new Set(
+          originalTransportTimes
+            .map(tt => tt.id)
+            .filter((id): id is number => id !== undefined)
+        );
+
+        // New = not in originals
+        const toAdd = currentTransportTimes.filter(
+          tt => tt.id === undefined || !originalIds.has(tt.id)
+        );
+
         const observables = [];
 
         // Add new transport times
-        const output = currentTransportTimes
-          .filter(tt => tt.Id === -1)
+        const output = toAdd
           .map(tt => {
             return this.tourService.addTransportTime(tour.id,tt);
           });
         observables.push(...output);
 
+        // Nisam sigurna kako osmisliti resenje za update, 
+        // trenutno svakako ne moze da se radi pa cu ostaviti ovako.
+        // S ovakvim setupom, kontam da bi u TransportTimeComponent samo
+        // dodali neku updateTransportType funkciju i niz updatedTransportTimes
+        // ili nesto slicno, i onda to vratili u ovu komponentu, pa radili
+        // const toUpdate = updatedTransportTimes.map....
         // Update existing transport times
-        const toUpdate = currentTransportTimes
-          .filter(tt => tt.Id !== -1)
-          .map(tt => {
-            return this.tourService.updateTransportTime(tour.id,tt);
-          });
-        observables.push(...toUpdate);
+        // const toUpdate = currentTransportTimes
+        //   .filter(tt => tt.id !== undefined && originalIds.has(tt.id))
+        //   .map(tt => this.tourService.updateTransportTime(tour.id, tt));
+        // observables.push(...toUpdate);
 
         // Delete removed transport times
         const toDelete = originalTransportTimes
-          .filter(ott => !currentTransportTimes.some(ctt => ctt.Id === ott.Id))
-          .map(tt => this.tourService.deleteTransportTime(tour.id, tt.Id));
+          .filter(ott => !currentTransportTimes.some(ctt => ctt.id === ott.id))
+          .map(tt => this.tourService.deleteTransportTime(tour.id, tt.id!));
         observables.push(...toDelete);
 
         if (observables.length > 0) {
