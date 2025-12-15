@@ -2,7 +2,7 @@
     <h3>Transport Times</h3>
 
     <!-- Form to add new transport time -->
-    <form [formGroup]="transportTimeForm" class="add-form">
+    <form *ngIf="canEdit" [formGroup]="transportTimeForm" class="add-form">
         <div class="form-row">
             <mat-form-field appearance="outline" class="type-field">
                 <mat-label>Transport Type</mat-label>
@@ -43,7 +43,7 @@
                 <span class="transport-type">{{ getTransportTypeName(transport.type) }}</span>
                 <span class="transport-duration">{{ transport.duration }} minutes</span>
             </div>
-            <button mat-icon-button color="warn" (click)="removeTransportTime(i)" class="delete-button">
+            <button *ngIf="canEdit" mat-icon-button color="warn" (click)="removeTransportTime(i)" class="delete-button">
                 <mat-icon>delete</mat-icon>
             </button>
         </div>

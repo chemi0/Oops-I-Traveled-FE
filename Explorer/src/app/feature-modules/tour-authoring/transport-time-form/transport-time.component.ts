@@ -10,6 +10,7 @@ import { TransportTime, TransportType } from '../model/transport-time.model';
 })
 export class TransportTimeComponent implements OnInit {
     @Input() tourId: number = 0;
+    @Input() canEdit: boolean = true;
     transportTimeForm: FormGroup;
     transportTimes: TransportTime[] = [];
 

@@ -21,6 +21,10 @@ export class ToursFormComponent implements OnInit {
   isEditMode = false;
   editingTourId: number | null = null;
 
+  get isDraft(): boolean {
+    return this.tourForm.get('status')?.value === TourStatus.Draft;
+  }
+
   statusOptions = [
     { label: 'Draft', value: TourStatus.Draft },
     { label: 'Published', value: TourStatus.Published },
@@ -62,7 +66,7 @@ export class ToursFormComponent implements OnInit {
       next: (tour) => {
 
         // Clone instead of making this.transportTimes point to the same list
-        this.transportTimes = tour.transportTimes.map(tt => ({ ...tt }));
+        this.transportTimes = (tour.transportTimes || []).map(tt => ({ ...tt }));
         if (this.transportTimeComponent) {
           this.transportTimeComponent.setTransportTimes(this.transportTimes);
         }
@@ -117,7 +121,7 @@ export class ToursFormComponent implements OnInit {
         const transportTimes = this.transportTimeComponent.getTransportTimes();
         if (transportTimes.length > 0) {
           const transportTimeObservables = transportTimes.map(tt => {
-            return this.tourService.addTransportTime(tour.id,tt);
+            return this.tourService.addTransportTime(tour.id, tt);
           });
 
           forkJoin(transportTimeObservables).subscribe({
@@ -166,7 +170,7 @@ export class ToursFormComponent implements OnInit {
         // Add new transport times
         const output = toAdd
           .map(tt => {
-            return this.tourService.addTransportTime(tour.id,tt);
+            return this.tourService.addTransportTime(tour.id, tt);
           });
         observables.push(...output);
 

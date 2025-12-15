@@ -73,7 +73,7 @@
         </div>
 
         <!-- Transport Time Component -->
-        <xp-transport-time [tourId]="editingTourId || 0"></xp-transport-time>
+        <xp-transport-time [tourId]="editingTourId || 0" [canEdit]="isDraft"></xp-transport-time>
 
         <div class="form-row">
           <mat-form-field appearance="outline" class="full-width">
