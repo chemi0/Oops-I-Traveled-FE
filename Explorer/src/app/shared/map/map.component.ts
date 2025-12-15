@@ -80,16 +80,45 @@ export class MapComponent implements AfterViewInit, OnChanges {
   }
 
   private updateMarkers(): void {
+    // Remove existing markers
     this.markers.forEach(m => this.map.removeLayer(m));
     this.markers = [];
 
-    for (let i = 0; i < this.waypoints.length; i++) {
-      const marker = L.marker(this.waypoints[i])
-        .bindPopup(this.waypointNames[i] || '');
+    let waypointsToRender = this.waypoints;
+
+    // If updating a waypoint, filter out the one being updated
+    if (this.mapType === 'updateWaypoint' && this.waypointToUpdate) {
+      waypointsToRender = this.waypoints.filter(
+        wp => !wp.equals(this.waypointToUpdate)
+      );
+    }
+
+    // Add markers
+    waypointsToRender.forEach((wp, i) => {
+      const marker = L.marker(wp).bindPopup(this.waypointNames[i] || '');
       marker.addTo(this.map);
       this.markers.push(marker);
-    }
+    });
+
+    // // Optionally add the current waypoint being updated
+    // if (this.mapType === 'updateWaypoint' && this.waypointToUpdate) {
+    //   const mp = L.marker(this.waypointToUpdate, { riseOnHover: true }).addTo(this.map);
+    //   this.currentMarker = mp;
+    // }
   }
+
+
+  // private updateMarkers(): void {
+  //   this.markers.forEach(m => this.map.removeLayer(m));
+  //   this.markers = [];
+
+  //   for (let i = 0; i < this.waypoints.length; i++) {
+  //     const marker = L.marker(this.waypoints[i])
+  //       .bindPopup(this.waypointNames[i] || '');
+  //     marker.addTo(this.map);
+  //     this.markers.push(marker);
+  //   }
+  // }
 
   setRoute(waypoints: L.LatLng[]): void {
     const routeControl = L.Routing.control({
@@ -212,6 +241,7 @@ export class MapComponent implements AfterViewInit, OnChanges {
     if (this.mapType === 'updateWaypoint')
     {
       this.initClickableMap();
+      this.map.setView([this.waypointToUpdate.lat, this.waypointToUpdate.lng], 14);  // center on waypoint
       this.updateMarkers(); // Make previous markers visible when updating
       const mp = new L.Marker([this.waypointToUpdate.lat, this.waypointToUpdate.lng], 
         { riseOnHover: true}).addTo(this.map);

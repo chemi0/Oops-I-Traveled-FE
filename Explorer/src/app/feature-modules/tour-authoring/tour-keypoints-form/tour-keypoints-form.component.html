@@ -11,7 +11,12 @@
       </div>
     </mat-card>
     <mat-card class="keypoint-info">
-      <form [formGroup]="keypointForm" (ngSubmit)="onSubmit()">
+      <p *ngIf="formMode === 'none'">
+        No keypoint selected
+      </p>
+      <form 
+        *ngIf="formMode !=='none'"
+        [formGroup]="keypointForm" (ngSubmit)="onSubmit()">
         <mat-form-field appearance="outline">
           <mat-label>Title</mat-label>
           <input matInput formControlName="title" placeholder="Enter keypoint title">
@@ -26,7 +31,7 @@
         </mat-form-field>
 
         <div class="keypoint-image">
-          <button mat-raised-button color="primary" (click)="fileInput.click()" type="button">
+          <button mat-raised-button color="primary" (click)="fileInput.click()" type="button" [disabled]="formMode === 'view'">
             Browse...
           </button>
           <input type="file"
@@ -35,7 +40,7 @@
             accept="image/*"
             (change)="onImageSelected($event)">
             <div class="image-preview">
-              <img *ngIf="keypointForm.value.imageUrl || imagePreview" [src]="imagePreview || keypointForm.value.imageUrl || ''" alt="Preview">
+              <img *ngIf="keypointForm.value.imageUrl || imagePreview" [src]="imagePreview || ''" alt="Preview">
               <span *ngIf="!(keypointForm.value.imageUrl || imagePreview)">No image selected</span>
             </div>
         </div>
@@ -70,10 +75,14 @@
         </div>
 
         <div class="action-buttons">
-          <button mat-raised-button color="primary" type="submit" [disabled]="keypointForm.invalid">
-            {{ isEditMode ? 'Update Keypoint' : 'Add Keypoint' }}
+          <button *ngIf="formMode === 'view'" 
+            mat-raised-button color="primary" type="button" (click)="enableEditing()">
+            Edit
           </button>
-          <button mat-raised-button color="primary" type="button" (click)="resetForm()">
+          <button *ngIf="formMode !== 'view'" mat-raised-button color="primary" type="submit" [disabled]="keypointForm.invalid">
+            {{ formMode === 'edit' ? 'Update Keypoint' : 'Add Keypoint' }}
+          </button>
+          <button *ngIf="formMode !== 'view'" mat-raised-button color="primary" type="button" (click)="resetForm()">
             Cancel
           </button>
         </div>

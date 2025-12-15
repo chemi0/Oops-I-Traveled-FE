@@ -1,23 +1,35 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { Tour } from '../model/tour.model';
 import { Keypoint } from '../model/keypoint.model';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { TourService } from '../tour-authoring.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { UploadService } from 'src/app/shared/upload.service';
+import * as L from 'leaflet';
+import { MapKeypoint } from '../model/map-keypoint.model';
+
+export type KeypointFormMode = 'none' | 'view' | 'edit' | 'create';
 
 @Component({
   selector: 'xp-tour-keypoints-form',
   templateUrl: './tour-keypoints-form.component.html',
   styleUrls: ['./tour-keypoints-form.component.css']
 })
-export class TourKeypointsFormComponent implements OnInit {
+export class TourKeypointsFormComponent implements OnInit, OnChanges {
   @Input() tour: Tour;
+  @Input() newKeypointCoordinates: L.LatLng;
+  @Output() keypointsChanged = new EventEmitter<MapKeypoint[]>();
+  // For parent tour-form to know which mode to render the map in
+  @Output() formModeOutput = new EventEmitter<KeypointFormMode>();
+
   currentKeypoint: Keypoint;
   keypointForm: FormGroup;
+
   selectedImageFile: File | null = null;
   imagePreview: string | ArrayBuffer | null;
-  isEditMode: boolean = false;
+
+  // For form rendering
+  formMode: KeypointFormMode = 'none';
 
   constructor(
     private fb: FormBuilder,
@@ -30,27 +42,54 @@ export class TourKeypointsFormComponent implements OnInit {
       description: [''],
       imageUrl: [''],
       secret: [''],
-      latitude: [44.787197, [Validators.required, Validators.min(-90), Validators.max(90)]],
-      longitude: [20.457273, [Validators.required, Validators.min(-180), Validators.max(180)]],
+      latitude: [45.246362, [Validators.required, Validators.min(-90), Validators.max(90)]],
+      longitude: [19.852179, [Validators.required, Validators.min(-180), Validators.max(180)]],
     });
   }
 
   ngOnInit(): void{
-    if(this.tour.keypoints){
-      this.currentKeypoint = this.tour.keypoints[0];
+    this.formModeOutput.emit('view');
+    if(this.tour.keypoints.length > 0){
+      this.emitKeypoints();
     }
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['tour'] && this.tour && this.tour.keypoints.length > 0) {
+      this.emitKeypoints();
+    }
+
+    if (changes['newKeypointCoordinates'] && this.newKeypointCoordinates) {
+      this.keypointForm.patchValue({
+        latitude: this.newKeypointCoordinates.lat,
+        longitude: this.newKeypointCoordinates.lng
+      });
+    }
+  }
+
+  emitKeypoints(): void {
+    const keypoints = this.tour.keypoints.map(kp => ({
+      latLng: L.latLng(kp.latitude, kp.longitude),
+      name: kp.title
+    }));
+
+    this.keypointsChanged.emit(keypoints);
   }
 
   onSubmit(): void{
     if(this.keypointForm.valid){
       var keypointData = this.prepareKeypointData();
 
-      if(this.isEditMode && this.currentKeypoint){
+      if(this.formMode === 'edit'){
         this.updateKeypoint(keypointData);
       }
       else{
         this.addKeypoint(keypointData);
       }
+
+      this.formMode = 'view';
+      this.setFormEnabled(false);
+      this.formModeOutput.emit('view');
     }
     else {
       this.showMessage('Please fill in all required fields corectly', 'error');
@@ -62,6 +101,12 @@ export class TourKeypointsFormComponent implements OnInit {
       duration: 3000,
       panelClass: type === 'success' ? 'success-snackbar' : 'error-snackbar'
     });
+  }
+
+  enableEditing(): void{
+    this.formMode='edit';
+    this.formModeOutput.emit('edit');
+    this.setFormEnabled(true);
   }
 
   updateKeypoint(keypoint: Keypoint): void {
@@ -79,7 +124,12 @@ export class TourKeypointsFormComponent implements OnInit {
           if (index !== -1) {
             this.tour.keypoints[index] = updatedKeypoint;
           }
+          this.emitKeypoints();
+
           this.showMessage('Keypoint updated successfully!', 'success');
+          this.formMode = 'view';
+          this.setFormEnabled(false);
+          this.formModeOutput.emit('view');
         },
         error: (err) => {
           this.showMessage('Error updating keypoint: ' + err.message, 'error');
@@ -99,27 +149,36 @@ export class TourKeypointsFormComponent implements OnInit {
   }
 
   addKeypoint(keypoint: Keypoint): void {
-    if(this.selectedImageFile){
-      this.uploadService.uploadImage(this.selectedImageFile).subscribe({
-        next: (res) => {
-          keypoint.imageUrl = res.imageUrl;
+    const add$ = (imageUrl?: string) => {
+        keypoint.imageUrl = imageUrl ?? '';
 
-          this.tourService.addKeypoint(this.tour.id, keypoint).subscribe({
-            next: (addedKeypoint) => {
-              this.tour.keypoints.push(addedKeypoint);
-              this.showMessage('Keypoint added successfully!', 'success');
-            },
-            error: (err) => {
-              this.showMessage('Error adding keypoint: ' + err.message, 'error');
-            }
-          });
-        }
-      });
-    }
+        this.tourService.addKeypoint(this.tour.id, keypoint).subscribe({
+          next: (addedKeypoint) => {
+            this.tour.keypoints.push(addedKeypoint);
+            this.emitKeypoints();
+            this.showMessage('Keypoint added successfully!', 'success');
+            this.formMode = 'view';
+            this.currentKeypoint = addedKeypoint;
+            this.setFormEnabled(false);
+          },
+          error: (err) => {
+            this.showMessage('Error adding keypoint: ' + err.message, 'error');
+          }
+        });
+      };
+
+      if (this.selectedImageFile) {
+        this.uploadService.uploadImage(this.selectedImageFile).subscribe({
+          next: (res) => add$(res.imageUrl),
+          error: (err) => this.showMessage('Image upload failed: ' + err.message, 'error')
+        });
+      } else {
+        add$();
+      }
   }
 
   resetForm(): void {
-    if (this.isEditMode && this.currentKeypoint) {
+    if (this.formMode === 'edit' && this.currentKeypoint) {
       // Restore the form with the selected keypoint's original data
       this.keypointForm.patchValue({
         title: this.currentKeypoint.title,
@@ -129,6 +188,7 @@ export class TourKeypointsFormComponent implements OnInit {
         latitude: this.currentKeypoint.latitude,
         longitude: this.currentKeypoint.longitude
       });
+      this.imagePreview = this.currentKeypoint.imageUrl || null;
     } else {
       // Reset for a new keypoint
       this.keypointForm.reset({
@@ -142,18 +202,22 @@ export class TourKeypointsFormComponent implements OnInit {
       this.imagePreview = null;
     }
     this.selectedImageFile = null;
+    this.setFormEnabled(true);
   }
 
   prepareKeypointData(): Keypoint {
     const formValue = this.keypointForm.value;
     const keypoint: Keypoint = {
-      id: this.currentKeypoint?.id || 0,
       title: formValue.title,
       description: formValue.description,
       imageUrl: "",
       secret: formValue.secret,
       latitude: formValue.latitude,
       longitude: formValue.longitude
+    };
+
+    if (this.formMode === 'edit' && this.currentKeypoint) {
+      keypoint.id = this.currentKeypoint.id;
     }
 
     return keypoint;
@@ -173,13 +237,14 @@ export class TourKeypointsFormComponent implements OnInit {
   }
 
   newKeypoint(){
-    this.isEditMode = false;
+    this.formMode = 'create';
+    this.formModeOutput.emit('create');
     this.resetForm();
   }
 
   selectKeypoint(keypoint: Keypoint): void {
-      this.isEditMode = true;
       this.currentKeypoint = keypoint;
+      this.formMode = 'view';
 
       this.keypointForm.patchValue({
         title: keypoint.title,
@@ -189,5 +254,18 @@ export class TourKeypointsFormComponent implements OnInit {
         latitude: keypoint.latitude,
         longitude: keypoint.longitude
       });
+
+      this.imagePreview = keypoint.imageUrl || null;
+      this.selectedImageFile = null;
+      this.setFormEnabled(false);
+  }
+
+  // Helper function for enabling/disabling form
+  private setFormEnabled(enabled: boolean): void {
+    if (enabled) {
+      this.keypointForm.enable();
+    } else {
+      this.keypointForm.disable();
+    }
   }
 }

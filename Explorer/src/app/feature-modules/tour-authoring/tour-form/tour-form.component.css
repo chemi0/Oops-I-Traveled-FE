@@ -1,7 +1,22 @@
 .tours-container {
   padding: 24px;
-  max-width: 1400px;
+  width: 2000px;
+  height: calc(100vh - 100px);
   margin: 0 auto;
+  display: flex;
+}
+
+.tour-form {
+  width: 40%;
+  overflow-y: auto;
+  padding-right: 8px;
+  box-sizing: border-box;
+}
+
+.map {
+  flex: 1;             
+  height: 100%;        
+  border: 2px solid black;
 }
 
 .form-card, .tours-list-card {

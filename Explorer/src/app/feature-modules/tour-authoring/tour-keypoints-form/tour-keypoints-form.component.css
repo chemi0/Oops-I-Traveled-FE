@@ -53,6 +53,9 @@ form > *{
 .keypoint-info{
   padding: 20px;
   width: 70%; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .keypoint-image {
