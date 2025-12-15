@@ -1,5 +1,7 @@
 import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
+import { ShoppingCartModule } from './feature-modules/shopping-cart/shopping-cart.module';
+
 import { BrowserModule } from '@angular/platform-browser';
 import { StakeholdersModule } from './feature-modules/stakeholders/stakeholders-module';
 import { AppRoutingModule } from './infrastructure/routing/app-routing.module';
@@ -33,6 +35,8 @@ import { ConversationsComponent } from './feature-modules/feature-modules/stakeh
     AuthModule,
     StakeholdersModule,
     HttpClientModule,
+    ShoppingCartModule,
+    RouterModule,
   ],
   providers: [
     {

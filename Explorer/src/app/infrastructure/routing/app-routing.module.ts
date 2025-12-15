@@ -5,6 +5,7 @@ import { LoginComponent } from '../auth/login/login.component';
 import { EquipmentComponent } from 'src/app/feature-modules/administration/equipment/equipment.component';
 import { FacilityComponent } from 'src/app/feature-modules/administration/facility/facility.component';
 import { AuthGuard } from '../auth/auth.guard';
+
 import { RegistrationComponent } from '../auth/registration/registration.component';
 import { ProblemComponent } from 'src/app/feature-modules/stakeholders/problem/problem.component';
 import { AuthorProblemsComponent } from 'src/app/feature-modules/stakeholders/author-problems/author-problems.component';
@@ -21,6 +22,10 @@ import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/p
 import { JournalComponent } from 'src/app/feature-modules/stakeholders/journals/journals.component';
 import { JournalFormComponent } from 'src/app/feature-modules/stakeholders/journals/journal-form/journal-form.component';
 import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution/tourist-location/tourist-location.component';
+import { ToursBrowserComponent } from 'src/app/feature-modules/shopping-cart/components/tours-browser/tours-browser.component';
+import { MyToursComponent } from 'src/app/feature-modules/tour-authoring/my-tours/my-tours.component';
+import { TouristMapComponent } from 'src/app/feature-modules/tour-execution/tourist-map/tourist-map.component';
+import { TourPreferenceComponent } from 'src/app/feature-modules/stakeholders/tour-preference/tour-preference-form/tour-preference.component';
 
 const routes: Routes = [
   // Default redirect
@@ -28,14 +33,8 @@ const routes: Routes = [
   { path: 'home', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegistrationComponent },
-  {
-    path: 'equipment',
-    component: EquipmentComponent,
-    canActivate: [AuthGuard],
-  },
-  { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard] },
-  { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
-
+  { path: 'tourist-map', component: TouristMapComponent, canActivate: [AuthGuard] },
+  { path: 'my-equipment', component: PersonEquipmentComponent, canActivate: [AuthGuard] },
   { path: 'journals', component: JournalComponent, canActivate: [AuthGuard] },
   {
     path: 'journals/new',
@@ -71,7 +70,8 @@ const routes: Routes = [
 
   // Meetup & Tours
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
-  { path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard] },
+  { path: 'tour/:id', component: ToursFormComponent, canActivate: [AuthGuard] },
+  { path: 'tour', component: MyToursComponent, canActivate: [AuthGuard] },
 
   // Lazy loaded modules
   {
@@ -88,6 +88,12 @@ const routes: Routes = [
     component: UserManagementComponent,
     canActivate: [AuthGuard],
   },
+
+  // Tour Preferences
+  { path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
+
+  // Fallback
+  { path: '**', redirectTo: 'home' },
   { path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard] },
   {
     path: 'create-blog',
@@ -100,6 +106,20 @@ const routes: Routes = [
     component: BlogFormComponent,
     canActivate: [AuthGuard],
   },
+  {
+  path: 'browse',
+  component: ToursBrowserComponent
+},
+{ path: '**', redirectTo: 'browse' },
+
+
+  {
+  path: 'stakeholders/messaging',
+  loadChildren: () =>
+    import('src/app/feature-modules/stakeholders/messaging/messaging.module')
+      .then((m) => m.MessagingModule),
+  canActivate: [AuthGuard],
+},
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
   { path: 'tour', component: ToursFormComponent, canActivate: [AuthGuard] },
 ];
