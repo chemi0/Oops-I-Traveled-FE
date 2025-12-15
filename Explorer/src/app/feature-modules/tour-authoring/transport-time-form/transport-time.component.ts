@@ -52,7 +52,6 @@ export class TransportTimeComponent implements OnInit {
     removeTransportTime(index: number): void {
         const time = this.transportTimes[index];
         if (time.id && time.id !== -1) {
-            debugger;
             this.service.deleteTransportTime(this.tourId, time.id).subscribe({
                 next: () => {
                     this.transportTimes.splice(index, 1);
