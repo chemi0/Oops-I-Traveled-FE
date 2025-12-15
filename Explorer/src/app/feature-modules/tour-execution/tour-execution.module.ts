@@ -8,6 +8,8 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { TouristLocationComponent } from './tourist-location/tourist-location.component';
 import { ActiveTourComponent } from './active-tour/active-tour.component';
 import { AvailableToursComponent } from './available-tours/available-tours.component';
+import { RouterModule } from '@angular/router';
+
 
 @NgModule({
   declarations: [
@@ -19,6 +21,7 @@ import { AvailableToursComponent } from './available-tours/available-tours.compo
   ],
   imports: [
     CommonModule,
+    RouterModule,
     MaterialModule,
     ReactiveFormsModule,
     SharedModule
