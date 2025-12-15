@@ -15,7 +15,6 @@ export class TransportTimeComponent implements OnInit {
     transportTimes: TransportTime[] = [];
 
     transportTypes = [
-        { label: 'Unknown', value: TransportType.Unknown },
         { label: 'Foot', value: TransportType.Foot },
         { label: 'Bike', value: TransportType.Bike },
         { label: 'Car', value: TransportType.Car }
@@ -29,7 +28,7 @@ export class TransportTimeComponent implements OnInit {
 
     constructor(private fb: FormBuilder, private service: TourService) {
         this.transportTimeForm = this.fb.group({
-            type: [TransportType.Unknown, Validators.required],
+            type: ['', Validators.required],
             duration: [0, [Validators.required, Validators.min(0)]]
         });
     }
@@ -51,16 +50,7 @@ export class TransportTimeComponent implements OnInit {
     }
 
     removeTransportTime(index: number): void {
-        const time = this.transportTimes[index];
-        if (time.id && time.id !== -1) {
-            this.service.deleteTransportTime(this.tourId, time.id).subscribe({
-                next: () => {
-                    this.transportTimes.splice(index, 1);
-                }
-            });
-        } else {
-            this.transportTimes.splice(index, 1);
-        }
+        this.transportTimes.splice(index, 1);
     }
 
     getTransportTypeName(type: TransportType): string {
@@ -78,7 +68,7 @@ export class TransportTimeComponent implements OnInit {
 
     resetForm(): void {
         this.transportTimeForm.reset({
-            type: TransportType.Unknown,
+            type: '',
             duration: 0
         });
     }
