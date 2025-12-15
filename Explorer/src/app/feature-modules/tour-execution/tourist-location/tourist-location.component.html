@@ -1,11 +1,16 @@
 <div class="tourist-location-page">
     <h2 class="page-title">Select Your Location</h2>
     <p class="instructions">
-        Use the map below to set your current location. Click on the map.
+        Use the map below to set your current location. Click on the map to select a point, then click "Save Location".
     </p>
     <div class="map-container">
-        <xp-map *ngIf="showMap" [mapType]="mapType" [waypointToUpdate]="waypointToUpdate"
-            (newWaypoint)="addLocation($event)">
+        <xp-map *ngIf="showMap" [mapType]="mapType" [waypointToUpdate]="waypointToUpdate" [width]="'100%'"
+            [height]="'100%'" (newWaypoint)="onMapClick($event)">
         </xp-map>
+    </div>
+    <div class="actions">
+        <button class="save-button" (click)="saveLocation()" [disabled]="!selectedLocation">
+            Save Location
+        </button>
     </div>
 </div>
