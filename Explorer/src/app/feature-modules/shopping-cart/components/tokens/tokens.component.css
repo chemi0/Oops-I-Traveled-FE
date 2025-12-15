@@ -1,0 +1,92 @@
+.tokens-page {
+  padding: 24px;
+}
+
+.tokens-page h1 {
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.toolbar button mat-icon {
+  margin-right: 4px;
+}
+
+.center-block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.error-text {
+  color: #c62828;
+}
+
+.empty-text {
+  opacity: 0.7;
+}
+
+.tokens-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.token-card {
+  border-radius: 12px;
+}
+
+.token-avatar {
+  background: #e3f2fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.token-avatar mat-icon {
+  font-size: 20px;
+}
+
+.token-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.token-row .label {
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.token-row .value {
+  font-weight: 500;
+}
+
+.status-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-active {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-used {
+  background: #fff8e1;
+  color: #f9a825;
+}
+
+.status-expired {
+  background: #ffebee;
+  color: #c62828;
+}
