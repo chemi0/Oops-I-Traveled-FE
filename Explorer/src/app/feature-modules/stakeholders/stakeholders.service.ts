@@ -23,7 +23,6 @@ export class StakeholdersService {
     if (role === 'administrator') return 'admin';
     return 'tourist';
   }
-  constructor(private http: HttpClient) { }
 
   getMyJournals(): Observable<PagedResults<Journal>> {
     return this.http.get<PagedResults<Journal>>(
