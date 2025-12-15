@@ -1,0 +1,44 @@
+<div class="notifications-container">
+  <div class="header">
+    <h2>Notifications</h2>
+    <span class="unread-badge" *ngIf="unreadCount > 0">{{unreadCount}} unread</span>
+  </div>
+  
+  <div *ngIf="notifications.length === 0" class="no-notifications">
+    <mat-icon>notifications_none</mat-icon>
+    <p>No notifications yet</p>
+  </div>
+
+  <div class="notifications-list">
+    <mat-card 
+      *ngFor="let notification of notifications" 
+      class="notification-card"
+      [ngClass]="{'unread': !notification.isRead, 'read': notification.isRead}"
+      (click)="openNotification(notification)">
+      
+      <div class="notification-content">
+        <div class="notification-icon">
+          <mat-icon [color]="!notification.isRead ? 'primary' : ''">
+            {{getNotificationIcon(notification.type)}}
+          </mat-icon>
+        </div>
+        
+        <div class="notification-body">
+          <p class="notification-message">{{notification.message}}</p>
+          <span class="notification-time">{{formatDate(notification.timestamp)}}</span>
+        </div>
+        
+        <div class="notification-actions">
+          <button 
+            mat-icon-button 
+            (click)="deleteNotification(notification, $event)"
+            matTooltip="Delete notification">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+      
+      <div class="unread-indicator" *ngIf="!notification.isRead"></div>
+    </mat-card>
+  </div>
+</div>

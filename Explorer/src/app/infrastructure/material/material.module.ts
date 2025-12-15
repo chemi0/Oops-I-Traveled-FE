@@ -22,10 +22,14 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
-import { MatChipsModule } from '@angular/material/chips';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatDividerModule } from '@angular/material/divider';
 import { MatDialogModule } from '@angular/material/dialog';
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 
 @NgModule({
@@ -42,12 +46,16 @@ import { MatDialogModule } from '@angular/material/dialog';
     MatOptionModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    ReactiveFormsModule,
     MatCardModule,
-    MatChipsModule,
-    MatSnackBarModule,
+    MatProgressSpinnerModule,
+    MatCheckboxModule,
     MatTooltipModule,
-    MatDialogModule
+    MatChipsModule,
+    MatDividerModule,
+    MatDialogModule,
+    MatBadgeModule,
+    ReactiveFormsModule,
+    MatSnackBarModule
   ],
   exports: [
     MatToolbar,
@@ -68,13 +76,17 @@ import { MatDialogModule } from '@angular/material/dialog';
     MatNativeDateModule,
     MatFormFieldModule,
     MatInputModule,
-    ReactiveFormsModule,
     MatCardModule,
-    MatChipsModule,
-    MatSnackBarModule,
+    MatProgressSpinnerModule,
+    MatCheckboxModule,
     MatTooltipModule,
+    MatChipsModule,
+    MatDividerModule,
     MatDialogModule,
-    MatTableModule,
+    MatBadgeModule,
+    ReactiveFormsModule,
+    MatSnackBarModule,
+    MatTableModule
   ]
 })
 export class MaterialModule {}
