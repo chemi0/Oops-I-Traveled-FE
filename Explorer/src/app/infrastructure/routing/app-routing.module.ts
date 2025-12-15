@@ -34,6 +34,8 @@ import { TokensComponent } from 'src/app/feature-modules/shopping-cart/component
 import { TouristMapComponent } from 'src/app/feature-modules/tour-execution/tourist-map/tourist-map.component';
 import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution/tourist-location/tourist-location.component';
 import { PersonEquipmentComponent } from 'src/app/feature-modules/tour-execution/personEquipment/personEquipment.component';
+import { ActiveTourComponent } from 'src/app/feature-modules/tour-execution/active-tour/active-tour.component';
+import { AvailableToursComponent } from 'src/app/feature-modules/tour-execution/available-tours/available-tours.component';
 
 const routes: Routes = [
   // Default
@@ -45,91 +47,50 @@ const routes: Routes = [
   { path: 'register', component: RegistrationComponent },
 
   // Shopping cart
-  {
-    path: 'browse',
-    component: ToursBrowserComponent,
-    canActivate: [AuthGuard],
-  },
+  { path: 'browse', component: ToursBrowserComponent, canActivate: [AuthGuard] },
   { path: 'tokens', component: TokensComponent, canActivate: [AuthGuard] },
 
   // Administration
-  {
-    path: 'equipment',
-    component: EquipmentComponent,
-    canActivate: [AuthGuard],
-  },
+  { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
   { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard] },
-  {
-    path: 'users',
-    component: UserManagementComponent,
-    canActivate: [AuthGuard],
-  },
+  { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
 
   // Stakeholders
   { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
-  {
-    path: 'profile/:id',
-    component: ProfileComponent,
-    canActivate: [AuthGuard],
-  },
+  { path: 'profile/:id', component: ProfileComponent, canActivate: [AuthGuard] },
 
   // Journals
   { path: 'journals', component: JournalComponent, canActivate: [AuthGuard] },
-  {
-    path: 'journals/new',
-    component: JournalFormComponent,
-    canActivate: [AuthGuard],
-  },
-  {
-    path: 'journals/edit/:id',
-    component: JournalFormComponent,
-    canActivate: [AuthGuard],
-  },
+  { path: 'journals/new', component: JournalFormComponent, canActivate: [AuthGuard] },
+  { path: 'journals/edit/:id', component: JournalFormComponent, canActivate: [AuthGuard] },
 
   // Tours
   { path: 'tour', component: MyToursComponent, canActivate: [AuthGuard] },
   { path: 'tour/:id', component: ToursFormComponent, canActivate: [AuthGuard] },
 
   // Tour execution
-  {
-    path: 'tourist-map',
-    component: TouristMapComponent,
-    canActivate: [AuthGuard],
-  },
-  {
-    path: 'tourist-location',
-    component: TouristLocationComponent,
-    canActivate: [AuthGuard],
-  },
-  {
-    path: 'my-equipment',
-    component: PersonEquipmentComponent,
-    canActivate: [AuthGuard],
-  },
+  { path: 'tourist-map', component: TouristMapComponent, canActivate: [AuthGuard] },
+  { path: 'tourist-location', component: TouristLocationComponent, canActivate: [AuthGuard] },
+  { path: 'my-equipment', component: PersonEquipmentComponent, canActivate: [AuthGuard] },
+  { path: 'available-tours', component: AvailableToursComponent, canActivate: [AuthGuard] },
+  { path: 'active-tour', component: ActiveTourComponent, canActivate: [AuthGuard] },
+  { path: 'active-tour/:tourId', component: ActiveTourComponent, canActivate: [AuthGuard] },
 
   // Preferences
-  {
-    path: 'preferences',
-    component: TourPreferenceComponent,
-    canActivate: [AuthGuard],
-  },
+  { path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
 
   // Lazy-loaded modules
   {
     path: 'ratings',
     loadChildren: () =>
-      import(
-        'src/app/feature-modules/stakeholders/ratings/ratings.module'
-      ).then((m) => m.RatingsModule),
+      import('src/app/feature-modules/stakeholders/ratings/ratings.module').then((m) => m.RatingsModule),
     canActivate: [AuthGuard],
   },
   {
     path: 'stakeholders/messaging',
     loadChildren: () =>
-      import(
-        'src/app/feature-modules/stakeholders/messaging/messaging.module'
-      ).then((m) => m.MessagingModule),
+      import('src/app/feature-modules/stakeholders/messaging/messaging.module').then((m) => m.MessagingModule),
     canActivate: [AuthGuard],
   },
 
