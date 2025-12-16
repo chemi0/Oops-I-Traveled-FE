@@ -101,13 +101,17 @@
         </form>
       </mat-card-content>
     </mat-card>
-    <xp-tour-keypoints-form [tour]="currentTour" (formModeOutput)="onKeypointFormActive($event)" [newKeypointCoordinates]="selectedLatLng" (keypointsChanged)="onKeypointsUpdated($event)"></xp-tour-keypoints-form>
+    <xp-tour-keypoints-form [tour]="currentTour" (formModeOutput)="onKeypointFormActive($event)" 
+      [newKeypointCoordinates]="selectedLatLng" 
+      (keypointsChanged)="onKeypointsUpdated($event)"
+      (keypointToUpdate)="onKeypointUpdated($event)"></xp-tour-keypoints-form>
   </div>
   <div class="map">
     <xp-map [mapType]="mapType" 
       [waypoints]="keypointCoordinates"
       [waypointNames]="keypointNames"
       (newWaypoint)="onKeypointSelected($event)"
+      [waypointToUpdate]="keypointToUpdate"
       [width]="mapWidth"
       [height]="mapHeight"></xp-map>
   </div>

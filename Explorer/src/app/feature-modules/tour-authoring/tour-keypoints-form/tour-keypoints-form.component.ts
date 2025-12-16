@@ -21,6 +21,7 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
   @Output() keypointsChanged = new EventEmitter<MapKeypoint[]>();
   // For parent tour-form to know which mode to render the map in
   @Output() formModeOutput = new EventEmitter<KeypointFormMode>();
+  @Output() keypointToUpdate = new EventEmitter<MapKeypoint>();
 
   currentKeypoint: Keypoint;
   keypointForm: FormGroup;
@@ -107,6 +108,11 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
     this.formMode='edit';
     this.formModeOutput.emit('edit');
     this.setFormEnabled(true);
+    const keypoint: MapKeypoint = {
+      name: this.currentKeypoint.title,
+      latLng: L.latLng(this.currentKeypoint.latitude, this.currentKeypoint.longitude)
+    };
+    this.keypointToUpdate.emit(keypoint);
   }
 
   updateKeypoint(keypoint: Keypoint): void {

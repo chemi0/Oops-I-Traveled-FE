@@ -28,6 +28,7 @@ import { KeypointFormMode } from '../tour-keypoints-form/tour-keypoints-form.com
     keypointCoordinates: L.LatLng[] = [L.latLng(45.246362, 19.852179)];
     keypointNames: string[] = []
     keypoints: MapKeypoint[] = [];
+    keypointToUpdate: L.LatLng = L.latLng(45.246362, 19.852179)
     mapWidth: string = '100%';
     mapHeight: string = '100%';
 
@@ -57,6 +58,10 @@ import { KeypointFormMode } from '../tour-keypoints-form/tour-keypoints-form.com
       if(formModeOutput === 'edit'){
         this.mapType = 'updateWaypoint';
       }
+    }
+
+    onKeypointUpdated(keypoint: MapKeypoint){
+      this.keypointToUpdate = keypoint.latLng;
     }
 
     statusOptions = [
