@@ -5,6 +5,9 @@ import { environment } from 'src/env/environment';
 import { Blog } from './model/blog.model';
 import { BlogCreate } from './model/blog-create.model';
 import { BlogUpdate } from './model/blog-update.model';
+import { Vote, VoteRequest } from './model/vote.model';
+import { BlogCommentCreate } from './model/comment-create.model';
+import { BlogCommentUpdate } from './model/comment-update.model';
 
 @Injectable({
   providedIn: 'root'
@@ -17,6 +20,12 @@ export class BlogService {
     return this.http.get<Blog[]>(environment.apiHost + 'blog/my'); // getMyBlogs()
   }
 
+  getBlog(id: number): Observable<Blog> {
+    const url = environment.apiHost + 'blog/' + id;
+    console.log('Calling API:', url);
+    return this.http.get<Blog>(url);
+  }
+
   createBlog(blog: BlogCreate): Observable<Blog> {
     return this.http.post<Blog>(environment.apiHost + 'blog', blog); // createBlog()
   }
@@ -24,4 +33,37 @@ export class BlogService {
   updateBlog(id: number, blog: BlogUpdate): Observable<Blog> { // updateBLog()
     return this.http.put<Blog>(environment.apiHost + 'blog/' + id, blog);
   }
+
+  publishBlog(id: number): Observable<Blog> {
+    return this.http.put<Blog>(environment.apiHost + 'blog/' + id + '/publish', {});
+  }
+
+  archiveBlog(id: number): Observable<Blog> {
+    return this.http.put<Blog>(environment.apiHost + 'blog/' + id + '/archive', {});
+  }
+
+  getVisibleBlogs(): Observable<Blog[]> {
+    return this.http.get<Blog[]>(environment.apiHost + 'blog');
+  }
+
+  addOrChangeVote(blogId: number, voteRequest: VoteRequest): Observable<Vote> {
+    return this.http.post<Vote>(environment.apiHost + 'blog/' + blogId + '/votes', voteRequest)
+  }
+
+  removeVote(blogId: number): Observable<void> {
+    return this.http.delete<void>(environment.apiHost + 'blog/' + blogId + '/votes');
+  }
+
+  addComment(newComment: BlogCommentCreate, blogId: number): Observable<void> {
+    return this.http.put<void>(environment.apiHost + 'blog/comments/add/blogId=' + blogId, newComment);
+  }
+
+  updateComment(updatedComment: BlogCommentUpdate, blogId: number, commentId: number): Observable<void> {
+    return this.http.put<void>(environment.apiHost + 'blog/comments/update/blogId=' + blogId + '/commentId=' + commentId, updatedComment);
+  }
+
+  deleteComment(blogId: number, commentId: number): Observable<void> {
+    return this.http.delete<void>(environment.apiHost + 'blog/comments/delete/blogId=' + blogId + '/commentId=' + commentId);
+  }
 }
+
