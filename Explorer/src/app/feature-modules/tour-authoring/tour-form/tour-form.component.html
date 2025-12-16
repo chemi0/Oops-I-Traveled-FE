@@ -86,6 +86,14 @@
           </mat-form-field>
         </div>
 
+        <app-tour-equipment-selector
+            *ngIf="isEditMode"
+            [availableEquipment]="allEquipment"
+            [selectedEquipment]="tourEquipment"
+            [canEdit]="true"
+            #equipmentSelector>
+        ></app-tour-equipment-selector>
+
         <div class="button-row">
           <button mat-raised-button color="primary" type="submit" [disabled]="tourForm.invalid">
             <mat-icon>{{ isEditMode ? 'save' : 'add' }}</mat-icon>

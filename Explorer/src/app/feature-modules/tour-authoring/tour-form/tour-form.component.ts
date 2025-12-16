@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -6,6 +6,8 @@ import { ActivatedRoute } from '@angular/router';
 import { Tour, TourStatus } from '../model/tour.model';
 import { TourService } from '../tour-authoring.service';
 import { AuthService } from '../../../infrastructure/auth/auth.service';
+import { Equipment } from '../model/equipment.model';
+import { TourEquipmentSelectorComponent } from '../tour-equipment-selector/tour-equipment-selector.component';
 
 @Component({
   selector: 'app-tours-form',
@@ -25,6 +27,10 @@ export class ToursFormComponent implements OnInit {
   ];
   difficultyLevels = [1, 2, 3, 4, 5];
   displayColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions'];
+
+  allEquipment: Equipment[] = [];
+  tourEquipment: Equipment[] = [];
+
 
   constructor(
     private fb: FormBuilder,
@@ -46,6 +52,7 @@ export class ToursFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadTours();
+    this.loadEquipment();
 
     this.route.params.subscribe(params => {
       const tourId = params['id'];
@@ -77,12 +84,24 @@ export class ToursFormComponent implements OnInit {
     });
   }
 
+  loadEquipment(): void {
+    this.tourService.getAllEquipment().subscribe({
+      next: (result) => {
+        this.allEquipment = result.results;
+      },
+      error: (err) => {
+        this.showMessage('Error fetching equipment: ' + err.message, 'error');
+      }
+    })
+  }
+
   onSubmit(): void {
     if (this.tourForm.valid) {
       var tourData = this.prepareTourData();
 
       if (this.isEditMode && this.editingTourId) {
         this.updateTour(tourData);
+        this.applyEquipmentChanges();
       } else {
         this.createTour(tourData);
       }
@@ -106,7 +125,8 @@ export class ToursFormComponent implements OnInit {
       tags: tagsArray,
       status: index,
       price: formValue.price,
-      keypoints: []
+      keypoints: [],
+      equipment: [],
     };
   }
 
@@ -151,6 +171,8 @@ export class ToursFormComponent implements OnInit {
       status: tour.status,
       price: tour.price
     });
+
+    this.tourEquipment = tour.equipment;
   }
 
   deleteTour(id: number): void {
@@ -190,4 +212,20 @@ export class ToursFormComponent implements OnInit {
   getDifficultyStars(difficulty: number): string {
     return '⭐'.repeat(difficulty);
   }
+
+  @ViewChild('equipmentSelector')
+  equipmentSelector!: TourEquipmentSelectorComponent;
+
+  applyEquipmentChanges(): void {
+    const tourId = this.editingTourId!;
+    
+    this.equipmentSelector.addedEquipmentIds.forEach(id =>
+      this.tourService.addEquipment(tourId, id).subscribe()
+    );
+
+    this.equipmentSelector.removedEquipmentIds.forEach(id =>
+      this.tourService.removeEquipment(tourId, id).subscribe()
+    );
+  }
+
 }
