@@ -82,7 +82,7 @@
           <button *ngIf="formMode !== 'view'" mat-raised-button color="primary" type="submit" [disabled]="keypointForm.invalid">
             {{ formMode === 'edit' ? 'Update Keypoint' : 'Add Keypoint' }}
           </button>
-          <button *ngIf="formMode !== 'view'" mat-raised-button color="primary" type="button" (click)="resetForm()">
+          <button *ngIf="formMode !== 'view'" mat-raised-button color="primary" type="button" (click)="onCancel()">
             Cancel
           </button>
         </div>

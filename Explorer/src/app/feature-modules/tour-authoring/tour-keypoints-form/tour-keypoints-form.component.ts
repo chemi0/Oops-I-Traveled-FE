@@ -269,6 +269,17 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
       this.keypointSelected.emit(L.latLng(this.currentKeypoint.latitude, this.currentKeypoint.longitude));
   }
 
+  onCancel(): void {
+    this.resetForm();
+    if(this.tour.keypoints.length === 0){
+      this.formMode = 'none';
+    }
+    else {
+      this.formMode = 'view';
+      this.setFormEnabled(false);
+    }
+  }
+
   // Helper function for enabling/disabling form
   private setFormEnabled(enabled: boolean): void {
     if (enabled) {
