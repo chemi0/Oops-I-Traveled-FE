@@ -116,5 +116,8 @@
       [focusWaypoint]="selectedLatLng"
       [width]="mapWidth"
       [height]="mapHeight"></xp-map>
+    <div class="map-overlay">
+      Total distance: {{ totalDistance | number:'1.0-1' }} m
+    </div>
   </div>
 </div>

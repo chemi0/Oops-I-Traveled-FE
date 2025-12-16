@@ -9,6 +9,7 @@
   import * as L from 'leaflet';
 import { MapKeypoint } from '../model/map-keypoint.model';
 import { KeypointFormMode } from '../tour-keypoints-form/tour-keypoints-form.component';
+import { MapService } from 'src/app/shared/map/map.service';
 
 
   @Component({
@@ -22,6 +23,7 @@ import { KeypointFormMode } from '../tour-keypoints-form/tour-keypoints-form.com
     isEditMode = false;
     editingTourId: number | null = null;
     currentTour: Tour;
+    totalDistance: number = 0;
 
     mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'showRoute';
     // Init keypointCoordinates so map loads
@@ -41,6 +43,8 @@ import { KeypointFormMode } from '../tour-keypoints-form/tour-keypoints-form.com
 
       this.keypointCoordinates = [...this.keypoints.map(k => k.latLng)];
       this.keypointNames = [...this.keypoints.map(k => k.name)];
+
+      this.totalDistance = this.mapService.getTotalDistance(this.keypointCoordinates);
     }
 
     onMapClicked(latLng: L.LatLng): void{
@@ -79,11 +83,12 @@ import { KeypointFormMode } from '../tour-keypoints-form/tour-keypoints-form.com
     constructor(
       private fb: FormBuilder,
       private tourService: TourService,
+      private mapService: MapService,
       private snackBar: MatSnackBar,
       public dialog: MatDialog,
       private route: ActivatedRoute,
       private authService: AuthService,
-      private router: Router
+      private router: Router,
     ) {
       this.tourForm = this.fb.group({
         title: ['', [Validators.required, Validators.minLength(3)]],
