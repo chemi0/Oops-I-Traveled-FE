@@ -42,6 +42,8 @@ h1 {
 }
 
 .blog-card {
+  display: flex;
+  flex-direction: column;
   background: white;
   border: 1px solid #ddd;
   border-radius: 8px;
@@ -66,6 +68,14 @@ h1 {
   margin: 0;
   color: #2c3e50;
   font-size: 1.5em;
+
+  /* Takes care of the text overflowing outside of blog header, forces everything to stay in one line, and just adds ... at the end of the blog title in case it would go outside*/
+  white-space: nowrap; 
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+  margin-right: 15px;
 }
 
 .blog-date {
@@ -107,10 +117,64 @@ h1 {
 .blog-actions {
   display: flex;
   gap: 10px;
+  justify-content: flex-end;
+  padding-top: 15px;
 }
 
 .blog-actions button {
   display: flex;
   align-items: center;
   gap: 5px;
+}
+
+.blog-footer {
+  margin-top :auto;
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-between; /* to push the status label to the left, and the last edited date right, I think it looks nicer that way */
+  align-items: center;
+  border-top: 1px solid #f0f0f0;
+}
+
+.last-modified {
+  font-size: 0.8em;
+  color: #888;
+  font-style: italic;
+}
+
+.status-badge {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #333;
+}
+
+.status-draft {
+  background-color: #95a5a6;
+}
+
+.status-published {
+  background-color: #2ecc71;
+}
+
+.status-archived {
+  background-color: #e74c3c;
+}
+
+.status-closed {
+  background-color: #7f8c8d;
+  color: #fff;
+}
+
+.status-active {
+  background-color: #3498db;
+  color: #fff;
+}
+
+.status-famous {
+  background-color: #9b59b6;
+  color: #fff;
 }

@@ -13,6 +13,10 @@ import { AuthGuard } from 'src/app/infrastructure/auth/auth.guard';
 import { EquipmentComponent } from 'src/app/feature-modules/administration/equipment/equipment.component';
 import { FacilityComponent } from 'src/app/feature-modules/administration/facility/facility.component';
 import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
+import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-list.component';
+import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
+import { BlogFeedComponent } from 'src/app/feature-modules/blog/blog-feed/blog-feed.component';
+import { BlogViewComponent } from 'src/app/feature-modules/blog/blog-view/blog-view.component';
 
 // Stakeholders
 import { ProblemComponent } from 'src/app/feature-modules/stakeholders/problem/problem.component';
@@ -21,6 +25,8 @@ import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/p
 import { JournalComponent } from 'src/app/feature-modules/stakeholders/journals/journals.component';
 import { JournalFormComponent } from 'src/app/feature-modules/stakeholders/journals/journal-form/journal-form.component';
 import { TourPreferenceComponent } from 'src/app/feature-modules/stakeholders/tour-preference/tour-preference-form/tour-preference.component';
+import { NotificationsComponent } from 'src/app/feature-modules/stakeholders/notifications/notifications.component';
+import { AuthorProblemsComponent } from 'src/app/feature-modules/stakeholders/author-problems/author-problems.component';
 
 // Tours
 import { ToursFormComponent } from 'src/app/feature-modules/tour-authoring/tour-form/tour-form.component';
@@ -36,6 +42,8 @@ import { TouristLocationComponent } from 'src/app/feature-modules/tour-execution
 import { PersonEquipmentComponent } from 'src/app/feature-modules/tour-execution/personEquipment/personEquipment.component';
 import { ActiveTourComponent } from 'src/app/feature-modules/tour-execution/active-tour/active-tour.component';
 import { AvailableToursComponent } from 'src/app/feature-modules/tour-execution/available-tours/available-tours.component';
+import { AdminProblemsComponent } from 'src/app/feature-modules/stakeholders/admin-problems/admin-problems.component';
+import { ProblemDetailsComponent } from 'src/app/feature-modules/stakeholders/problem-details/problem-details.component';
 
 const routes: Routes = [
   // Default
@@ -57,8 +65,24 @@ const routes: Routes = [
 
   // Stakeholders
   { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
+  { path: 'tourist-location', component: TouristLocationComponent, canActivate: [AuthGuard] },
+  { path: 'notifications', component: NotificationsComponent, canActivate: [AuthGuard] },
+  { path: 'author-problems', component: AuthorProblemsComponent, canActivate: [AuthGuard] },
+
+  // Author / Blogs
+  { path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard] },
+  { path: 'create-blog', component: BlogFormComponent, canActivate: [AuthGuard] },
+  { path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard] },
+  { path: 'blogs', component: BlogFeedComponent, canActivate: [AuthGuard] },          //list of visible blogs
+  { path: 'blogs/:id', component: BlogViewComponent, canActivate: [AuthGuard] },
+
+  // Meetup & Tours
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
   { path: 'profile/:id', component: ProfileComponent, canActivate: [AuthGuard] },
+
+  // Problems
+  { path: 'admin-problems', component: AdminProblemsComponent, canActivate: [AuthGuard]},
+  { path: 'problem-details/:id', component: ProblemDetailsComponent, canActivate: [AuthGuard]},
 
   // Journals
   { path: 'journals', component: JournalComponent, canActivate: [AuthGuard] },
