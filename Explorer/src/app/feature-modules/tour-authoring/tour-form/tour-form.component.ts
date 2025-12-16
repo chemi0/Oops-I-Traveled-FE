@@ -1,4 +1,4 @@
-  import { Component, OnInit } from '@angular/core';
+  import { Component, OnInit, ViewChild } from '@angular/core';
   import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
   import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
   import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -11,6 +11,8 @@ import { MapKeypoint } from '../model/map-keypoint.model';
 import { KeypointFormMode } from '../tour-keypoints-form/tour-keypoints-form.component';
 import { MapService } from 'src/app/shared/map/map.service';
 
+import { Equipment } from '../model/equipment.model';
+import { TourEquipmentSelectorComponent } from '../tour-equipment-selector/tour-equipment-selector.component';
 
   @Component({
     selector: 'app-tours-form',
@@ -72,13 +74,17 @@ import { MapService } from 'src/app/shared/map/map.service';
       this.keypointToUpdate = keypoint.latLng;
     }
 
-    statusOptions = [
-      { label: 'Draft', value: TourStatus.Draft },
-      { label: 'Published', value: TourStatus.Published },
-      { label: 'Archived', value: TourStatus.Archived }
-    ];
-    difficultyLevels = [1, 2, 3, 4, 5];
-    displayColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions'];
+  statusOptions = [
+    { label: 'Draft', value: TourStatus.Draft },
+    { label: 'Published', value: TourStatus.Published },
+    { label: 'Archived', value: TourStatus.Archived }
+  ];
+  difficultyLevels = [1, 2, 3, 4, 5];
+  displayColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions'];
+
+  allEquipment: Equipment[] = [];
+  tourEquipment: Equipment[] = [];
+
 
     constructor(
       private fb: FormBuilder,
@@ -103,6 +109,7 @@ import { MapService } from 'src/app/shared/map/map.service';
     ngOnInit(): void {
       this.initNewTour();
       this.loadTours();
+      this.loadEquipment();
 
       this.route.params.subscribe(params => {
         const tourId = params['id'];
@@ -124,30 +131,42 @@ import { MapService } from 'src/app/shared/map/map.service';
       });
     }
 
-    loadTours(): void {
-      this.tourService.getTours().subscribe({
-        next: (result) => {
-          this.tours = result.results;
-        },
-        error: (err) => {
-          this.showMessage('Error loading tours: ' + err.message, 'error');
-        }
-      });
-    }
+  loadTours(): void {
+    this.tourService.getTours().subscribe({
+      next: (result) => {
+        this.tours = result.results;
+      },
+      error: (err) => {
+        this.showMessage('Error loading tours: ' + err.message, 'error');
+      }
+    });
+  }
+
+  loadEquipment(): void {
+    this.tourService.getAllEquipment().subscribe({
+      next: (result) => {
+        this.allEquipment = result.results;
+      },
+      error: (err) => {
+        this.showMessage('Error fetching equipment: ' + err.message, 'error');
+      }
+    })
+  }
 
     onSubmit(): void {
       if (this.tourForm.valid) {
         var tourData = this.prepareTourData();
 
-        if (this.isEditMode && this.editingTourId) {
-          this.updateTour(tourData);
-        } else {
-          this.createTour(tourData);
-        }
+      if (this.isEditMode && this.editingTourId) {
+        this.updateTour(tourData);
+        this.applyEquipmentChanges();
       } else {
-        this.showMessage('Please fill in all required fields correctly', 'error');
+        this.createTour(tourData);
       }
+    } else {
+      this.showMessage('Please fill in all required fields correctly', 'error');
     }
+  }
 
     prepareTourData(): Tour {
       const formValue = this.tourForm.value;
@@ -155,18 +174,19 @@ import { MapService } from 'src/app/shared/map/map.service';
 
       var index: number = formValue.status;
 
-      return {
-        id: this.editingTourId || 0,
-        creatorId: this.authService.currentUser.id,
-        title: formValue.title,
-        description: formValue.description,
-        difficulty: formValue.difficulty,
-        tags: tagsArray,
-        status: index,
-        price: formValue.price,
-        keypoints: []
-      };
-    }
+    return {
+      id: this.editingTourId || 0,
+      creatorId: this.authService.currentUser.id,
+      title: formValue.title,
+      description: formValue.description,
+      difficulty: formValue.difficulty,
+      tags: tagsArray,
+      status: index,
+      price: formValue.price,
+      keypoints: [],
+      equipment: [],
+    };
+  }
 
     createTour(tour: Tour): void {
       this.tourService.addTour(tour).subscribe({
@@ -202,15 +222,17 @@ import { MapService } from 'src/app/shared/map/map.service';
       this.isEditMode = true;
       this.editingTourId = tour.id;
 
-      this.tourForm.patchValue({
-        title: tour.title,
-        description: tour.description,
-        difficulty: tour.difficulty,
-        tags: tour.tags.join(', '),
-        status: tour.status,
-        price: tour.price
-      });
-    }
+    this.tourForm.patchValue({
+      title: tour.title,
+      description: tour.description,
+      difficulty: tour.difficulty,
+      tags: tour.tags.join(', '),
+      status: tour.status,
+      price: tour.price
+    });
+
+    this.tourEquipment = tour.equipment;
+  }
 
     deleteTour(id: number): void {
       if (confirm('Are you sure you want to delete this tour?')) {
@@ -260,7 +282,24 @@ import { MapService } from 'src/app/shared/map/map.service';
       tags: [],
       status: TourStatus.Draft,
       price: 0,
-      keypoints: []
+      keypoints: [],
+      equipment: [],
     };
   }
+
+  @ViewChild('equipmentSelector')
+  equipmentSelector!: TourEquipmentSelectorComponent;
+
+  applyEquipmentChanges(): void {
+    const tourId = this.editingTourId!;
+    
+    this.equipmentSelector.addedEquipmentIds.forEach(id =>
+      this.tourService.addEquipment(tourId, id).subscribe()
+    );
+
+    this.equipmentSelector.removedEquipmentIds.forEach(id =>
+      this.tourService.removeEquipment(tourId, id).subscribe()
+    );
   }
+
+}

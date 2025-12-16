@@ -21,6 +21,8 @@ import { MyToursComponent } from './my-tours/my-tours.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { TourKeypointsFormComponent} from './tour-keypoints-form/tour-keypoints-form.component';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { TourEquipmentSelectorComponent } from './tour-equipment-selector/tour-equipment-selector.component';
+import { FilterEquipmentPipe } from './pipes/filter-equipment.pipe';
 
 @NgModule({
   declarations: [
@@ -29,6 +31,10 @@ import { SharedModule } from 'src/app/shared/shared.module';
     ToursListComponent,
     ToursFormComponent,
     TourKeypointsFormComponent,
+    ToursListComponent,
+    ToursFormComponent,
+    FilterEquipmentPipe, // ovo je za filtriranje teksta unutar html-a
+    TourEquipmentSelectorComponent
   ],
   imports: [
     CommonModule,

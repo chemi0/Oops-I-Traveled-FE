@@ -5,6 +5,7 @@ import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Keypoint } from './model/keypoint.model';
+import { Equipment } from './model/equipment.model';
 
 @Injectable({
   providedIn: 'root'
@@ -48,4 +49,23 @@ export class TourService {
   deleteKeypoint(tourId: number, keypointId: number): Observable<Keypoint>{
     return this.http.delete<Keypoint>(environment.apiHost + 'author/tours/' + tourId + '/keypoints/' + keypointId);
   }
+  addEquipment(tourId: number, equipmentId: number): Observable<void> {
+    return this.http.post<void>(
+      environment.apiHost + `author/tours/${tourId}/equipment/${equipmentId}`,
+      {}
+    );
+  }
+  removeEquipment(tourId: number, equipmentId: number): Observable<void> {
+    return this.http.delete<void>(
+      environment.apiHost + `author/tours/${tourId}/equipment/${equipmentId}`
+    );
+  }
+
+  getAllEquipment(page = 0, pageSize = 999): Observable<PagedResults<Equipment>> {
+  return this.http.get<PagedResults<Equipment>>(
+    environment.apiHost + 'author/equipment',
+    { params: { page, pageSize } }
+  );
+}
+
 }
