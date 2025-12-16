@@ -49,7 +49,7 @@ export class TourService {
     );
   }
 
-  getAllEquipment(page = 0, pageSize = 50): Observable<PagedResults<Equipment>> {
+  getAllEquipment(page = 0, pageSize = 999): Observable<PagedResults<Equipment>> {
   return this.http.get<PagedResults<Equipment>>(
     environment.apiHost + 'author/equipment',
     { params: { page, pageSize } }
