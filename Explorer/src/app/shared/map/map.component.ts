@@ -11,9 +11,9 @@ export class MapComponent implements AfterViewInit, OnChanges {
   private map: any;
 
   @Input() mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'default';
-  @Input() waypoints: L.LatLng[] = [L.latLng(45.246362, 19.852179), L.latLng(45.264149, 19.830094)];
+  @Input() waypoints: L.LatLng[] = [];
   @Input() waypointNames : string[] = [];
-  @Input() waypointToUpdate: L.LatLng = L.latLng(45.246362, 19.852179);
+  @Input() waypointToUpdate?: L.LatLng;
   @Input() width: string = '700px';
   @Input() height: string = '400px';
   @Output() newWaypoint = new EventEmitter<L.LatLng>();
@@ -25,6 +25,7 @@ export class MapComponent implements AfterViewInit, OnChanges {
   private routeControl: any;
   private markers: L.Marker[] = [];
 
+  private readonly DEFAULT_CENTER: L.LatLngExpression = [45.2671, 19.8335]; // Novi Sad
 
   private currentMarker: L.Marker | null = null;
 
@@ -94,7 +95,7 @@ export class MapComponent implements AfterViewInit, OnChanges {
     // If updating a waypoint, filter out the one being updated
     if (this.mapType === 'updateWaypoint' && this.waypointToUpdate) {
       waypointsToRender = this.waypoints.filter(
-        wp => !wp.equals(this.waypointToUpdate)
+        wp => !wp.equals(this.waypointToUpdate!)
       );
     }
 
@@ -174,7 +175,8 @@ export class MapComponent implements AfterViewInit, OnChanges {
 
   private initMap(): void {
     this.map = L.map('map', {
-      center: [this.waypoints[0].lat, this.waypoints[0].lng],
+      center: this.waypoints.length > 0 ? [this.waypoints[0].lat, this.waypoints[0].lng]
+      : this.DEFAULT_CENTER,
       zoom: 13,
     });
 
@@ -192,7 +194,9 @@ export class MapComponent implements AfterViewInit, OnChanges {
 
   private initClickableMap(): void {
     this.map = L.map('map', {
-      center: [this.waypointToUpdate.lat, this.waypointToUpdate.lng],
+      center: this.waypointToUpdate
+        ? [this.waypointToUpdate.lat, this.waypointToUpdate.lng]
+        : this.DEFAULT_CENTER,
       zoom: 14,
     });
 
@@ -211,7 +215,9 @@ export class MapComponent implements AfterViewInit, OnChanges {
 
   private initMapWithRoute(): void {
     this.map = L.map('map', {
-      center: [this.waypoints[0].lat, this.waypoints[0].lng],
+      center: this.waypoints.length > 0
+      ? [this.waypoints[0].lat, this.waypoints[0].lng]
+      : this.DEFAULT_CENTER,
       zoom: 13,
     });
 
@@ -230,12 +236,12 @@ export class MapComponent implements AfterViewInit, OnChanges {
     }
 
     // show old waypoint, click to create new one
-    if (this.mapType === 'updateWaypoint')
+    if (this.mapType === 'updateWaypoint' && this.waypointToUpdate)
     {
       this.initClickableMap();
-      this.map.setView([this.waypointToUpdate.lat, this.waypointToUpdate.lng], 14);  // center on waypoint
+      this.map.setView([this.waypointToUpdate!.lat, this.waypointToUpdate!.lng], 14);  // center on waypoint
       this.updateMarkers(); // Make previous markers visible when updating
-      const mp = new L.Marker([this.waypointToUpdate.lat, this.waypointToUpdate.lng], 
+      const mp = new L.Marker([this.waypointToUpdate!.lat, this.waypointToUpdate!.lng], 
         { riseOnHover: true}).addTo(this.map);
       this.currentMarker = mp;
       return;
