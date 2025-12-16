@@ -20,14 +20,17 @@ import { ToursListComponent } from './tours-list/tours-list.component';
 import { MyToursComponent } from './my-tours/my-tours.component';
 import { TourViewComponent } from './tour-view/tour-view.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
+import { TourEquipmentSelectorComponent } from './tour-equipment-selector/tour-equipment-selector.component';
+import { FilterEquipmentPipe } from './pipes/filter-equipment.pipe';
 
 @NgModule({
   declarations: [
     MyToursComponent,
     TourViewComponent,
-    MyToursComponent,
     ToursListComponent,
-    ToursFormComponent
+    ToursFormComponent,
+    FilterEquipmentPipe, // ovo je za filtriranje teksta unutar html-a
+    TourEquipmentSelectorComponent
   ],
   imports: [
     CommonModule,

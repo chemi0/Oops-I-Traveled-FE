@@ -1,3 +1,5 @@
+import { Equipment } from "./equipment.model";
+
 export interface Tour {
     id: number;
     creatorId: number;
@@ -8,6 +10,7 @@ export interface Tour {
     status: TourStatus;
     price: number;
     keypoints: any[];
+    equipment: Equipment[];
 }
 
 export enum TourStatus {
