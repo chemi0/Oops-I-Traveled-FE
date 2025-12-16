@@ -5,9 +5,14 @@
       <button mat-raised-button color="primary" type="button" (click)="newKeypoint()">
         New keypoint
       </button>
-      <div *ngFor="let keypoint of tour?.keypoints" (click)="selectKeypoint(keypoint)" class="keypoint-item">
-        <h2>{{keypoint.title}}</h2>
-      <mat-divider></mat-divider>
+      <div *ngFor="let keypoint of tour?.keypoints; let isLast = last" (click)="selectKeypoint(keypoint)" class="keypoint-item">
+        <div class="keypoint-list-item">  
+          <h2>{{keypoint.title}}</h2>
+          <button *ngIf="isLast" mat-icon-button color="warn" matTooltip="Delete" (click)="onDelete(keypoint.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+        <mat-divider></mat-divider>
       </div>
     </mat-card>
     <mat-card class="keypoint-info">

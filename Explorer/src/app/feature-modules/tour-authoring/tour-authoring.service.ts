@@ -38,10 +38,14 @@ export class TourService {
   }
 
   addKeypoint(tourId: number, keypoint: Keypoint): Observable<Keypoint> {
-    return this.http.post<Keypoint>(environment.apiHost + 'author/tours/' + tourId + "/keypoints", keypoint);
+    return this.http.post<Keypoint>(environment.apiHost + 'author/tours/' + tourId + '/keypoints', keypoint);
   }
 
   updateKeypoint(tourId: number, keypoint: Keypoint): Observable<Keypoint> {
-    return this.http.put<Keypoint>(environment.apiHost + 'author/tours/' + tourId + "/keypoints/" + keypoint.id, keypoint);
+    return this.http.put<Keypoint>(environment.apiHost + 'author/tours/' + tourId + '/keypoints/' + keypoint.id, keypoint);
+  }
+
+  deleteKeypoint(tourId: number, keypointId: number): Observable<Keypoint>{
+    return this.http.delete<Keypoint>(environment.apiHost + 'author/tours/' + tourId + '/keypoints/' + keypointId);
   }
 }

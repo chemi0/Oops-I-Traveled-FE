@@ -50,6 +50,11 @@ form > *{
   text-align: center;
 }
 
+.keypoint-list-item{
+  display: flex;
+  justify-content: space-between;
+}
+
 .keypoint-info{
   padding: 20px;
   width: 70%; 

@@ -280,6 +280,27 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
     }
   }
 
+  onDelete(keypointId: number | undefined): void {
+    if (keypointId == undefined) {
+      this.showMessage('Cannot delete keypoint: ID is missing', 'error');
+      return;
+    }
+
+    this.tourService.deleteKeypoint(this.tour.id, keypointId).subscribe({
+      next: () => {
+        // Remove from local array so UI updates
+        this.tour.keypoints = this.tour.keypoints.filter(k => k.id !== keypointId);
+        this.emitKeypoints();
+        this.formMode='none';
+        this.showMessage('Keypoint deleted successfully!', 'success');
+      },
+      error: (err) => {
+        console.error('Failed to delete keypoint', err);
+        this.showMessage('Failed to delete keypoint', 'error');
+      }
+    });
+  }
+
   // Helper function for enabling/disabling form
   private setFormEnabled(enabled: boolean): void {
     if (enabled) {
