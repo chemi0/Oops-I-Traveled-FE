@@ -25,6 +25,8 @@ import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/p
 import { JournalComponent } from 'src/app/feature-modules/stakeholders/journals/journals.component';
 import { JournalFormComponent } from 'src/app/feature-modules/stakeholders/journals/journal-form/journal-form.component';
 import { TourPreferenceComponent } from 'src/app/feature-modules/stakeholders/tour-preference/tour-preference-form/tour-preference.component';
+import { NotificationsComponent } from 'src/app/feature-modules/stakeholders/notifications/notifications.component';
+import { AuthorProblemsComponent } from 'src/app/feature-modules/stakeholders/author-problems/author-problems.component';
 
 // Tours
 import { ToursFormComponent } from 'src/app/feature-modules/tour-authoring/tour-form/tour-form.component';
@@ -64,6 +66,8 @@ const routes: Routes = [
   // Stakeholders
   { path: 'problems', component: ProblemComponent, canActivate: [AuthGuard] },
   { path: 'tourist-location', component: TouristLocationComponent, canActivate: [AuthGuard] },
+  { path: 'notifications', component: NotificationsComponent, canActivate: [AuthGuard] },
+  { path: 'author-problems', component: AuthorProblemsComponent, canActivate: [AuthGuard] },
 
   // Author / Blogs
   { path: 'my-blogs', component: BlogListComponent, canActivate: [AuthGuard] },
