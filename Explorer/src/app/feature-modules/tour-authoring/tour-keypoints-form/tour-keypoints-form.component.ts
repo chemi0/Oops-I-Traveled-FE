@@ -22,6 +22,7 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
   // For parent tour-form to know which mode to render the map in
   @Output() formModeOutput = new EventEmitter<KeypointFormMode>();
   @Output() keypointToUpdate = new EventEmitter<MapKeypoint>();
+  @Output() keypointSelected = new EventEmitter<L.LatLng>();
 
   currentKeypoint: Keypoint;
   keypointForm: FormGroup;
@@ -264,6 +265,8 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
       this.imagePreview = keypoint.imageUrl || null;
       this.selectedImageFile = null;
       this.setFormEnabled(false);
+
+      this.keypointSelected.emit(L.latLng(this.currentKeypoint.latitude, this.currentKeypoint.longitude));
   }
 
   // Helper function for enabling/disabling form

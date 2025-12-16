@@ -43,8 +43,12 @@ import { KeypointFormMode } from '../tour-keypoints-form/tour-keypoints-form.com
       this.keypointNames = [...this.keypoints.map(k => k.name)];
     }
 
-    onKeypointSelected(coordinates: L.LatLng): void{
-      this.selectedLatLng = coordinates;
+    onMapClicked(latLng: L.LatLng): void{
+      this.selectedLatLng = latLng;
+    }
+
+    onKeypointSelected(selectedKeypointLatLng: L.LatLng): void{
+      this.selectedLatLng = selectedKeypointLatLng;
     }
 
     // Change map type depending on whether user is editing keypoints or not

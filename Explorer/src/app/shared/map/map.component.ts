@@ -18,6 +18,10 @@ export class MapComponent implements AfterViewInit, OnChanges {
   @Input() height: string = '400px';
   @Output() newWaypoint = new EventEmitter<L.LatLng>();
 
+  // To be used, for example, when a waypoint is selected form a list to focus on it on the map
+  @Input() focusWaypoint?: L.LatLng;
+
+
   private routeControl: any;
   private markers: L.Marker[] = [];
 
@@ -45,14 +49,15 @@ export class MapComponent implements AfterViewInit, OnChanges {
       if (this.mapType === 'showRoute') {
         this.updateRoute();
       }
+    }
 
-      // if (
-      //   this.mapType === 'showWaypoints' ||
-      //   this.mapType === 'createWaypoint' ||
-      //   this.mapType === 'updateWaypoint'
-      // ) {
-      //   this.updateMarkers();
-      // }
+    // Change focus
+    if (
+      changes['focusWaypoint'] &&
+      this.focusWaypoint &&
+      this.map
+    ) {
+      this.map.setView([this.focusWaypoint.lat, this.focusWaypoint.lng], 16); 
     }
   }
 
@@ -106,19 +111,6 @@ export class MapComponent implements AfterViewInit, OnChanges {
     //   this.currentMarker = mp;
     // }
   }
-
-
-  // private updateMarkers(): void {
-  //   this.markers.forEach(m => this.map.removeLayer(m));
-  //   this.markers = [];
-
-  //   for (let i = 0; i < this.waypoints.length; i++) {
-  //     const marker = L.marker(this.waypoints[i])
-  //       .bindPopup(this.waypointNames[i] || '');
-  //     marker.addTo(this.map);
-  //     this.markers.push(marker);
-  //   }
-  // }
 
   setRoute(waypoints: L.LatLng[]): void {
     const routeControl = L.Routing.control({
