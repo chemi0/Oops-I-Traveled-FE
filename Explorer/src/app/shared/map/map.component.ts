@@ -38,6 +38,13 @@ export class MapComponent implements AfterViewInit, OnChanges {
       this.map?.remove();
       this.map = null;
       this.createMapType();
+
+      this.updateMarkers();
+
+      if (this.mapType === 'showRoute') {
+        this.updateRoute();
+      }
+
       return;
     }
 

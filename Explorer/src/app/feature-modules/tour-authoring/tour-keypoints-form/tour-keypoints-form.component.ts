@@ -275,8 +275,10 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
       this.formMode = 'none';
     }
     else {
+      this.emitKeypoints();
       this.formMode = 'view';
       this.setFormEnabled(false);
+      this.formModeOutput.emit('view');
     }
   }
 

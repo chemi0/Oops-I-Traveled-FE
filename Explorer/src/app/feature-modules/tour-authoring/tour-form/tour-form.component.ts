@@ -60,7 +60,7 @@ import { MapService } from 'src/app/shared/map/map.service';
       if(formModeOutput === 'create'){
         this.mapType = 'createWaypoint';
       }
-      if(formModeOutput ==='view'){
+      if(formModeOutput === 'view'){
         this.mapType = 'showRoute';
       }
       if(formModeOutput === 'edit'){
