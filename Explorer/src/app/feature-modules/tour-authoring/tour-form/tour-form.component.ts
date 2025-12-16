@@ -25,10 +25,10 @@ import { KeypointFormMode } from '../tour-keypoints-form/tour-keypoints-form.com
 
     mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'showRoute';
     // Init keypointCoordinates so map loads
-    keypointCoordinates: L.LatLng[] = [L.latLng(45.246362, 19.852179)];
+    keypointCoordinates: L.LatLng[] = [];
     keypointNames: string[] = []
     keypoints: MapKeypoint[] = [];
-    keypointToUpdate: L.LatLng = L.latLng(45.246362, 19.852179)
+    keypointToUpdate: L.LatLng;
     mapWidth: string = '100%';
     mapHeight: string = '100%';
 
