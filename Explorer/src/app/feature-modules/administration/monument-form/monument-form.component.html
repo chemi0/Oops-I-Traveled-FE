@@ -1,0 +1,57 @@
+<form [formGroup]="monumentForm">
+    <div>
+        <mat-form-field>
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name" type="text" autocomplete="off"/>
+            <mat-error *ngIf="monumentForm.get('name')?.hasError('required')">
+                Name is required
+            </mat-error>
+        </mat-form-field>
+        
+        <mat-form-field>
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" rows="4" autocomplete="off"></textarea>
+            <mat-error *ngIf="monumentForm.get('description')?.hasError('required')">
+                Description is required
+            </mat-error>
+        </mat-form-field>
+        
+        <xp-map *ngIf="showMap" 
+                [mapType]="mapType" 
+                [waypointToUpdate]="waypointToUpdate"
+                [width]="'100%'" 
+                [height]="'400px'"
+                (newWaypoint)="onMapClick($event)">
+        </xp-map>
+        <mat-error *ngIf="waypointSelected === false && !shouldEdit">
+            Location is required
+        </mat-error>
+        
+        <mat-form-field>
+            <mat-label>Latitude</mat-label>
+                <input matInput formControlName="latitude" readonly="true"/>
+            </mat-form-field>
+        
+        <mat-form-field>
+            <mat-label>Longitude</mat-label>
+            <input matInput formControlName="longitude" readonly="true"/>
+        </mat-form-field>
+        
+        <mat-form-field *ngIf="shouldEdit">
+            <mat-label>Creation Year</mat-label>
+            <input matInput formControlName="creationYear" type="number" max="{{currentYear}}"/>
+        </mat-form-field>
+        
+        <mat-form-field *ngIf="shouldEdit">
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+                <mat-option *ngFor="let status of statusOptions" [value]="status.value">
+                    {{status.label}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        
+        <button *ngIf="!shouldEdit" color="primary" type="submit" (click)="addMonument()" mat-raised-button>Add</button>
+        <button *ngIf="shouldEdit" color="primary" type="submit" (click)="updateMonument()" mat-raised-button>Update</button>
+    </div>
+</form>
