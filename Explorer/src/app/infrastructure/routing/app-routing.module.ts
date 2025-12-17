@@ -79,6 +79,9 @@ const routes: Routes = [
   // Meetup & Tours
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
   { path: 'profile/:id', component: ProfileComponent, canActivate: [AuthGuard] },
+  { path: 'tour/:id', component: ToursFormComponent, canActivate: [AuthGuard] },
+  { path: 'tour-form', component: ToursFormComponent, canActivate: [AuthGuard] },
+  { path: 'tour', component: MyToursComponent, canActivate: [AuthGuard] },
 
   // Tours
   { path: 'tour/new', component: ToursFormComponent, canActivate: [AuthGuard] },

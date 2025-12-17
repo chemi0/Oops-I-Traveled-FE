@@ -1,5 +1,6 @@
 import { Keypoint } from "./keypoint.model";
 import { Equipment } from "./equipment.model";
+import { TransportTime } from "./transport-time.model";
 
 export interface Tour {
     id: number;
@@ -12,6 +13,7 @@ export interface Tour {
     price: number;
     keypoints: Keypoint[];
     equipment: Equipment[];
+    transportTimes: TransportTime[];
 }
 
 export enum TourStatus {
