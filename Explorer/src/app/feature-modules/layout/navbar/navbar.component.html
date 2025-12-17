@@ -41,9 +41,9 @@
             <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['admin-problems']">All Problems</button>
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['problems']">My Problems</button>
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['my-equipment']">My Equipments</button>
+            <button *ngIf="user && user.role === 'author'" color="primary" mat-raised-button [routerLink]="['manage-tours']">Manage tours</button>
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['available-tours']">Browse Tours</button>
             <button *ngIf="user && user.role === 'author'" color="primary" mat-raised-button [routerLink]="['author-problems']">Tour Problems</button>
-            <button *ngIf="user && user.role === 'author'" color="primary" mat-raised-button [routerLink]="['tour']">Manage tours</button>
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['tourist-map']">View Map</button>
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['tourist-location']">My Location</button>
         </div>

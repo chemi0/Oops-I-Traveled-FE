@@ -16,7 +16,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatChipsModule } from '@angular/material/chips';
-import { MatDividerModule } from '@angular/material/divider';
+import { MatDivider, MatDividerModule } from '@angular/material/divider';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
@@ -72,10 +72,11 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
     MatChipsModule,
     MatDividerModule,
     MatDialogModule,
+    MatTableModule,
+    MatDivider,
     MatBadgeModule,
     ReactiveFormsModule,
     MatSnackBarModule,
-    MatTableModule
   ]
 })
 export class MaterialModule {}

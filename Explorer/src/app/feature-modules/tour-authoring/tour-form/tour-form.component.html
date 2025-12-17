@@ -1,25 +1,26 @@
 <div class="tours-container">
-  <mat-card class="form-card">
-    <mat-card-header>
-      <mat-card-title>
-        {{ isEditMode ? 'Edit Tour' : 'Create New Tour' }}
-      </mat-card-title>
-    </mat-card-header>
+  <div class="tour-form">
+    <mat-card class="form-card">
+      <mat-card-header>
+        <mat-card-title>
+          {{ isEditMode ? 'Edit Tour' : 'Create New Tour' }}
+        </mat-card-title>
+      </mat-card-header>
 
-    <mat-card-content>
-      <form [formGroup]="tourForm" (ngSubmit)="onSubmit()">
-        <div class="form-row">
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Title</mat-label>
-            <input matInput formControlName="title" placeholder="Enter tour title">
-            <mat-error *ngIf="tourForm.get('title')?.hasError('required')">
-              Title is required
-            </mat-error>
-            <mat-error *ngIf="tourForm.get('title')?.hasError('minlength')">
-              Title must be at least 3 characters
-            </mat-error>
-          </mat-form-field>
-        </div>
+      <mat-card-content>
+        <form [formGroup]="tourForm" (ngSubmit)="onSubmit()">
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Title</mat-label>
+              <input matInput formControlName="title" placeholder="Enter tour title">
+              <mat-error *ngIf="tourForm.get('title')?.hasError('required')">
+                Title is required
+              </mat-error>
+              <mat-error *ngIf="tourForm.get('title')?.hasError('minlength')">
+                Title must be at least 3 characters
+              </mat-error>
+            </mat-form-field>
+          </div>
 
         <div class="form-row">
           <mat-form-field appearance="outline" class="full-width">
@@ -34,57 +35,57 @@
           </mat-form-field>
         </div>
 
-        <div class="form-row two-columns">
-          <mat-form-field appearance="outline">
-            <mat-label>Difficulty</mat-label>
-            <mat-select formControlName="difficulty">
-              <mat-option *ngFor="let level of difficultyLevels" [value]="level">
-                {{ getDifficultyStars(level) }} ({{ level }})
-              </mat-option>
-            </mat-select>
-            <mat-error *ngIf="tourForm.get('difficulty')?.hasError('required')">
-              Difficulty is required
-            </mat-error>
-          </mat-form-field>
+          <div class="form-row two-columns">
+            <mat-form-field appearance="outline">
+              <mat-label>Difficulty</mat-label>
+              <mat-select formControlName="difficulty">
+                <mat-option *ngFor="let level of difficultyLevels" [value]="level">
+                  {{ getDifficultyStars(level) }} ({{ level }})
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="tourForm.get('difficulty')?.hasError('required')">
+                Difficulty is required
+              </mat-error>
+            </mat-form-field>
 
-          <mat-form-field appearance="outline">
-            <mat-label>Status</mat-label>
-            <mat-select formControlName="status">
-              <mat-option *ngFor="let status of statusOptions" [value]="status.value">
-                {{ status.label }}
-              </mat-option>
-            </mat-select>
-            <mat-error *ngIf="tourForm.get('status')?.hasError('required')">
-              Status is required
-            </mat-error>
-          </mat-form-field>
-        </div>
+            <mat-form-field appearance="outline">
+              <mat-label>Status</mat-label>
+              <mat-select formControlName="status">
+                <mat-option *ngFor="let status of statusOptions" [value]="status.value">
+                  {{ status.label }}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="tourForm.get('status')?.hasError('required')">
+                Status is required
+              </mat-error>
+            </mat-form-field>
+          </div>
 
-        <div class="form-row">
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Tags</mat-label>
-            <input matInput formControlName="tags"
-              placeholder="Enter tags separated by commas (e.g., adventure, nature, hiking)">
-            <mat-hint>Separate tags with commas</mat-hint>
-            <mat-error *ngIf="tourForm.get('tags')?.hasError('required')">
-              At least one tag is required
-            </mat-error>
-          </mat-form-field>
-        </div>
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Tags</mat-label>
+              <input matInput formControlName="tags"
+                placeholder="Enter tags separated by commas (e.g., adventure, nature, hiking)">
+              <mat-hint>Separate tags with commas</mat-hint>
+              <mat-error *ngIf="tourForm.get('tags')?.hasError('required')">
+                At least one tag is required
+              </mat-error>
+            </mat-form-field>
+          </div>
 
-        <div class="form-row">
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Price</mat-label>
-            <input matInput type="number" formControlName="price" placeholder="Enter price" min="0" step="0.01">
-            <span matPrefix>$ &nbsp;</span>
-            <mat-error *ngIf="tourForm.get('price')?.hasError('required')">
-              Price is required
-            </mat-error>
-            <mat-error *ngIf="tourForm.get('price')?.hasError('min')">
-              Price must be 0 or greater
-            </mat-error>
-          </mat-form-field>
-        </div>
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Price</mat-label>
+              <input matInput type="number" formControlName="price" placeholder="Enter price" min="0" step="0.01">
+              <span matPrefix>$ &nbsp;</span>
+              <mat-error *ngIf="tourForm.get('price')?.hasError('required')">
+                Price is required
+              </mat-error>
+              <mat-error *ngIf="tourForm.get('price')?.hasError('min')">
+                Price must be 0 or greater
+              </mat-error>
+            </mat-form-field>
+          </div>
 
         <app-tour-equipment-selector
             *ngIf="isEditMode"
@@ -100,12 +101,33 @@
             {{ isEditMode ? 'Update Tour' : 'Create Tour' }}
           </button>
 
-          <button mat-raised-button type="button" (click)="resetForm()" *ngIf="isEditMode">
-            <mat-icon>cancel</mat-icon>
-            Cancel
-          </button>
-        </div>
-      </form>
-    </mat-card-content>
-  </mat-card>
+            <button mat-raised-button type="button" (click)="resetForm()" *ngIf="isEditMode">
+              <mat-icon>cancel</mat-icon>
+              Cancel
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+    <xp-tour-keypoints-form 
+      *ngIf="isEditMode"
+      [tour]="currentTour" (formModeOutput)="onKeypointFormActive($event)" 
+      [newKeypointCoordinates]="selectedLatLng" 
+      (keypointSelected)="onKeypointSelected($event)"
+      (keypointsChanged)="onKeypointsUpdated($event)"
+      (keypointToUpdate)="onKeypointUpdated($event)"></xp-tour-keypoints-form>
+  </div>
+  <div class="map">
+    <xp-map [mapType]="mapType" 
+      [waypoints]="keypointCoordinates"
+      [waypointNames]="keypointNames"
+      (newWaypoint)="onMapClicked($event)"
+      [waypointToUpdate]="keypointToUpdate"
+      [focusWaypoint]="selectedLatLng"
+      [width]="mapWidth"
+      [height]="mapHeight"></xp-map>
+    <div class="map-overlay">
+      Total distance: {{ totalDistance | number:'1.0-1' }} m
+    </div>
+  </div>
 </div>

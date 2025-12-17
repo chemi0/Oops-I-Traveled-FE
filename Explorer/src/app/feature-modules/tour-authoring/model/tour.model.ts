@@ -1,3 +1,4 @@
+import { Keypoint } from "./keypoint.model";
 import { Equipment } from "./equipment.model";
 
 export interface Tour {
@@ -9,7 +10,7 @@ export interface Tour {
     tags: string[];
     status: TourStatus;
     price: number;
-    keypoints: any[];
+    keypoints: Keypoint[];
     equipment: Equipment[];
 }
 

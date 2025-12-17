@@ -80,6 +80,10 @@ const routes: Routes = [
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
   { path: 'profile/:id', component: ProfileComponent, canActivate: [AuthGuard] },
 
+  // Tours
+  { path: 'tour/new', component: ToursFormComponent, canActivate: [AuthGuard] },
+  { path: 'tour/:id', component: ToursFormComponent, canActivate: [AuthGuard] },
+  { path: 'manage-tours', component: MyToursComponent, canActivate: [AuthGuard] },
   // Problems
   { path: 'admin-problems', component: AdminProblemsComponent, canActivate: [AuthGuard]},
   { path: 'problem-details/:id', component: ProblemDetailsComponent, canActivate: [AuthGuard]},
@@ -88,10 +92,6 @@ const routes: Routes = [
   { path: 'journals', component: JournalComponent, canActivate: [AuthGuard] },
   { path: 'journals/new', component: JournalFormComponent, canActivate: [AuthGuard] },
   { path: 'journals/edit/:id', component: JournalFormComponent, canActivate: [AuthGuard] },
-
-  // Tours
-  { path: 'tour', component: MyToursComponent, canActivate: [AuthGuard] },
-  { path: 'tour/:id', component: ToursFormComponent, canActivate: [AuthGuard] },
 
   // Tour execution
   { path: 'tourist-map', component: TouristMapComponent, canActivate: [AuthGuard] },

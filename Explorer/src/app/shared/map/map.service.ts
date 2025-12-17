@@ -19,4 +19,14 @@ export class MapService {
       `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&<params>`
     );
   }
+
+  getTotalDistance(waypoints: L.LatLng[]): number {
+    if (!waypoints || waypoints.length < 2) return 0;
+
+    let total = 0;
+    for (let i = 1; i < waypoints.length; i++) {
+      total += waypoints[i - 1].distanceTo(waypoints[i]);
+    }
+    return total;
+  }
 }
