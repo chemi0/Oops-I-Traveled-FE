@@ -23,6 +23,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   nextKeypoint: Keypoint | null = null;
   nextKeypointLatLng: L.LatLng | undefined = undefined;
   distanceToNextKeypoint: number = 0;
+  routeWaypoints: L.LatLng[] = [];
   
   // Map related properties
   keypointCoordinates: L.LatLng[] = [];
@@ -37,7 +38,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   private readonly CHECK_INTERVAL = 10000; // 10 seconds
 
   // Map properties
-  mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'showWaypoints';
+  mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'createWaypoint';
   selectedLatLng: L.LatLng | undefined = undefined;
   keypointToUpdate: L.LatLng | undefined = undefined;
   mapWidth: string = '100%';
@@ -200,6 +201,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
         } else {
           this.nextKeypointLatLng = undefined;
           this.distanceToNextKeypoint = 0;
+          this.routeWaypoints = [];
         }
         console.log('Next keypoint info loaded:', keypoint);
       },
@@ -207,6 +209,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
         console.error('Error loading next keypoint info:', error);
         this.nextKeypoint = null;
         this.nextKeypointLatLng = undefined;
+        this.routeWaypoints = [];
       }
     });
   }
@@ -215,6 +218,9 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
     if (this.nextKeypointLatLng && this.currentLatitude && this.currentLongitude) {
       const currentPos = L.latLng(this.currentLatitude, this.currentLongitude);
       this.distanceToNextKeypoint = currentPos.distanceTo(this.nextKeypointLatLng);
+      
+      // Update route waypoints
+      this.routeWaypoints = this.computedRouteWaypoints;
     }
   }
 
@@ -344,28 +350,44 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   onMapClicked(latLng: L.LatLng): void {
-    this.selectedLatLng = latLng;
-    this.currentLatitude = latLng.lat;
-    this.currentLongitude = latLng.lng;
-    this.currentLocationMarker = latLng;
+  this.selectedLatLng = latLng;
+  this.currentLatitude = latLng.lat;
+  this.currentLongitude = latLng.lng;
+  this.currentLocationMarker = latLng;
 
-    const newLocation: UserLocation = {
-      id: 0,
-      userId: this.authService.user$.value.id,
-      latitude: latLng.lat,
-      longitude: latLng.lng,
-      timestamp: new Date()
-    };
+  const newLocation: UserLocation = {
+    id: 0,
+    userId: this.authService.user$.value.id,
+    latitude: latLng.lat,
+    longitude: latLng.lng,
+    timestamp: new Date()
+  };
 
-    this.service.addLocation(newLocation).subscribe({
-      next: () => {
-        this.snackBar.open('Location updated successfully!', 'Close', { duration: 2000 });
-        this.calculateDistanceToNextKeypoint();
-      },
-      error: (err) => {
-        console.error('Failed to update location:', err);
-        this.snackBar.open('Could not update your location.', 'Close', { duration: 3000 });
-      }
-    });
+  this.service.addLocation(newLocation).subscribe({
+    next: () => {
+      this.snackBar.open('Location updated successfully!', 'Close', { duration: 2000 });
+      this.calculateDistanceToNextKeypoint();  // This will also update routeWaypoints
+    },
+    error: (err) => {
+      console.error('Failed to update location:', err);
+      this.snackBar.open('Could not update your location.', 'Close', { duration: 3000 });
+    }
+  });
+}
+
+  get computedRouteWaypoints(): L.LatLng[] {
+    const waypoints: L.LatLng[] = [];
+    
+    // Add current location as start point
+    if (this.currentLatitude && this.currentLongitude) {
+      waypoints.push(L.latLng(this.currentLatitude, this.currentLongitude));
+    }
+    
+    // Add next keypoint as end point
+    if (this.nextKeypointLatLng) {
+      waypoints.push(this.nextKeypointLatLng);
+    }
+    
+    return waypoints;
   }
 }

@@ -18,6 +18,9 @@ export class MapComponent implements AfterViewInit, OnChanges {
   @Input() height: string = '400px';
   @Output() newWaypoint = new EventEmitter<L.LatLng>();
 
+  // NEW: Separate waypoints for routing (e.g., current location -> next keypoint)
+  @Input() routeWaypoints?: L.LatLng[];
+
   // To be used, for example, when a waypoint is selected form a list to focus on it on the map
   @Input() focusWaypoint?: L.LatLng;
 
@@ -41,7 +44,7 @@ export class MapComponent implements AfterViewInit, OnChanges {
 
       this.updateMarkers();
 
-      if (this.mapType === 'showRoute') {
+      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint') {
         this.updateRoute();
       }
 
@@ -54,7 +57,14 @@ export class MapComponent implements AfterViewInit, OnChanges {
     if (changes['waypoints'] || changes['waypointNames']) {
       this.updateMarkers();
 
-      if (this.mapType === 'showRoute') {
+      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint') {
+        this.updateRoute();
+      }
+    }
+
+    // Handle routeWaypoints changes
+    if (changes['routeWaypoints']) {
+      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint') {
         this.updateRoute();
       }
     }
@@ -74,17 +84,26 @@ export class MapComponent implements AfterViewInit, OnChanges {
       this.map.removeControl(this.routeControl);
     }
 
-    if (!this.waypoints || this.waypoints.length < 2) return;
+    // Use routeWaypoints if provided, otherwise use waypoints
+    const waypointsForRoute = this.routeWaypoints && this.routeWaypoints.length >= 2 
+      ? this.routeWaypoints 
+      : this.waypoints;
+
+    if (!waypointsForRoute || waypointsForRoute.length < 2) return;
+
+    // Don't create markers in the route if we're in createWaypoint mode (markers already shown)
+    const createMarkerFn = this.mapType === 'createWaypoint' 
+      ? () => false  // Return false to prevent route from creating markers
+      : (i: number, wp: any) => L.marker(wp.latLng).bindPopup(this.waypointNames[i] || `Waypoint ${i + 1}`);
 
     this.routeControl = L.Routing.control({
-      waypoints: this.waypoints,
-      plan: L.Routing.plan(this.waypoints, {
+      waypoints: waypointsForRoute,
+      plan: L.Routing.plan(waypointsForRoute, {
         draggableWaypoints: false,
-        createMarker: (i, wp) =>
-          L.marker(wp.latLng).bindPopup(this.waypointNames[i] || `Waypoint ${i + 1}`)
+        createMarker: createMarkerFn
       }),
       lineOptions: {
-        styles: [{ weight: 4, opacity: 0.6 }],
+        styles: [{ weight: 4, opacity: 0.7, color: '#2196F3' }],
         extendToWaypoints: false,
         missingRouteTolerance: 0,
       },
@@ -112,12 +131,6 @@ export class MapComponent implements AfterViewInit, OnChanges {
       marker.addTo(this.map);
       this.markers.push(marker);
     });
-
-    // // Optionally add the current waypoint being updated
-    // if (this.mapType === 'updateWaypoint' && this.waypointToUpdate) {
-    //   const mp = L.marker(this.waypointToUpdate, { riseOnHover: true }).addTo(this.map);
-    //   this.currentMarker = mp;
-    // }
   }
 
   setRoute(waypoints: L.LatLng[]): void {
@@ -135,10 +148,8 @@ export class MapComponent implements AfterViewInit, OnChanges {
         extendToWaypoints: false,
         missingRouteTolerance: 0,
       },
-      // do NOT touch
       router: L.routing.mapbox('pk.eyJ1IjoidmlkZHJhIiwiYSI6ImNtaWJ2MTN0YjE4NzYybnNlbnIwMXo1dWQifQ.vDOQ2OjfIdbcvfTwohQugA', {profile: 'mapbox/walking'})
     }).addTo(this.map);
-
 
     routeControl.on('routesfound', function(e) {
       var routes = e.routes;
@@ -149,7 +160,6 @@ export class MapComponent implements AfterViewInit, OnChanges {
       'background-color: lightgray; padding: 6px; border-radius: 4px; font-size: 9px; width: 260px;');
   }
 
-  // not sure where this is used for now
   search(address: string): void {
     this.mapService.search(address).subscribe({
       next: (result) => {
@@ -239,6 +249,14 @@ export class MapComponent implements AfterViewInit, OnChanges {
     if (this.mapType === 'createWaypoint') {
       this.initClickableMap();
       this.updateMarkers(); // Make previous markers visible while clicking
+      
+      // Add route if waypoints exist
+      if ((this.routeWaypoints && this.routeWaypoints.length >= 2) || 
+          (this.waypoints && this.waypoints.length >= 2)) {
+        setTimeout(() => {
+          this.updateRoute();
+        }, 100);
+      }
       return;
     }
 
@@ -246,8 +264,8 @@ export class MapComponent implements AfterViewInit, OnChanges {
     if (this.mapType === 'updateWaypoint' && this.waypointToUpdate)
     {
       this.initClickableMap();
-      this.map.setView([this.waypointToUpdate!.lat, this.waypointToUpdate!.lng], 14);  // center on waypoint
-      this.updateMarkers(); // Make previous markers visible when updating
+      this.map.setView([this.waypointToUpdate!.lat, this.waypointToUpdate!.lng], 14);
+      this.updateMarkers();
       const mp = new L.Marker([this.waypointToUpdate!.lat, this.waypointToUpdate!.lng], 
         { riseOnHover: true}).addTo(this.map);
       this.currentMarker = mp;

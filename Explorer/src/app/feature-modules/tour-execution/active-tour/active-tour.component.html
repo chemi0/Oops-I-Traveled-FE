@@ -110,14 +110,15 @@
         </div>
         <div class="map">
           <xp-map 
-            [mapType]="mapType" 
-            [waypoints]="keypointCoordinates"
-            [waypointNames]="keypointNames"
-            [focusWaypoint]="nextKeypointLatLng"
-            [width]="mapWidth"
-            [height]="mapHeight"
-            (newWaypoint)="onMapClicked($event)">
-          </xp-map>
+          [mapType]="mapType" 
+          [waypoints]="keypointCoordinates"
+          [waypointNames]="keypointNames"
+          [routeWaypoints]="routeWaypoints"
+          [focusWaypoint]="nextKeypointLatLng"
+          [width]="mapWidth"
+          [height]="mapHeight"
+          (newWaypoint)="onMapClicked($event)">
+        </xp-map>
         </div>
       </div>
     </div>
