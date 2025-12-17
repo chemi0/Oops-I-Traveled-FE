@@ -132,6 +132,8 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
             this.tour.keypoints[index] = updatedKeypoint;
           }
           this.emitKeypoints();
+          this.currentKeypoint = updatedKeypoint;
+
 
           this.showMessage('Keypoint updated successfully!', 'success');
           this.formMode = 'view';
