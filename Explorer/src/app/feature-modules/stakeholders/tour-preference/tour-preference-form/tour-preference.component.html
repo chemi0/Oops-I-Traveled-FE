@@ -1,36 +1,289 @@
-<div *ngIf="loading">Loading...</div>
+<div class="preferences-container">
+  <!-- Header -->
+  <div class="preferences-header">
+    <h1><span class="icon">🎯</span> Turističke Preferencije</h1>
+    <p class="subtitle">Prilagodite ture vašim željama i potrebama</p>
+  </div>
 
-<form *ngIf="!loading" [formGroup]="prefForm" (ngSubmit)="save()">
+  <!-- Loading state -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <span>Učitavanje vaših preferencija...</span>
+  </div>
 
-  <label>
-    Difficulty:
-    <input type="number" formControlName="difficulty" step="0.1" min="0" max="5">
-  </label>
+  <!-- Forma -->
+  <form
+    *ngIf="!loading"
+    [formGroup]="prefForm"
+    (ngSubmit)="save()"
+    class="preferences-form"
+  >
+    <!-- Težina ture -->
+    <div class="form-section">
+      <div class="section-header">
+        <h2><span class="icon">🏔️</span> Težina Ture</h2>
+        <p class="section-subtitle">Koliko zahtevnu turu preferirate?</p>
+      </div>
 
-  <label>
-    Walk Rating (0-3):
-    <input type="number" formControlName="walkRating" min="0" max="3">
-  </label>
+      <div class="form-group">
+        <label class="form-label">
+          <span class="icon">📊</span> Nivo težine (0-5)
+          <span class="required">*</span>
+        </label>
+        <p class="form-hint">0 = vrlo lako, 5 = ekstremno teško</p>
 
-  <label>
-    Bicycle Rating (0-3):
-    <input type="number" formControlName="bicycleRating" min="0" max="3">
-  </label>
+        <div class="slider-container">
+          <input
+            type="range"
+            formControlName="difficulty"
+            min="0"
+            max="5"
+            step="1"
+            class="slider"
+            (input)="updateDifficultyValue($event)"
+          />
+          <div class="slider-labels">
+            <span class="slider-label">0</span>
+            <span class="slider-label">1</span>
+            <span class="slider-label">2</span>
+            <span class="slider-label">3</span>
+            <span class="slider-label">4</span>
+            <span class="slider-label">5</span>
+          </div>
+        </div>
 
-  <label>
-    Car Rating (0-3):
-    <input type="number" formControlName="carRating" min="0" max="3">
-  </label>
+        <div class="value-display">
+          <span class="value-label">Trenutna vrednost:</span>
+          <span class="value-number">{{ difficultyValue || 0 }}</span>
+        </div>
+      </div>
+    </div>
 
-  <label>
-    Boat Rating (0-3):
-    <input type="number" formControlName="boatRating" min="0" max="3">
-  </label>
+    <!-- Preferencije transporta -->
+    <div class="form-section">
+      <div class="section-header">
+        <h2><span class="icon">🚗</span> Preferirani Transport</h2>
+        <p class="section-subtitle">
+          Ocenite načine transporta od 0 (ne želim) do 3 (volim)
+        </p>
+      </div>
 
-  <label>
-    Tags (comma separated):
-    <input type="text" formControlName="preferedTags">
-  </label>
+      <div class="transport-grid">
+        <!-- Šetnja -->
+        <div class="transport-card">
+          <div class="transport-icon">🚶</div>
+          <div class="transport-content">
+            <h3>Šetnja</h3>
+            <p class="transport-desc">Pješačke ture i planinarenje</p>
 
-  <button type="submit">Save</button>
-</form>
+            <div class="rating-buttons">
+              <button
+                type="button"
+                *ngFor="let rating of [0, 1, 2, 3]"
+                class="rating-btn"
+                [class.active]="prefForm.get('walkRating')?.value === rating"
+                (click)="prefForm.get('walkRating')?.setValue(rating)"
+              >
+                {{ rating }}
+              </button>
+            </div>
+
+            <input
+              type="number"
+              formControlName="walkRating"
+              min="0"
+              max="3"
+              class="hidden-input"
+              hidden
+            />
+          </div>
+        </div>
+
+        <!-- Bicikl -->
+        <div class="transport-card">
+          <div class="transport-icon">🚲</div>
+          <div class="transport-content">
+            <h3>Bicikl</h3>
+            <p class="transport-desc">Biciklističke ture i avanture</p>
+
+            <div class="rating-buttons">
+              <button
+                type="button"
+                *ngFor="let rating of [0, 1, 2, 3]"
+                class="rating-btn"
+                [class.active]="prefForm.get('bicycleRating')?.value === rating"
+                (click)="prefForm.get('bicycleRating')?.setValue(rating)"
+              >
+                {{ rating }}
+              </button>
+            </div>
+
+            <input
+              type="number"
+              formControlName="bicycleRating"
+              min="0"
+              max="3"
+              class="hidden-input"
+              hidden
+            />
+          </div>
+        </div>
+
+        <!-- Auto -->
+        <div class="transport-card">
+          <div class="transport-icon">🚗</div>
+          <div class="transport-content">
+            <h3>Automobil</h3>
+            <p class="transport-desc">Road trip i putovanja autom</p>
+
+            <div class="rating-buttons">
+              <button
+                type="button"
+                *ngFor="let rating of [0, 1, 2, 3]"
+                class="rating-btn"
+                [class.active]="prefForm.get('carRating')?.value === rating"
+                (click)="prefForm.get('carRating')?.setValue(rating)"
+              >
+                {{ rating }}
+              </button>
+            </div>
+
+            <input
+              type="number"
+              formControlName="carRating"
+              min="0"
+              max="3"
+              class="hidden-input"
+              hidden
+            />
+          </div>
+        </div>
+
+        <!-- Brod -->
+        <div class="transport-card">
+          <div class="transport-icon">🚤</div>
+          <div class="transport-content">
+            <h3>Brod</h3>
+            <p class="transport-desc">Kruzeri, jedrenje i vodene ture</p>
+
+            <div class="rating-buttons">
+              <button
+                type="button"
+                *ngFor="let rating of [0, 1, 2, 3]"
+                class="rating-btn"
+                [class.active]="prefForm.get('boatRating')?.value === rating"
+                (click)="prefForm.get('boatRating')?.setValue(rating)"
+              >
+                {{ rating }}
+              </button>
+            </div>
+
+            <input
+              type="number"
+              formControlName="boatRating"
+              min="0"
+              max="3"
+              class="hidden-input"
+              hidden
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tagovi -->
+    <div class="form-section">
+      <div class="section-header">
+        <h2><span class="icon">🏷️</span> Omiljene Kategorije</h2>
+        <p class="section-subtitle">
+          Dodajte tagove za ture koje vas interesuju
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          <span class="icon">🔖</span> Tagovi (odvojene zarezom)
+        </label>
+        <p class="form-hint">
+          npr: priroda, istorija, avantura, opuštanje, fotografija
+        </p>
+
+        <div class="tags-input-container">
+          <input
+            type="text"
+            formControlName="preferedTags"
+            placeholder="Unesite tagove odvojene zarezom..."
+            class="tags-input"
+            (keyup.enter)="addTag()"
+          />
+
+          <div class="tags-preview" *ngIf="prefForm.get('preferedTags')?.value">
+            <div class="tag" *ngFor="let tag of getTagsArray()">
+              <span class="tag-text">{{ tag }}</span>
+              <button type="button" class="tag-remove" (click)="removeTag(tag)">
+                ×
+              </button>
+            </div>
+          </div>
+
+          <div class="tags-suggestions">
+            <span class="suggestion-label">Predloženi tagovi:</span>
+            <div class="suggestion-tags">
+              <button
+                type="button"
+                class="suggestion-tag"
+                *ngFor="let tag of suggestedTags"
+                (click)="addSuggestionTag(tag)"
+              >
+                {{ tag }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dugmad za akcije -->
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="prefForm.invalid || saving"
+      >
+        <span *ngIf="!saving">
+          <span class="icon">💾</span> Sačuvaj Preferencije
+        </span>
+        <span *ngIf="saving" class="loading">
+          <span class="spinner"></span> Čuvanje...
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="resetForm()"
+        [disabled]="saving"
+      >
+        <span class="icon">↻</span> Resetuj na Podrazumevano
+      </button>
+    </div>
+
+    <!-- Info sekcija -->
+    <div class="info-section">
+      <div class="info-icon">💡</div>
+      <div class="info-content">
+        <h4>Kako preferencije utiču na ture?</h4>
+        <ul>
+          <li>
+            Naša platforma će vam preporučivati ture koje odgovaraju vašim
+            preferencijama
+          </li>
+          <li>
+            Što preciznije postavite preferencije, to će preporuke biti bolje
+          </li>
+          <li>Možete uvek promeniti ove postavke kasnije</li>
+        </ul>
+      </div>
+    </div>
+  </form>
+</div>

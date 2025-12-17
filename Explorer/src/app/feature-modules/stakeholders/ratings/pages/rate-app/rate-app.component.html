@@ -1,16 +1,121 @@
-<h2>Rate the application</h2>
+<div class="rating-container">
+  <div class="rating-header">
+    <h2><span class="icon">⭐</span> Ocenite Aplikaciju</h2>
+    <p class="subtitle">
+      Podelite vaše iskustvo i pomozite nam da poboljšamo aplikaciju
+    </p>
+  </div>
 
-<!-- Forma za novu ocenu -->
-<form (ngSubmit)="save()" style="margin:12px 0;">
-  <label>Score (1–5):
-    <input type="number" min="1" max="5" [(ngModel)]="score" name="score" required />
-  </label>
-  <br />
-  <label>Comment:
-    <textarea [(ngModel)]="comment" name="comment" maxlength="500" rows="3"></textarea>
-  </label>
-  <br />
-  <button type="submit" [disabled]="score < 1 || score > 5 || saving">
-    {{ idForEdit ? 'Save changes' : 'Save' }}
-  </button>
-</form>
+  <form (ngSubmit)="save()" class="rating-form" #ratingForm="ngForm">
+    <!-- Zvezdice za ocenu -->
+    <div class="form-group">
+      <label class="form-label">
+        <span class="icon">★</span> Vaša Ocena
+        <span class="required">*</span>
+      </label>
+      <p class="form-hint">Odaberite ocenu od 1 (Lojavo) do 5 (Odlično)</p>
+
+      <div class="star-rating">
+        <button
+          type="button"
+          *ngFor="let star of [1, 2, 3, 4, 5]; let i = index"
+          class="star-btn"
+          [class.active]="i < score"
+          (click)="score = i + 1"
+          [attr.aria-label]="'Ocena ' + (i + 1) + ' zvezdice'"
+        >
+          <span class="star-icon">{{ i < score ? "★" : "☆" }}</span>
+        </button>
+      </div>
+
+      <div class="score-display">
+        <span class="score-value">{{ score || 0 }}</span>
+        <span class="score-max">/5</span>
+      </div>
+    </div>
+
+    <!-- Komentar -->
+    <div class="form-group">
+      <label class="form-label" for="comment">
+        <span class="icon">💬</span> Vaši Komentari
+      </label>
+      <p class="form-hint">
+        Podelite vaše misli (opciono, maksimum 500 karaktera)
+      </p>
+
+      <div class="textarea-container">
+        <textarea
+          id="comment"
+          [(ngModel)]="comment"
+          name="comment"
+          maxlength="500"
+          rows="4"
+          placeholder="Šta vam se dopada? Šta možemo da poboljšamo?"
+          class="comment-textarea"
+          #commentInput
+        ></textarea>
+
+        <!-- Brojač karaktera sa ivicom -->
+        <div class="char-counter-box">
+          <div class="char-counter-border">
+            <div class="char-counter">
+              <span [class.warning]="comment.length > 450">
+                {{ comment.length }}
+              </span>
+              <span class="char-max">/500</span>
+            </div>
+          </div>
+
+          <!-- Progress bar (opciono) -->
+          <div class="char-progress">
+            <div
+              class="char-progress-bar"
+              [style.width]="(comment.length / 500) * 100 + '%'"
+              [class.warning]="comment.length > 400"
+              [class.danger]="comment.length > 480"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dugme za slanje -->
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="submit-btn"
+        [disabled]="!score || score < 1 || score > 5 || saving"
+      >
+        <span *ngIf="!saving">
+          {{ idForEdit ? "💾 Sačuvaj Izmene" : "📤 Pošalji Ocenu" }}
+        </span>
+        <span *ngIf="saving" class="loading">
+          <span class="spinner"></span> Čuvanje...
+        </span>
+      </button>
+
+      <button
+        *ngIf="idForEdit"
+        type="button"
+        class="cancel-btn"
+        (click)="cancelEdit()"
+      >
+        <span>✕ Otkaži</span>
+      </button>
+    </div>
+  </form>
+
+  <!-- Saveti -->
+  <div class="tips-section">
+    <span class="icon">💡</span>
+    <div class="tips-content">
+      <h4>Saveti za korisnu ocenu:</h4>
+      <ul>
+        <li>Budite konkretni - navedite šta vam se sviđa ili ne sviđa</li>
+        <li>Podelite vaše iskustvo korišćenja aplikacije</li>
+        <li>Predložite poboljšanja koja bi vam pomogla</li>
+        <li>Budite konstruktivni i poštovali drugima</li>
+      </ul>
+    </div>
+  </div>
+</div>
