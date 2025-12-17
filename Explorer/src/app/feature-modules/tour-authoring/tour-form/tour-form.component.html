@@ -109,7 +109,9 @@
         </form>
       </mat-card-content>
     </mat-card>
-    <xp-tour-keypoints-form [tour]="currentTour" (formModeOutput)="onKeypointFormActive($event)" 
+    <xp-tour-keypoints-form 
+      *ngIf="isEditMode"
+      [tour]="currentTour" (formModeOutput)="onKeypointFormActive($event)" 
       [newKeypointCoordinates]="selectedLatLng" 
       (keypointSelected)="onKeypointSelected($event)"
       (keypointsChanged)="onKeypointsUpdated($event)"
