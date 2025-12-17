@@ -10,6 +10,8 @@ import { Monument } from '../model/monument.model';
 })
 export class MonumentComponent implements OnInit {
   monuments: Monument[] = [];
+  monumentNames: string[] = [];
+  monumentWaypoints: L.LatLng[] = [];
   shouldEdit: boolean = false;
   showForm: boolean = false;
   selectedMonument: Monument | null = null;
@@ -28,6 +30,8 @@ export class MonumentComponent implements OnInit {
           this.showForm = false;
           this.selectedMonument = null;
         }
+        this.monumentNames = this.monuments.map(m => m.name);
+        this.monumentWaypoints = this.monuments.map(m => L.latLng(m.latitude, m.longitude));
       },
       error: (err) => {
         console.error('Error fetching monuments:', err);

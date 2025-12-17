@@ -1,41 +1,51 @@
-    <div id="monument-details">
-        <div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Description</th>
-                        <th>Creation Year</th>
-                        <th>Status</th>
-                        <th>Latitude</th>
-                        <th>Longitude</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let monument of monuments">
-                        <td>{{monument.name}}</td>
-                        <td>{{monument.description}}</td>
-                        <td>{{monument.creationYear}}</td>
-                        <td>{{monument.status}}</td>
-                        <td>{{monument.latitude}}</td>
-                        <td>{{monument.longitude}}</td>
-                        <td>
-                            <button color="accent" (click)="deleteMonument(monument.id)" mat-icon-button>
-                                <mat-icon>delete</mat-icon>
-                            </button>
-                            <button color="primary" (click)="editMonument(monument)" mat-icon-button>
-                                <mat-icon>edit</mat-icon>
-                            </button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <button color="primary" (click)="addMonument()" mat-icon-button>
-                            <mat-icon>add</mat-icon>
+<h1 id="title">Monument Management</h1>
+<div id="monument-map">
+    <xp-map [mapId]="'monuments'"
+            [mapType]="'showWaypoints'" 
+            [waypoints]="monumentWaypoints" 
+            [waypointNames]="monumentNames" 
+            [width]="'100%'" 
+            [height]="'600px'"></xp-map>
+</div>
+<hr>
+<div id="monument-details">
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Creation Year</th>
+                    <th>Status</th>
+                    <th>Latitude</th>
+                    <th>Longitude</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let monument of monuments">
+                    <td>{{monument.name}}</td>
+                    <td>{{monument.description}}</td>
+                    <td>{{monument.creationYear}}</td>
+                    <td>{{monument.status}}</td>
+                    <td>{{monument.latitude}}</td>
+                    <td>{{monument.longitude}}</td>
+                    <td>
+                        <button color="accent" (click)="deleteMonument(monument.id)" mat-icon-button>
+                            <mat-icon>delete</mat-icon>
                         </button>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <xp-monument-form *ngIf="showForm" [monument]="selectedMonument" [shouldEdit]="shouldEdit" (monumentUpdated)="loadMonuments()"></xp-monument-form>
+                        <button color="primary" (click)="editMonument(monument)" mat-icon-button>
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <button color="primary" (click)="addMonument()" mat-icon-button>
+                        <mat-icon>add</mat-icon>
+                    </button>
+                </tr>
+            </tbody>
+        </table>
     </div>
+    <xp-monument-form *ngIf="showForm" [monument]="selectedMonument" [shouldEdit]="shouldEdit" (monumentUpdated)="loadMonuments()"></xp-monument-form>
+</div>

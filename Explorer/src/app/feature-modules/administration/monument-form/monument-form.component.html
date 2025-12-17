@@ -53,5 +53,6 @@
         
         <button *ngIf="!shouldEdit" color="primary" type="submit" (click)="addMonument()" mat-raised-button>Add</button>
         <button *ngIf="shouldEdit" color="primary" type="submit" (click)="updateMonument()" mat-raised-button>Update</button>
+        <button color="warn" type="button" (click)="cancel()" mat-raised-button>Cancel</button>
     </div>
 </form>

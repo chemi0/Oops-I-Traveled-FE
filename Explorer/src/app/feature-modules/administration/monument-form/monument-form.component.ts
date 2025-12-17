@@ -119,6 +119,10 @@ export class MonumentFormComponent implements OnChanges, OnInit {
     });
   }
 
+  cancel(): void {
+    this.monumentUpdated.emit();
+  }
+
   validateForm(): boolean {
     return this.monumentForm.valid && (this.waypointSelected || this.shouldEdit);
   }
