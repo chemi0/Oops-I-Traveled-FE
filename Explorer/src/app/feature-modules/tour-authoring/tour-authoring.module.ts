@@ -18,22 +18,30 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { ToursFormComponent } from './tour-form/tour-form.component';
 import { ToursListComponent } from './tours-list/tours-list.component';
 import { MyToursComponent } from './my-tours/my-tours.component';
-import { TourViewComponent } from './tour-view/tour-view.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
+import { TourKeypointsFormComponent} from './tour-keypoints-form/tour-keypoints-form.component';
+import { SharedModule } from 'src/app/shared/shared.module';
+import { TourEquipmentSelectorComponent } from './tour-equipment-selector/tour-equipment-selector.component';
+import { FilterEquipmentPipe } from './pipes/filter-equipment.pipe';
 
 @NgModule({
   declarations: [
     MyToursComponent,
-    TourViewComponent,
     MyToursComponent,
     ToursListComponent,
-    ToursFormComponent
+    ToursFormComponent,
+    TourKeypointsFormComponent,
+    ToursListComponent,
+    ToursFormComponent,
+    FilterEquipmentPipe, // ovo je za filtriranje teksta unutar html-a
+    TourEquipmentSelectorComponent
   ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     FormsModule,
-    MaterialModule
+    MaterialModule,
+    SharedModule
   ],
   exports: [
     MyToursComponent

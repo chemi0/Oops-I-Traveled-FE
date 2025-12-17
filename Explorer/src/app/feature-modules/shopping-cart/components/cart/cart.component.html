@@ -15,11 +15,22 @@
         <td>{{ item.tourName }}</td>
         <td>{{ item.price }} €</td>
         <td>
-          <button class="delete-btn" (click)="removeItem(item.tourId)">Remove</button>
+          <button class="delete-btn" (click)="removeItem(item.tourId)">
+            Remove
+          </button>
         </td>
       </tr>
     </tbody>
   </table>
 
   <h3 class="total">Total: {{ cart.totalPrice }} €</h3>
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="openCheckout()"
+    [disabled]="!cart || cart.items.length === 0"
+  >
+    <mat-icon>shopping_cart_checkout</mat-icon>
+    Checkout
+  </button>
 </div>

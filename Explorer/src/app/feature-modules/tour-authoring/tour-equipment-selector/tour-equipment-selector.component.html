@@ -1,0 +1,73 @@
+<div class="equipment-selector-container">
+  <h3>Required Equipment</h3>
+
+  <div class="equipment-split">
+
+    <!-- Available equipment -->
+    <div class="equipment-column">
+      <h4>Available</h4>
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search Available</mat-label>
+        <input matInput type="text" [(ngModel)]="searchAvailable">
+      </mat-form-field>
+
+      <div class="equipment-list scrollable">
+        <div class="equipment-item"
+             *ngFor="let equip of displayAvailable | filterEquipment:searchAvailable"
+             [class.staged]="isStaged(equip.id)">
+
+          <span class="equipment-name">{{ equip.name }}</span>
+
+          <button *ngIf="canEdit"
+                  type="button"
+                  mat-icon-button
+                  color="primary"
+                  (click)="stageAdd(equip)">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+
+        <div class="no-items" *ngIf="displayAvailable.length === 0">
+          <p>No available equipment.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selected equipment -->
+    <div class="equipment-column">
+      <h4>Selected</h4>
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search Selected</mat-label>
+        <input matInput type="text" [(ngModel)]="searchSelected">
+      </mat-form-field>
+
+      <div class="equipment-list scrollable">
+        <div class="equipment-item"
+             *ngFor="let equip of displaySelected | filterEquipment:searchSelected"
+             [class.staged]="isStaged(equip.id)">
+
+          <span class="equipment-name">{{ equip.name }}</span>
+
+          <button *ngIf="canEdit"
+                  type="button"
+                  mat-icon-button
+                  color="warn"
+                  (click)="stageRemove(equip)">
+            <mat-icon>remove</mat-icon>
+          </button>
+        </div>
+
+        <div class="no-items" *ngIf="displaySelected.length === 0">
+          <p>No equipment selected.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Deferred action hint -->
+  <div class="pending-changes" *ngIf="added.size || removed.size">
+    <mat-icon>info</mat-icon>
+    Changes will be applied when you save the tour.
+  </div>
+</div>

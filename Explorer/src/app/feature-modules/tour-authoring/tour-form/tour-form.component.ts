@@ -1,22 +1,78 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { ActivatedRoute } from '@angular/router';
-import { Tour, TourStatus } from '../model/tour.model';
-import { TourService } from '../tour-authoring.service';
-import { AuthService } from '../../../infrastructure/auth/auth.service';
+  import { Component, OnInit, ViewChild } from '@angular/core';
+  import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+  import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+  import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+  import { ActivatedRoute, Router } from '@angular/router';
+  import { Tour, TourStatus } from '../model/tour.model';
+  import { TourService } from '../tour-authoring.service';
+  import { AuthService } from '../../../infrastructure/auth/auth.service';
+  import * as L from 'leaflet';
+import { MapKeypoint } from '../model/map-keypoint.model';
+import { KeypointFormMode } from '../tour-keypoints-form/tour-keypoints-form.component';
+import { MapService } from 'src/app/shared/map/map.service';
 
-@Component({
-  selector: 'app-tours-form',
-  templateUrl: './tour-form.component.html',
-  styleUrls: ['./tour-form.component.css'],
-})
-export class ToursFormComponent implements OnInit {
-  tourForm: FormGroup;
-  tours: Tour[] = [];
-  isEditMode = false;
-  editingTourId: number | null = null;
+import { Equipment } from '../model/equipment.model';
+import { TourEquipmentSelectorComponent } from '../tour-equipment-selector/tour-equipment-selector.component';
+
+  @Component({
+    selector: 'app-tours-form',
+    templateUrl: './tour-form.component.html',
+    styleUrls: ['./tour-form.component.css'],
+  })
+  export class ToursFormComponent implements OnInit {
+    tourForm: FormGroup;
+    tours: Tour[] = [];
+    isEditMode = false;
+    editingTourId: number | null = null;
+    currentTour: Tour;
+    totalDistance: number = 0;
+
+    mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'showRoute';
+    // Init keypointCoordinates so map loads
+    keypointCoordinates: L.LatLng[] = [];
+    keypointNames: string[] = []
+    keypoints: MapKeypoint[] = [];
+    keypointToUpdate: L.LatLng;
+    mapWidth: string = '100%';
+    mapHeight: string = '100%';
+
+    // For tour-keypoints-form
+    selectedLatLng: L.LatLng;
+
+
+    onKeypointsUpdated(keypoints: MapKeypoint[]){
+      this.keypoints = keypoints;
+
+      this.keypointCoordinates = [...this.keypoints.map(k => k.latLng)];
+      this.keypointNames = [...this.keypoints.map(k => k.name)];
+
+      this.totalDistance = this.mapService.getTotalDistance(this.keypointCoordinates);
+    }
+
+    onMapClicked(latLng: L.LatLng): void{
+      this.selectedLatLng = latLng;
+    }
+
+    onKeypointSelected(selectedKeypointLatLng: L.LatLng): void{
+      this.selectedLatLng = selectedKeypointLatLng;
+    }
+
+    // Change map type depending on whether user is editing keypoints or not
+    onKeypointFormActive(formModeOutput: KeypointFormMode){
+      if(formModeOutput === 'create'){
+        this.mapType = 'createWaypoint';
+      }
+      if(formModeOutput === 'view'){
+        this.mapType = 'showRoute';
+      }
+      if(formModeOutput === 'edit'){
+        this.mapType = 'updateWaypoint';
+      }
+    }
+
+    onKeypointUpdated(keypoint: MapKeypoint){
+      this.keypointToUpdate = keypoint.latLng;
+    }
 
   statusOptions = [
     { label: 'Draft', value: TourStatus.Draft },
@@ -26,45 +82,54 @@ export class ToursFormComponent implements OnInit {
   difficultyLevels = [1, 2, 3, 4, 5];
   displayColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions'];
 
-  constructor(
-    private fb: FormBuilder,
-    private tourService: TourService,
-    private snackBar: MatSnackBar,
-    public dialog: MatDialog,
-    private route: ActivatedRoute,
-    private authService: AuthService
-  ) {
-    this.tourForm = this.fb.group({
-      title: ['', [Validators.required, Validators.minLength(3)]],
-      description: ['', [Validators.required, Validators.minLength(10)]],
-      difficulty: [1, [Validators.required, Validators.min(1), Validators.max(5)]],
-      tags: ['', Validators.required],
-      status: [TourStatus.Draft, Validators.required],
-      price: [0, [Validators.required, Validators.min(0)]]
-    });
-  }
+  allEquipment: Equipment[] = [];
+  tourEquipment: Equipment[] = [];
 
-  ngOnInit(): void {
-    this.loadTours();
 
-    this.route.params.subscribe(params => {
-      const tourId = params['id'];
-      if (tourId) {
-        this.loadTourForEdit(+tourId);
-      }
-    });
-  }
+    constructor(
+      private fb: FormBuilder,
+      private tourService: TourService,
+      private mapService: MapService,
+      private snackBar: MatSnackBar,
+      public dialog: MatDialog,
+      private route: ActivatedRoute,
+      private authService: AuthService,
+      private router: Router,
+    ) {
+      this.tourForm = this.fb.group({
+        title: ['', [Validators.required, Validators.minLength(3)]],
+        description: ['', [Validators.required, Validators.minLength(10)]],
+        difficulty: [1, [Validators.required, Validators.min(1), Validators.max(5)]],
+        tags: ['', Validators.required],
+        status: [TourStatus.Draft, Validators.required],
+        price: [0, [Validators.required, Validators.min(0)]]
+      });
+    }
 
-  loadTourForEdit(tourId: number): void {
-    this.tourService.getTourById(tourId).subscribe({
-      next: (tour) => {
-        this.editTour(tour);
-      },
-      error: (err) => {
-        this.showMessage('Error loading tour: ' + err.message, 'error');
-      }
-    });
-  }
+    ngOnInit(): void {
+      this.initNewTour();
+      this.loadTours();
+      this.loadEquipment();
+
+      this.route.params.subscribe(params => {
+        const tourId = params['id'];
+        if (tourId) {
+          this.loadTourForEdit(+tourId);
+        }
+      });
+    }
+
+    loadTourForEdit(tourId: number): void {
+      this.tourService.getTourById(tourId).subscribe({
+        next: (tour) => {
+          this.currentTour = tour;
+          this.editTour(tour);
+        },
+        error: (err) => {
+          this.showMessage('Error loading tour: ' + err.message, 'error');
+        }
+      });
+    }
 
   loadTours(): void {
     this.tourService.getTours().subscribe({
@@ -77,12 +142,24 @@ export class ToursFormComponent implements OnInit {
     });
   }
 
-  onSubmit(): void {
-    if (this.tourForm.valid) {
-      var tourData = this.prepareTourData();
+  loadEquipment(): void {
+    this.tourService.getAllEquipment().subscribe({
+      next: (result) => {
+        this.allEquipment = result.results;
+      },
+      error: (err) => {
+        this.showMessage('Error fetching equipment: ' + err.message, 'error');
+      }
+    })
+  }
+
+    onSubmit(): void {
+      if (this.tourForm.valid) {
+        var tourData = this.prepareTourData();
 
       if (this.isEditMode && this.editingTourId) {
         this.updateTour(tourData);
+        this.applyEquipmentChanges();
       } else {
         this.createTour(tourData);
       }
@@ -91,11 +168,11 @@ export class ToursFormComponent implements OnInit {
     }
   }
 
-  prepareTourData(): Tour {
-    const formValue = this.tourForm.value;
-    const tagsArray = formValue.tags.split(',').map((tag: string) => tag.trim()).filter((tag: string) => tag);
+    prepareTourData(): Tour {
+      const formValue = this.tourForm.value;
+      const tagsArray = formValue.tags.split(',').map((tag: string) => tag.trim()).filter((tag: string) => tag);
 
-    var index: number = formValue.status;
+      var index: number = formValue.status;
 
     return {
       id: this.editingTourId || 0,
@@ -106,42 +183,44 @@ export class ToursFormComponent implements OnInit {
       tags: tagsArray,
       status: index,
       price: formValue.price,
-      keypoints: []
+      keypoints: [],
+      equipment: [],
     };
   }
 
-  createTour(tour: Tour): void {
-    this.tourService.addTour(tour).subscribe({
-      next: (createdTour) => {
-        this.tours.push(createdTour);
-        this.showMessage('Tour created successfully!', 'success');
-        this.resetForm();
-      },
-      error: (err) => {
-        this.showMessage('Error creating tour: ' + err.message, 'error');
-      }
-    });
-  }
-
-  updateTour(tour: Tour): void {
-    this.tourService.updateTour(tour).subscribe({
-      next: (updatedTour) => {
-        const index = this.tours.findIndex(t => t.id === updatedTour.id);
-        if (index !== -1) {
-          this.tours[index] = updatedTour;
+    createTour(tour: Tour): void {
+      this.tourService.addTour(tour).subscribe({
+        next: (createdTour) => {
+          this.tours.push(createdTour);
+          this.showMessage('Tour created successfully!', 'success');
+          this.resetForm();
+          this.router.navigate(['/tour', createdTour.id]);
+        },
+        error: (err) => {
+          this.showMessage('Error creating tour: ' + err.message, 'error');
         }
-        this.showMessage('Tour updated successfully!', 'success');
-        this.resetForm();
-      },
-      error: (err) => {
-        this.showMessage('Error updating tour: ' + err.message, 'error');
-      }
-    });
-  }
+      });
+    }
 
-  editTour(tour: Tour): void {
-    this.isEditMode = true;
-    this.editingTourId = tour.id;
+    updateTour(tour: Tour): void {
+      this.tourService.updateTour(tour).subscribe({
+        next: (updatedTour) => {
+          const index = this.tours.findIndex(t => t.id === updatedTour.id);
+          if (index !== -1) {
+            this.tours[index] = updatedTour;
+          }
+          this.showMessage('Tour updated successfully!', 'success');
+          this.resetForm();
+        },
+        error: (err) => {
+          this.showMessage('Error updating tour: ' + err.message, 'error');
+        }
+      });
+    }
+
+    editTour(tour: Tour): void {
+      this.isEditMode = true;
+      this.editingTourId = tour.id;
 
     this.tourForm.patchValue({
       title: tour.title,
@@ -151,43 +230,76 @@ export class ToursFormComponent implements OnInit {
       status: tour.status,
       price: tour.price
     });
+
+    this.tourEquipment = tour.equipment;
   }
 
-  deleteTour(id: number): void {
-    if (confirm('Are you sure you want to delete this tour?')) {
-      this.tourService.deleteTour(id).subscribe({
-        next: () => {
-          this.tours = this.tours.filter(t => t.id !== id);
-          this.showMessage('Tour deleted successfully!', 'success');
-          if (this.editingTourId === id) {
-            this.resetForm();
+    deleteTour(id: number): void {
+      if (confirm('Are you sure you want to delete this tour?')) {
+        this.tourService.deleteTour(id).subscribe({
+          next: () => {
+            this.tours = this.tours.filter(t => t.id !== id);
+            this.showMessage('Tour deleted successfully!', 'success');
+            if (this.editingTourId === id) {
+              this.resetForm();
+            }
+          },
+          error: (err) => {
+            this.showMessage('Error deleting tour: ' + err.message, 'error');
           }
-        },
-        error: (err) => {
-          this.showMessage('Error deleting tour: ' + err.message, 'error');
-        }
+        });
+      }
+    }
+
+    resetForm(): void {
+      this.tourForm.reset({
+        difficulty: 1,
+        status: TourStatus.Draft,
+        price: 0
+      });
+      this.isEditMode = false;
+      this.editingTourId = null;
+    }
+
+    showMessage(message: string, type: 'success' | 'error'): void {
+      this.snackBar.open(message, 'Close', {
+        duration: 3000,
+        panelClass: type === 'success' ? 'success-snackbar' : 'error-snackbar'
       });
     }
-  }
 
-  resetForm(): void {
-    this.tourForm.reset({
+    getDifficultyStars(difficulty: number): string {
+      return '⭐'.repeat(difficulty);
+    }
+    
+    initNewTour(): void {
+    this.currentTour = {
+      id: 0,
+      creatorId: this.authService.currentUser.id,
+      title: '',
+      description: '',
       difficulty: 1,
+      tags: [],
       status: TourStatus.Draft,
-      price: 0
-    });
-    this.isEditMode = false;
-    this.editingTourId = null;
+      price: 0,
+      keypoints: [],
+      equipment: [],
+    };
   }
 
-  showMessage(message: string, type: 'success' | 'error'): void {
-    this.snackBar.open(message, 'Close', {
-      duration: 3000,
-      panelClass: type === 'success' ? 'success-snackbar' : 'error-snackbar'
-    });
+  @ViewChild('equipmentSelector')
+  equipmentSelector!: TourEquipmentSelectorComponent;
+
+  applyEquipmentChanges(): void {
+    const tourId = this.editingTourId!;
+    
+    this.equipmentSelector.addedEquipmentIds.forEach(id =>
+      this.tourService.addEquipment(tourId, id).subscribe()
+    );
+
+    this.equipmentSelector.removedEquipmentIds.forEach(id =>
+      this.tourService.removeEquipment(tourId, id).subscribe()
+    );
   }
 
-  getDifficultyStars(difficulty: number): string {
-    return '⭐'.repeat(difficulty);
-  }
 }

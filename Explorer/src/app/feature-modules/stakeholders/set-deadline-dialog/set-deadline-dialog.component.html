@@ -1,0 +1,18 @@
+<h2 mat-dialog-title>Set deadline for resolving problem</h2>
+<mat-dialog-content>
+  <p>Problem for tour: <strong>{{ data.tourName }}</strong></p>
+  
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Choose deadline</mat-label>
+    <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate" [min]="minDate" required>
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+    <mat-hint>Deadline must be in future</mat-hint>
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onConfirm()" [disabled]="!selectedDate">
+    Set deadline
+  </button>
+</mat-dialog-actions>

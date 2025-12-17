@@ -13,9 +13,11 @@ import { timeout } from 'rxjs';
 export class TouristLocationComponent implements OnInit {
 
     mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'updateWaypoint';
-    waypointToUpdate: L.LatLng= L.latLng(45., 20); 
+    waypointToUpdate: L.LatLng = L.latLng(45., 20);
 
     showMap: boolean = false;
+
+    selectedLocation: L.LatLng | null = null;
 
     constructor(private service: TourExecutionService, private authService: AuthService) { }
 
@@ -23,32 +25,41 @@ export class TouristLocationComponent implements OnInit {
         this.service.getLocation().subscribe({
             next: (location) => {
                 setTimeout(() => {
-                        console.log("Location fetched successfully", location);
-                        this.waypointToUpdate = L.latLng(location.latitude, location.longitude);
-                        this.showMap = true;
+                    console.log("Location fetched successfully", location);
+                    this.waypointToUpdate = L.latLng(location.latitude, location.longitude);
+                    this.showMap = true;
                 }, 1000);
             },
             error: (err) => {
-                console.error("Error fetching location", err);  
+                console.error("Error fetching location", err);
+                this.showMap = true;
             }
         });
     }
 
-    addLocation(latLng: L.LatLng): void {
+    onMapClick(latLng: L.LatLng): void {
+        this.selectedLocation = latLng;
+    }
+
+    saveLocation(): void {
+        if (!this.selectedLocation) return;
+
         const location: UserLocation = {
             id: 0,
             userId: this.authService.currentUser.id,
-            latitude: latLng.lat,
-            longitude: latLng.lng,
+            latitude: this.selectedLocation.lat,
+            longitude: this.selectedLocation.lng,
             timestamp: new Date()
         };
 
         this.service.addLocation(location).subscribe({
             next: () => {
-                console.log("Location added successfully",location);
+                console.log("Location added successfully", location);
+                alert("Location saved successfully!");
             },
             error: (err) => {
                 console.error("Error adding location", err);
+                alert("Error saving location.");
             }
         });
     }

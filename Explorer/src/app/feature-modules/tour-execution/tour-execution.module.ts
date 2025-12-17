@@ -6,23 +6,31 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { TouristMapComponent } from './tourist-map/tourist-map.component';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { TouristLocationComponent } from './tourist-location/tourist-location.component';
+import { ActiveTourComponent } from './active-tour/active-tour.component';
+import { AvailableToursComponent } from './available-tours/available-tours.component';
+import { RouterModule } from '@angular/router';
 
 
 @NgModule({
   declarations: [
     TouristMapComponent,
     PersonEquipmentComponent,
-    TouristLocationComponent
+    TouristLocationComponent,
+    ActiveTourComponent,
+    AvailableToursComponent
   ],
   imports: [
     CommonModule,
+    RouterModule,
     MaterialModule,
     ReactiveFormsModule,
     SharedModule
   ],
   exports: [
     PersonEquipmentComponent,
-    TouristLocationComponent
+    TouristLocationComponent,
+    ActiveTourComponent,
+    AvailableToursComponent
   ]
 })
 export class TourExecutionModule { }

@@ -1,0 +1,55 @@
+<div class="tokens-page">
+  <h1>Moji tour tokeni</h1>
+
+  <div class="toolbar">
+    <button mat-stroked-button (click)="loadTokens()">
+      <mat-icon>refresh</mat-icon>
+      Osveži
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="center-block">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <div *ngIf="error && !isLoading" class="center-block error-text">
+    {{ error }}
+  </div>
+
+  <div
+    *ngIf="!isLoading && !error && tokens.length === 0"
+    class="center-block empty-text"
+  >
+    Trenutno nemaš nijedan token.
+  </div>
+
+  <div *ngIf="!isLoading && !error && tokens.length > 0" class="tokens-grid">
+    <mat-card *ngFor="let token of tokens" class="token-card">
+      <mat-card-header>
+        <div mat-card-avatar class="token-avatar">
+          <mat-icon>confirmation_number</mat-icon>
+        </div>
+        <mat-card-title> Token za turu #{{ token.tourId }} </mat-card-title>
+        <mat-card-subtitle>
+          Kupljeno: {{ formatDate(token.purchaseDate) }}
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="token-row">
+          <span class="label">Status:</span>
+          <span class="value">
+            <span [ngClass]="getStatusClass(token.status)">
+              <ng-container [ngSwitch]="token.status">
+                <span *ngSwitchCase="'Active'">🟢 Active</span>
+                <span *ngSwitchCase="'Used'">🟡 Used</span>
+                <span *ngSwitchCase="'Expired'">🔴 Expired</span>
+                <span *ngSwitchDefault>{{ token.status }}</span>
+              </ng-container>
+            </span>
+          </span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -11,6 +11,20 @@
                 Rate the app
             </button>
 
+            <button *ngIf="isLoggedIn && isAuthorOrTourist" 
+                    mat-icon-button 
+                    class="notification-bell"
+                    (click)="toggleNotificationPanel()"
+                    matTooltip="Notifications">
+                <mat-icon [matBadge]="unreadCount" 
+                         [matBadgeHidden]="unreadCount === 0"
+                         matBadgeColor="warn"
+                         matBadgeSize="small"
+                         aria-hidden="false">
+                    notifications
+                </mat-icon>
+            </button>
+
             <button *ngIf="user && user.username === ''" color="accent" mat-raised-button [routerLink]="['login']">Login</button>
             <button *ngIf="user && user.username !== ''" color="accent" mat-raised-button (click)="onLogout()">Logout</button>
 
@@ -20,14 +34,60 @@
             <button *ngIf="user && user.username !== ''" color="primary" mat-raised-button [routerLink]="['/stakeholders/messaging/conversations']"> Chat </button>
             <button *ngIf="user && user.role === 'administrator'"color="primary" mat-raised-button [routerLink]="['users']">Manage users</button>
             <button *ngIf="user && user.username !== ''" color="primary" mat-raised-button [routerLink]="['my-blogs']">My Blogs</button>
+            <button *ngIf="user && user.username !== ''" color="primary" mat-raised-button [routerLink]="['blogs']">Blogs</button>
             <button *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author')"  color="primary" mat-raised-button [routerLink]="['profile/', user.id]">Profile</button>
             <button *ngIf="user && user.role === 'administrator'"color="primary" mat-raised-button [routerLink]="['equipment']">Manage equipment</button>
             <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['facility']">Manage facilities</button>
+            <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['admin-problems']">All Problems</button>
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['problems']">My Problems</button>
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['my-equipment']">My Equipments</button>
-            <button *ngIf="user && user.role === 'author'" color="primary" mat-raised-button [routerLink]="['tour']">Manage tours</button>
+            <button *ngIf="user && user.role === 'author'" color="primary" mat-raised-button [routerLink]="['manage-tours']">Manage tours</button>
+            <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['available-tours']">Browse Tours</button>
+            <button *ngIf="user && user.role === 'author'" color="primary" mat-raised-button [routerLink]="['author-problems']">Tour Problems</button>
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['tourist-map']">View Map</button>
             <button *ngIf="user && (user.role === 'tourist' || user.role === 'author')" color="primary" mat-raised-button [routerLink]="['meetup']">Meet-Ups</button>
+            <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['tourist-location']">My Location</button>
         </div>
     </div>
 </mat-toolbar>
+
+<div class="notification-panel" *ngIf="showNotificationPanel && isLoggedIn">
+    <div class="notification-panel-header">
+        <h3>Notifications</h3>
+        <button mat-icon-button (click)="toggleNotificationPanel()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <div class="notification-panel-content">
+        <div *ngIf="unreadNotifications.length === 0" class="no-notifications">
+            <mat-icon>notifications_none</mat-icon>
+            <p>No new notifications</p>
+        </div>
+
+        <div *ngFor="let notification of unreadNotifications" 
+             class="notification-item"
+             [ngClass]="getNotificationClass(notification.type)"
+             (click)="openNotification(notification)">
+            <div class="notification-icon-wrapper">
+                <mat-icon>{{getNotificationIcon(notification.type)}}</mat-icon>
+            </div>
+            <div class="notification-text">
+                <p class="notification-message">{{notification.message}}</p>
+                <span class="notification-time">{{formatTime(notification.timestamp)}}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification-panel-footer">
+        <button mat-button color="primary" (click)="viewAllNotifications()">
+            View All Notifications
+        </button>
+    </div>
+</div>
+
+<div class="notification-overlay" 
+     *ngIf="showNotificationPanel" 
+     (click)="toggleNotificationPanel()">
+</div>
+

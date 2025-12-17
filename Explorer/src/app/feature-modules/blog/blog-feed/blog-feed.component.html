@@ -1,0 +1,66 @@
+<div class="blog-list-container">
+  <div class="header-section">
+    <h1>Blogs</h1>
+  </div>
+
+  <div class="filter-section">
+    <span>Filter by Status:</span>
+    <input type="radio" 
+           name="statusFilter" 
+           value="null" 
+           (click)="changeFilter('All')"/>
+    <span class="status-badge status-draft">All</span>
+    <input type="radio"
+           name="statusFilter"
+           value="Active" 
+           (click)="changeFilter('Active')" />
+    <span class="status-badge status-active">Active</span>
+    <input type="radio" 
+           name="statusFilter" 
+           value="Famous" 
+           (click)="changeFilter('Famous')" />
+    <span class="status-badge status-famous">Famous</span>
+  </div>
+
+  <div *ngIf="blogs.length === 0" class="no-blogs">
+    <p>No blogs to show.</p>
+  </div>
+
+  <div class="blog-cards">
+    <div *ngFor="let blog of blogs"
+         class="blog-card"
+         (click)="openDetails(blog)">
+      <div class="blog-header">
+        <h2>{{ blog.title }}</h2>
+        <span class="blog-date">{{ blog.creationDate | date:'medium' }}</span>
+      </div>
+
+      <div class="blog-images" *ngIf="blog.images && blog.images.length > 0">
+        <img *ngFor="let image of blog.images"
+             [src]="image"
+             [alt]="blog.title" />
+      </div>
+
+      <div class="blog-description">
+        <p>{{ blog.description }}</p>
+      </div>
+
+      <div class="blog-footer">
+        <span class="status-badge"[ngClass]="{
+            'status-draft': blog.status === BlogStatus.Draft || blog.status.toString() === 'Draft',
+            'status-published': blog.status === BlogStatus.Published || blog.status.toString() === 'Published',
+            'status-archived': blog.status === BlogStatus.Archived || blog.status.toString() === 'Archived',
+            'status-closed': blog.status === BlogStatus.Closed || blog.status.toString() === 'Closed',
+            'status-active': blog.status === BlogStatus.Active || blog.status.toString() === 'Active',
+            'status-famous': blog.status === BlogStatus.Famous || blog.status.toString() === 'Famous'
+          }">
+          {{ blog.status }}
+        </span>
+
+        <span class="last-modified" *ngIf="blog.lastModifiedDate">
+          Last edited: {{ blog.lastModifiedDate | date:'medium' }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -7,13 +7,22 @@ import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Profile } from './model/profile.model';
 import { Journal } from './model/journal.model';
 import { TourPreference } from './tour-preference/model/tour-preference.model';
-import { Problem } from './model/problem.model';
+import { Problem, ProblemMessage } from './model/problem.model';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class StakeholdersService {
-  constructor(private http: HttpClient) { }
+
+  constructor(private http: HttpClient, private authService: AuthService) { }
+
+  private getRoleBasedEndpoint(): string {
+    const role = this.authService.user$.value.role;
+    if (role === 'author') return 'author';
+    if (role === 'administrator') return 'admin';
+    return 'tourist';
+  }
   
   getMeetUps(role: string): Observable<PagedResults<MeetUp>> {
     if (role === 'tourist') {
@@ -103,6 +112,14 @@ export class StakeholdersService {
     return this.http.get<PagedResults<Problem>>(environment.apiHost + 'tourist/problems/my-problems?page=0&pageSize=10')
   }
 
+  getProblemsForAuthor(): Observable<PagedResults<Problem>> {
+    return this.http.get<PagedResults<Problem>>(environment.apiHost + 'author/problems?page=0&pageSize=100')
+  }
+
+  getProblemsForAdmin(): Observable<PagedResults<Problem>> {
+    return this.http.get<PagedResults<Problem>>(environment.apiHost + 'admin/problems?page=0&pageSize=100')
+  }
+
   deleteProblem(id: number): Observable<Problem> {
     return this.http.delete<Problem>(environment.apiHost + 'tourist/problems/' + id);
   }
@@ -113,5 +130,67 @@ export class StakeholdersService {
 
   updateProblem(problem: Problem): Observable<Problem> {
     return this.http.put<Problem>(environment.apiHost + 'tourist/problems/' + problem.id, problem);
+  }
+
+  // Set deadline for problem (Admin)
+  setProblemDeadline(problemId: number, deadline: Date): Observable<Problem> {
+    return this.http.put<Problem>(
+      environment.apiHost + 'admin/problems/' + problemId + '/deadline', 
+      { Deadline: deadline }
+    );
+  }
+
+  closeProblem(problemId: number, comment?: string): Observable<Problem> {
+    return this.http.put<Problem>(
+      environment.apiHost + 'admin/problems/' + problemId + '/close',
+      { Comment: comment }
+    );
+  }
+
+  penalizeAuthor(problemId: number): Observable<any> {
+    return this.http.post(
+      environment.apiHost + 'admin/problems/' + problemId + '/penalize',
+      {}
+    );
+  }
+
+  // Get single problem by ID (works for all roles)
+  getProblemById(problemId: number): Observable<Problem> {
+    const endpoint = this.getRoleBasedEndpoint();
+    return this.http.get<Problem>(environment.apiHost + endpoint + '/problems/' + problemId);
+  }
+
+  // Get messages for a problem (works for all roles)
+  getProblemMessages(problemId: number): Observable<ProblemMessage[]> {
+    const endpoint = this.getRoleBasedEndpoint();
+    return this.http.get<ProblemMessage[]>(environment.apiHost + endpoint + '/problem-messages/' + problemId);
+  }
+
+  // Add message to problem (works for all roles)
+  addProblemMessage(problemId: number, content: string): Observable<ProblemMessage> {
+    const endpoint = this.getRoleBasedEndpoint();
+    return this.http.post<ProblemMessage>(environment.apiHost + endpoint + '/problem-messages', { problemId, content });
+  }
+
+  // Change problem status (Tourist only)
+  changeProblemStatus(problemId: number, status: number, comment?: string): Observable<Problem> {
+    return this.http.put<Problem>(environment.apiHost + 'tourist/problems/' + problemId + '/status', { status, comment });
+  }
+
+  // Notification methods
+  getNotifications(page: number = 0, pageSize: number = 100): Observable<PagedResults<any>> {
+    return this.http.get<PagedResults<any>>(environment.apiHost + 'notifications?page=' + page + '&pageSize=' + pageSize);
+  }
+
+  getUnreadNotifications(): Observable<any[]> {
+    return this.http.get<any[]>(environment.apiHost + 'notifications/unread');
+  }
+
+  markNotificationAsRead(notificationId: number): Observable<any> {
+    return this.http.put(environment.apiHost + 'notifications/' + notificationId + '/mark-read', {});
+  }
+
+  deleteNotification(notificationId: number): Observable<void> {
+    return this.http.delete<void>(environment.apiHost + 'notifications/' + notificationId);
   }
 }
