@@ -28,7 +28,6 @@ import { TourEquipmentSelectorComponent } from '../tour-equipment-selector/tour-
     totalDistance: number = 0;
 
     mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'showRoute';
-    // Init keypointCoordinates so map loads
     keypointCoordinates: L.LatLng[] = [];
     keypointNames: string[] = []
     keypoints: MapKeypoint[] = [];
@@ -39,6 +38,8 @@ import { TourEquipmentSelectorComponent } from '../tour-equipment-selector/tour-
     // For tour-keypoints-form
     selectedLatLng: L.LatLng;
 
+    // For activate-archive-publish
+    tourStatusAction: 'Publish' | 'Archive' | 'Activate';
 
     onKeypointsUpdated(keypoints: MapKeypoint[]){
       this.keypoints = keypoints;
@@ -124,6 +125,7 @@ import { TourEquipmentSelectorComponent } from '../tour-equipment-selector/tour-
         next: (tour) => {
           this.currentTour = tour;
           this.editTour(tour);
+          this.updateTourStateButton();
         },
         error: (err) => {
           this.showMessage('Error loading tour: ' + err.message, 'error');
@@ -300,6 +302,59 @@ import { TourEquipmentSelectorComponent } from '../tour-equipment-selector/tour-
     this.equipmentSelector.removedEquipmentIds.forEach(id =>
       this.tourService.removeEquipment(tourId, id).subscribe()
     );
+  }
+
+  updateTourStatus(): void{
+    if(this.currentTour.status === TourStatus.Draft){
+      this.tourService.publishTour(this.currentTour.id).subscribe({
+        next: (result) => {
+          this.currentTour.status = TourStatus.Published;
+          this.updateTourStateButton();
+          this.showMessage('Tour successfully published!', 'success');
+        },
+        error: (err) => {
+          this.showMessage('Error publishing tour: ' + err.error, 'error');
+        }
+      });
+    }
+    if(this.currentTour.status === TourStatus.Published){
+      this.tourService.archiveTour(this.currentTour.id).subscribe({
+        next: (result) => {
+          this.currentTour.status = TourStatus.Archived;
+          this.updateTourStateButton();
+          this.showMessage('Tour successfully archived!', 'success');
+        },
+        error: (err) => {
+          this.showMessage('Error archiving tour: ' + err.error, 'error');
+        }
+      });
+    }
+    if(this.currentTour.status === TourStatus.Archived){
+      this.tourService.activateTour(this.currentTour.id).subscribe({
+        next: (result) => {
+          this.currentTour.status = TourStatus.Published;
+          this.updateTourStateButton();
+          this.showMessage('Tour successfully activated!', 'success');
+        },
+        error: (err) => {
+          this.showMessage('Error activating tour: ' + err.error, 'error');
+        }
+      });
+    }
+   
+  }
+
+  private updateTourStateButton(): void{
+    console.log(this.currentTour.status);
+    if(this.currentTour && this.currentTour.status === TourStatus.Draft){
+      this.tourStatusAction = 'Publish';
+    }
+    if(this.currentTour && this.currentTour.status === TourStatus.Archived){
+      this.tourStatusAction = 'Activate';
+    }
+    if(this.currentTour && this.currentTour.status === TourStatus.Published){
+      this.tourStatusAction = 'Archive';
+    }
   }
 
 }

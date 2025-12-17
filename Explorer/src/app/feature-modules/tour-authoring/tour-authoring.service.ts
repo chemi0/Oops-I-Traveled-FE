@@ -62,10 +62,22 @@ export class TourService {
   }
 
   getAllEquipment(page = 0, pageSize = 999): Observable<PagedResults<Equipment>> {
-  return this.http.get<PagedResults<Equipment>>(
-    environment.apiHost + 'author/equipment',
-    { params: { page, pageSize } }
-  );
-}
+    return this.http.get<PagedResults<Equipment>>(
+      environment.apiHost + 'author/equipment',
+      { params: { page, pageSize } }
+    );
+  }
+
+  publishTour(tourId: number): Observable<void> {
+    return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/publish`, tourId);
+  }
+
+  activateTour(tourId: number): Observable<void> {
+    return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/activate`, tourId);
+  }
+
+  archiveTour(tourId: number): Observable<void> {
+    return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/archive`, tourId);
+  }
 
 }
