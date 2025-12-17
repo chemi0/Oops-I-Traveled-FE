@@ -23,6 +23,41 @@ export class StakeholdersService {
     if (role === 'administrator') return 'admin';
     return 'tourist';
   }
+  
+  getMeetUps(role: string): Observable<PagedResults<MeetUp>> {
+    if (role === 'tourist') {
+      return this.http.get<PagedResults<MeetUp>>(environment.apiHost + 'tourist/meetup');
+    }
+    return this.http.get<PagedResults<MeetUp>>(environment.apiHost + 'author/meetup');
+  }
+
+  getMyMeetUps(role: string): Observable<PagedResults<MeetUp>> {
+    if (role === 'tourist') {
+      return this.http.get<PagedResults<MeetUp>>(environment.apiHost + 'tourist/meetup/my');
+    }
+    return this.http.get<PagedResults<MeetUp>>(environment.apiHost + 'author/meetup/my');
+  }
+
+  deleteMeetUp(role: string, id: number): Observable<MeetUp> {
+    if (role === 'tourist') {
+      return this.http.delete<MeetUp>(environment.apiHost + 'tourist/meetup/' + id);
+    }
+    return this.http.delete<MeetUp>(environment.apiHost + 'author/meetup/' + id);
+  }
+
+  addMeetUp(role: string, meetUp: MeetUp): Observable<MeetUp> {
+    if (role === 'tourist') {
+      return this.http.post<MeetUp>(environment.apiHost + 'tourist/meetup', meetUp);
+    }
+    return this.http.post<MeetUp>(environment.apiHost + 'author/meetup', meetUp);
+  }
+
+  updateMeetUp(role: string, meetUp: MeetUp): Observable<MeetUp> {
+    if (role === 'tourist') {
+      return this.http.put<MeetUp>(environment.apiHost + 'tourist/meetup/' + meetUp.id, meetUp);
+    }
+    return this.http.put<MeetUp>(environment.apiHost + 'author/meetup/' + meetUp.id, meetUp);
+  }
 
   getMyJournals(): Observable<PagedResults<Journal>> {
     return this.http.get<PagedResults<Journal>>(
@@ -47,38 +82,6 @@ export class StakeholdersService {
   deleteJournal(id: number): Observable<Journal> {
     return this.http.delete<Journal>(
       environment.apiHost + 'tourist/journal/' + id
-    );
-  }
-
-  getMeetUps(): Observable<PagedResults<MeetUp>> {
-    return this.http.get<PagedResults<MeetUp>>(
-      environment.apiHost + 'author/meetup'
-    );
-  }
-
-  getMyMeetUps(): Observable<PagedResults<MeetUp>> {
-    return this.http.get<PagedResults<MeetUp>>(
-      environment.apiHost + 'author/meetup/my'
-    );
-  }
-
-  deleteMeetUp(id: number): Observable<MeetUp> {
-    return this.http.delete<MeetUp>(
-      environment.apiHost + 'author/meetup/' + id
-    );
-  }
-
-  addMeetUp(meetUp: MeetUp): Observable<MeetUp> {
-    return this.http.post<MeetUp>(
-      environment.apiHost + 'author/meetup',
-      meetUp
-    );
-  }
-
-  updateMeetUp(meetUp: MeetUp): Observable<MeetUp> {
-    return this.http.put<MeetUp>(
-      environment.apiHost + 'author/meetup/' + meetUp.id,
-      meetUp
     );
   }
 
