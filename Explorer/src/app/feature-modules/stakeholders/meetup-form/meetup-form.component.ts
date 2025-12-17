@@ -12,6 +12,7 @@ export class MeetupFormComponent implements OnChanges {
     @Output() meetUpUpdated = new EventEmitter<null>();
     @Input() meetUp: MeetUp;
     @Input() shouldEdit: boolean = false;
+    @Input() role: string = '';
 
     constructor(private service: StakeholdersService) {}
 
@@ -38,18 +39,18 @@ export class MeetupFormComponent implements OnChanges {
       longitude: this.meetupForm.value.longitude || 0,
       latitude: this.meetupForm.value.latitude || 0,
     };
-    if (this.meetUp.name === "" || 
-        this.meetUp.description === "" || 
-        this.meetUp.date === undefined || 
-        this.meetUp.longitude === undefined ||
-        this.meetUp.latitude === undefined ||
-        this.meetUp.longitude <= -180 ||
-        this.meetUp.longitude >= 180 || 
-        this.meetUp.latitude <= 0 || 
-        this.meetUp.latitude >= 90) {
+    if (meetUp.name === "" || 
+        meetUp.description === "" || 
+        meetUp.date === undefined || 
+        meetUp.longitude === undefined ||
+        meetUp.latitude === undefined ||
+        meetUp.longitude <= -180 ||
+        meetUp.longitude >= 180 || 
+        meetUp.latitude <= 0 || 
+        meetUp.latitude >= 90) {
       return;
     }
-    this.service.addMeetUp(meetUp).subscribe({
+    this.service.addMeetUp(this.role, meetUp).subscribe({
       next: () => { this.meetUpUpdated.emit() }
     });
   }
@@ -76,7 +77,7 @@ export class MeetupFormComponent implements OnChanges {
         this.meetUp.latitude >= 90) {
       return;
     }
-    this.service.updateMeetUp(meetUp).subscribe({
+    this.service.updateMeetUp(this.role, meetUp).subscribe({
       next: () => { this.meetUpUpdated.emit();}
     });
   }
