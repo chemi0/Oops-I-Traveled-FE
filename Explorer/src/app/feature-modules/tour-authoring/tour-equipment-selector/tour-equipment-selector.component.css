@@ -1,0 +1,132 @@
+.equipment-selector-container {
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    background-color: #fafafa;
+}
+
+.equipment-selector-container h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+}
+
+.equipment-selector-container h4 {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #555;
+}
+
+.equipment-split {
+    display: flex;
+    gap: 20px;
+}
+
+.equipment-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.equipment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.equipment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.equipment-item:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.equipment-name {
+    color: #333;
+    margin-left: 10px;
+    margin-right: 10px;
+    min-width: 0;
+}
+
+.no-items {
+    text-align: center;
+    padding: 20px;
+    color: #999;
+    font-style: italic;
+}
+
+.pending-changes {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #666;
+}
+
+.equipment-split {
+  display: flex;
+  gap: 16px;
+}
+
+.equipment-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-field {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.equipment-list {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  max-height: 300px; /* Adjust as needed */
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.equipment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.staged-add {
+  background-color: rgba(0, 128, 0, 0.1);
+}
+
+.staged-remove {
+  background-color: rgba(255, 0, 0, 0.1);
+}
+
+.no-items {
+  font-style: italic;
+  color: #666;
+}
+
+/* Staged changes */
+.equipment-item.staged {
+  background-color: #fff9c4; /* light yellow */
+}
+
+/* Optional: add a subtle border or shadow for clarity */
+.equipment-item.staged {
+  border-left: 4px solid #ffeb3b;
+}
+
