@@ -7,6 +7,7 @@ import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Tour } from '../tour-authoring/model/tour.model';
+import { Keypoint } from '../tour-authoring/model/keypoint.model';
 
 @Injectable({
   providedIn: 'root'
@@ -87,6 +88,12 @@ export class TourExecutionService {
   getAvailableTours(): Observable<PagedResults<Tour>> {
     return this.http.get<PagedResults<Tour>>(
       environment.apiHost + 'tourist/tours?page=0&pageSize=100'
+    );
+  }
+
+  getNextKeypointInfo(): Observable<Keypoint> {
+    return this.http.get<Keypoint>(
+      environment.apiHost + 'tourist/tour-execution/next-keypoint-info'
     );
   }
 }
