@@ -26,7 +26,6 @@
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>Description</mat-label>
             <textarea matInput formControlName="description" placeholder="Enter tour description" rows="4"></textarea>
-            <textarea matInput formControlName="description" placeholder="Enter tour description" rows="4"></textarea>
             <mat-error *ngIf="tourForm.get('description')?.hasError('required')">
               Description is required
             </mat-error>
@@ -88,13 +87,20 @@
             </mat-form-field>
           </div>
 
+          <!-- Transport Times Component -->
+          <xp-transport-time 
+            [tourId]="editingTourId || 0"
+            [canEdit]="true"
+            #transportTimeComponent>
+          </xp-transport-time>
+
         <app-tour-equipment-selector
             *ngIf="isEditMode"
             [availableEquipment]="allEquipment"
             [selectedEquipment]="tourEquipment"
             [canEdit]="true"
             #equipmentSelector>
-        ></app-tour-equipment-selector>
+        </app-tour-equipment-selector>
 
         <div class="button-row">
           <button mat-raised-button color="primary" type="submit" [disabled]="tourForm.invalid">

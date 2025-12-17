@@ -1,4 +1,4 @@
-  import { Component, OnInit, ViewChild, ViewChild } from '@angular/core';
+  import { Component, OnInit, ViewChild } from '@angular/core';
   import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
   import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
   import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -116,7 +116,6 @@ import { TransportTime } from '../model/transport-time.model';
 
     ngOnInit(): void {
       this.initNewTour();
-      this.loadTours();
       this.loadEquipment();
 
       this.route.params.subscribe(params => {
@@ -188,7 +187,7 @@ import { TransportTime } from '../model/transport-time.model';
       status: index,
       price: formValue.price,
       keypoints: [],
-      equipment: [],,
+      equipment: [],
       transportTimes: this.transportTimeComponent.getTransportTimes()
     };
   }
@@ -315,7 +314,6 @@ import { TransportTime } from '../model/transport-time.model';
       if (confirm('Are you sure you want to delete this tour?')) {
         this.tourService.deleteTour(id).subscribe({
           next: () => {
-            this.tours = this.tours.filter(t => t.id !== id);
             this.showMessage('Tour deleted successfully!', 'success');
             if (this.editingTourId === id) {
               this.resetForm();
@@ -364,6 +362,7 @@ import { TransportTime } from '../model/transport-time.model';
       price: 0,
       keypoints: [],
       equipment: [],
+      transportTimes: []
     };
   }
 
