@@ -61,8 +61,8 @@ const routes: Routes = [
 
   // Administration
   { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
-  { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard] },
-  { path: 'monument', component: MonumentComponent, canActivate: [AuthGuard] },
+  { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard], data: { roles: ['administrator'] } },
+  { path: 'monument', component: MonumentComponent, canActivate: [AuthGuard], data: { roles: ['administrator'] } },
   { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
 
   // Stakeholders
@@ -79,7 +79,7 @@ const routes: Routes = [
   { path: 'blogs/:id', component: BlogViewComponent, canActivate: [AuthGuard] },
 
   // Meetup & Tours
-  { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
+  { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard], data: { roles: ['author', 'tourist'] } },
   { path: 'profile/:id', component: ProfileComponent, canActivate: [AuthGuard] },
 
   // Tours
