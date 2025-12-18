@@ -76,11 +76,12 @@
         placeholder="Leave a comment..."
         [(ngModel)]="newCommentText"
         [ngModelOptions]="{standalone: true}"
-        autocomplete="off">
+        autocomplete="off"
+        [disabled]="blog.status === BlogStatus.Closed || blog.status === BlogStatus.Archived">
 
       </textarea>
       <button mat-raised-button color="primary" 
-              [disabled]="!newCommentText.trim()"
+              [disabled]="!newCommentText.trim() || blog.status === BlogStatus.Closed || blog.status === BlogStatus.Archived"
               class="post-comment-button"
               (click)="addComment()">Post Comment</button>
     </div>
@@ -125,12 +126,12 @@
       <div class="comment-footer">
         <button mat-stroked-button 
                 color="primary"
-                [disabled]="!canManipulateComment(c.creationDate)"
+                [disabled]="!canManipulateComment(c.creationDate) || blog.status === BlogStatus.Closed || blog.status === BlogStatus.Archived"
                 *ngIf="user?.id === c.userId && c.id !== editCommentId"
                 (click)="onEditComment(c.id, c.content)">Edit</button>
         <button mat-stroked-button
                 color="primary"
-                [disabled]="!canManipulateComment(c.creationDate)"
+                [disabled]="!canManipulateComment(c.creationDate) || blog.status === BlogStatus.Closed || blog.status === BlogStatus.Archived"
                 *ngIf="user?.id === c.userId && c.id !== editCommentId"
                 (click)="deleteComment(c.id)">Delete</button>
       </div>

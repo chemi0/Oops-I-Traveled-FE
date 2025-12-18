@@ -123,6 +123,10 @@
       (keypointSelected)="onKeypointSelected($event)"
       (keypointsChanged)="onKeypointsUpdated($event)"
       (keypointToUpdate)="onKeypointUpdated($event)"></xp-tour-keypoints-form>
+    <button mat-raised-button type="button" color="primary" (click)="updateTourStatus()"
+      *ngIf="isEditMode">
+      {{ tourStatusAction }}
+    </button>
   </div>
   <div class="map">
     <xp-map [mapType]="mapType" 

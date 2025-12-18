@@ -12,6 +12,7 @@ import { AuthGuard } from 'src/app/infrastructure/auth/auth.guard';
 // Administration
 import { EquipmentComponent } from 'src/app/feature-modules/administration/equipment/equipment.component';
 import { FacilityComponent } from 'src/app/feature-modules/administration/facility/facility.component';
+import { MonumentComponent } from 'src/app/feature-modules/administration/monument/monument.component';
 import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
 import { BlogListComponent } from 'src/app/feature-modules/blog/blog-list/blog-list.component';
 import { BlogFormComponent } from 'src/app/feature-modules/blog/blog-form/blog-form.component';
@@ -60,7 +61,8 @@ const routes: Routes = [
 
   // Administration
   { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
-  { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard] },
+  { path: 'facility', component: FacilityComponent, canActivate: [AuthGuard], data: { roles: ['administrator'] } },
+  { path: 'monument', component: MonumentComponent, canActivate: [AuthGuard], data: { roles: ['administrator'] } },
   { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
 
   // Stakeholders
@@ -77,7 +79,7 @@ const routes: Routes = [
   { path: 'blogs/:id', component: BlogViewComponent, canActivate: [AuthGuard] },
 
   // Meetup & Tours
-  { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard] },
+  { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard], data: { roles: ['author', 'tourist'] } },
   { path: 'profile/:id', component: ProfileComponent, canActivate: [AuthGuard] },
   { path: 'tour/:id', component: ToursFormComponent, canActivate: [AuthGuard] },
   { path: 'tour-form', component: ToursFormComponent, canActivate: [AuthGuard] },
