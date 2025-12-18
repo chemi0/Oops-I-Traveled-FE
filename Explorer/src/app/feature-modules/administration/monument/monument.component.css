@@ -1,0 +1,36 @@
+#monument-details {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    padding: 30px 30px 50px 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #80A1D4;
+    font-weight: bold;
+    color: #F7F4EA;
+}
+
+#monument-map {
+    padding: 30px;
+    justify-content: center;
+}
+
+#title {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 36px;
+    font-weight: bold;
+}

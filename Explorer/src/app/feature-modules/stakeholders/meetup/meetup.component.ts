@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { StakeholdersService } from '../stakeholders.service';
 import { MeetUp } from '../model/meetup.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { User } from 'src/app/infrastructure/auth/model/user.model';
 
 @Component({
   selector: 'xp-meetup',
@@ -9,6 +11,8 @@ import { PagedResults } from 'src/app/shared/model/paged-results.model';
   styleUrls: ['./meetup.component.css'],
 })
 export class MeetupComponent implements OnInit {
+    user: User | undefined;
+
     meetUps: MeetUp[] = [];
 
     selectedMeetUp: MeetUp;
@@ -16,14 +20,17 @@ export class MeetupComponent implements OnInit {
     shouldEdit: boolean = false;
     viewingMyMeetups: boolean = false;
 
-    constructor(private service: StakeholdersService) { }
+    constructor(private service: StakeholdersService, private authService: AuthService) { }
 
     ngOnInit(): void {
+        this.authService.user$.subscribe(user => {
+        this.user = user;
+        });
         this.getMeetUps();
     }
 
     getMeetUps(): void {
-        this.service.getMeetUps().subscribe({
+        this.service.getMeetUps(this.user?.role || '').subscribe({
             next: (result: PagedResults<MeetUp>) => {
                 this.meetUps = result.results;
                 this.viewingMyMeetups = false;
@@ -34,7 +41,7 @@ export class MeetupComponent implements OnInit {
     }
 
     getMyMeetUps(): void {
-        this.service.getMyMeetUps().subscribe({
+        this.service.getMyMeetUps(this.user?.role || '').subscribe({
             next: (result: PagedResults<MeetUp>) => {
                 this.meetUps = result.results;
                 this.viewingMyMeetups = true;
@@ -55,7 +62,7 @@ export class MeetupComponent implements OnInit {
     }
 
     deleteMeetUp(id: number): void {
-        this.service.deleteMeetUp(id).subscribe({
+        this.service.deleteMeetUp(this.user?.role || '', id).subscribe({
             next: () => {
                 this.getMeetUps();
             },

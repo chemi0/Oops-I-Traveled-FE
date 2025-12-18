@@ -16,6 +16,7 @@ export class MapComponent implements AfterViewInit, OnChanges {
   @Input() waypointToUpdate?: L.LatLng;
   @Input() width: string = '700px';
   @Input() height: string = '400px';
+  @Input() mapId: string = 'map';
   @Output() newWaypoint = new EventEmitter<L.LatLng>();
 
   // NEW: Separate waypoints for routing (e.g., current location -> next keypoint)
@@ -191,7 +192,7 @@ export class MapComponent implements AfterViewInit, OnChanges {
   }
 
   private initMap(): void {
-    this.map = L.map('map', {
+    this.map = L.map(this.mapId, {
       center: this.waypoints.length > 0 ? [this.waypoints[0].lat, this.waypoints[0].lng]
       : this.DEFAULT_CENTER,
       zoom: 13,
@@ -210,7 +211,7 @@ export class MapComponent implements AfterViewInit, OnChanges {
   }
 
   private initClickableMap(): void {
-    this.map = L.map('map', {
+    this.map = L.map(this.mapId, {
       center: this.waypointToUpdate
         ? [this.waypointToUpdate.lat, this.waypointToUpdate.lng]
         : this.DEFAULT_CENTER,
@@ -231,7 +232,7 @@ export class MapComponent implements AfterViewInit, OnChanges {
   }
 
   private initMapWithRoute(): void {
-    this.map = L.map('map', {
+    this.map = L.map(this.mapId, {
       center: this.waypoints.length > 0
       ? [this.waypoints[0].lat, this.waypoints[0].lng]
       : this.DEFAULT_CENTER,

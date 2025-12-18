@@ -38,7 +38,6 @@ export class TourExecutionService {
     return this.http.delete<PersonEquipment>(environment.apiHost + 'tourist/person-equipment/' + id);
   }
 
-  // Location methods
   addLocation(location: UserLocation): Observable<UserLocation> {
     return this.http.post<UserLocation>(environment.apiHost + 'tourist/location', location);
   }
