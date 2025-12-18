@@ -87,13 +87,20 @@
             </mat-form-field>
           </div>
 
+          <!-- Transport Times Component -->
+          <xp-transport-time 
+            [tourId]="editingTourId || 0"
+            [canEdit]="true"
+            #transportTimeComponent>
+          </xp-transport-time>
+
         <app-tour-equipment-selector
             *ngIf="isEditMode"
             [availableEquipment]="allEquipment"
             [selectedEquipment]="tourEquipment"
             [canEdit]="true"
             #equipmentSelector>
-        ></app-tour-equipment-selector>
+        </app-tour-equipment-selector>
 
         <div class="button-row">
           <button mat-raised-button color="primary" type="submit" [disabled]="tourForm.invalid">

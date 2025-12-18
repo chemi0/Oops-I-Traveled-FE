@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Keypoint } from './model/keypoint.model';
 import { Equipment } from './model/equipment.model';
+import { TransportTime } from './model/transport-time.model';
 
 @Injectable({
   providedIn: 'root'
@@ -80,4 +81,15 @@ export class TourService {
     return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/archive`, tourId);
   }
 
+  addTransportTime(tourId:number,transportTime: TransportTime): Observable<TransportTime> {
+    return this.http.post<TransportTime>(environment.apiHost + 'author/tours/' + tourId + '/transport-times', transportTime);
+  }
+
+  updateTransportTime(tourId: number,transportTime: TransportTime): Observable<TransportTime> {
+    return this.http.put<TransportTime>(environment.apiHost + 'author/tours/' + tourId + '/transport-times/' + transportTime.id, transportTime);
+  }
+
+  deleteTransportTime(tourId: number, transportTimeId: number): Observable<void> {
+    return this.http.delete<void>(environment.apiHost + 'author/tours/' + tourId + '/transport-times/' + transportTimeId);
+  }
 }
