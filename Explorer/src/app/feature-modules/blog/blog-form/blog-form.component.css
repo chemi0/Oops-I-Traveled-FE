@@ -93,3 +93,51 @@ h1 {
 .form-actions button {
   min-width: 120px;
 }
+
+.header-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.header-container h1 {
+  margin-bottom: 0;
+}
+
+.status-badge {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #333;
+}
+
+.status-draft {
+  background-color: #95a5a6;
+}
+
+.status-published {
+  background-color: #2ecc71;
+}
+
+.status-archived {
+  background-color: #e74c3c;
+}
+
+.status-closed {
+  background-color: #7f8c8d;
+  color: #fff;
+}
+
+.status-active {
+  background-color: #3498db;
+  color: #fff;
+}
+
+.status-famous {
+  background-color: #9b59b6;
+  color: #fff;
+}

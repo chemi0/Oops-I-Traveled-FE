@@ -1,16 +1,25 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {MatToolbar, MatToolbarModule,} from '@angular/material/toolbar';
-import {MatButton, MatButtonModule, MatIconButton} from '@angular/material/button';
-import {MatFormField, MatFormFieldModule, MatLabel, MatError} from '@angular/material/form-field';
-import {MatInput, MatInputModule} from '@angular/material/input';
-import {MatTable, MatTableModule} from '@angular/material/table';
-import {MatIcon, MatIconModule} from '@angular/material/icon';
-import {MatSelect, MatSelectModule} from '@angular/material/select';
-import {MatOption} from '@angular/material/core';
-import { MatOptionModule } from '@angular/material/core';
+import { MatToolbar, MatToolbarModule } from '@angular/material/toolbar';
+import { MatButton, MatButtonModule, MatIconButton } from '@angular/material/button';
+import { MatFormField, MatFormFieldModule, MatLabel, MatError } from '@angular/material/form-field';
+import { MatInput, MatInputModule } from '@angular/material/input';
+import { MatTable, MatTableModule } from '@angular/material/table';
+import { MatIcon, MatIconModule } from '@angular/material/icon';
+import { MatSelect, MatSelectModule } from '@angular/material/select';
+import { MatOption, MatOptionModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatCardModule } from '@angular/material/card';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatDivider, MatDividerModule } from '@angular/material/divider';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 
 @NgModule({
@@ -24,10 +33,19 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatTableModule,
     MatIconModule,
     MatSelectModule,
-    MatSelectModule,
     MatOptionModule,
     MatDatepickerModule,
-    MatNativeDateModule
+    MatNativeDateModule,
+    MatCardModule,
+    MatProgressSpinnerModule,
+    MatCheckboxModule,
+    MatTooltipModule,
+    MatChipsModule,
+    MatDividerModule,
+    MatDialogModule,
+    MatBadgeModule,
+    ReactiveFormsModule,
+    MatSnackBarModule
   ],
   exports: [
     MatToolbar,
@@ -41,13 +59,24 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatSelect,
     MatOption,
     MatError,
-    MatSelect,
     MatSelectModule,
     MatOptionModule,
     MatDatepickerModule,
     MatNativeDateModule,
     MatFormFieldModule,
-    MatInputModule
+    MatInputModule,
+    MatCardModule,
+    MatProgressSpinnerModule,
+    MatCheckboxModule,
+    MatTooltipModule,
+    MatChipsModule,
+    MatDividerModule,
+    MatDialogModule,
+    MatTableModule,
+    MatDivider,
+    MatBadgeModule,
+    ReactiveFormsModule,
+    MatSnackBarModule,
   ]
 })
-export class MaterialModule { }
+export class MaterialModule {}

@@ -7,8 +7,9 @@ import { FacilityFormComponent } from './facility-form/facility-form.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { UserManagementComponent } from './user-management/user-management.component';
-
-
+import { MonumentComponent } from './monument/monument.component';
+import { SharedModule } from 'src/app/shared/shared.module';
+import { MonumentFormComponent } from './monument-form/monument-form.component';
 
 @NgModule({
   declarations: [
@@ -16,19 +17,17 @@ import { UserManagementComponent } from './user-management/user-management.compo
     EquipmentComponent,
     FacilityComponent,
     FacilityFormComponent,
-    UserManagementComponent
+    UserManagementComponent,
+    MonumentComponent,
+    MonumentFormComponent,
   ],
-  imports: [
-    CommonModule,
-    MaterialModule,
-    ReactiveFormsModule
-  ],
+  imports: [CommonModule, MaterialModule, ReactiveFormsModule, SharedModule],
   exports: [
     EquipmentComponent,
     EquipmentFormComponent,
     FacilityComponent,
     FacilityFormComponent,
-    UserManagementComponent
-  ]
+    UserManagementComponent,
+  ],
 })
-export class AdministrationModule { }
+export class AdministrationModule {}

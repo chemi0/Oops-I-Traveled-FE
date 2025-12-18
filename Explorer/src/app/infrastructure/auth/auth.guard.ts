@@ -3,6 +3,7 @@ import {
   CanActivate,
   UrlTree,
   Router,
+  ActivatedRouteSnapshot,
 } from '@angular/router';
 import { Observable } from 'rxjs';
 import { AuthService } from './auth.service';
@@ -17,7 +18,7 @@ export class AuthGuard implements CanActivate {
     private authService: AuthService
   ) {}
 
-  canActivate():
+  canActivate(route: ActivatedRouteSnapshot):
     | Observable<boolean | UrlTree>
     | Promise<boolean | UrlTree>
     | boolean
@@ -28,6 +29,14 @@ export class AuthGuard implements CanActivate {
       this.router.navigate(['login']);
       return false;
     }
+
+    // Check role if specified in route data
+    const allowedRoles = route.data['roles'] as string[];
+    if (allowedRoles && !allowedRoles.includes(user.role)) {
+      this.router.navigate(['home']); // or show unauthorized page
+      return false;
+    }
+
     return true;
   }
 }

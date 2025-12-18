@@ -16,31 +16,37 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialogModule } from '@angular/material/dialog';
 
 import { ToursFormComponent } from './tour-form/tour-form.component';
-import { TourService } from './services/tour.service';
+import { ToursListComponent } from './tours-list/tours-list.component';
+import { MyToursComponent } from './my-tours/my-tours.component';
+import { TransportTimeComponent } from './transport-time-form/transport-time.component';
+import { MaterialModule } from 'src/app/infrastructure/material/material.module';
+import { TourKeypointsFormComponent} from './tour-keypoints-form/tour-keypoints-form.component';
+import { SharedModule } from 'src/app/shared/shared.module';
+import { TourEquipmentSelectorComponent } from './tour-equipment-selector/tour-equipment-selector.component';
+import { FilterEquipmentPipe } from './pipes/filter-equipment.pipe';
 
 @NgModule({
+  declarations: [
+    MyToursComponent,
+    MyToursComponent,
+    ToursListComponent,
+    ToursFormComponent,
+    TourKeypointsFormComponent,
+    ToursListComponent,
+    ToursFormComponent,
+    FilterEquipmentPipe, // ovo je za filtriranje teksta unutar html-a
+    TourEquipmentSelectorComponent,
+    TransportTimeComponent
+  ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     FormsModule,
-    MatCardModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    MatIconModule,
-    MatSelectModule,
-    MatTableModule,
-    MatChipsModule,
-    MatSnackBarModule,
-    MatTooltipModule,
-    MatDialogModule,
-    ToursFormComponent
-  ],
-  providers: [
-    TourService
+    MaterialModule,
+    SharedModule
   ],
   exports: [
-    ToursFormComponent
-  ]
+    MyToursComponent
+  ],
 })
 export class TourAuthoringModule { }

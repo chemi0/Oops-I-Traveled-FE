@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import * as L from 'leaflet';
 import { MapService } from './map.service';
 
@@ -7,19 +7,120 @@ import { MapService } from './map.service';
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.css'],
 })
-export class MapComponent implements AfterViewInit {
+export class MapComponent implements AfterViewInit, OnChanges {
   private map: any;
 
   @Input() mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'default';
-  @Input() waypoints: L.LatLng[] = [L.latLng(45.246362, 19.852179), L.latLng(45.264149, 19.830094)];
+  @Input() waypoints: L.LatLng[] = [];
   @Input() waypointNames : string[] = [];
-  @Input() waypointToUpdate: L.LatLng = L.latLng(45.246362, 19.852179);
+  @Input() waypointToUpdate?: L.LatLng;
+  @Input() width: string = '700px';
+  @Input() height: string = '400px';
+  @Input() mapId: string = 'map';
   @Output() newWaypoint = new EventEmitter<L.LatLng>();
+
+  // To be used, for example, when a waypoint is selected form a list to focus on it on the map
+  @Input() focusWaypoint?: L.LatLng;
+
+
+  private routeControl: any;
+  private markers: L.Marker[] = [];
+
+  private readonly DEFAULT_CENTER: L.LatLngExpression = [45.2671, 19.8335]; // Novi Sad
 
   private currentMarker: L.Marker | null = null;
 
   constructor(private mapService: MapService) {}
-  
+
+  // Making map react to changes in waypoints so new waypoints get rendered
+  ngOnChanges(changes: SimpleChanges): void {
+    // If map type changes, recreate map
+    if (changes['mapType'] && !changes['mapType'].firstChange) {
+      this.map?.remove();
+      this.map = null;
+      this.createMapType();
+
+      this.updateMarkers();
+
+      if (this.mapType === 'showRoute') {
+        this.updateRoute();
+      }
+
+      return;
+    }
+
+    if (!this.map) return;
+
+    // If waypoints change, update depending on map type
+    if (changes['waypoints'] || changes['waypointNames']) {
+      this.updateMarkers();
+
+      if (this.mapType === 'showRoute') {
+        this.updateRoute();
+      }
+    }
+
+    // Change focus
+    if (
+      changes['focusWaypoint'] &&
+      this.focusWaypoint &&
+      this.map
+    ) {
+      this.map.setView([this.focusWaypoint.lat, this.focusWaypoint.lng], 16); 
+    }
+  }
+
+  private updateRoute(): void {
+    if (this.routeControl) {
+      this.map.removeControl(this.routeControl);
+    }
+
+    if (!this.waypoints || this.waypoints.length < 2) return;
+
+    this.routeControl = L.Routing.control({
+      waypoints: this.waypoints,
+      plan: L.Routing.plan(this.waypoints, {
+        draggableWaypoints: false,
+        createMarker: (i, wp) =>
+          L.marker(wp.latLng).bindPopup(this.waypointNames[i] || `Waypoint ${i + 1}`)
+      }),
+      lineOptions: {
+        styles: [{ weight: 4, opacity: 0.6 }],
+        extendToWaypoints: false,
+        missingRouteTolerance: 0,
+      },
+      router: L.routing.mapbox('pk.eyJ1IjoidmlkZHJhIiwiYSI6ImNtaWJ2MTN0YjE4NzYybnNlbnIwMXo1dWQifQ.vDOQ2OjfIdbcvfTwohQugA', {profile: 'mapbox/walking'})
+    }).addTo(this.map);
+  }
+
+  private updateMarkers(): void {
+    // Remove existing markers
+    this.markers.forEach(m => this.map.removeLayer(m));
+    this.markers = [];
+
+    let waypointsToRender = this.waypoints;
+
+    // If updating a waypoint, filter out the one being updated
+    if (this.mapType === 'updateWaypoint' && this.waypointToUpdate) {
+      waypointsToRender = this.waypoints.filter(
+        wp => !wp.equals(this.waypointToUpdate!)
+      );
+    }
+
+    // Add markers
+    waypointsToRender.forEach((wp, i) => {
+      const marker = L.marker(wp).bindPopup(this.waypointNames[i] || '');
+      marker.addTo(this.map);
+      this.markers.push(marker);
+    });
+
+    // // Optionally add the current waypoint being updated
+    // if (this.mapType === 'updateWaypoint' && this.waypointToUpdate) {
+    //   const mp = L.marker(this.waypointToUpdate, { riseOnHover: true }).addTo(this.map);
+    //   this.currentMarker = mp;
+    // }
+  }
+
   setRoute(waypoints: L.LatLng[]): void {
     const routeControl = L.Routing.control({
       waypoints: waypoints,
@@ -81,8 +182,9 @@ export class MapComponent implements AfterViewInit {
   }
 
   private initMap(): void {
-    this.map = L.map('map', {
-      center: [this.waypoints[0].lat, this.waypoints[0].lng],
+    this.map = L.map(this.mapId, {
+      center: this.waypoints.length > 0 ? [this.waypoints[0].lat, this.waypoints[0].lng]
+      : this.DEFAULT_CENTER,
       zoom: 13,
     });
 
@@ -99,8 +201,10 @@ export class MapComponent implements AfterViewInit {
   }
 
   private initClickableMap(): void {
-    this.map = L.map('map', {
-      center: [this.waypointToUpdate.lat, this.waypointToUpdate.lng],
+    this.map = L.map(this.mapId, {
+      center: this.waypointToUpdate
+        ? [this.waypointToUpdate.lat, this.waypointToUpdate.lng]
+        : this.DEFAULT_CENTER,
       zoom: 14,
     });
 
@@ -118,36 +222,34 @@ export class MapComponent implements AfterViewInit {
   }
 
   private initMapWithRoute(): void {
-    this.map = L.map('map', {
-      center: [this.waypoints[0].lat, this.waypoints[0].lng],
+    this.map = L.map(this.mapId, {
+      center: this.waypoints.length > 0
+      ? [this.waypoints[0].lat, this.waypoints[0].lng]
+      : this.DEFAULT_CENTER,
       zoom: 13,
     });
 
-    const tiles = L.tileLayer(
+    L.tileLayer(
       'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-      {
-        maxZoom: 18,
-        minZoom: 3,
-        attribution:
-          '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      }
-    );
-    tiles.addTo(this.map);
-    this.setRoute(this.waypoints);
+      { maxZoom: 18 }
+    ).addTo(this.map);
   }
 
   createMapType(): void {
     // create empty map, click to add waypoint
     if (this.mapType === 'createWaypoint') {
       this.initClickableMap();
+      this.updateMarkers(); // Make previous markers visible while clicking
       return;
     }
 
     // show old waypoint, click to create new one
-    if (this.mapType === 'updateWaypoint')
+    if (this.mapType === 'updateWaypoint' && this.waypointToUpdate)
     {
       this.initClickableMap();
-      const mp = new L.Marker([this.waypointToUpdate.lat, this.waypointToUpdate.lng], 
+      this.map.setView([this.waypointToUpdate!.lat, this.waypointToUpdate!.lng], 14);  // center on waypoint
+      this.updateMarkers(); // Make previous markers visible when updating
+      const mp = new L.Marker([this.waypointToUpdate!.lat, this.waypointToUpdate!.lng], 
         { riseOnHover: true}).addTo(this.map);
       this.currentMarker = mp;
       return;

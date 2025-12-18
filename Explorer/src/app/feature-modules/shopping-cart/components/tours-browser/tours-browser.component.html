@@ -1,0 +1,48 @@
+<div class="shop-container">
+  <!-- LEFT SIDE: TOURS -->
+  <div class="tours-column">
+    <h2>Available Tours</h2>
+
+    <div *ngIf="tours.length === 0" class="empty-message">
+      No tours available.
+    </div>
+
+    <div *ngFor="let tour of tours" class="tour-card">
+      <h3 class="tour-title">{{ tour.title }}</h3>
+      <p class="tour-price">{{ tour.price }} €</p>
+
+      <button
+        class="add-btn"
+        [class.in-cart]="isInCart(tour.id) || hasValidToken(tour.id)"
+        [class.already-owned]="hasValidToken(tour.id)"
+        [disabled]="isAddDisabled(tour.id)"
+        (click)="addToCart(tour)"
+      >
+        <ng-container *ngIf="checkingTokenByTourId[tour.id]">
+          Checking...
+        </ng-container>
+
+        <ng-container
+          *ngIf="!checkingTokenByTourId[tour.id] && hasValidToken(tour.id)"
+        >
+          Already owned
+        </ng-container>
+
+        <ng-container
+          *ngIf="!checkingTokenByTourId[tour.id] && !hasValidToken(tour.id)"
+        >
+          {{ isInCart(tour.id) ? "Already in cart" : "Add to cart" }}
+        </ng-container>
+      </button>
+
+      <div *ngIf="hasValidToken(tour.id)" class="token-hint">
+        You already have a valid token for this tour.
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE: CART -->
+  <div class="cart-column">
+    <app-cart></app-cart>
+  </div>
+</div>

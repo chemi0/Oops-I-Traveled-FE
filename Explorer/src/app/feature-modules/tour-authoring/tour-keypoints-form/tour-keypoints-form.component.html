@@ -1,0 +1,97 @@
+<div class="tour-keypoints-container">
+  <h1>Keypoints</h1>
+  <div class="keypoints-container">
+    <mat-card class="keypoint-list">
+      <button mat-raised-button color="primary" type="button" (click)="newKeypoint()">
+        New keypoint
+      </button>
+      <div *ngFor="let keypoint of tour?.keypoints; let isLast = last" (click)="selectKeypoint(keypoint)" class="keypoint-item">
+        <div class="keypoint-list-item">  
+          <h2>{{keypoint.title}}</h2>
+          <button *ngIf="isLast" mat-icon-button color="warn" matTooltip="Delete" (click)="onDelete(keypoint.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+        <mat-divider></mat-divider>
+      </div>
+    </mat-card>
+    <mat-card class="keypoint-info">
+      <p *ngIf="formMode === 'none'">
+        No keypoint selected
+      </p>
+      <form 
+        *ngIf="formMode !=='none'"
+        [formGroup]="keypointForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Title</mat-label>
+          <input matInput formControlName="title" placeholder="Enter keypoint title">
+          <mat-error *ngIf="keypointForm.get('title')?.hasError('required')">
+            Title is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Description</mat-label>
+          <input matInput formControlName="description" placeholder="Enter keypoint description">
+        </mat-form-field>
+
+        <div class="keypoint-image">
+          <button mat-raised-button color="primary" (click)="fileInput.click()" type="button" [disabled]="formMode === 'view'">
+            Browse...
+          </button>
+          <input type="file"
+            #fileInput
+            style="display:none"
+            accept="image/*"
+            (change)="onImageSelected($event)">
+            <div class="image-preview">
+              <img *ngIf="keypointForm.value.imageUrl || imagePreview" [src]="imagePreview || ''" alt="Preview">
+              <span *ngIf="!(keypointForm.value.imageUrl || imagePreview)">No image selected</span>
+            </div>
+        </div>
+      
+        <mat-form-field appearance="outline">
+          <mat-label>Secret</mat-label>
+          <input matInput formControlName="secret" placeholder="Enter keypoint secret here">
+        </mat-form-field>
+
+        <div class="coordinates">
+          <mat-form-field appearance="outline">
+            <mat-label>Latitude</mat-label>
+            <input matInput formControlName="latitude" placeholder="Longitude">
+            <mat-error *ngIf="keypointForm.get('latitude')?.hasError('required')">
+              Latitude is required
+            </mat-error>
+            <mat-error *ngIf="keypointForm.get('latitude')?.hasError('min') || keypointForm.get('latitude')?.hasError('max')">
+              Latitude must be in range [-90, 90]
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Longitude</mat-label>
+            <input matInput formControlName="longitude" placeholder="Latitude">
+            <mat-error *ngIf="keypointForm.get('longitude')?.hasError('required')">
+              Longitude is required
+            </mat-error>
+            <mat-error *ngIf="keypointForm.get('longitude')?.hasError('min') || keypointForm.get('longitude')?.hasError('max')">
+              Latitude must be in range [-180, 180]
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="action-buttons">
+          <button *ngIf="formMode === 'view'" 
+            mat-raised-button color="primary" type="button" (click)="enableEditing()">
+            Edit
+          </button>
+          <button *ngIf="formMode !== 'view'" mat-raised-button color="primary" type="submit" [disabled]="keypointForm.invalid">
+            {{ formMode === 'edit' ? 'Update Keypoint' : 'Add Keypoint' }}
+          </button>
+          <button *ngIf="formMode !== 'view'" mat-raised-button color="primary" type="button" (click)="onCancel()">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </mat-card>
+  </div>
+</div>

@@ -43,7 +43,7 @@
         </div>
     </div>
     <div>
-        <xp-meetup-form *ngIf="shouldRenderMeetUpForm" [shouldEdit]="shouldEdit" [meetUp]="selectedMeetUp" (meetUpUpdated)="onMeetUpUpdated()"></xp-meetup-form>
+        <xp-meetup-form *ngIf="shouldRenderMeetUpForm" [shouldEdit]="shouldEdit" [meetUp]="selectedMeetUp"  [role]="user?.role || ''" (meetUpUpdated)="onMeetUpUpdated()"></xp-meetup-form>
     </div>
     </div>
 </div>

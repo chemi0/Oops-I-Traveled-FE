@@ -1,0 +1,108 @@
+<div id="problem">
+    <div class="header">
+        <h2>My Reported Problems</h2>
+        <p class="subtitle">Track and manage problems you've reported on tours</p>
+    </div>
+    <hr>
+    
+    <!-- Filters Section -->
+    <div class="filters-section">
+        <h3>Filters</h3>
+        <div class="filters">
+            <mat-form-field appearance="outline" class="filter-field">
+                <mat-label>Category</mat-label>
+                <mat-select [(ngModel)]="selectedCategory" (selectionChange)="applyFilters()">
+                    <mat-option [value]="null">All</mat-option>
+                    <mat-option [value]="0">Safety</mat-option>
+                    <mat-option [value]="1">Maintenance</mat-option>
+                    <mat-option [value]="2">Other</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="filter-field">
+                <mat-label>Status</mat-label>
+                <mat-select [(ngModel)]="selectedStatus" (selectionChange)="applyFilters()">
+                    <mat-option [value]="null">All</mat-option>
+                    <mat-option [value]="0">Open</mat-option>
+                    <mat-option [value]="1">Resolved</mat-option>
+                    <mat-option [value]="2">Unresolved</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <button mat-raised-button color="accent" (click)="clearFilters()">
+                Clear Filters
+            </button>
+
+            <button mat-raised-button color="primary" (click)="onAddClicked()">
+                <mat-icon>add</mat-icon>
+                Report New Problem
+            </button>
+        </div>
+    </div>
+    
+    <div id="problem-details">
+        <div class="table-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tour</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Description</th>
+                        <th>Reported</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngIf="filteredProblems.length === 0">
+                        <td colspan="7" class="no-data">No problems found</td>
+                    </tr>
+                    <tr *ngFor="let problem of filteredProblems">
+                        <td><strong>{{problem.tourName || 'Tour #' + problem.tourId}}</strong></td>
+                        <td>
+                            <span class="category-badge">
+                                {{getCategoryText(problem.category)}}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="priority-badge" [ngClass]="getPriorityClass(problem.priority)">
+                                {{getPriorityText(problem.priority)}}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-badge" [ngClass]="getStatusClass(problem.status)">
+                                {{getStatusText(problem.status)}}
+                            </span>
+                        </td>
+                        <td class="description-cell">{{problem.description}}</td>
+                        <td>{{problem.creationTime | date:'dd/MM/yyyy HH:mm'}}</td>
+                        <td class="action-buttons">
+                            <button color="primary" (click)="viewProblemDetails(problem.id)" 
+                                    mat-icon-button matTooltip="View Conversation">
+                                <mat-icon>forum</mat-icon>
+                            </button>
+                            <button color="accent" (click)="deleteProblem(problem.id || 0)" 
+                                    mat-icon-button matTooltip="Delete"
+                                    [disabled]="problem.status === 1 || problem.status === 2">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                            <button color="primary" (click)="onEditClicked(problem)" 
+                                    mat-icon-button matTooltip="Edit"
+                                    [disabled]="problem.status === 1 || problem.status === 2">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="form-section">
+            <xp-problem-form *ngIf="shouldRenderProblemForm" 
+                            [shouldEdit]="shouldEdit" 
+                            [problem]="selectedProblem" 
+                            (problemUpdated)="onProblemUpdated()">
+            </xp-problem-form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,96 @@
+<div class="available-tours-container">
+  <div class="header">
+    <h2>Available Tours</h2>
+    <p class="subtitle">Browse and start published and archived tours</p>
+  </div>
+
+  <div class="loading-container" *ngIf="loading">
+    <p>Loading tours...</p>
+  </div>
+
+  <div class="tours-content" *ngIf="!loading">
+    <mat-card class="tours-list-card" *ngIf="tours.length > 0">
+      <mat-card-content>
+        <div class="table-container">
+          <table mat-table [dataSource]="tours" class="tours-table">
+            
+            <ng-container matColumnDef="title">
+              <th mat-header-cell *matHeaderCellDef>Title</th>
+              <td mat-cell *matCellDef="let tour">
+                <strong>{{ tour.title }}</strong>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="description">
+              <th mat-header-cell *matHeaderCellDef>Description</th>
+              <td mat-cell *matCellDef="let tour">
+                <div class="description-cell">{{ tour.description }}</div>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="difficulty">
+              <th mat-header-cell *matHeaderCellDef>Difficulty</th>
+              <td mat-cell *matCellDef="let tour">
+                <span class="difficulty-stars">{{ getDifficultyText(tour.difficulty) }}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Status</th>
+              <td mat-cell *matCellDef="let tour">
+                <span class="status-badge" [ngClass]="getStatusClass(tour.status)">
+                  {{ getStatusText(tour.status) }}
+                </span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="price">
+              <th mat-header-cell *matHeaderCellDef>Price</th>
+              <td mat-cell *matCellDef="let tour">
+                <span class="price">${{ tour.price.toFixed(2) }}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let tour">
+                <button 
+                  mat-raised-button 
+                  color="primary" 
+                  (click)="startTour(tour.id)"
+                  [disabled]="loading">
+                  <mat-icon>play_arrow</mat-icon>
+                  Start Tour
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="no-tours" *ngIf="tours.length === 0">
+      <mat-card>
+        <mat-card-content>
+          <mat-icon>explore_off</mat-icon>
+          <p>No tours available at the moment</p>
+          <p class="hint">Check back later for new tours!</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+  <div class="shop-cta">
+  <button
+    mat-raised-button
+    color="accent"
+    routerLink="/browse"
+  >
+    <mat-icon>shopping_cart</mat-icon>
+    Go to Shopping Cart
+  </button>
+</div>
+
+</div>

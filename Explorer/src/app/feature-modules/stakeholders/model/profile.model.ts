@@ -4,7 +4,7 @@ export interface Profile {
     name: string;
     surname: string;
     email: string;
-    profileImagePath?: string;
+    profileImageUrl?: string;
     biography?: string;
     quote?: string;
 }
