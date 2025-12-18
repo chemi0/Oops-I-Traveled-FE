@@ -27,6 +27,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   keypointReached: boolean = false;
   keypointUnlocked: boolean = false;
   unlockedKeypointSecret: string = '';
+  visitedKeypointIds: number[] = [];
   
   // Map related properties
   keypointCoordinates: L.LatLng[] = [];
@@ -197,6 +198,28 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   private loadNextKeypoint(): void {
     this.service.getNextKeypointInfo().subscribe({
       next: (keypoint) => {
+        // Check if we've already visited this keypoint (tour completed)
+        if (keypoint && keypoint.id && this.visitedKeypointIds.includes(keypoint.id)) {
+          // We're looping back - tour is complete!
+          this.nextKeypoint = null;
+          this.nextKeypointLatLng = undefined;
+          this.distanceToNextKeypoint = 0;
+          this.routeWaypoints = [];
+          this.stopStatusCheck();
+          
+          // Refresh tour execution to get updated percentage from backend
+          this.service.getActiveTourExecution().subscribe({
+            next: (execution) => {
+              this.tourExecution = execution;
+              this.snackBar.open('🎉 All keypoints completed! You can now complete the tour.', 'Close', { 
+                duration: 5000 
+              });
+              console.log('Tour finished - all keypoints completed! Progress:', execution.percentageCompleted);
+            }
+          });
+          return;
+        }
+        
         this.nextKeypoint = keypoint;
         
         // Reset unlock state when loading new keypoint
@@ -207,12 +230,8 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
         if (keypoint) {
           this.nextKeypointLatLng = L.latLng(keypoint.latitude, keypoint.longitude);
           this.calculateDistanceToNextKeypoint();
-        } else {
-          this.nextKeypointLatLng = undefined;
-          this.distanceToNextKeypoint = 0;
-          this.routeWaypoints = [];
+          console.log('Next keypoint info loaded:', keypoint);
         }
-        console.log('Next keypoint info loaded:', keypoint);
       },
       error: (error) => {
         console.error('Error loading next keypoint info:', error);
@@ -323,6 +342,12 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
         console.log('Keypoint unlocked!', keypointData);
         this.keypointUnlocked = true;
         this.unlockedKeypointSecret = keypointData.secret || 'No secret available';
+        
+        // Track this keypoint as visited
+        if (this.nextKeypoint?.id) {
+          this.visitedKeypointIds.push(this.nextKeypoint.id);
+        }
+        
         this.loading = false;
         this.snackBar.open('✨ Secret revealed!', 'Close', { 
           duration: 3000 
@@ -343,24 +368,13 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
     this.keypointUnlocked = false;
     this.unlockedKeypointSecret = '';
     
-    // Refresh execution status AND load next keypoint
+    // Always load next keypoint to check if tour is done
+    this.loadNextKeypoint();
+    
+    // Also refresh execution status
     this.service.getActiveTourExecution().subscribe({
       next: (execution) => {
         this.tourExecution = execution;
-        
-        // Check if tour is completed (100% or status changed)
-        if (execution.percentageCompleted >= 100 || execution.status === 1) {
-          this.snackBar.open('🎉 Tour completed! All keypoints unlocked!', 'Close', { 
-            duration: 4000 
-          });
-          this.stopStatusCheck();
-        } else {
-          // Load next keypoint only if tour is not complete
-          this.loadNextKeypoint();
-          this.snackBar.open('Moving to next destination...', 'Close', { 
-            duration: 2000 
-          });
-        }
       },
       error: (err) => {
         console.error('Failed to refresh after unlock:', err);
