@@ -262,7 +262,30 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
     this.statusCheckSubscription = interval(this.CHECK_INTERVAL).subscribe(() => {
       this.loadUserCurrentLocation();
       if (this.tourExecution) {
+        this.checkKeypointReached();
         this.refreshTourStatus();
+      }
+    });
+  }
+
+  private checkKeypointReached(): void {
+  if (!this.tourExecution || !this.nextKeypoint || !this.nextKeypoint.id) {
+    return;
+  }
+
+  this.service.checkTouristLocation(this.tourExecution.id, this.nextKeypoint.id).subscribe({
+      next: (reached) => {
+        if (reached) {
+          console.log('Keypoint reached!');
+          this.snackBar.open('Keypoint reached! Moving to next destination.', 'Close', { 
+            duration: 4000 
+          });
+          // Refresh to get the next keypoint
+          this.refreshTourStatus();
+        }
+      },
+      error: (err) => {
+        console.error('Failed to check keypoint location:', err);
       }
     });
   }
@@ -277,7 +300,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
         console.error('Failed to refresh tour status:', err);
       }
     });
-  }
+}
 
   stopStatusCheck(): void {
     if (this.statusCheckSubscription) {
@@ -364,16 +387,16 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   };
 
   this.service.addLocation(newLocation).subscribe({
-    next: () => {
-      this.snackBar.open('Location updated successfully!', 'Close', { duration: 2000 });
-      this.calculateDistanceToNextKeypoint();  // This will also update routeWaypoints
-    },
-    error: (err) => {
-      console.error('Failed to update location:', err);
-      this.snackBar.open('Could not update your location.', 'Close', { duration: 3000 });
-    }
-  });
-}
+      next: () => {
+        this.snackBar.open('Location updated successfully!', 'Close', { duration: 2000 });
+        this.calculateDistanceToNextKeypoint();  // This will also update routeWaypoints
+      },
+      error: (err) => {
+        console.error('Failed to update location:', err);
+        this.snackBar.open('Could not update your location.', 'Close', { duration: 3000 });
+      }
+    });
+  }
 
   get computedRouteWaypoints(): L.LatLng[] {
     const waypoints: L.LatLng[] = [];
