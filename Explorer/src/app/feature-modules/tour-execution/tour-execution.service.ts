@@ -98,9 +98,16 @@ export class TourExecutionService {
   }
 
   checkTouristLocation(executionId: number, keypointId: number): Observable<boolean> {
-  return this.http.post<boolean>(
-    environment.apiHost + 'tourist/tour-execution/' + executionId + '/check-location',
-    keypointId
-  );
-}
+    return this.http.post<boolean>(
+      environment.apiHost + 'tourist/tour-execution/' + executionId + '/check-location',
+      keypointId
+    );
+  }
+
+  unlockKeypoint(keypointId: number, tourExecutionId: number): Observable<Keypoint> {
+    return this.http.post<Keypoint>(
+      environment.apiHost + 'tourist/tour-execution/unlock-keypoint/' + keypointId,
+      tourExecutionId
+    );
+  }
 }

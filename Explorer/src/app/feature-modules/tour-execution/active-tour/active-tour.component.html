@@ -38,41 +38,80 @@
 
       <!-- Next Keypoint Info -->
       <div class="next-keypoint-section" *ngIf="nextKeypoint">
-        <h3>Next Destination</h3>
-        <mat-card>
-          <mat-card-header>
-            <mat-card-title>{{ nextKeypoint.title }}</mat-card-title>
-            <mat-card-subtitle *ngIf="nextKeypoint.sequenceNumber">
-              Keypoint #{{ nextKeypoint.sequenceNumber }}
-            </mat-card-subtitle>
-          </mat-card-header>
-          
-          <mat-card-content>
-            <p *ngIf="nextKeypoint.description">{{ nextKeypoint.description }}</p>
+      <h3>Next Destination</h3>
+      <mat-card [class.reached]="keypointReached" [class.unlocked]="keypointUnlocked">
+        <mat-card-header>
+          <mat-card-title>
+            {{ nextKeypoint.title }}
+            <mat-icon *ngIf="keypointReached" class="reached-icon">check_circle</mat-icon>
+          </mat-card-title>
+          <mat-card-subtitle *ngIf="nextKeypoint.sequenceNumber">
+            Keypoint #{{ nextKeypoint.sequenceNumber }}
+          </mat-card-subtitle>
+        </mat-card-header>
+        
+        <mat-card-content>
+          <p *ngIf="nextKeypoint.description">{{ nextKeypoint.description }}</p>
 
-            <div class="keypoint-details">
-              <div class="detail-item">
-                <mat-icon>navigation</mat-icon>
-                <span class="detail-label">Distance:</span>
-                <span class="detail-value">{{ getDistanceText() }}</span>
-              </div>
-              
-              <div class="detail-item">
-                <mat-icon>my_location</mat-icon>
-                <span class="detail-label">Coordinates:</span>
-                <span class="detail-value">
-                  {{ nextKeypoint.latitude.toFixed(6) }}, {{ nextKeypoint.longitude.toFixed(6) }}
-                </span>
-              </div>
+          <div class="keypoint-details">
+            <div class="detail-item">
+              <mat-icon>navigation</mat-icon>
+              <span class="detail-label">Distance:</span>
+              <span class="detail-value" [class.near]="distanceToNextKeypoint < 50">
+                {{ getDistanceText() }}
+              </span>
             </div>
+            
+            <div class="detail-item">
+              <mat-icon>my_location</mat-icon>
+              <span class="detail-label">Coordinates:</span>
+              <span class="detail-value">
+                {{ nextKeypoint.latitude.toFixed(6) }}, {{ nextKeypoint.longitude.toFixed(6) }}
+              </span>
+            </div>
+          </div>
 
-            <div *ngIf="nextKeypoint.secret" class="secret-info">
-              <mat-icon>vpn_key</mat-icon>
-              <span>This keypoint has a secret to uncover!</span>
-            </div>
-          </mat-card-content>
-        </mat-card>
-      </div>
+          <!-- Status indicator -->
+          <div class="keypoint-status" *ngIf="keypointReached && !keypointUnlocked">
+            <mat-icon class="status-icon pulse">place</mat-icon>
+            <span class="status-text">You've arrived! Unlock this keypoint to continue.</span>
+          </div>
+
+          <!-- Secret section (shown after unlock) -->
+          <div *ngIf="keypointUnlocked" class="secret-revealed">
+            <mat-icon>auto_awesome</mat-icon>
+            <h4>Secret Revealed!</h4>
+            <p class="secret-text">{{ unlockedKeypointSecret }}</p>
+          </div>
+
+          <!-- Unlock button -->
+          <div class="keypoint-actions" *ngIf="!keypointUnlocked">
+            <button 
+              mat-raised-button 
+              [color]="keypointReached ? 'accent' : 'primary'"
+              (click)="unlockKeypoint()" 
+              [disabled]="!keypointReached || loading"
+              class="unlock-button">
+              <mat-icon>lock_open</mat-icon>
+              {{ keypointReached ? 'Unlock Secret' : 'Reach keypoint to unlock' }}
+            </button>
+          </div>
+
+          <!-- Next button (shown after unlock) -->
+          <div class="keypoint-actions" *ngIf="keypointUnlocked">
+            <button 
+              mat-raised-button 
+              color="primary"
+              (click)="moveToNextKeypoint()" 
+              [disabled]="loading"
+              class="next-button">
+              <mat-icon>arrow_forward</mat-icon>
+              Continue to Next Keypoint
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+</div>
 
       <!-- Show a message if there's no next keypoint -->
       <div class="next-keypoint-section" *ngIf="!nextKeypoint && tourExecution">
@@ -114,7 +153,6 @@
           [waypoints]="keypointCoordinates"
           [waypointNames]="keypointNames"
           [routeWaypoints]="routeWaypoints"
-          [focusWaypoint]="nextKeypointLatLng"
           [width]="mapWidth"
           [height]="mapHeight"
           (newWaypoint)="onMapClicked($event)">

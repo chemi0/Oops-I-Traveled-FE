@@ -24,6 +24,9 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   nextKeypointLatLng: L.LatLng | undefined = undefined;
   distanceToNextKeypoint: number = 0;
   routeWaypoints: L.LatLng[] = [];
+  keypointReached: boolean = false;
+  keypointUnlocked: boolean = false;
+  unlockedKeypointSecret: string = '';
   
   // Map related properties
   keypointCoordinates: L.LatLng[] = [];
@@ -195,6 +198,12 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
     this.service.getNextKeypointInfo().subscribe({
       next: (keypoint) => {
         this.nextKeypoint = keypoint;
+        
+        // Reset unlock state when loading new keypoint
+        this.keypointReached = false;
+        this.keypointUnlocked = false;
+        this.unlockedKeypointSecret = '';
+        
         if (keypoint) {
           this.nextKeypointLatLng = L.latLng(keypoint.latitude, keypoint.longitude);
           this.calculateDistanceToNextKeypoint();
@@ -263,29 +272,98 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
       this.loadUserCurrentLocation();
       if (this.tourExecution) {
         this.checkKeypointReached();
-        this.refreshTourStatus();
+        // Only refresh execution status (not keypoint) if not in unlock flow
+        if (!this.keypointReached && !this.keypointUnlocked) {
+          // Just update execution status, don't reload keypoint
+          this.service.getActiveTourExecution().subscribe({
+            next: (execution) => {
+              this.tourExecution = execution;             
+            }
+          });
+        }
       }
     });
   }
 
   private checkKeypointReached(): void {
-  if (!this.tourExecution || !this.nextKeypoint || !this.nextKeypoint.id) {
-    return;
-  }
+    if (!this.tourExecution || !this.nextKeypoint || !this.nextKeypoint.id) {
+      return;
+    }
 
-  this.service.checkTouristLocation(this.tourExecution.id, this.nextKeypoint.id).subscribe({
+    // Don't check again if already reached or unlocked
+    if (this.keypointReached || this.keypointUnlocked) {
+      return;
+    }
+
+    this.service.checkTouristLocation(this.tourExecution.id, this.nextKeypoint.id).subscribe({
       next: (reached) => {
         if (reached) {
           console.log('Keypoint reached!');
-          this.snackBar.open('Keypoint reached! Moving to next destination.', 'Close', { 
-            duration: 4000 
+          this.keypointReached = true;
+          this.snackBar.open('🎉 Keypoint reached! Click "Unlock" to reveal the secret.', 'Close', { 
+            duration: 5000 
           });
-          // Refresh to get the next keypoint
-          this.refreshTourStatus();
+          // DON'T call refreshTourStatus here - wait for user to unlock
         }
       },
       error: (err) => {
         console.error('Failed to check keypoint location:', err);
+      }
+    });
+  }
+
+  unlockKeypoint(): void {
+    if (!this.tourExecution || !this.nextKeypoint || !this.nextKeypoint.id) {
+      return;
+    }
+
+    this.loading = true;
+    this.service.unlockKeypoint(this.nextKeypoint.id, this.tourExecution.id).subscribe({
+      next: (keypointData) => {
+        console.log('Keypoint unlocked!', keypointData);
+        this.keypointUnlocked = true;
+        this.unlockedKeypointSecret = keypointData.secret || 'No secret available';
+        this.loading = false;
+        this.snackBar.open('✨ Secret revealed!', 'Close', { 
+          duration: 3000 
+        });
+      },
+      error: (err) => {
+        console.error('Failed to unlock keypoint:', err);
+        this.snackBar.open('Failed to unlock keypoint: ' + (err.error?.error || 'Unknown error'), 'Close', { 
+          duration: 3000 
+        });
+        this.loading = false;
+      }
+    });
+  }
+
+  moveToNextKeypoint(): void {
+    this.keypointReached = false;
+    this.keypointUnlocked = false;
+    this.unlockedKeypointSecret = '';
+    
+    // Refresh execution status AND load next keypoint
+    this.service.getActiveTourExecution().subscribe({
+      next: (execution) => {
+        this.tourExecution = execution;
+        
+        // Check if tour is completed (100% or status changed)
+        if (execution.percentageCompleted >= 100 || execution.status === 1) {
+          this.snackBar.open('🎉 Tour completed! All keypoints unlocked!', 'Close', { 
+            duration: 4000 
+          });
+          this.stopStatusCheck();
+        } else {
+          // Load next keypoint only if tour is not complete
+          this.loadNextKeypoint();
+          this.snackBar.open('Moving to next destination...', 'Close', { 
+            duration: 2000 
+          });
+        }
+      },
+      error: (err) => {
+        console.error('Failed to refresh after unlock:', err);
       }
     });
   }
@@ -300,7 +378,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
         console.error('Failed to refresh tour status:', err);
       }
     });
-}
+  }
 
   stopStatusCheck(): void {
     if (this.statusCheckSubscription) {
@@ -373,23 +451,23 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   onMapClicked(latLng: L.LatLng): void {
-  this.selectedLatLng = latLng;
-  this.currentLatitude = latLng.lat;
-  this.currentLongitude = latLng.lng;
-  this.currentLocationMarker = latLng;
+    this.selectedLatLng = latLng;
+    this.currentLatitude = latLng.lat;
+    this.currentLongitude = latLng.lng;
+    this.currentLocationMarker = latLng;
 
-  const newLocation: UserLocation = {
-    id: 0,
-    userId: this.authService.user$.value.id,
-    latitude: latLng.lat,
-    longitude: latLng.lng,
-    timestamp: new Date()
-  };
+    const newLocation: UserLocation = {
+      id: 0,
+      userId: this.authService.user$.value.id,
+      latitude: latLng.lat,
+      longitude: latLng.lng,
+      timestamp: new Date()
+    };
 
-  this.service.addLocation(newLocation).subscribe({
+    this.service.addLocation(newLocation).subscribe({
       next: () => {
         this.snackBar.open('Location updated successfully!', 'Close', { duration: 2000 });
-        this.calculateDistanceToNextKeypoint();  // This will also update routeWaypoints
+        this.calculateDistanceToNextKeypoint();
       },
       error: (err) => {
         console.error('Failed to update location:', err);
