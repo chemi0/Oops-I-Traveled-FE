@@ -14,8 +14,8 @@ export class MapComponent implements AfterViewInit, OnChanges {
   @Input() waypoints: L.LatLng[] = [];
   @Input() waypointNames : string[] = [];
   @Input() waypointToUpdate?: L.LatLng;
-  @Input() width: string = '700px';
-  @Input() height: string = '400px';
+  @Input() width: string = '100%';
+  @Input() height: string = '500px';
   @Input() mapId: string = 'map';
   @Output() newWaypoint = new EventEmitter<L.LatLng>();
 
@@ -24,7 +24,6 @@ export class MapComponent implements AfterViewInit, OnChanges {
 
   // To be used, for example, when a waypoint is selected form a list to focus on it on the map
   @Input() focusWaypoint?: L.LatLng;
-
 
   private routeControl: any;
   private markers: L.Marker[] = [];
@@ -245,6 +244,15 @@ export class MapComponent implements AfterViewInit, OnChanges {
     ).addTo(this.map);
   }
 
+  // Method to force map to recalculate its size
+  private invalidateMapSize(): void {
+    setTimeout(() => {
+      if (this.map) {
+        this.map.invalidateSize();
+      }
+    }, 100);
+  }
+
   createMapType(): void {
     // create empty map, click to add waypoint
     if (this.mapType === 'createWaypoint') {
@@ -256,7 +264,10 @@ export class MapComponent implements AfterViewInit, OnChanges {
           (this.waypoints && this.waypoints.length >= 2)) {
         setTimeout(() => {
           this.updateRoute();
+          this.invalidateMapSize();
         }, 100);
+      } else {
+        this.invalidateMapSize();
       }
       return;
     }
@@ -270,12 +281,14 @@ export class MapComponent implements AfterViewInit, OnChanges {
       const mp = new L.Marker([this.waypointToUpdate!.lat, this.waypointToUpdate!.lng], 
         { riseOnHover: true}).addTo(this.map);
       this.currentMarker = mp;
+      this.invalidateMapSize();
       return;
     }
 
     // map with route between waypoints
     if (this.mapType === 'showRoute') {
       this.initMapWithRoute();
+      this.invalidateMapSize();
       return;
     }
 
@@ -289,11 +302,13 @@ export class MapComponent implements AfterViewInit, OnChanges {
         );
         mp.addTo(this.map);
       }
+      this.invalidateMapSize();
       return;
     }
 
     // default
     this.initMap();
+    this.invalidateMapSize();
   }
 
   ngAfterViewInit(): void {
@@ -308,5 +323,12 @@ export class MapComponent implements AfterViewInit, OnChanges {
     L.Marker.prototype.options.icon = DefaultIcon;
 
     this.createMapType();
+    
+    // IMPORTANT: Force map to recalculate its size after initialization
+    setTimeout(() => {
+      if (this.map) {
+        this.map.invalidateSize();
+      }
+    }, 200);
   }
 }
