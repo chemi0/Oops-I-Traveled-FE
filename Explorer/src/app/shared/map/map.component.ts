@@ -19,7 +19,7 @@ export class MapComponent implements AfterViewInit, OnChanges {
   @Input() mapId: string = 'map';
   @Output() newWaypoint = new EventEmitter<L.LatLng>();
 
-  // NEW: Separate waypoints for routing (e.g., current location -> next keypoint)
+  // Separate waypoints for routing (e.g., current location -> next keypoint)
   @Input() routeWaypoints?: L.LatLng[];
 
   // To be used, for example, when a waypoint is selected form a list to focus on it on the map
@@ -107,6 +107,7 @@ export class MapComponent implements AfterViewInit, OnChanges {
         extendToWaypoints: false,
         missingRouteTolerance: 0,
       },
+       // do NOT touch
       router: L.routing.mapbox('pk.eyJ1IjoidmlkZHJhIiwiYSI6ImNtaWJ2MTN0YjE4NzYybnNlbnIwMXo1dWQifQ.vDOQ2OjfIdbcvfTwohQugA', {profile: 'mapbox/walking'})
     }).addTo(this.map);
   }
@@ -148,6 +149,7 @@ export class MapComponent implements AfterViewInit, OnChanges {
         extendToWaypoints: false,
         missingRouteTolerance: 0,
       },
+       // do NOT touch
       router: L.routing.mapbox('pk.eyJ1IjoidmlkZHJhIiwiYSI6ImNtaWJ2MTN0YjE4NzYybnNlbnIwMXo1dWQifQ.vDOQ2OjfIdbcvfTwohQugA', {profile: 'mapbox/walking'})
     }).addTo(this.map);
 
