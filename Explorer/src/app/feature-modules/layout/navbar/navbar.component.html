@@ -48,6 +48,8 @@
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['tourist-map']">View Map</button>
             <button *ngIf="user && (user.role === 'tourist' || user.role === 'author')" color="primary" mat-raised-button [routerLink]="['meetup']">Meet-Ups</button>
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['tourist-location']">My Location</button>
+            <button *ngIf="isLoggedIn && isAuthorOrTourist" color="primary" mat-raised-button [routerLink]="['/local-foods']">Local foods</button>
+
         </div>
     </div>
 </mat-toolbar>

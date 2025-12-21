@@ -14,6 +14,8 @@ import { BlogModule } from './feature-modules/blog/blog.module';
 import { MarketplaceModule } from './feature-modules/marketplace/marketplace.module';
 import { TourAuthoringModule } from './feature-modules/tour-authoring/tour-authoring.module';
 import { TourExecutionModule } from './feature-modules/tour-execution/tour-execution.module';
+import { LocalFoodsModule } from './feature-modules/local-foods/local-foods.module';
+
 import { AuthModule } from './infrastructure/auth/auth.module';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { JwtInterceptor } from './infrastructure/auth/jwt/jwt.interceptor';
@@ -40,6 +42,7 @@ import { TokensModule } from './feature-modules/shopping-cart/tokens.module';
     ShoppingCartModule,
     TokensModule,
     RouterModule,
+    LocalFoodsModule,
   ],
   providers: [
     {
