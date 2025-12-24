@@ -76,7 +76,7 @@
 
             <!-- Transport Times Component -->
             <xp-transport-time 
-              *ngIf="currentProgress === Progress.Details"
+              *ngIf="isEditMode && currentProgress === Progress.Details"
               [tourId]="editingTourId || 0"
               [canEdit]="true"
               [initialTransportTimes]="transportTimes"
@@ -85,7 +85,7 @@
 
             <!-- Equipment Selector -->
             <app-tour-equipment-selector
-              *ngIf="currentProgress === Progress.Details"
+              *ngIf="isEditMode && currentProgress === Progress.Details"
               [availableEquipment]="allEquipment"
               [selectedEquipment]="tourEquipment"
               [canEdit]="true"
@@ -94,7 +94,7 @@
 
             <!-- Keypoints Component - shown in Details step -->
             <xp-tour-keypoints-form 
-              *ngIf="currentProgress === Progress.Details"
+              *ngIf="isEditMode && currentProgress === Progress.Details"
               [tour]="currentTour" 
               (formModeOutput)="onKeypointFormActive($event)" 
               [newKeypointCoordinates]="selectedLatLng" 
