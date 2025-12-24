@@ -1,12 +1,20 @@
 .tour-keypoints-container{
   width: 100%;     
   box-sizing: border-box;
+  padding: 5px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background-color: #fafafa;
 }
 
-.keypoints-container{
+.title{
+  margin: 10px 0px 10px 20px  ;
+}
+
+.keypoints-container{ 
   display: flex;
   width: 100%;
-  height: 900px;
+  height: 500px;
 }
 
 .keypoint-item {
@@ -28,10 +36,12 @@ form{
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  overflow-y: scroll;
+  padding: 5px;
 }
 
 form > *{
-  margin-bottom: 50px;
+  margin-bottom: 30px;
 }
 
 .keypoint-list {
@@ -42,7 +52,7 @@ form > *{
   flex-direction: column;
   gap: 8px;
   justify-content: flex-start;
-  overflow-y: auto;
+  overflow-y: scroll;
 }
 
 .keypoint-list:empty::before {
@@ -63,6 +73,7 @@ form > *{
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color: #FAFAFA;
 }
 
 .keypoint-image {

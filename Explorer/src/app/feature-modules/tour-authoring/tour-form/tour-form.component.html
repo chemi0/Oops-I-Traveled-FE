@@ -72,23 +72,36 @@
                   At least one tag is required
                 </mat-error>
               </mat-form-field>
-            </div>
+            </div> 
 
             <!-- Transport Times Component -->
             <xp-transport-time 
-              *ngIf="currentProgress == Progress.Details"
+              *ngIf="currentProgress === Progress.Details"
               [tourId]="editingTourId || 0"
               [canEdit]="true"
+              [initialTransportTimes]="transportTimes"
               #transportTimeComponent>
             </xp-transport-time>
 
-          <app-tour-equipment-selector
-              *ngIf="isEditMode"
+            <!-- Equipment Selector -->
+            <app-tour-equipment-selector
+              *ngIf="currentProgress === Progress.Details"
               [availableEquipment]="allEquipment"
               [selectedEquipment]="tourEquipment"
               [canEdit]="true"
               #equipmentSelector>
-          </app-tour-equipment-selector>
+            </app-tour-equipment-selector>
+
+            <!-- Keypoints Component - shown in Details step -->
+            <xp-tour-keypoints-form 
+              *ngIf="currentProgress === Progress.Details"
+              [tour]="currentTour" 
+              (formModeOutput)="onKeypointFormActive($event)" 
+              [newKeypointCoordinates]="selectedLatLng" 
+              (keypointSelected)="onKeypointSelected($event)"
+              (keypointsChanged)="onKeypointsUpdated($event)"
+              (keypointToUpdate)="onKeypointUpdated($event)">
+            </xp-tour-keypoints-form>
 
           <div class="button-row">
             <button mat-raised-button color="primary" type="submit" [disabled]="tourForm.invalid">
@@ -105,13 +118,6 @@
         </mat-card-content>
       </mat-card>
     </div>
-    <xp-tour-keypoints-form 
-      *ngIf="isEditMode"
-      [tour]="currentTour" (formModeOutput)="onKeypointFormActive($event)" 
-      [newKeypointCoordinates]="selectedLatLng" 
-      (keypointSelected)="onKeypointSelected($event)"
-      (keypointsChanged)="onKeypointsUpdated($event)"
-      (keypointToUpdate)="onKeypointUpdated($event)"></xp-tour-keypoints-form>
   </div>
   <div class="map">
     <!-- Progress Bar -->

@@ -11,6 +11,14 @@ import { TransportTime, TransportType } from '../model/transport-time.model';
 export class TransportTimeComponent implements OnInit {
     @Input() tourId: number = 0;
     @Input() canEdit: boolean = true;
+    
+    // Add this Input setter
+    @Input() set initialTransportTimes(times: TransportTime[]) {
+        if (times && times.length > 0) {
+            this.setTransportTimes(times);
+        }
+    }
+    
     transportTimeForm: FormGroup;
     transportTimes: TransportTime[] = [];
 
@@ -43,7 +51,7 @@ export class TransportTimeComponent implements OnInit {
                 type: this.transportTimeForm.value.type,
                 duration: this.transportTimeForm.value.duration
             };
-
+            
             this.transportTimes.push(newTransportTime);
             this.resetForm();
         }

@@ -1,5 +1,5 @@
 <div class="tour-keypoints-container">
-  <h1>Keypoints</h1>
+  <h2 class="title">Keypoints</h2>
   <div class="keypoints-container">
     <mat-card class="keypoint-list">
       <button mat-raised-button color="primary" type="button" (click)="newKeypoint()">
@@ -7,7 +7,7 @@
       </button>
       <div *ngFor="let keypoint of tour?.keypoints; let isLast = last" (click)="selectKeypoint(keypoint)" class="keypoint-item">
         <div class="keypoint-list-item">  
-          <h2>{{keypoint.title}}</h2>
+          {{keypoint.title}}
           <button *ngIf="isLast" mat-icon-button color="warn" matTooltip="Delete" (click)="onDelete(keypoint.id)">
             <mat-icon>delete</mat-icon>
           </button>
