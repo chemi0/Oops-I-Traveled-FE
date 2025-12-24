@@ -49,14 +49,14 @@
             </mat-form-field>
 
             <mat-form-field appearance="outline">
-              <mat-label>Status</mat-label>
-              <mat-select formControlName="status">
-                <mat-option *ngFor="let status of statusOptions" [value]="status.value">
-                  {{ status.label }}
-                </mat-option>
-              </mat-select>
-              <mat-error *ngIf="tourForm.get('status')?.hasError('required')">
-                Status is required
+              <mat-label>Price</mat-label>
+              <input matInput type="number" formControlName="price" placeholder="Enter price" min="0" step="0.01">
+              <span matPrefix>$ &nbsp;</span>
+              <mat-error *ngIf="tourForm.get('price')?.hasError('required')">
+                Price is required
+              </mat-error>
+              <mat-error *ngIf="tourForm.get('price')?.hasError('min')">
+                Price must be 0 or greater
               </mat-error>
             </mat-form-field>
           </div>
@@ -69,20 +69,6 @@
               <mat-hint>Separate tags with commas</mat-hint>
               <mat-error *ngIf="tourForm.get('tags')?.hasError('required')">
                 At least one tag is required
-              </mat-error>
-            </mat-form-field>
-          </div>
-
-          <div class="form-row">
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Price</mat-label>
-              <input matInput type="number" formControlName="price" placeholder="Enter price" min="0" step="0.01">
-              <span matPrefix>$ &nbsp;</span>
-              <mat-error *ngIf="tourForm.get('price')?.hasError('required')">
-                Price is required
-              </mat-error>
-              <mat-error *ngIf="tourForm.get('price')?.hasError('min')">
-                Price must be 0 or greater
               </mat-error>
             </mat-form-field>
           </div>
@@ -123,10 +109,6 @@
       (keypointSelected)="onKeypointSelected($event)"
       (keypointsChanged)="onKeypointsUpdated($event)"
       (keypointToUpdate)="onKeypointUpdated($event)"></xp-tour-keypoints-form>
-    <button mat-raised-button type="button" color="primary" (click)="updateTourStatus()"
-      *ngIf="isEditMode">
-      {{ tourStatusAction }}
-    </button>
   </div>
   <div class="map">
     <xp-map [mapType]="mapType" 
