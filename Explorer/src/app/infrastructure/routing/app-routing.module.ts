@@ -46,6 +46,8 @@ import { AvailableToursComponent } from 'src/app/feature-modules/tour-execution/
 import { AdminProblemsComponent } from 'src/app/feature-modules/stakeholders/admin-problems/admin-problems.component';
 import { ProblemDetailsComponent } from 'src/app/feature-modules/stakeholders/problem-details/problem-details.component';
 
+import { EncounterControlsComponent } from 'src/app/feature-modules/encounters/encounter-controls/encounter-controls.component';
+
 const routes: Routes = [
   // Default
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -77,6 +79,9 @@ const routes: Routes = [
   { path: 'edit-blog/:id', component: BlogFormComponent, canActivate: [AuthGuard] },
   { path: 'blogs', component: BlogFeedComponent, canActivate: [AuthGuard] },          //list of visible blogs
   { path: 'blogs/:id', component: BlogViewComponent, canActivate: [AuthGuard] },
+
+  // Encounters
+  { path: 'encounter-controls', component: EncounterControlsComponent, canActivate: [AuthGuard], data: { roles: ['administrator'] } },
 
   // Meetup & Tours
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard], data: { roles: ['author', 'tourist'] } },
