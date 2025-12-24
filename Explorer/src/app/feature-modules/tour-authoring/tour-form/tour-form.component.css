@@ -159,8 +159,15 @@ mat-card-title {
 
 .button-row {
   display: flex;
+  justify-content: space-between;
   gap: 12px;
   margin-top: 20px;
+  width: 100%;
+}
+
+.button-row .left-buttons {
+  display: flex;
+  gap: 12px;
 }
 
 .button-row button {
@@ -275,6 +282,10 @@ button mat-icon {
   .button-row {
   flex-direction: column;
   }
+  .button-row .left-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
   .button-row button {
     width: 100%;
   }
@@ -294,5 +305,9 @@ button mat-icon {
   
   .step-label {
     font-size: 12px;
+  }
+
+  .next_btn {
+  margin-left: auto;
   }
 }

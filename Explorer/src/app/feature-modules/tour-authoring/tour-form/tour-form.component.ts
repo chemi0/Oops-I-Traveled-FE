@@ -51,6 +51,7 @@ export class ToursFormComponent implements OnInit {
   mapHeight: string = '100%';
   selectedLatLng: L.LatLng;
   tourStatusAction: 'Publish' | 'Archive' | 'Activate';
+  isOverview = false;
 
   difficultyLevels = [1, 2, 3, 4, 5];
   displayColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions'];
@@ -352,6 +353,7 @@ export class ToursFormComponent implements OnInit {
     if (this.transportTimeComponent) {
       this.transportTimeComponent.reset();
     }
+    this.router.navigate(['/manage-tours']);
   }
 
   showMessage(message: string, type: 'success' | 'error'): void {
@@ -363,6 +365,38 @@ export class ToursFormComponent implements OnInit {
 
   getDifficultyStars(difficulty: number): string {
     return '⭐'.repeat(difficulty);
+  }
+
+  showOverview(): void {
+    if (this.tourForm.valid) {
+      this.isOverview = true;
+      this.tourForm.disable();
+      this.currentProgress = Progress.Publish;
+    } else {
+      this.showMessage('Please fill in all required fields correctly', 'error');
+    }
+  }
+
+  closeOverview(): void {
+      this.isOverview = false;
+      this.tourForm.enable();
+      this.currentProgress = Progress.Details;
+  }
+
+  publishTour(): void {    
+    this.isOverview = false;
+    this.tourForm.enable();
+    if (this.tourForm.valid && this.editingTourId) {
+      this.tourService.publishTour(this.editingTourId).subscribe({
+        next: () => {
+          this.showMessage('Tour published successfully!', 'success');
+          this.router.navigate(['/manage-tours']);
+        },
+        error: (err) => {
+          this.showMessage('Error publishing tour: ' + err.message, 'error');
+        }
+      });
+    }
   }
 
   initNewTour(): void {
