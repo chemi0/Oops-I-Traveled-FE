@@ -12,11 +12,11 @@
 
 .header {
   size: 28px;
-  height: 105px;
+  margin-top: 50px;
   align-content: center;
 }
 
-.header-line{
+.header-line {
   size: 600px;
 }
 
@@ -45,7 +45,6 @@
   font-weight: 600;
   font-size: 16px;
   transition: all 0.3s ease;
-  
   border: 2px solid #bdbdbd;
   color: #757575;
 }
@@ -88,13 +87,6 @@
   top: -15px;
 }
 
-/* Content Wrapper */
-.content-wrapper {
-  display: flex;
-  flex: 1;
-  overflow: hidden;
-}
-
 .tour-form {
   width: 40%;
   min-width: 400px;
@@ -119,28 +111,18 @@
 
 .map-overlay {
   position: absolute;
-  bottom: 10px;   /* distance from bottom */
-  right: 10px;    /* distance from right */
-  background-color: rgba(0, 0, 0, 0.6); /* semi-transparent */
+  bottom: 10px;
+  right: 10px;
+  background-color: rgba(0, 0, 0, 0.6);
   color: white;
   padding: 6px 12px;
   border-radius: 4px;
   font-size: 14px;
-  z-index: 1000;  /* ensure it’s above the map */
+  z-index: 1000;
 }
 
-.form-card, .tours-list-card {
+.form-card {
   margin-bottom: 24px;
-}
-
-mat-card-header {
-  margin-bottom: 16px;
-}
-
-mat-card-title {
-  font-size: 24px;
-  font-weight: 500;
-  color: #3f51b5;
 }
 
 .form-row {
@@ -174,74 +156,8 @@ mat-card-title {
   min-width: 150px;
 }
 
-.table-container {
-  overflow-x: auto;
-  margin-top: 16px;
-}
-
-.tours-table {
-  width: 100%;
-  background: white;
-}
-
-.tours-table th {
-  background-color: #f5f5f5;
-  font-weight: 600;
-  color: #424242;
-}
-
-.tours-table td {
-  padding: 12px 8px;
-}
-
-.description-cell {
-  max-width: 300px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 mat-chip {
   font-size: 12px;
-}
-
-.status-draft {
-  background-color: #ffd54f;
-  color: #000;
-}
-
-.status-published {
-  background-color: #66bb6a;
-  color: white;
-}
-
-.status-archived {
-  background-color: #bdbdbd;
-  color: white;
-}
-
-mat-chip-set {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.no-data {
-  text-align: center;
-  padding: 40px;
-  color: #757575;
-}
-
-.no-data mat-icon {
-  font-size: 48px;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 16px;
-}
-
-.no-data p {
-  margin: 0;
-  font-size: 16px;
 }
 
 ::ng-deep .success-snackbar {
@@ -280,17 +196,16 @@ button mat-icon {
   }
   
   .button-row {
-  flex-direction: column;
+    flex-direction: column;
   }
+  
   .button-row .left-buttons {
     flex-direction: column;
     width: 100%;
   }
+  
   .button-row button {
     width: 100%;
-  }
-  .table-container {
-    font-size: 12px;
   }
   
   .progress-line {
@@ -308,6 +223,6 @@ button mat-icon {
   }
 
   .next_btn {
-  margin-left: auto;
+    margin-left: auto;
   }
 }
