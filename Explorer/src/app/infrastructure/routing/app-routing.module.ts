@@ -47,6 +47,7 @@ import { AdminProblemsComponent } from 'src/app/feature-modules/stakeholders/adm
 import { ProblemDetailsComponent } from 'src/app/feature-modules/stakeholders/problem-details/problem-details.component';
 
 import { EncounterControlsComponent } from 'src/app/feature-modules/encounters/encounter-controls/encounter-controls.component';
+import { EncounterMapComponent } from 'src/app/feature-modules/encounters/encounter-map/encounter-map.component';
 
 const routes: Routes = [
   // Default
@@ -82,6 +83,7 @@ const routes: Routes = [
 
   // Encounters
   { path: 'encounter-controls', component: EncounterControlsComponent, canActivate: [AuthGuard], data: { roles: ['administrator'] } },
+  { path: 'encounter-map', component: EncounterMapComponent, canActivate: [AuthGuard], data: { roles: ['tourist'] } },
 
   // Meetup & Tours
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard], data: { roles: ['author', 'tourist'] } },
