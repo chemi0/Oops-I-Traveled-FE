@@ -1,12 +1,12 @@
-  import { Component, OnInit, ViewChild } from '@angular/core';
-  import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-  import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-  import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-  import { ActivatedRoute, Router } from '@angular/router';
-  import { Tour, TourStatus } from '../model/tour.model';
-  import { TourService } from '../tour-authoring.service';
-  import { AuthService } from '../../../infrastructure/auth/auth.service';
-  import * as L from 'leaflet';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Tour, TourStatus } from '../model/tour.model';
+import { TourService } from '../tour-authoring.service';
+import { AuthService } from '../../../infrastructure/auth/auth.service';
+import * as L from 'leaflet';
 import { MapKeypoint } from '../model/map-keypoint.model';
 import { KeypointFormMode } from '../tour-keypoints-form/tour-keypoints-form.component';
 import { MapService } from 'src/app/shared/map/map.service';
@@ -17,76 +17,84 @@ import { TransportTimeComponent } from '../transport-time-form/transport-time.co
 import { forkJoin } from 'rxjs';
 import { TransportTime } from '../model/transport-time.model';
 
-  @Component({
-    selector: 'app-tours-form',
-    templateUrl: './tour-form.component.html',
-    styleUrls: ['./tour-form.component.css'],
-  })
-  export class ToursFormComponent implements OnInit {
-    @ViewChild(TransportTimeComponent) transportTimeComponent!: TransportTimeComponent;
+// Enum for progress bar 
+export enum Progress {
+  Creation = 'Creation',
+  Details = 'Details',
+  Publish = 'Publish'
+}
+
+@Component({
+  selector: 'app-tours-form',
+  templateUrl: './tour-form.component.html',
+  styleUrls: ['./tour-form.component.css'],
+})
+
+export class ToursFormComponent implements OnInit {
+  @ViewChild(TransportTimeComponent) transportTimeComponent!: TransportTimeComponent;
+
+  // used so we can acess Progress in the html
+  Progress = Progress; // Enum for progress bar 
+  currentProgress: Progress = Progress.Creation;
+
   tourForm: FormGroup;
-      isEditMode = false;
-    editingTourId: number | null = null;
-    currentTour: Tour;
-    totalDistance: number = 0;
+  isEditMode = false;
+  editingTourId: number | null = null;
+  currentTour: Tour;
+  totalDistance: number = 0;
 
-    mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'showRoute';
-    keypointCoordinates: L.LatLng[] = [];
-    keypointNames: string[] = []
-    keypoints: MapKeypoint[] = [];
-    keypointToUpdate: L.LatLng;
-    mapWidth: string = '100%';
-    mapHeight: string = '100%';
+  mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'showRoute';
+  keypointCoordinates: L.LatLng[] = [];
+  keypointNames: string[] = []
+  keypoints: MapKeypoint[] = [];
+  keypointToUpdate: L.LatLng;
+  mapWidth: string = '100%';
+  mapHeight: string = '100%';
 
-    // For tour-keypoints-form
-    selectedLatLng: L.LatLng;
+  // For tour-keypoints-form
+  selectedLatLng: L.LatLng;
 
-    // For activate-archive-publish
-    tourStatusAction: 'Publish' | 'Archive' | 'Activate';
+  // For activate-archive-publish
+  tourStatusAction: 'Publish' | 'Archive' | 'Activate';
 
-    onKeypointsUpdated(keypoints: MapKeypoint[]){
-      this.keypoints = keypoints;
+  onKeypointsUpdated(keypoints: MapKeypoint[]){
+    this.keypoints = keypoints;
 
-      this.keypointCoordinates = [...this.keypoints.map(k => k.latLng)];
-      this.keypointNames = [...this.keypoints.map(k => k.name)];
+    this.keypointCoordinates = [...this.keypoints.map(k => k.latLng)];
+    this.keypointNames = [...this.keypoints.map(k => k.name)];
 
-      this.totalDistance = this.mapService.getTotalDistance(this.keypointCoordinates);
+    this.totalDistance = this.mapService.getTotalDistance(this.keypointCoordinates);
+  }
+
+  onMapClicked(latLng: L.LatLng): void{
+    this.selectedLatLng = latLng;
+  }
+
+  onKeypointSelected(selectedKeypointLatLng: L.LatLng): void{
+    this.selectedLatLng = selectedKeypointLatLng;
+  }
+
+  // Change map type depending on whether user is editing keypoints or not
+  onKeypointFormActive(formModeOutput: KeypointFormMode){
+    if(formModeOutput === 'create'){
+      this.mapType = 'createWaypoint';
     }
-
-    onMapClicked(latLng: L.LatLng): void{
-      this.selectedLatLng = latLng;
+    if(formModeOutput === 'view'){
+      this.mapType = 'showRoute';
     }
-
-    onKeypointSelected(selectedKeypointLatLng: L.LatLng): void{
-      this.selectedLatLng = selectedKeypointLatLng;
+    if(formModeOutput === 'edit'){
+      this.mapType = 'updateWaypoint';
     }
+  }
 
-    // Change map type depending on whether user is editing keypoints or not
-    onKeypointFormActive(formModeOutput: KeypointFormMode){
-      if(formModeOutput === 'create'){
-        this.mapType = 'createWaypoint';
-      }
-      if(formModeOutput === 'view'){
-        this.mapType = 'showRoute';
-      }
-      if(formModeOutput === 'edit'){
-        this.mapType = 'updateWaypoint';
-      }
-    }
-
-    onKeypointUpdated(keypoint: MapKeypoint){
-      this.keypointToUpdate = keypoint.latLng;
-    }
+  onKeypointUpdated(keypoint: MapKeypoint){
+    this.keypointToUpdate = keypoint.latLng;
+  }
 
   get isDraft(): boolean {
     return this.tourForm.get('status')?.value === TourStatus.Draft;
   }
-
-  statusOptions = [
-    { label: 'Draft', value: TourStatus.Draft },
-    { label: 'Published', value: TourStatus.Published },
-    { label: 'Archived', value: TourStatus.Archived }
-  ];
+  
   difficultyLevels = [1, 2, 3, 4, 5];
   displayColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions'];
 
@@ -117,7 +125,7 @@ import { TransportTime } from '../model/transport-time.model';
 
     ngOnInit(): void {
       this.initNewTour();
-      this.loadEquipment();
+      this.loadEquipment();  
 
       this.route.params.subscribe(params => {
         const tourId = params['id'];
@@ -139,7 +147,6 @@ import { TransportTime } from '../model/transport-time.model';
 
           this.currentTour = tour;
           this.editTour(tour);
-          this.updateTourStateButton();
         },
         error: (err) => {
           this.showMessage('Error loading tour: ' + err.message, 'error');
@@ -165,8 +172,10 @@ import { TransportTime } from '../model/transport-time.model';
       if (this.isEditMode && this.editingTourId) {
         this.updateTour(tourData);
         this.applyEquipmentChanges();
+        this.currentProgress = Progress.Publish;
       } else {
         this.createTour(tourData);
+        this.currentProgress = Progress.Details;
       }
     } else {
       this.showMessage('Please fill in all required fields correctly', 'error');
@@ -335,6 +344,7 @@ import { TransportTime } from '../model/transport-time.model';
         price: 0
       });
       this.isEditMode = false;
+      this.currentProgress = Progress.Creation;
       this.editingTourId = null;
       if (this.transportTimeComponent) {
       this.transportTimeComponent.reset();
@@ -382,58 +392,4 @@ import { TransportTime } from '../model/transport-time.model';
       this.tourService.removeEquipment(tourId, id).subscribe()
     );
   }
-
-  updateTourStatus(): void{
-    if(this.currentTour.status === TourStatus.Draft){
-      this.tourService.publishTour(this.currentTour.id).subscribe({
-        next: (result) => {
-          this.currentTour.status = TourStatus.Published;
-          this.updateTourStateButton();
-          this.showMessage('Tour successfully published!', 'success');
-        },
-        error: (err) => {
-          this.showMessage('Error publishing tour: ' + err.error, 'error');
-        }
-      });
-    }
-    if(this.currentTour.status === TourStatus.Published){
-      this.tourService.archiveTour(this.currentTour.id).subscribe({
-        next: (result) => {
-          this.currentTour.status = TourStatus.Archived;
-          this.updateTourStateButton();
-          this.showMessage('Tour successfully archived!', 'success');
-        },
-        error: (err) => {
-          this.showMessage('Error archiving tour: ' + err.error, 'error');
-        }
-      });
-    }
-    if(this.currentTour.status === TourStatus.Archived){
-      this.tourService.activateTour(this.currentTour.id).subscribe({
-        next: (result) => {
-          this.currentTour.status = TourStatus.Published;
-          this.updateTourStateButton();
-          this.showMessage('Tour successfully activated!', 'success');
-        },
-        error: (err) => {
-          this.showMessage('Error activating tour: ' + err.error, 'error');
-        }
-      });
-    }
-   
-  }
-
-  private updateTourStateButton(): void{
-    console.log(this.currentTour.status);
-    if(this.currentTour && this.currentTour.status === TourStatus.Draft){
-      this.tourStatusAction = 'Publish';
-    }
-    if(this.currentTour && this.currentTour.status === TourStatus.Archived){
-      this.tourStatusAction = 'Activate';
-    }
-    if(this.currentTour && this.currentTour.status === TourStatus.Published){
-      this.tourStatusAction = 'Archive';
-    }
-  }
-
 }

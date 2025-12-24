@@ -1,23 +1,120 @@
 .tours-container {
   padding: 24px;
-  width: 2000px;
+  width: 100%;
   height: calc(100vh - 100px);
-  margin: 0 auto;
+  margin: 0;
   display: flex;
+  flex-direction: row;
+  gap: 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.header {
+  size: 28px;
+  height: 105px;
+  align-content: center;
+}
+
+.header-line{
+  size: 600px;
+}
+
+/* Progress Bar Styles */
+.progress-bar-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  
+  border: 2px solid #bdbdbd;
+  color: #757575;
+}
+
+.step-circle mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: white;
+}
+
+/* Active state: green outline with grey fill */
+.progress-step.active .step-circle {
+  background-color: #e0e0e0;
+  border: 2px solid #4caf50;
+  color: #424242;
+}
+
+/* Completed state: green with white checkmark */
+.progress-step.completed .step-circle {
+  background-color: #4caf50;
+  border: 2px solid #4caf50;
+  color: white;
+}
+
+.step-label {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #424242;
+  white-space: nowrap;
+}
+
+.progress-line {
+  width: 120px;
+  height: 2px;
+  background-color: #bdbdbd;
+  margin: 0 16px;
+  position: relative;
+  top: -15px;
+}
+
+/* Content Wrapper */
+.content-wrapper {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
 }
 
 .tour-form {
   width: 40%;
+  min-width: 400px;
   overflow-y: auto;
-  padding-right: 8px;
+  padding-right: 16px;
   box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
 }
 
 .map {
-  flex: 1;             
-  height: 100%;        
-  border: 2px solid black;
+  flex: 1;
+  height: 100%;
+  min-height: 500px;
+  border-bottom: 2px solid black;
+  border-radius: 4px;
   position: relative;
+  overflow: hidden;
 }
 
 .map-overlay {
@@ -162,20 +259,40 @@ button mat-icon {
   .two-columns {
     grid-template-columns: 1fr;
   }
-
-  .tours-container {
-    padding: 12px;
+  
+  .tour-form {
+    width: 100%;
+    min-width: 100%;
+    padding-right: 0;
+    margin-bottom: 16px;
   }
-
+  
+  .map {
+    width: 100%;
+    min-height: 400px;
+  }
+  
   .button-row {
-    flex-direction: column;
+  flex-direction: column;
   }
-
   .button-row button {
     width: 100%;
   }
-
   .table-container {
+    font-size: 12px;
+  }
+  
+  .progress-line {
+    width: 60px;
+  }
+  
+  .step-circle {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  
+  .step-label {
     font-size: 12px;
   }
 }

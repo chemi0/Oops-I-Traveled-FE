@@ -46,7 +46,7 @@ import { FilterEquipmentPipe } from './pipes/filter-equipment.pipe';
     SharedModule
   ],
   exports: [
-    MyToursComponent
+    MyToursComponent,
   ],
 })
 export class TourAuthoringModule { }
