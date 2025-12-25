@@ -8,7 +8,7 @@
       </button>
       <div *ngFor="let keypoint of tour?.keypoints; let isLast = last" (click)="selectKeypoint(keypoint)" class="keypoint-item">
         <div class="keypoint-list-item">  
-          {{keypoint.title}}
+          <span class="keypoint-item__title">{{keypoint.title}}</span>
           <button *ngIf="isLast" mat-icon-button color="warn" matTooltip="Delete" (click)="onDelete(keypoint.id)">
             <mat-icon>delete</mat-icon>
           </button>
@@ -23,7 +23,7 @@
       <form 
         *ngIf="formMode !=='none'"
         [formGroup]="keypointForm" (ngSubmit)="onSubmit()">
-        <mat-form-field appearance="outline">
+        <mat-form-field appearance="outline" class="keypoint-form-field">
           <mat-label>Title</mat-label>
           <input matInput formControlName="title" placeholder="Enter keypoint title">
           <mat-error *ngIf="keypointForm.get('title')?.hasError('required')">
