@@ -400,6 +400,8 @@ export class ToursFormComponent implements OnInit {
   }
 
   initNewTour(): void {
+    this.isEditMode = false;
+    this.editingTourId = null;
     this.currentTour = {
       id: 0,
       creatorId: this.authService.currentUser.id,
@@ -413,6 +415,21 @@ export class ToursFormComponent implements OnInit {
       equipment: [],
       transportTimes: []
     };
+
+    this.tourForm.reset({
+      difficulty: 1,
+      status: TourStatus.Draft,
+      price: 0
+    });
+    
+    this.keypoints = [];
+    this.keypointCoordinates = [];
+    this.keypointNames = [];
+    this.totalDistance = 0;
+    this.tourEquipment = [];
+    this.transportTimes = [];
+    this.currentProgress = Progress.Creation;
+    this.mapType = 'default';
   }
 
   applyEquipmentChanges(): void {
