@@ -1,18 +1,25 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Problem, ProblemCategory } from '../model/problem.model';
 import { StakeholdersService } from '../stakeholders.service';
+import { TourPurchaseTokenService } from '../../shopping-cart/services/tour-purchase-token.service';
+import { TourService } from '../../tour-authoring/tour-authoring.service';
+import { Tour } from '../../tour-authoring/model/tour.model';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'xp-problem-form',
   templateUrl: './problem-form.component.html',
   styleUrls: ['./problem-form.component.css']
 })
-export class ProblemFormComponent implements OnChanges {
+export class ProblemFormComponent implements OnChanges, OnInit {
 
   @Output() problemUpdated = new EventEmitter<null>();
   @Input() problem: Problem;
   @Input() shouldEdit: boolean = false;
+
+  purchasedTours: Tour[] = [];
+  isLoadingTours: boolean = true;
 
   categories = [
     { value: ProblemCategory.Safety as number, label: 'Safety' },
@@ -28,7 +35,46 @@ export class ProblemFormComponent implements OnChanges {
     { value: 5, label: 'Urgent' }
   ];
 
-  constructor(private service: StakeholdersService) {
+  constructor(
+    private service: StakeholdersService,
+    private tokenService: TourPurchaseTokenService,
+    private tourService: TourService
+  ) {}
+
+  ngOnInit(): void {
+    this.loadPurchasedTours();
+  }
+
+  loadPurchasedTours(): void {
+    this.isLoadingTours = true;
+    this.tokenService.getMyTokens().subscribe({
+      next: (tokens) => {
+        const tourIds = tokens.map(token => token.tourId);
+        
+        if (tourIds.length === 0) {
+          this.purchasedTours = [];
+          this.isLoadingTours = false;
+          return;
+        }
+
+        const tourRequests = tourIds.map(id => this.tourService.getTourById(id));
+        
+        forkJoin(tourRequests).subscribe({
+          next: (tours) => {
+            this.purchasedTours = tours;
+            this.isLoadingTours = false;
+          },
+          error: (error) => {
+            console.error('Error loading tour details:', error);
+            this.isLoadingTours = false;
+          }
+        });
+      },
+      error: (error) => {
+        console.error('Error loading purchased tokens:', error);
+        this.isLoadingTours = false;
+      }
+    });
   }
 
   ngOnChanges(): void {
@@ -36,7 +82,7 @@ export class ProblemFormComponent implements OnChanges {
     if(this.shouldEdit) {
       console.log('Editing problem with category:', this.problem.category);
       this.problemForm.patchValue({
-        tourId: this.problem.tourId.toString(),
+        tourId: this.problem.tourId,
         category: Number(this.problem.category),
         priority: this.problem.priority,
         description: this.problem.description
@@ -46,7 +92,7 @@ export class ProblemFormComponent implements OnChanges {
   }
 
   problemForm = new FormGroup({
-    tourId: new FormControl('', [Validators.required, Validators.min(1)]),
+    tourId: new FormControl<number | null>(null, [Validators.required]),
     category: new FormControl<number | null>(null, [Validators.required]),
     priority: new FormControl<number | null>(null, [Validators.required]),
     description: new FormControl('', [Validators.required]),
