@@ -1,12 +1,12 @@
 <div class="home-container">
   <section class="hero-section">
     <div class="hero-content">
-      <h1 class="hero-title">Putuj. Doživi. Zapiši.</h1>
-      <p class="hero-subtitle">Tvoj lični vodič za najbolje uspomene</p>
+      <h1 class="hero-title">Travel. Experience. Discover.</h1>
+      <p class="hero-subtitle">Your personal guide for the best memories.</p>
 
       <div class="hero-actions">
-        <button class="btn-primary">
-          <i class="fas fa-plus"></i> Pronađi najbolju turu za sebe
+        <button *ngIf="authService.currentUser.role === 'tourist'" class="btn-primary">
+          <i class="fas fa-plus"></i> Find the perfect tour for yourself
         </button>
       </div>
     </div>

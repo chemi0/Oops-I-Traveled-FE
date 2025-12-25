@@ -1,3 +1,21 @@
+#monument {
+    padding: 20px;
+}
+
+#monument h1 {
+    color: #333;
+    margin: 0 0 20px 0;
+    font-size: 28px;
+    font-weight: 600;
+    text-align: left;
+}
+
+#monument hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 0 0 20px 0;
+}
+
 #monument-details {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -26,11 +44,4 @@ th {
 #monument-map {
     padding: 30px;
     justify-content: center;
-}
-
-#title {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 36px;
-    font-weight: bold;
 }
