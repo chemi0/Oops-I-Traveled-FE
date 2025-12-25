@@ -70,15 +70,15 @@ export class TourService {
   }
 
   publishTour(tourId: number): Observable<void> {
-    return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/publish`, tourId);
+  return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/publish`, {});
   }
 
   activateTour(tourId: number): Observable<void> {
-    return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/activate`, tourId);
+    return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/activate`, {});
   }
-
+  
   archiveTour(tourId: number): Observable<void> {
-    return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/archive`, tourId);
+    return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/archive`, {});
   }
 
   addTransportTime(tourId:number,transportTime: TransportTime): Observable<TransportTime> {

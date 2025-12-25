@@ -1,6 +1,7 @@
 <div class="tour-keypoints-container">
   <h2 class="title">Keypoints</h2>
-  <div class="keypoints-container">
+  <h3 class="explanation" *ngIf="formMode !=='none'">Click on the map to place the new keypoint.</h3>
+  <div class="keypoints-container"> 
     <mat-card class="keypoint-list">
       <button mat-raised-button color="primary" type="button" (click)="newKeypoint()">
         New keypoint
