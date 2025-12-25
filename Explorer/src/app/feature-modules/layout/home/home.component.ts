@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 
 @Component({
   selector: 'app-home',
@@ -15,6 +16,8 @@ export class HomeComponent implements OnInit, OnDestroy {
   ];
 
   private slideInterval: any;
+
+  constructor(public authService: AuthService) {}
 
   ngOnInit(): void {
     this.startSlideShow();
