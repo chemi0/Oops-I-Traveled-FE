@@ -154,12 +154,12 @@ export class ToursFormComponent implements OnInit {
     this.tourService.getTourById(tourId).subscribe({
       next: (tour) => {
         this.transportTimes = (tour.transportTimes || []).map(tt => ({ ...tt }));
-        // Remove the manual setTransportTimes call - the Input binding will handle it
         this.currentTour = tour;
         this.editTour(tour);
       },
       error: (err) => {
-        this.showMessage('Error loading tour: ' + err.message, 'error');
+        const errorMessage = err.error?.message || err.message || 'Failed to load tour';
+        this.showMessage('Error loading tour: ' + errorMessage, 'error');
       }
     });
   }
@@ -170,7 +170,8 @@ export class ToursFormComponent implements OnInit {
         this.allEquipment = result.results;
       },
       error: (err) => {
-        this.showMessage('Error fetching equipment: ' + err.message, 'error');
+        const errorMessage = err.error?.message || err.message || 'Failed to fetch equipment';
+        this.showMessage('Error fetching equipment: ' + errorMessage, 'error');
       }
     });
   }
@@ -237,7 +238,8 @@ export class ToursFormComponent implements OnInit {
               this.router.navigate(['/tour', createdTour.id]);
             },
             error: (err) => {
-              this.showMessage('Tour created but error adding transport times: ' + err.message, 'error');
+              const errorMessage = err.error?.message || err.message || 'Failed to add transport times';
+              this.showMessage('Tour created but error adding transport times: ' + errorMessage, 'error');
               this.router.navigate(['/tour', createdTour.id]);
             }
           });
@@ -247,66 +249,69 @@ export class ToursFormComponent implements OnInit {
         }
       },
       error: (err) => {
-        this.showMessage('Error creating tour: ' + err.message, 'error');
+        const errorMessage = err.error?.message || err.message || 'Failed to create tour';
+        this.showMessage('Error creating tour: ' + errorMessage, 'error');
       }
     });
   }
 
- updateTour(tour: Tour): void {
-  this.tourService.updateTour(tour).subscribe({
-    next: (updatedTour) => {
-      const currentTransportTimes = this.transportTimeComponent?.getTransportTimes() || [];
-      const originalTransportTimes = this.transportTimes;
+  updateTour(tour: Tour): void {
+    this.tourService.updateTour(tour).subscribe({
+      next: (updatedTour) => {
+        const currentTransportTimes = this.transportTimeComponent?.getTransportTimes() || [];
+        const originalTransportTimes = this.transportTimes;
 
-      const originalIds = new Set(
-        originalTransportTimes
-          .map(tt => tt.id)
-          .filter((id): id is number => id !== undefined)
-      );
-
-      const toAdd = currentTransportTimes.filter(
-        tt => tt.id === undefined || !originalIds.has(tt.id)
-      );
-
-      const observables = [];
-
-      // Add new transport times
-      if (toAdd.length > 0) {
-        const addObservables = toAdd.map(tt => 
-          this.tourService.addTransportTime(tour.id, tt)
+        const originalIds = new Set(
+          originalTransportTimes
+            .map(tt => tt.id)
+            .filter((id): id is number => id !== undefined)
         );
-        observables.push(...addObservables);
-      }
 
-      // Delete removed transport times
-      const toDelete = originalTransportTimes
-        .filter(ott => !currentTransportTimes.some(ctt => ctt.id === ott.id));
-      
-      if (toDelete.length > 0) {
-        const deleteObservables = toDelete.map(tt => 
-          this.tourService.deleteTransportTime(tour.id, tt.id!)
+        const toAdd = currentTransportTimes.filter(
+          tt => tt.id === undefined || !originalIds.has(tt.id)
         );
-        observables.push(...deleteObservables);
-      }
 
-      if (observables.length > 0) {
-        forkJoin(observables).subscribe({
-          next: () => {
-            this.showMessage('Tour and transport times updated successfully!', 'success');
-          },
-          error: (err) => {
-            this.showMessage('Tour updated but error updating transport times: ' + err.message, 'error');
-          }
-        });
-      } else {
-        this.showMessage('Tour updated successfully!', 'success');
+        const observables = [];
+
+        // Add new transport times
+        if (toAdd.length > 0) {
+          const addObservables = toAdd.map(tt => 
+            this.tourService.addTransportTime(tour.id, tt)
+          );
+          observables.push(...addObservables);
+        }
+
+        // Delete removed transport times
+        const toDelete = originalTransportTimes
+          .filter(ott => !currentTransportTimes.some(ctt => ctt.id === ott.id));
+        
+        if (toDelete.length > 0) {
+          const deleteObservables = toDelete.map(tt => 
+            this.tourService.deleteTransportTime(tour.id, tt.id!)
+          );
+          observables.push(...deleteObservables);
+        }
+
+        if (observables.length > 0) {
+          forkJoin(observables).subscribe({
+            next: () => {
+              this.showMessage('Tour and transport times updated successfully!', 'success');
+            },
+            error: (err) => {
+              const errorMessage = err.error?.message || err.message || 'Failed to update transport times';
+              this.showMessage('Tour updated but error updating transport times: ' + errorMessage, 'error');
+            }
+          });
+        } else {
+          this.showMessage('Tour updated successfully!', 'success');
+        }
+      },
+      error: (err) => {
+        const errorMessage = err.error?.message || err.message || 'Failed to update tour';
+        this.showMessage('Error updating tour: ' + errorMessage, 'error');
       }
-    },
-    error: (err) => {
-      this.showMessage('Error updating tour: ' + err.message, 'error');
-    }
-  });
-}
+    });
+  }
 
   editTour(tour: Tour): void {
     this.isEditMode = true;
@@ -335,7 +340,8 @@ export class ToursFormComponent implements OnInit {
           }
         },
         error: (err) => {
-          this.showMessage('Error deleting tour: ' + err.message, 'error');
+          const errorMessage = err.error?.message || err.message || 'Failed to delete tour';
+          this.showMessage('Error deleting tour: ' + errorMessage, 'error');
         }
       });
     }
@@ -393,7 +399,8 @@ export class ToursFormComponent implements OnInit {
           this.router.navigate(['/manage-tours']);
         },
         error: (err) => {
-          this.showMessage('Error publishing tour: ' + err.message, 'error');
+          const errorMessage = err.error?.message || err.message || 'Failed to publish tour';
+          this.showMessage('Error publishing tour: ' + errorMessage, 'error');
         }
       });
     }
