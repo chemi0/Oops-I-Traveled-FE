@@ -202,7 +202,7 @@ import { TransportTime } from '../model/transport-time.model';
         const transportTimes = this.transportTimeComponent.getTransportTimes();
         if (transportTimes.length > 0) {
           const transportTimeObservables = transportTimes.map(tt => {
-            return this.tourService.addTransportTime(tour.id, tt);
+            return this.tourService.addTransportTime(createdTour.id, tt);
           });
 
           forkJoin(transportTimeObservables).subscribe({
