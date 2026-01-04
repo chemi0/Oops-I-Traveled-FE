@@ -16,8 +16,8 @@ export class TourExecutionService {
   constructor(private http: HttpClient) { }
 
   // Facility methods
-  getFacilities(): Observable<PagedResults<Facility>> {
-    return this.http.get<PagedResults<Facility>>(environment.apiHost + 'tourist/facility?page=0&pageSize=1000');
+  getFacilities(): Observable<Facility[]> {
+    return this.http.get<Facility[]>(environment.apiHost + 'tourist/facility');
   }
 
   // Equipment methods
@@ -37,7 +37,6 @@ export class TourExecutionService {
     return this.http.delete<PersonEquipment>(environment.apiHost + 'tourist/person-equipment/' + id);
   }
 
-  // Location methods
   addLocation(location: UserLocation): Observable<UserLocation> {
     return this.http.post<UserLocation>(environment.apiHost + 'tourist/location', location);
   }

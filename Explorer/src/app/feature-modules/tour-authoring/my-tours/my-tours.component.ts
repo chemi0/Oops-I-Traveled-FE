@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { ToursListComponent } from '../tours-list/tours-list.component';
 import { Router } from '@angular/router';
+import { ToursListComponent } from '../tours-list/tours-list.component';
 
 @Component({
   selector: 'xp-my-tours',
@@ -14,5 +14,9 @@ export class MyToursComponent {
 
   newTour(): void{
     this.router.navigate(['/tour/new']);
+  }
+
+  onCreateTour(): void {
+    this.router.navigate(['/tour-form']);
   }
 }

@@ -18,6 +18,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { ToursFormComponent } from './tour-form/tour-form.component';
 import { ToursListComponent } from './tours-list/tours-list.component';
 import { MyToursComponent } from './my-tours/my-tours.component';
+import { TransportTimeComponent } from './transport-time-form/transport-time.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { TourKeypointsFormComponent} from './tour-keypoints-form/tour-keypoints-form.component';
 import { SharedModule } from 'src/app/shared/shared.module';
@@ -34,7 +35,8 @@ import { FilterEquipmentPipe } from './pipes/filter-equipment.pipe';
     ToursListComponent,
     ToursFormComponent,
     FilterEquipmentPipe, // ovo je za filtriranje teksta unutar html-a
-    TourEquipmentSelectorComponent
+    TourEquipmentSelectorComponent,
+    TransportTimeComponent
   ],
   imports: [
     CommonModule,

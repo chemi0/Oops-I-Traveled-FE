@@ -8,6 +8,8 @@ import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Registration } from 'src/app/infrastructure/auth/model/registration.model';
 import { AuthenticationResponse } from 'src/app/infrastructure/auth/model/authentication-response.model';
+import { Monument } from './model/monument.model';
+import { CreateMonument } from './model/createMonument.model';
 
 @Injectable({
   providedIn: 'root'
@@ -46,6 +48,30 @@ export class AdministrationService {
 
   updateFacility(facility: Facility): Observable<Facility> {
     return this.http.put<Facility>(environment.apiHost + 'administration/facility/' + facility.id, facility);
+  }
+
+  getMonumentsPaged(): Observable<PagedResults<Monument>> {
+    return this.http.get<PagedResults<Monument>>(environment.apiHost + 'monument/paged-all');
+  }
+
+  getMonuments(): Observable<Monument[]> {
+    return this.http.get<Monument[]>(environment.apiHost + 'monument/all');
+  }
+
+  getMonumentById(id: number): Observable<Monument> {
+    return this.http.get<Monument>(environment.apiHost + `monument/${id}`);
+  }
+
+  addMonument(monument: CreateMonument): Observable<Monument> {
+    return this.http.post<Monument>(environment.apiHost + 'monument', monument);
+  }
+
+  updateMonument(id: number, monument: Monument): Observable<Monument> {
+    return this.http.put<Monument>(environment.apiHost + `monument/${id}`, monument);
+  }
+
+  deleteMonument(id: number): Observable<void> {
+    return this.http.delete<void>(environment.apiHost + `monument/${id}`);
   }
 
   getUsers(): Observable<User[]> {

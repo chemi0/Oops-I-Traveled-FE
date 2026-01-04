@@ -2,18 +2,23 @@
     <p>Profile</p>
     <hr>
     <div id="profile-details">
-        <img [src]="profile.profileImageUrl"/>
+        <img [src]="profile.profileImageUrl" />
         <p>{{profile.name}}</p>
         <p>{{profile.surname}}</p>
         <p>{{profile.email}}</p>
         <p>{{profile.biography}}</p>
         <p>{{profile.quote}}</p>
-        <br/>
+        <br />
         <button color="primary" (click)="onEditClicked(profile)" mat-icon-button>
             <mat-icon>edit</mat-icon>
         </button>
+        <div class="wallet-container" *ngIf="wallet">
+            <mat-icon>account_balance_wallet</mat-icon>
+            <span class="wallet-balance">{{wallet.balance}} AC</span>
+        </div>
     </div>
     <div>
-        <xp-profile-form *ngIf="shouldRenderProfileForm && profile.id != null" [profile]="profile" (profileUpdated)="getProfile(profile.id)"></xp-profile-form>
+        <xp-profile-form *ngIf="shouldRenderProfileForm && profile.id != null" [profile]="profile"
+            (profileUpdated)="getProfile(profile.id)"></xp-profile-form>
     </div>
 </div>

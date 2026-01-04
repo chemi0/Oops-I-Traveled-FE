@@ -1,6 +1,10 @@
 <div class="my-tours-container">
-  <h1 class="title">My tours</h1>
-  <button mat-raised-button (click)="newTour()" color="primary">New tour</button>
+  <div class="header">
+    <h1 class="title">My tours</h1>
+    <button mat-raised-button color="primary" (click)="onCreateTour()">
+      <mat-icon>add</mat-icon>
+      Create Tour
+    </button>
+  </div>
   <xp-tours-list></xp-tours-list>
 </div>
-
