@@ -1,0 +1,47 @@
+#monument {
+    padding: 20px;
+}
+
+#monument h1 {
+    color: #333;
+    margin: 0 0 20px 0;
+    font-size: 28px;
+    font-weight: 600;
+    text-align: left;
+}
+
+#monument hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 0 0 20px 0;
+}
+
+#monument-details {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    padding: 30px 30px 50px 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #80A1D4;
+    font-weight: bold;
+    color: #F7F4EA;
+}
+
+#monument-map {
+    padding: 30px;
+    justify-content: center;
+}

@@ -2,6 +2,13 @@
     padding: 20px;
 }
 
+#facility h1 {
+    color: #333;
+    margin: 0 0 20px 0;
+    font-size: 28px;
+    font-weight: 600;
+}
+
 #map-container {
     margin: 20px 0;
 }

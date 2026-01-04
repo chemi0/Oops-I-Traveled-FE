@@ -25,6 +25,11 @@ export class EquipmentComponent implements OnInit {
   deleteEquipment(id: number): void {
     this.service.deleteEquipment(id).subscribe({
       next: () => {
+        // da orbise formu za izmenu opreme ukoliko je tacno ta oprema obrisana u momentu dok je njena forma za izmenu otvorena
+        if (this.selectedEquipment && this.selectedEquipment.id === id) {
+          this.shouldRenderEquipmentForm = false;
+          this.shouldEdit = false;
+        }
         this.getEquipment();
       },
     })

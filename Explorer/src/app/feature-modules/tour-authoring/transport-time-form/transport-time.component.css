@@ -1,0 +1,97 @@
+.transport-time-container {
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    background-color: #fafafa;
+}
+
+.transport-time-container h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+}
+
+.transport-time-container h4 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #555;
+}
+
+.add-form {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.type-field {
+    flex: 1;
+}
+
+.duration-field {
+    flex: 1;
+}
+
+.add-button {
+    margin-top: 8px;
+    height: 56px;
+}
+
+.transport-list {
+    margin-top: 20px;
+}
+
+.transport-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    transition: box-shadow 0.2s;
+}
+
+.transport-item:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.transport-info {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.transport-type {
+    font-weight: 500;
+    color: #333;
+    min-width: 100px;
+}
+
+.transport-duration {
+    color: #666;
+}
+
+.delete-button {
+    flex-shrink: 0;
+}
+
+.no-items {
+    text-align: center;
+    padding: 20px;
+    color: #999;
+    font-style: italic;
+}
+
+.no-items p {
+    margin: 0;
+}

@@ -2,6 +2,7 @@ export interface TourExecution {
     id: number;
     touristId: number;
     tourId: number;
+    tourName?: string;  // Added optional tour name field
     status: TourExecutionStatus;
     startTime: Date;
     endTime?: Date;
