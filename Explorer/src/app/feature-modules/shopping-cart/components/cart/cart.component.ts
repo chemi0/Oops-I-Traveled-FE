@@ -23,7 +23,14 @@ export class CartComponent implements OnInit {
   }
 
   removeItem(tourId: number): void {
-    this.cartService.removeFromCart(tourId).subscribe();
+    this.cartService.removeFromCart(tourId).subscribe({
+      next: () => {
+        window.location.reload();
+      },
+      error: (err) => {
+        console.error('Error removing item from cart:', err);
+      }
+    });
   }
 
   openCheckout(): void {
