@@ -1,8 +1,8 @@
 <div class="home-container">
   <section class="hero-section">
     <div class="hero-content">
-      <h1 class="hero-title">Putuj. Doživi. Zapiši.</h1>
-      <p class="hero-subtitle">Tvoj lični vodič za najbolje uspomene</p>
+      <h1 class="hero-title">Travel. Experience. Remember.</h1>
+      <p class="hero-subtitle">Your personal guide to the best memories</p>
 
       <div class="hero-actions">
         <button
@@ -10,13 +10,13 @@
           mat-raised-button
           [routerLink]="['/browse']"
         >
-          <i class="fas fa-plus"></i> Pronađi najbolju turu za sebe
+          <i class="fas fa-plus"></i> Find the best tour for you
         </button>
       </div>
     </div>
 
     <div class="hero-image">
-      <!-- Slajder slika -->
+      <!-- Image slider -->
       <div class="slideshow-container">
         <div
           class="slides"
@@ -31,7 +31,7 @@
           </div>
         </div>
 
-        <!-- Navigacione tačke -->
+        <!-- Navigation dots -->
         <div class="slide-dots">
           <button
             *ngFor="let slide of slides; let i = index"
@@ -42,7 +42,7 @@
           ></button>
         </div>
 
-        <!-- Strelice za navigaciju (opciono) -->
+        <!-- Navigation arrows (optional) -->
         <button
           class="slide-nav prev"
           (click)="prevSlide()"
@@ -61,14 +61,14 @@
     </div>
   </section>
 
-  <!-- O nama sekcija -->
+  <!-- About us section -->
   <section class="about-section">
     <div class="section-content">
-      <h2 class="section-title">Zašto odabrati nas?</h2>
+      <h2 class="section-title">Why choose us?</h2>
       <p class="section-description">
-        Naša platforma je osmišljena da pretvori vaše želje za putovanjem u
-        nezaboravna iskustva. Povezujemo vas sa lokalnim vodičima, autentičnim
-        turama i jedinstvenim destinacijama širom sveta.
+        Our platform is designed to turn your travel dreams into unforgettable
+        experiences. We connect you with local guides, authentic tours, and
+        unique destinations around the world.
       </p>
 
       <div class="features-grid">
@@ -76,10 +76,10 @@
           <div class="feature-icon">
             <i class="fas fa-map-marked-alt"></i>
           </div>
-          <h3>Najbolji doživljaj</h3>
+          <h3>The best experience</h3>
           <p>
-            Od avanturističkih izleta do kulturnih obilazaka - imamo nešto za
-            svakog putnika.
+            From adventure trips to cultural city walks — we have something for
+            every traveler.
           </p>
         </div>
 
@@ -87,10 +87,9 @@
           <div class="feature-icon">
             <i class="fas fa-shield-alt"></i>
           </div>
-          <h3>Sigurna Kupovina</h3>
+          <h3>Secure Checkout</h3>
           <p>
-            Bezbedan sistem plaćanja i garancija kvaliteta za svaku rezervisanu
-            turu.
+            A safe payment system and quality guarantee for every booked tour.
           </p>
         </div>
 
@@ -98,10 +97,9 @@
           <div class="feature-icon">
             <i class="fas fa-star"></i>
           </div>
-          <h3>Lokalni Vodiči</h3>
+          <h3>Local Guides</h3>
           <p>
-            Iskustva vode lokalni stručnjaci koji poznaju najbolje skrivene
-            dragulje.
+            Experiences are led by local experts who know the best hidden gems.
           </p>
         </div>
 
@@ -109,78 +107,78 @@
           <div class="feature-icon">
             <i class="fas fa-comments"></i>
           </div>
-          <h3>Recenzije Putnika</h3>
+          <h3>Traveler Reviews</h3>
           <p>
-            Pročitajte iskustva drugih putnika prije nego što donesete odluku.
+            Read experiences from other travelers before you make a decision.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Kako radi sekcija -->
+  <!-- How it works section -->
   <section class="how-it-works-section">
     <div class="section-content">
-      <h2 class="section-title">Kako funkcioniše?</h2>
+      <h2 class="section-title">How does it work?</h2>
       <p class="section-description">
-        Pronalaženje i kupovina vaše savršene ture nikada nije bilo lakše
+        Finding and buying your perfect tour has never been easier
       </p>
 
       <div class="steps-container">
         <div class="step">
           <div class="step-number">1</div>
-          <h3>Pretražite ture</h3>
+          <h3>Browse tours</h3>
           <p>
-            Koristite naše filtere da pronađete ture po destinaciji, cijeni,
-            trajanju i interesovanjima.
+            Use our filters to find tours by destination, price, duration, and
+            interests.
           </p>
         </div>
 
         <div class="step">
           <div class="step-number">2</div>
-          <h3>Upoznajte vodiča</h3>
+          <h3>Meet the guide</h3>
           <p>
-            Pogledajte profile vodiča, njihove kvalifikacije i recenzije
-            prethodnih putnika.
+            Check guide profiles, their qualifications, and reviews from
+            previous travelers.
           </p>
         </div>
 
         <div class="step">
           <div class="step-number">3</div>
-          <h3>Kupite turu online</h3>
+          <h3>Buy online</h3>
           <p>
-            Kada ste našli najbolju turu, sigurno platite putem našeg sistema.
+            Once you find the best tour, pay securely through our system.
           </p>
         </div>
 
         <div class="step">
           <div class="step-number">4</div>
-          <h3>Obiđite i uživajte</h3>
+          <h3>Explore and enjoy</h3>
           <p>
-            Dobijte sve potrebne informacije o turi i spremni ste za nezaboravno
-            obilaženje!
+            Get all the information you need about the tour and you’re ready for
+            an unforgettable experience!
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Popularne destinacije -->
+  <!-- Popular destinations -->
   <section class="destinations-section">
     <div class="section-content">
-      <h2 class="section-title">Popularne Destinacije</h2>
+      <h2 class="section-title">Popular Destinations</h2>
       <p class="section-description">
-        Otkrijte najtraženije ture koje naši putnici obožavaju
+        Discover the most popular tours that our travelers love
       </p>
 
       <div class="destinations-grid">
         <div class="destination-card">
           <div class="destination-image city-image"></div>
           <div class="destination-info">
-            <h3>Gradske Ture</h3>
-            <p>Istražite bogatu istoriju i kulturu svetskih metropola.</p>
+            <h3>City Tours</h3>
+            <p>Explore the rich history and culture of the world’s great cities.</p>
             <button class="btn-secondary" [routerLink]="['/browse', 'city']">
-              Istraži <i class="fas fa-arrow-right"></i>
+              Explore <i class="fas fa-arrow-right"></i>
             </button>
           </div>
         </div>
@@ -188,10 +186,10 @@
         <div class="destination-card">
           <div class="destination-image nature-image"></div>
           <div class="destination-info">
-            <h3>Prirodne Lepote</h3>
-            <p>Zaronite u netaknutu prirodu i nacionalne parkove.</p>
+            <h3>Natural Wonders</h3>
+            <p>Dive into untouched nature and national parks.</p>
             <button class="btn-secondary" [routerLink]="['/browse', 'nature']">
-              Istraži <i class="fas fa-arrow-right"></i>
+              Explore <i class="fas fa-arrow-right"></i>
             </button>
           </div>
         </div>
@@ -199,13 +197,13 @@
         <div class="destination-card">
           <div class="destination-image adventure-image"></div>
           <div class="destination-info">
-            <h3>Avanturistički Izazovi</h3>
-            <p>Za one koji traže adrenalin i jedinstvena iskustva.</p>
+            <h3>Adventure Challenges</h3>
+            <p>For those seeking adrenaline and unique experiences.</p>
             <button
               class="btn-secondary"
               [routerLink]="['/browse', 'adventure']"
             >
-              Istraži <i class="fas fa-arrow-right"></i>
+              Explore <i class="fas fa-arrow-right"></i>
             </button>
           </div>
         </div>
@@ -216,21 +214,21 @@
   <!-- Call to Action -->
   <section class="cta-section">
     <div class="cta-content">
-      <h2>Spremni za svoje sljedeće putovanje?</h2>
+      <h2>Ready for your next trip?</h2>
       <p>
-        Pridružite se hiljadama zadovoljnih putnika koji su već otkrili svoje
-        savršene ture.
+        Join thousands of happy travelers who have already found their perfect
+        tours.
       </p>
       <div class="cta-buttons">
         <button class="btn-primary btn-large" [routerLink]="['/browse']">
-          Pretraži sve ture
+          Browse all tours
         </button>
         <button class="btn-secondary btn-large" [routerLink]="['/register']">
-          Registruj se besplatno
+          Sign up for free
         </button>
       </div>
       <p class="cta-note">
-        Već imate nalog? <a [routerLink]="['/login']">Prijavite se ovde</a>
+        Already have an account? <a [routerLink]="['/login']">Sign in here</a>
       </p>
     </div>
   </section>
@@ -240,28 +238,28 @@
     <div class="footer-content">
       <div class="footer-logo">
         <h3>Eplorer</h3>
-        <p>Vaše mesto za najbolje ture!</p>
+        <p>Your place for the best tours!</p>
       </div>
 
       <div class="footer-links">
         <div class="footer-column">
-          <h4>Platforma</h4>
-          <a [routerLink]="['/browse']">Sve ture</a>
-          <a [routerLink]="['/about']">O nama</a>
+          <h4>Platform</h4>
+          <a [routerLink]="['/browse']">All tours</a>
+          <a [routerLink]="['/about']">About us</a>
           <a [routerLink]="['/blog']">Blog</a>
-          <a [routerLink]="['/contact']">Kontakt</a>
+          <a [routerLink]="['/contact']">Contact</a>
         </div>
 
         <div class="footer-column">
-          <h4>Podrška</h4>
-          <a [routerLink]="['/help']">Pomoć & FAQ</a>
-          <a [routerLink]="['/terms']">Uslovi korištenja</a>
-          <a [routerLink]="['/privacy']">Politika privatnosti</a>
-          <a [routerLink]="['/safety']">Sigurnosni saveti</a>
+          <h4>Support</h4>
+          <a [routerLink]="['/help']">Help & FAQ</a>
+          <a [routerLink]="['/terms']">Terms of use</a>
+          <a [routerLink]="['/privacy']">Privacy policy</a>
+          <a [routerLink]="['/safety']">Safety tips</a>
         </div>
 
         <div class="footer-column">
-          <h4>Pratite nas</h4>
+          <h4>Follow us</h4>
           <div class="social-links">
             <a href="#" aria-label="Facebook"
               ><i class="fab fa-facebook"></i
@@ -272,10 +270,10 @@
             <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
             <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
           </div>
-          <p>Pretplatite se na naš newsletter</p>
+          <p>Subscribe to our newsletter</p>
           <div class="newsletter">
-            <input type="email" placeholder="Vaš email" />
-            <button class="btn-small">Pretplati se</button>
+            <input type="email" placeholder="Your email" />
+            <button class="btn-small">Subscribe</button>
           </div>
         </div>
       </div>

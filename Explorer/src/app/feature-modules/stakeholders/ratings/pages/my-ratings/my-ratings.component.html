@@ -1,11 +1,11 @@
 <div class="ratings-container">
   <!-- Header -->
   <div class="ratings-header">
-    <h1><span class="icon">⭐</span> Moje Ocenjivanja</h1>
-    <p class="subtitle">Pregledajte i upravljajte vašim ocenama aplikacije</p>
+    <h1><span class="icon">⭐</span> My Ratings</h1>
+    <p class="subtitle">View and manage your app ratings</p>
   </div>
 
-  <!-- Status poruke -->
+  <!-- Status messages -->
   <div *ngIf="error" class="error-alert">
     <span class="error-icon">⚠️</span>
     <span>{{ error }}</span>
@@ -13,25 +13,25 @@
 
   <div *ngIf="loading" class="loading-state">
     <div class="spinner"></div>
-    <span>Učitavanje ocena...</span>
+    <span>Loading ratings...</span>
   </div>
 
-  <!-- Akcije -->
+  <!-- Actions -->
   <div class="ratings-actions">
     <button class="btn-primary" (click)="create()">
-      <span class="icon">➕</span> Ocenite Aplikaciju
+      <span class="icon">➕</span> Rate the App
     </button>
   </div>
 
-  <!-- Lista ocena -->
+  <!-- Ratings list -->
   <div *ngIf="ratings?.length" class="ratings-list">
     <div class="ratings-summary">
       <div class="summary-card">
-        <span class="summary-label">Ukupno ocena:</span>
+        <span class="summary-label">Total ratings:</span>
         <span class="summary-value">{{ ratings.length }}</span>
       </div>
       <div class="summary-card">
-        <span class="summary-label">Prosečna ocena:</span>
+        <span class="summary-label">Average rating:</span>
         <span class="summary-value">{{
           getAverageScore() | number : "1.1-1"
         }}</span>
@@ -43,10 +43,10 @@
       <table class="ratings-table">
         <thead>
           <tr>
-            <th class="col-score">Ocena</th>
-            <th class="col-comment">Komentar</th>
-            <th class="col-date">Datum</th>
-            <th class="col-actions">Akcije</th>
+            <th class="col-score">Rating</th>
+            <th class="col-comment">Comment</th>
+            <th class="col-date">Date</th>
+            <th class="col-actions">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -80,18 +80,18 @@
                 <button
                   class="btn-edit"
                   (click)="edit(r)"
-                  matTooltip="Izmeni ocenu"
+                  matTooltip="Edit rating"
                 >
                   <span class="icon">✏️</span>
-                  <span class="btn-text">Izmeni</span>
+                  <span class="btn-text">Edit</span>
                 </button>
                 <button
                   class="btn-delete"
                   (click)="delete(r.id)"
-                  matTooltip="Obriši ocenu"
+                  matTooltip="Delete rating"
                 >
                   <span class="icon">🗑️</span>
-                  <span class="btn-text">Obriši</span>
+                  <span class="btn-text">Delete</span>
                 </button>
               </div>
             </td>
@@ -101,16 +101,15 @@
     </div>
   </div>
 
-  <!-- Prazna lista -->
+  <!-- Empty state -->
   <div *ngIf="!loading && !ratings?.length" class="empty-state">
     <div class="empty-icon">📝</div>
-    <h3>Nema ocena</h3>
+    <h3>No ratings</h3>
     <p>
-      Još uvek niste ocenili aplikaciju. Budite prvi koji će podeliti svoje
-      mišljenje!
+      You haven’t rated the app yet. Be the first to share your feedback!
     </p>
     <button class="btn-primary" (click)="create()">
-      <span class="icon">⭐</span> Dodajte Prvu Ocenu
+      <span class="icon">⭐</span> Add Your First Rating
     </button>
   </div>
 </div>

@@ -1,19 +1,19 @@
 <div class="rating-container">
   <div class="rating-header">
-    <h2><span class="icon">⭐</span> Ocenite Aplikaciju</h2>
+    <h2><span class="icon">⭐</span> Rate the App</h2>
     <p class="subtitle">
-      Podelite vaše iskustvo i pomozite nam da poboljšamo aplikaciju
+      Share your experience and help us improve the app
     </p>
   </div>
 
   <form (ngSubmit)="save()" class="rating-form" #ratingForm="ngForm">
-    <!-- Zvezdice za ocenu -->
+    <!-- Star rating -->
     <div class="form-group">
       <label class="form-label">
-        <span class="icon">★</span> Vaša Ocena
+        <span class="icon">★</span> Your Rating
         <span class="required">*</span>
       </label>
-      <p class="form-hint">Odaberite ocenu od 1 (Lojavo) do 5 (Odlično)</p>
+      <p class="form-hint">Choose a rating from 1 (Poor) to 5 (Excellent)</p>
 
       <div class="star-rating">
         <button
@@ -22,7 +22,7 @@
           class="star-btn"
           [class.active]="i < score"
           (click)="score = i + 1"
-          [attr.aria-label]="'Ocena ' + (i + 1) + ' zvezdice'"
+          [attr.aria-label]="'Rating ' + (i + 1) + ' stars'"
         >
           <span class="star-icon">{{ i < score ? "★" : "☆" }}</span>
         </button>
@@ -34,13 +34,13 @@
       </div>
     </div>
 
-    <!-- Komentar -->
+    <!-- Comment -->
     <div class="form-group">
       <label class="form-label" for="comment">
-        <span class="icon">💬</span> Vaši Komentari
+        <span class="icon">💬</span> Your Comments
       </label>
       <p class="form-hint">
-        Podelite vaše misli (opciono, maksimum 500 karaktera)
+        Share your thoughts (optional, maximum 500 characters)
       </p>
 
       <div class="textarea-container">
@@ -50,12 +50,12 @@
           name="comment"
           maxlength="500"
           rows="4"
-          placeholder="Šta vam se dopada? Šta možemo da poboljšamo?"
+          placeholder="What did you like? What can we improve?"
           class="comment-textarea"
           #commentInput
         ></textarea>
 
-        <!-- Brojač karaktera sa ivicom -->
+        <!-- Character counter with border -->
         <div class="char-counter-box">
           <div class="char-counter-border">
             <div class="char-counter">
@@ -66,7 +66,7 @@
             </div>
           </div>
 
-          <!-- Progress bar (opciono) -->
+          <!-- Progress bar (optional) -->
           <div class="char-progress">
             <div
               class="char-progress-bar"
@@ -79,7 +79,7 @@
       </div>
     </div>
 
-    <!-- Dugme za slanje -->
+    <!-- Submit button -->
     <div class="form-actions">
       <button
         type="submit"
@@ -87,10 +87,10 @@
         [disabled]="!score || score < 1 || score > 5 || saving"
       >
         <span *ngIf="!saving">
-          {{ idForEdit ? "💾 Sačuvaj Izmene" : "📤 Pošalji Ocenu" }}
+          {{ idForEdit ? "💾 Save Changes" : "📤 Submit Rating" }}
         </span>
         <span *ngIf="saving" class="loading">
-          <span class="spinner"></span> Čuvanje...
+          <span class="spinner"></span> Saving...
         </span>
       </button>
 
@@ -100,21 +100,21 @@
         class="cancel-btn"
         (click)="cancelEdit()"
       >
-        <span>✕ Otkaži</span>
+        <span>✕ Cancel</span>
       </button>
     </div>
   </form>
 
-  <!-- Saveti -->
+  <!-- Tips -->
   <div class="tips-section">
     <span class="icon">💡</span>
     <div class="tips-content">
-      <h4>Saveti za korisnu ocenu:</h4>
+      <h4>Tips for a helpful review:</h4>
       <ul>
-        <li>Budite konkretni - navedite šta vam se sviđa ili ne sviđa</li>
-        <li>Podelite vaše iskustvo korišćenja aplikacije</li>
-        <li>Predložite poboljšanja koja bi vam pomogla</li>
-        <li>Budite konstruktivni i poštovali drugima</li>
+        <li>Be specific — mention what you like or dislike</li>
+        <li>Share your experience using the app</li>
+        <li>Suggest improvements that would help you</li>
+        <li>Be constructive and respectful to others</li>
       </ul>
     </div>
   </div>
