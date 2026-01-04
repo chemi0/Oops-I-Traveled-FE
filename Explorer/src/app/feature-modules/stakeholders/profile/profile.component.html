@@ -2,9 +2,25 @@
     <div class="header-section">
         <h1>Profile</h1>
         <button mat-raised-button color="primary" (click)="onEditClicked(profile)">
+<div id="profile">
+    <p>Profile</p>
+    <hr>
+    <div id="profile-details">
+        <img [src]="profile.profileImageUrl" />
+        <p>{{profile.name}}</p>
+        <p>{{profile.surname}}</p>
+        <p>{{profile.email}}</p>
+        <p>{{profile.biography}}</p>
+        <p>{{profile.quote}}</p>
+        <br />
+        <button color="primary" (click)="onEditClicked(profile)" mat-icon-button>
             <mat-icon>edit</mat-icon>
             Edit Profile
         </button>
+        <div class="wallet-container" *ngIf="wallet">
+            <mat-icon>account_balance_wallet</mat-icon>
+            <span class="wallet-balance">{{wallet.balance}} AC</span>
+        </div>
     </div>
     <hr>
     
@@ -41,5 +57,8 @@
     
     <div class="profile-form-section">
         <xp-profile-form *ngIf="shouldRenderProfileForm && profile.id != null" [profile]="profile" (profileUpdated)="getProfile(profile.id)"></xp-profile-form>
+    <div>
+        <xp-profile-form *ngIf="shouldRenderProfileForm && profile.id != null" [profile]="profile"
+            (profileUpdated)="getProfile(profile.id)"></xp-profile-form>
     </div>
 </div>
