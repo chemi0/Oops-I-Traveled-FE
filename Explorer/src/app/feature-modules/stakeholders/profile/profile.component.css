@@ -1,19 +1,97 @@
-#profile {
-    margin-top: 20px;
-    margin-left: 20px;
+.profile-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
-#equipment-details {
+.header-section {
     display: flex;
-    flex-direction: row;
-    gap: 50px;
-    align-items: flex-start;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0;
+    padding: 20px 20px 0 20px;
 }
 
-p {
-    font-size: 20px;
+h1 {
+    color: #333;
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
 }
 
+.header-section button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 20px 0;
+}
+
+.profile-content {
+    padding: 0 20px 20px 20px;
+}
+
+.profile-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    display: flex;
+    gap: 40px;
+}
+
+.profile-image-section {
+    flex-shrink: 0;
+}
+
+.profile-image-section img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e0e0e0;
+}
+
+.profile-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.profile-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.profile-field span {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.5;
+}
+
+.quote-text {
+    font-style: italic;
+    color: #555;
+    padding-left: 15px;
+    border-left: 3px solid #3f51b5;
+}
+
+.profile-form-section {
+    padding: 0 20px 20px 20px;
 img {
     width: 50px;
     height: 50px;

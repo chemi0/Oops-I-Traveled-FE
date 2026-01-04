@@ -1,18 +1,18 @@
 <div class="available-tours-container">
-  <div class="header">
-    <h2>Available Tours</h2>
+  <div class="header-section">
+    <h1>Browse Tours</h1>
     <p class="subtitle">Browse and start published and archived tours</p>
   </div>
+  <hr>
 
   <div class="loading-container" *ngIf="loading">
     <p>Loading tours...</p>
   </div>
 
   <div class="tours-content" *ngIf="!loading">
-    <mat-card class="tours-list-card" *ngIf="tours.length > 0">
-      <mat-card-content>
-        <div class="table-container">
-          <table mat-table [dataSource]="tours" class="tours-table">
+    <div class="tours-list-section" *ngIf="tours.length > 0">
+      <div class="table-container">
+        <table mat-table [dataSource]="tours" class="tours-table">
             
             <ng-container matColumnDef="title">
               <th mat-header-cell *matHeaderCellDef>Title</th>
@@ -72,19 +72,14 @@
 
             <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
             <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-          </table>
-        </div>
-      </mat-card-content>
-    </mat-card>
+        </table>
+      </div>
+    </div>
 
     <div class="no-tours" *ngIf="tours.length === 0">
-      <mat-card>
-        <mat-card-content>
-          <mat-icon>explore_off</mat-icon>
-          <p>No tours available at the moment</p>
-          <p class="hint">Check back later for new tours!</p>
-        </mat-card-content>
-      </mat-card>
+      <mat-icon>explore_off</mat-icon>
+      <p>No tours available at the moment</p>
+      <p class="hint">Check back later for new tours!</p>
     </div>
   </div>
   <div class="shop-cta">

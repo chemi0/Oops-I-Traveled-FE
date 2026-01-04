@@ -194,6 +194,6 @@ export class ActiveTourComponent implements OnInit, OnDestroy {
   }
 
   goToTours(): void {
-    this.router.navigate(['/home']);
+    this.router.navigate(['/available-tours']);
   }
 }
