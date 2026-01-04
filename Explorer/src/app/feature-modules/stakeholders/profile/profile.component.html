@@ -1,19 +1,45 @@
-<div id="profile">
-    <p>Profile</p>
-    <hr>
-    <div id="profile-details">
-        <img [src]="profile.profileImageUrl"/>
-        <p>{{profile.name}}</p>
-        <p>{{profile.surname}}</p>
-        <p>{{profile.email}}</p>
-        <p>{{profile.biography}}</p>
-        <p>{{profile.quote}}</p>
-        <br/>
-        <button color="primary" (click)="onEditClicked(profile)" mat-icon-button>
+<div class="profile-container">
+    <div class="header-section">
+        <h1>Profile</h1>
+        <button mat-raised-button color="primary" (click)="onEditClicked(profile)">
             <mat-icon>edit</mat-icon>
+            Edit Profile
         </button>
     </div>
-    <div>
+    <hr>
+    
+    <div class="profile-content">
+        <div class="profile-card">
+            <div class="profile-image-section">
+                <img [src]="profile.profileImageUrl" [alt]="profile.name + ' ' + profile.surname"/>
+            </div>
+            
+            <div class="profile-details">
+                <div class="profile-field">
+                    <label>Name:</label>
+                    <span>{{profile.name}}</span>
+                </div>
+                <div class="profile-field">
+                    <label>Surname:</label>
+                    <span>{{profile.surname}}</span>
+                </div>
+                <div class="profile-field">
+                    <label>Email:</label>
+                    <span>{{profile.email}}</span>
+                </div>
+                <div class="profile-field" *ngIf="profile.biography">
+                    <label>Biography:</label>
+                    <span>{{profile.biography}}</span>
+                </div>
+                <div class="profile-field" *ngIf="profile.quote">
+                    <label>Quote:</label>
+                    <span class="quote-text">"{{profile.quote}}"</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="profile-form-section">
         <xp-profile-form *ngIf="shouldRenderProfileForm && profile.id != null" [profile]="profile" (profileUpdated)="getProfile(profile.id)"></xp-profile-form>
     </div>
 </div>

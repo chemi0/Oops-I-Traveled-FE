@@ -1,22 +1,31 @@
-#problem {
-    padding: 30px;
-    max-width: 1600px;
-    margin: 0 auto;
+.problem-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
-.header {
-    margin-bottom: 20px;
+.header-section {
+    margin-bottom: 0;
+    padding: 20px 20px 0 20px;
 }
 
-.header h2 {
-    font-size: 28px;
+.header-section h1 {
     color: #333;
-    margin-bottom: 5px;
+    margin: 0 0 5px 0;
+    font-size: 28px;
+    font-weight: 600;
 }
 
 .subtitle {
     color: #666;
     font-size: 14px;
+    margin: 0;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 20px 0;
 }
 
 /* Filters Section */
@@ -24,7 +33,7 @@
     background: #f8f9fa;
     padding: 20px;
     border-radius: 8px;
-    margin-bottom: 25px;
+    margin: 0 20px 25px 20px;
 }
 
 .filters-section h3 {
@@ -50,6 +59,7 @@
     flex-direction: row;
     gap: 30px;
     align-items: flex-start;
+    padding: 0 20px 20px 20px;
 }
 
 .table-section {

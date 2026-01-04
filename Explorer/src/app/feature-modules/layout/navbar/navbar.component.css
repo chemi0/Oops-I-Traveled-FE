@@ -7,16 +7,53 @@ div {
 #buttons {
     width: auto;
     margin-left: auto;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    align-items: center;
+    padding-right: 10px;
+}
+
+#buttons::-webkit-scrollbar {
+    height: 4px;
+}
+
+#buttons::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#buttons::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+}
+
+#buttons::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+#buttons button,
+#buttons a {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 13px;
+    padding: 0 12px;
+    min-height: 36px;
+    line-height: 36px;
 }
 
 .notification-bell {
     margin-right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .notification-bell mat-icon {
-    font-size: 28px;
-    width: 28px;
-    height: 28px;
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
 }
 
 .notification-panel {

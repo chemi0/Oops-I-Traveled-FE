@@ -1,7 +1,7 @@
-<h2 mat-dialog-title>Potvrda kupovine</h2>
+<h2 mat-dialog-title>Confirm Purchase</h2>
 
 <div mat-dialog-content>
-  <p>U korpi imaš sledeće ture:</p>
+  <p>You have the following tours in your cart:</p>
 
   <mat-list>
     <mat-list-item *ngFor="let item of data.cart.items">
@@ -11,13 +11,13 @@
         <b>{{ item.tourName }}</b>
       </div>
       <div matLine class="muted">
-        Tura #{{ item.tourId }} • {{ item.price | number : "1.0-2" }}
+        Tour #{{ item.tourId }} • {{ item.price | number : "1.0-2" }}
       </div>
     </mat-list-item>
   </mat-list>
 
   <div class="total">
-    Ukupno: <b>{{ data.cart.totalPrice | number : "1.0-2" }}</b>
+    Total: <b>{{ data.cart.totalPrice | number : "1.0-2" }}</b>
   </div>
 
   <div *ngIf="error" class="error">{{ error }}</div>
@@ -25,7 +25,7 @@
 
 <div mat-dialog-actions align="end">
   <button mat-stroked-button (click)="close()" [disabled]="isBuying">
-    Otkaži
+    Cancel
   </button>
 
   <button
@@ -35,6 +35,6 @@
     [disabled]="isBuying || data.cart.items.length === 0"
   >
     <mat-icon>shopping_cart_checkout</mat-icon>
-    {{ isBuying ? "Kupujem..." : "Kupi" }}
+    {{ isBuying ? "Purchasing..." : "Buy" }}
   </button>
 </div>
