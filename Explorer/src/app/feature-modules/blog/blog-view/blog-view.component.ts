@@ -41,18 +41,34 @@ export class BlogViewComponent implements OnInit {
   }
   
   private loadBlog(id: number): void {          //koristimo getVisibleBlogs jer nemamo poseban endpoint za dobijanje bloga po id-ju
-    this.blogService.getVisibleBlogs().subscribe({
-    next: (blogs) => {
-      this.blog = blogs.find(b => b.id === id);
-      if (!this.blog) {
-        console.error('Blog not found for id', id);
-      } else {
+    this.blogService.getBlog(id).subscribe({
+      next: (blog) => {
+        this.blog = blog;
+        console.log('currentUserVote:', this.blog.currentUserVote, 'VoteType.Upvote:', VoteType.Upvote);
+
         this.blog.status = this.resolveStatus(this.blog.status);
-      }
-    },
-    error: (err) => console.error('Error loading blog details: ', err)
-  });
+        this.blog.currentUserVote = this.normalizeVote(this.blog.currentUserVote);
+
+      },
+      error: (err) => console.error('Error loading blog details: ', err)
+    });
   }
+
+  private normalizeVote(v: any): VoteType | null {
+    if (v === null || v === undefined) return null;
+
+    // BE šalje 1 ili -1
+    if (v === 1) return VoteType.Upvote;
+    if (v === -1) return VoteType.Downvote;
+
+    // Ako nekad bude string
+    const s = v.toString().toLowerCase();
+    if (s === 'upvote') return VoteType.Upvote;
+    if (s === 'downvote') return VoteType.Downvote;
+
+    return null;
+  }
+
 
   // Helper function to convert status into string
   private resolveStatus(status: any): BlogStatus {
@@ -105,8 +121,10 @@ public getStatusLabel(status: BlogStatus): string {
     if (previous === VoteType.Upvote) {
       this.blogService.removeVote(this.blog.id).subscribe({
         next: () => {
-          this.blog!.currentUserVote = undefined;
+          this.blog!.currentUserVote = null;
           this.blog!.voteScore = (this.blog!.voteScore || 0) - 1;
+
+          this.loadBlog(this.blog!.id);
         },
         error: (err) => console.error('Error removing vote:', err)
       });
@@ -123,8 +141,10 @@ public getStatusLabel(status: BlogStatus): string {
     if (previous === VoteType.Downvote) {
       this.blogService.removeVote(this.blog.id).subscribe({
         next: () => {
-          this.blog!.currentUserVote = undefined;
+          this.blog!.currentUserVote = null;
           this.blog!.voteScore = (this.blog!.voteScore || 0) + 1;
+          
+          this.loadBlog(this.blog!.id);
         },
         error: (err) => console.error('Error removing vote:', err)
       });
@@ -151,6 +171,8 @@ public getStatusLabel(status: BlogStatus): string {
         }
 
         this.blog!.currentUserVote = voteType;
+        
+        this.loadBlog(this.blog!.id);
       },
       error: (err) => console.error('Error voting:', err)
     });
