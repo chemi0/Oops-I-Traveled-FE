@@ -42,6 +42,10 @@ export class BlogService {
     return this.http.put<Blog>(environment.apiHost + 'blog/' + id + '/archive', {});
   }
 
+  deleteBlog(id: number): Observable<void> {
+    return this.http.delete<void>(environment.apiHost + 'blog/' + id);
+  }
+
   getVisibleBlogs(): Observable<Blog[]> {
     return this.http.get<Blog[]>(environment.apiHost + 'blog');
   }
