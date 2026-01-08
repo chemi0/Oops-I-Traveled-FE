@@ -126,11 +126,11 @@
 
       <!-- Action Buttons -->
       <div class="action-buttons">
-        <button mat-raised-button color="primary" (click)="completeTour()" [disabled]="loading">
+        <button mat-raised-button color="primary" (click)="completeTour()" [disabled]="loading || nextKeypoint" *ngIf="!nextKeypoint">
           <mat-icon>check_circle</mat-icon>
           Complete Tour
         </button>
-        <button mat-raised-button color="warn" (click)="abandonTour()" [disabled]="loading">
+        <button mat-raised-button color="warn" (click)="abandonTour()" [disabled]="loading && !nextKeypoint" *ngIf="nextKeypoint">
           <mat-icon>cancel</mat-icon>
           Abandon Tour
         </button>

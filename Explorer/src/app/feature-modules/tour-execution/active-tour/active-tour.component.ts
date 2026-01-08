@@ -347,21 +347,24 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   abandonTour(): void {
     if (!this.tourExecution) return;
 
-    this.stopStatusCheck();
-    this.loading = true;
-    this.service.abandonTour(this.tourExecution.id).subscribe({
-      next: () => {
-        this.showMessage('Tour abandoned.');
-        this.router.navigate(['/home']);
-      },
-      error: (err) => {
-        this.showError('Failed to abandon tour', err);
-        this.loading = false;
-        this.startStatusCheck();
-      }
-    });
+    const confirmed = confirm('Are you sure you want to abandon this tour? All progress will be lost.');
+    
+    if (confirmed) {
+      this.stopStatusCheck();
+      this.loading = true;
+      this.service.abandonTour(this.tourExecution.id).subscribe({
+        next: () => {
+          this.showMessage('Tour abandoned.');
+          this.router.navigate(['/home']);
+        },
+        error: (err) => {
+          this.showError('Failed to abandon tour', err);
+          this.loading = false;
+          this.startStatusCheck();
+        }
+      });
+    }
   }
-
   getCurrentPosition(): void {
     this.loadCurrentLocation();
   }
