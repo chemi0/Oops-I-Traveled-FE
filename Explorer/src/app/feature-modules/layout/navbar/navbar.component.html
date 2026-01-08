@@ -107,7 +107,7 @@
 
     <!-- EQUIPMENT -->
     <button
-      *ngIf="isLoggedIn && isAuthorOrTourist"
+      *ngIf="isLoggedIn && user?.role === 'tourist'"
       mat-button
       [matMenuTriggerFor]="menuEquipment"
     >
@@ -227,49 +227,77 @@
     </mat-menu>
 
     <!-- ADMIN -->
+      <!-- USERS -->
     <button
       *ngIf="isLoggedIn && isAdmin"
       mat-button
-      [matMenuTriggerFor]="menuAdmin"
+      [matMenuTriggerFor]="menuUsers"
     >
-      Admin <mat-icon>expand_more</mat-icon>
+      Users <mat-icon>expand_more</mat-icon>
     </button>
 
-    <mat-menu #menuAdmin="matMenu">
-      <!-- Korisnici -->
+    <mat-menu #menuUsers="matMenu">
       <button mat-menu-item routerLink="/users">
         <mat-icon>group</mat-icon>
-        <span>Manage users</span>
+        <span>Manage Users</span>
       </button>
+    </mat-menu>
 
-      <!-- Oprema -->
+    <!-- CONTENT -->
+    <button
+      *ngIf="isLoggedIn && isAdmin"
+      mat-button
+      [matMenuTriggerFor]="menuContent"
+    >
+      Content <mat-icon>expand_more</mat-icon>
+    </button>
+
+    <mat-menu #menuContent="matMenu">
       <button mat-menu-item routerLink="/equipment">
         <mat-icon>handyman</mat-icon>
-        <span>Manage equipment</span>
+        <span>Manage Equipment</span>
       </button>
 
-      <!-- Objekti -->
       <button mat-menu-item routerLink="/facility">
         <mat-icon>domain</mat-icon>
-        <span>Manage facilities</span>
+        <span>Manage Facilities</span>
       </button>
+    </mat-menu>
 
-      <!-- Problemi -->
+    <!-- PROBLEMS -->
+    <button
+      *ngIf="isLoggedIn && isAdmin"
+      mat-button
+      [matMenuTriggerFor]="menuProblems"
+    >
+      Problems <mat-icon>expand_more</mat-icon>
+    </button>
+
+    <mat-menu #menuProblems="matMenu">
       <button mat-menu-item routerLink="/admin-problems">
         <mat-icon>report</mat-icon>
         <span>All Problems</span>
       </button>
 
-      <!-- Admin ocene -->
-      <button mat-menu-item routerLink="/ratings/admin">
-        <mat-icon>admin_panel_settings</mat-icon>
-        <span>Admin ratings</span>
-      </button>
-
-      <!-- Detalji problema (alternativni pristup) -->
       <button mat-menu-item [routerLink]="['/problem-details', 0]">
         <mat-icon>info</mat-icon>
         <span>Problem Details</span>
+      </button>
+    </mat-menu>
+
+    <!-- RATINGS -->
+    <button
+      *ngIf="isLoggedIn && isAdmin"
+      mat-button
+      [matMenuTriggerFor]="menuRatings"
+    >
+      Ratings <mat-icon>expand_more</mat-icon>
+    </button>
+
+    <mat-menu #menuRatings="matMenu">
+      <button mat-menu-item routerLink="/ratings/admin">
+        <mat-icon>admin_panel_settings</mat-icon>
+        <span>Admin Ratings</span>
       </button>
     </mat-menu>
 
