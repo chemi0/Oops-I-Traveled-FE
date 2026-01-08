@@ -5,7 +5,8 @@ import { RatingsService } from '../../services/ratings.service';
 
 @Component({
   selector: 'xp-rate-app',
-  templateUrl: './rate-app.component.html'
+  templateUrl: './rate-app.component.html',
+  styleUrls: ['./rate-app.component.css'],
 })
 export class RateAppComponent {
   score = 5;
@@ -31,7 +32,9 @@ export class RateAppComponent {
       return;
     }
     if ((this.comment || '').length > 500) {
-      this.sb.open('Comment can have max 500 characters.', 'OK', { duration: 2500 });
+      this.sb.open('Comment can have max 500 characters.', 'OK', {
+        duration: 2500,
+      });
       return;
     }
 
@@ -43,20 +46,39 @@ export class RateAppComponent {
       : this.svc.create(payload);
 
     op.subscribe({
-      next: _ => {
+      next: (_) => {
         this.sb.open('Score saved.', 'OK', { duration: 2000 });
         this.router.navigate(['/ratings']);
       },
-      error: e => {
+      error: (e) => {
         const msg =
-          e?.status === 401 ? 'You are not logged in.' :
-          e?.status === 403 ? 'You do not have permission.' :
-          e?.status === 400 ? (e?.error || 'Validation failed.') :
-          e?.status === 404 ? 'Resource not found.' :
-          'An error occurred, please try again.';
+          e?.status === 401
+            ? 'You are not logged in.'
+            : e?.status === 403
+            ? 'You do not have permission.'
+            : e?.status === 400
+            ? e?.error || 'Validation failed.'
+            : e?.status === 404
+            ? 'Resource not found.'
+            : 'An error occurred, please try again.';
         this.sb.open(msg, 'OK', { duration: 2500 });
         this.saving = false;
-      }
+      },
     });
+  }
+  cancelEdit(): void {
+    if (this.idForEdit) {
+      // Ako je edit mode, resetuj formu
+      this.idForEdit = null;
+    }
+    this.resetForm();
+
+    // Opcionalno: navigacija nazad
+    // this.router.navigate(['/ratings']);
+  }
+
+  private resetForm(): void {
+    this.score = 0;
+    this.comment = '';
   }
 }
