@@ -1,5 +1,6 @@
 import { Vote, VoteType } from './vote.model';
 import { BlogComment } from './comment.model';
+import { SafeHtml } from '@angular/platform-browser';
 export { Vote, VoteType };
 
 export interface Blog {
@@ -7,6 +8,7 @@ export interface Blog {
     userId: number;
     title: string;
     description: string;
+    htmlDescription?: SafeHtml;
     creationDate: Date;
     images: string[];
     status: BlogStatus;

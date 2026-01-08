@@ -7,8 +7,8 @@ import { BlogCommentCreate } from '../model/comment-create.model';
 import { BlogCommentUpdate } from '../model/comment-update.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
-import { marked } from 'marked';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { SafeHtml } from '@angular/platform-browser';
+
 
 @Component({
   selector: 'xp-blog-view',
@@ -20,8 +20,6 @@ export class BlogViewComponent implements OnInit {
   BlogStatus = BlogStatus;
   VoteType = VoteType;
 
-  blogDescriptionHtml?: SafeHtml;
-
   newCommentText: string = '';
   editCommentText: string = '';
   editCommentId: number | null = null;
@@ -32,7 +30,6 @@ export class BlogViewComponent implements OnInit {
     private route: ActivatedRoute,
     private blogService: BlogService,
     private authService: AuthService,
-    private sanitizer: DomSanitizer,
   ) {}
 
   ngOnInit(): void {
@@ -52,9 +49,7 @@ export class BlogViewComponent implements OnInit {
       if (!this.blog) {
         console.error('Blog not found for id', id);
       } else {
-        const desc = this.blog.description;
-        const html = await marked.parse(desc);
-        this.blogDescriptionHtml = this.sanitizer.bypassSecurityTrustHtml(html);
+        this.blog.htmlDescription = await this.blogService.getMarkedHtml(this.blog.description);
         this.blog.status = this.resolveStatus(this.blog.status);
       }
     },

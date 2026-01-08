@@ -24,7 +24,7 @@ export class BlogFeedComponent implements OnInit {
   loadBlogs(filter: string): void {
     this.blogService.getVisibleBlogs().subscribe({
       next: (blogs) => { if (filter === 'All') {
-        this.blogs = blogs;
+        this.blogs = this.blogService.getHtmlDescriptions(blogs);
       } else if (filter === 'Active') {
         this.blogs = blogs.filter(blog => 
           blog.status === BlogStatus.Active || blog.status.toString() === 'Active'

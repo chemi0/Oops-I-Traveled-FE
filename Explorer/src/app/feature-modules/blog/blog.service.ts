@@ -8,13 +8,18 @@ import { BlogUpdate } from './model/blog-update.model';
 import { Vote, VoteRequest } from './model/vote.model';
 import { BlogCommentCreate } from './model/comment-create.model';
 import { BlogCommentUpdate } from './model/comment-update.model';
+import { marked } from 'marked';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BlogService {
 
-  constructor(private http: HttpClient) { } // injects HttpClient to make requests
+  constructor(
+    private http: HttpClient,
+    private sanitizer: DomSanitizer,
+  ) { } 
 
   getMyBlogs(): Observable<Blog[]> {
     return this.http.get<Blog[]>(environment.apiHost + 'blog/my'); // getMyBlogs()
@@ -24,6 +29,19 @@ export class BlogService {
     const url = environment.apiHost + 'blog/' + id;
     console.log('Calling API:', url);
     return this.http.get<Blog>(url);
+  }
+
+  getHtmlDescriptions(blogs: Blog[]): Blog[]{
+    blogs.forEach(async (blog) => {
+      blog.htmlDescription = await this.getMarkedHtml(blog.description);
+    })
+    return blogs;
+  }
+
+  async getMarkedHtml(desc: string): Promise<SafeHtml> {
+    const html = await marked.parse(desc);
+    const htmlDesc = this.sanitizer.bypassSecurityTrustHtml(html);
+    return htmlDesc;
   }
 
   createBlog(blog: BlogCreate): Observable<Blog> {
