@@ -1,16 +1,44 @@
-#tourist-map {
+.tourist-map-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.header-section {
+    margin-bottom: 0;
+    padding: 20px 20px 0 20px;
+}
+
+.header-section h1 {
+    color: #333;
+    margin: 0 0 5px 0;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 14px;
+    margin: 0;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 20px 0;
+}
+
+.map-content {
+    padding: 0 20px 20px 20px;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 xp-map {
-    padding: 10px;
-}
-
-#title {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 36px;
-    font-weight: bold;
+    width: 100%;
+    max-width: 1400px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
 }

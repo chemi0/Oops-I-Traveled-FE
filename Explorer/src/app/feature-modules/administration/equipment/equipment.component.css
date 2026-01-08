@@ -1,6 +1,18 @@
 #equipment {
-    margin-top: 20px;
-    margin-left: 20px;
+    padding: 20px;
+}
+
+#equipment h1 {
+    color: #333;
+    margin: 0 0 20px 0;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+#equipment hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 0 0 20px 0;
 }
 
 #equipment-details {
@@ -8,10 +20,6 @@
     flex-direction: row;
     gap: 50px;
     align-items: flex-start;
-}
-
-p {
-    font-size: 20px;
 }
 
 table {

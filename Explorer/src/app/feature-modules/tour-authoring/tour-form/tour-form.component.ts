@@ -228,9 +228,9 @@ export class ToursFormComponent implements OnInit {
       next: (createdTour) => {
         const transportTimes = this.transportTimeComponent?.getTransportTimes() || [];
         if (transportTimes.length > 0) {
-          const transportTimeObservables = transportTimes.map(tt =>
-            this.tourService.addTransportTime(createdTour.id, tt)
-          );
+          const transportTimeObservables = transportTimes.map(tt => {
+            return this.tourService.addTransportTime(createdTour.id, tt);
+          });
 
           forkJoin(transportTimeObservables).subscribe({
             next: () => {
