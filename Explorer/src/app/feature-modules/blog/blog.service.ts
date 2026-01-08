@@ -9,6 +9,7 @@ import { Vote, VoteRequest } from './model/vote.model';
 import { BlogCommentCreate } from './model/comment-create.model';
 import { BlogCommentUpdate } from './model/comment-update.model';
 import { marked } from 'marked';
+import { createMarkedRenderer } from '../../shared/marked-renderer/marked-renderer';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Injectable({
@@ -19,7 +20,10 @@ export class BlogService {
   constructor(
     private http: HttpClient,
     private sanitizer: DomSanitizer,
-  ) { } 
+  ) {
+    const renderer = createMarkedRenderer();
+    marked.use({ renderer });
+  }
 
   getMyBlogs(): Observable<Blog[]> {
     return this.http.get<Blog[]>(environment.apiHost + 'blog/my'); // getMyBlogs()
