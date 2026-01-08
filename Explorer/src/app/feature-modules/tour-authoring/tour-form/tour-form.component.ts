@@ -392,7 +392,14 @@ export class ToursFormComponent implements OnInit {
   publishTour(): void {    
     this.isOverview = false;
     this.tourForm.enable();
+    
     if (this.tourForm.valid && this.editingTourId) {
+      const tourData = this.prepareTourData();
+      
+      // First update the tour with any changes
+      this.updateTour(tourData);
+      
+      // Then publish the tour
       this.tourService.publishTour(this.editingTourId).subscribe({
         next: () => {
           this.showMessage('Tour published successfully!', 'success');
