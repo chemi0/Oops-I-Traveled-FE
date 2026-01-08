@@ -17,8 +17,8 @@ export class TourExecutionService {
   constructor(private http: HttpClient) { }
 
   // Facility methods
-  getFacilities(): Observable<PagedResults<Facility>> {
-    return this.http.get<PagedResults<Facility>>(environment.apiHost + 'tourist/facility?page=0&pageSize=1000');
+  getFacilities(): Observable<Facility[]> {
+    return this.http.get<Facility[]>(environment.apiHost + 'tourist/facility');
   }
 
   // Equipment methods

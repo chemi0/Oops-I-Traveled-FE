@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { TourExecutionService } from '../tour-execution.service';
 import { Tour, TourStatus } from '../../tour-authoring/model/tour.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { TourPurchaseTokenService } from '../../shopping-cart/services/tour-purchase-token.service';
 
 @Component({
   selector: 'xp-available-tours',
@@ -13,14 +14,33 @@ export class AvailableToursComponent implements OnInit {
   tours: Tour[] = [];
   loading: boolean = false;
   displayedColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'actions'];
+  
+  hasValidTokenByTourId: Record<number, boolean> = {};
+  checkingTokenByTourId: Record<number, boolean> = {};
 
   constructor(
     private service: TourExecutionService,
-    private router: Router
+    private router: Router,
+    private tokenService: TourPurchaseTokenService
   ) {}
 
   ngOnInit(): void {
-    this.loadAvailableTours();
+    this.checkForActiveTour();
+  }
+
+  checkForActiveTour(): void {
+    this.service.getActiveTourExecution().subscribe({
+      next: (activeTour) => {
+        if (activeTour && activeTour.id) {
+          this.router.navigate(['/active-tour']);
+        } else {
+          this.loadAvailableTours();
+        }
+      },
+      error: () => {
+        this.loadAvailableTours();
+      }
+    });
   }
 
   loadAvailableTours(): void {
@@ -32,6 +52,8 @@ export class AvailableToursComponent implements OnInit {
           tour => tour.status === TourStatus.Published || tour.status === TourStatus.Archived
         );
         this.loading = false;
+        
+        this.checkTokensForTours(this.tours.map(t => t.id));
       },
       error: (err: any) => {
         console.error('Failed to load tours:', err);
@@ -41,9 +63,44 @@ export class AvailableToursComponent implements OnInit {
     });
   }
 
+  private checkTokensForTours(tourIds: number[]): void {
+    tourIds.forEach((tourId) => {
+      if (
+        this.checkingTokenByTourId[tourId] ||
+        this.hasValidTokenByTourId[tourId] !== undefined
+      )
+        return;
+
+      this.checkingTokenByTourId[tourId] = true;
+
+      this.tokenService.hasValidToken(tourId).subscribe({
+        next: (has) => {
+          this.hasValidTokenByTourId[tourId] = has;
+          this.checkingTokenByTourId[tourId] = false;
+        },
+        error: () => {
+          this.hasValidTokenByTourId[tourId] = false;
+          this.checkingTokenByTourId[tourId] = false;
+        },
+      });
+    });
+  }
+
+  hasValidToken(tourId: number): boolean {
+    return this.hasValidTokenByTourId[tourId] === true;
+  }
+
   startTour(tourId: number): void {
     if (confirm('Do you want to start this tour?')) {
       this.router.navigate(['/active-tour', tourId]);
+    }
+  }
+
+  handleTourAction(tourId: number): void {
+    if (this.hasValidToken(tourId)) {
+      this.startTour(tourId);
+    } else {
+      this.router.navigate(['/browse']);
     }
   }
 

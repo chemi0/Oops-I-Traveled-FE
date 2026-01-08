@@ -1,13 +1,18 @@
 <form [formGroup]="problemForm">
     <div>
         <mat-form-field>
-            <mat-label>Tour ID</mat-label>
-            <input matInput formControlName="tourId" type="number" min="1"/>
+            <mat-label>Select Tour</mat-label>
+            <mat-select formControlName="tourId" [disabled]="isLoadingTours">
+                <mat-option *ngIf="isLoadingTours" disabled>Loading tours...</mat-option>
+                <mat-option *ngIf="!isLoadingTours && purchasedTours.length === 0" disabled>
+                    No purchased tours available
+                </mat-option>
+                <mat-option *ngFor="let tour of purchasedTours" [value]="tour.id">
+                    {{tour.title}}
+                </mat-option>
+            </mat-select>
             <mat-error *ngIf="problemForm.get('tourId')?.hasError('required')">
-                Tour ID is required
-            </mat-error>
-            <mat-error *ngIf="problemForm.get('tourId')?.hasError('min')">
-                Tour ID must be greater than 0
+                Please select a tour
             </mat-error>
         </mat-form-field>
         
