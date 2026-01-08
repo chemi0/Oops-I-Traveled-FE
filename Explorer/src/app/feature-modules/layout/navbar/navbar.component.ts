@@ -1,19 +1,22 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { StakeholdersService } from '../../stakeholders/stakeholders.service';
-import { Notification, NotificationType } from '../../stakeholders/notifications/notifications.component';
+import {
+  Notification,
+  NotificationType,
+} from '../../stakeholders/notifications/notifications.component';
 import { interval, Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'xp-navbar',
   templateUrl: './navbar.component.html',
-  styleUrls: ['./navbar.component.css']
+  styleUrls: ['./navbar.component.css'],
 })
 export class NavbarComponent implements OnInit, OnDestroy {
-
+  isOpen = false;
   user: User | undefined;
   unreadNotifications: Notification[] = [];
   unreadCount: number = 0;
@@ -28,7 +31,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.authService.user$.subscribe(user => {
+    this.authService.user$.subscribe((user) => {
       this.user = user;
       // Only load notifications for tourist and author, NOT for admin
       if (this.isLoggedIn && this.isAuthorOrTourist) {
@@ -37,13 +40,13 @@ export class NavbarComponent implements OnInit, OnDestroy {
       }
     });
 
-    this.routerSubscription = this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
-    ).subscribe(() => {
-      if (this.isLoggedIn && this.isAuthorOrTourist) {
-        this.loadUnreadNotifications();
-      }
-    });
+    this.routerSubscription = this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe(() => {
+        if (this.isLoggedIn && this.isAuthorOrTourist) {
+          this.loadUnreadNotifications();
+        }
+      });
   }
 
   ngOnDestroy(): void {
@@ -55,15 +58,35 @@ export class NavbarComponent implements OnInit, OnDestroy {
     }
   }
 
+  toggleDropdown(): void {
+    this.isOpen = !this.isOpen;
+  }
+
+  closeDropdown(): void {
+    this.isOpen = false;
+  }
+
+  // klik bilo gde van dropdown-a -> zatvori
+  @HostListener('document:click')
+  onDocumentClick(): void {
+    this.isOpen = false;
+  }
+
+  // ESC -> zatvori
+  @HostListener('document:keydown.escape')
+  onEsc(): void {
+    this.isOpen = false;
+  }
+
   loadUnreadNotifications(): void {
     this.stakeholdersService.getUnreadNotifications().subscribe({
       next: (notifications) => {
-        this.unreadNotifications = notifications.slice(0, 5); 
+        this.unreadNotifications = notifications.slice(0, 5);
         this.unreadCount = notifications.length;
       },
       error: (error) => {
         console.error('Error loading unread notifications:', error);
-      }
+      },
     });
   }
 
@@ -81,7 +104,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   openNotification(notification: Notification): void {
     this.showNotificationPanel = false;
-    
+
     this.stakeholdersService.markNotificationAsRead(notification.id).subscribe({
       next: () => {
         this.unreadCount = Math.max(0, this.unreadCount - 1);
@@ -89,7 +112,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
       },
       error: (error) => {
         console.error('Error marking notification as read:', error);
-      }
+      },
     });
 
     if (notification.linkId) {
@@ -146,7 +169,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
     if (diffMins < 1) return 'Just now';
     if (diffMins < 60) return `${diffMins}m ago`;
     if (diffHours < 24) return `${diffHours}h ago`;
-    
+
     return notificationDate.toLocaleDateString();
   }
 
@@ -161,7 +184,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
     const r = (this.user?.role || '').toLowerCase();
     return r === 'author' || r === 'tourist';
   }
-  
+
   onLogout(): void {
     this.authService.logout();
   }
