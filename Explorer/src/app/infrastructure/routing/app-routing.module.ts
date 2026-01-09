@@ -46,6 +46,9 @@ import { AvailableToursComponent } from 'src/app/feature-modules/tour-execution/
 import { AdminProblemsComponent } from 'src/app/feature-modules/stakeholders/admin-problems/admin-problems.component';
 import { ProblemDetailsComponent } from 'src/app/feature-modules/stakeholders/problem-details/problem-details.component';
 
+// Local Foods  
+import { LocalFoodsComponent } from '../../feature-modules/local-foods/local-foods.component';
+
 const routes: Routes = [
   // Default
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -108,6 +111,9 @@ const routes: Routes = [
 
   // Preferences
   { path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
+
+  // Local Foods
+  { path: 'local-foods', component: LocalFoodsComponent }, // svi (autor + turist)
 
   // Lazy-loaded modules
   {
