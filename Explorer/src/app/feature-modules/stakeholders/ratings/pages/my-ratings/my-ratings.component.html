@@ -1,26 +1,115 @@
-<h2>My ratings</h2>
+<div class="ratings-container">
+  <!-- Header -->
+  <div class="ratings-header">
+    <h1><span class="icon">⭐</span> My Ratings</h1>
+    <p class="subtitle">View and manage your app ratings</p>
+  </div>
 
-<div *ngIf="error" class="error">{{ error }}</div>
-<div *ngIf="loading">Loading...</div>
+  <!-- Status messages -->
+  <div *ngIf="error" class="error-alert">
+    <span class="error-icon">⚠️</span>
+    <span>{{ error }}</span>
+  </div>
 
-<p><button (click)="create()">Rate the app</button></p>
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <span>Loading ratings...</span>
+  </div>
 
-<!-- Lista -->
-<table *ngIf="ratings?.length">
-  <thead>
-    <tr><th>Score</th><th>Comment</th><th>Date</th><th></th></tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let r of ratings">
-      <td>{{ r.score }}</td>
-      <td>{{ r.comment || '-' }}</td>
-      <td>{{ r.createdAt | date:'short' }}</td>
-      <td>
-        <button (click)="edit(r)">Izmeni</button>
-        <button (click)="delete(r.id)">Delete</button>
-      </td>
-    </tr>
-  </tbody>
-</table>
+  <!-- Actions -->
+  <div class="ratings-actions">
+    <button class="btn-primary" (click)="create()">
+      <span class="icon">➕</span> Rate the App
+    </button>
+  </div>
 
-<div *ngIf="!loading && !ratings?.length">No ratings.</div>
+  <!-- Ratings list -->
+  <div *ngIf="ratings?.length" class="ratings-list">
+    <div class="ratings-summary">
+      <div class="summary-card">
+        <span class="summary-label">Total ratings:</span>
+        <span class="summary-value">{{ ratings.length }}</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Average rating:</span>
+        <span class="summary-value">{{
+          getAverageScore() | number : "1.1-1"
+        }}</span>
+        <span class="summary-stars">{{ getStars(getAverageScore()) }}</span>
+      </div>
+    </div>
+
+    <div class="ratings-table-container">
+      <table class="ratings-table">
+        <thead>
+          <tr>
+            <th class="col-score">Rating</th>
+            <th class="col-comment">Comment</th>
+            <th class="col-date">Date</th>
+            <th class="col-actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let r of ratings; let i = index"
+            [class.even-row]="i % 2 === 0"
+          >
+            <td class="score-cell">
+              <div class="score-display">
+                <span class="score-number">{{ r.score }}</span>
+                <span class="score-stars">{{ getStars(r.score) }}</span>
+              </div>
+            </td>
+            <td class="comment-cell">
+              <div class="comment-content" [title]="r.comment">
+                {{ r.comment || "-" | truncate : 80 }}
+              </div>
+              <div
+                *ngIf="r.comment && r.comment.length > 80"
+                class="comment-full"
+                [hidden]="true"
+              >
+                {{ r.comment }}
+              </div>
+            </td>
+            <td class="date-cell">
+              {{ r.createdAt | date : "dd.MM.yyyy. HH:mm" }}
+            </td>
+            <td class="actions-cell">
+              <div class="action-buttons">
+                <button
+                  class="btn-edit"
+                  (click)="edit(r)"
+                  matTooltip="Edit rating"
+                >
+                  <span class="icon">✏️</span>
+                  <span class="btn-text">Edit</span>
+                </button>
+                <button
+                  class="btn-delete"
+                  (click)="delete(r.id)"
+                  matTooltip="Delete rating"
+                >
+                  <span class="icon">🗑️</span>
+                  <span class="btn-text">Delete</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="!loading && !ratings?.length" class="empty-state">
+    <div class="empty-icon">📝</div>
+    <h3>No ratings</h3>
+    <p>
+      You haven’t rated the app yet. Be the first to share your feedback!
+    </p>
+    <button class="btn-primary" (click)="create()">
+      <span class="icon">⭐</span> Add Your First Rating
+    </button>
+  </div>
+</div>

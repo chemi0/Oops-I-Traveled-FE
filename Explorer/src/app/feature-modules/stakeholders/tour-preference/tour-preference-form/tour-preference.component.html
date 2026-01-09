@@ -1,36 +1,288 @@
-<div *ngIf="loading">Loading...</div>
+<div class="preferences-container">
+  <!-- Header -->
+  <div class="preferences-header">
+    <h1><span class="icon">🎯</span> Tourist Preferences</h1>
+    <p class="subtitle">Customize tours to match your wishes and needs</p>
+  </div>
 
-<form *ngIf="!loading" [formGroup]="prefForm" (ngSubmit)="save()">
+  <!-- Loading state -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <span>Loading your preferences...</span>
+  </div>
 
-  <label>
-    Difficulty:
-    <input type="number" formControlName="difficulty" step="0.1" min="0" max="5">
-  </label>
+  <!-- Form -->
+  <form
+    *ngIf="!loading"
+    [formGroup]="prefForm"
+    (ngSubmit)="save()"
+    class="preferences-form"
+  >
+    <!-- Tour difficulty -->
+    <div class="form-section">
+      <div class="section-header">
+        <h2><span class="icon">🏔️</span> Tour Difficulty</h2>
+        <p class="section-subtitle">How challenging of a tour do you prefer?</p>
+      </div>
 
-  <label>
-    Walk Rating (0-3):
-    <input type="number" formControlName="walkRating" min="0" max="3">
-  </label>
+      <div class="form-group">
+        <label class="form-label">
+          <span class="icon">📊</span> Difficulty level (0-5)
+          <span class="required">*</span>
+        </label>
+        <p class="form-hint">0 = very easy, 5 = extremely hard</p>
 
-  <label>
-    Bicycle Rating (0-3):
-    <input type="number" formControlName="bicycleRating" min="0" max="3">
-  </label>
+        <div class="slider-container">
+          <input
+            type="range"
+            formControlName="difficulty"
+            min="0"
+            max="5"
+            step="1"
+            class="slider"
+            (input)="updateDifficultyValue($event)"
+          />
+          <div class="slider-labels">
+            <span class="slider-label">0</span>
+            <span class="slider-label">1</span>
+            <span class="slider-label">2</span>
+            <span class="slider-label">3</span>
+            <span class="slider-label">4</span>
+            <span class="slider-label">5</span>
+          </div>
+        </div>
 
-  <label>
-    Car Rating (0-3):
-    <input type="number" formControlName="carRating" min="0" max="3">
-  </label>
+        <div class="value-display">
+          <span class="value-label">Current value:</span>
+          <span class="value-number">{{ difficultyValue || 0 }}</span>
+        </div>
+      </div>
+    </div>
 
-  <label>
-    Boat Rating (0-3):
-    <input type="number" formControlName="boatRating" min="0" max="3">
-  </label>
+    <!-- Transport preferences -->
+    <div class="form-section">
+      <div class="section-header">
+        <h2><span class="icon">🚗</span> Preferred Transport</h2>
+        <p class="section-subtitle">
+          Rate transport methods from 0 (don’t want) to 3 (like)
+        </p>
+      </div>
 
-  <label>
-    Tags (comma separated):
-    <input type="text" formControlName="preferedTags">
-  </label>
+      <div class="transport-grid">
+        <!-- Walking -->
+        <div class="transport-card">
+          <div class="transport-icon">🚶</div>
+          <div class="transport-content">
+            <h3>Walking</h3>
+            <p class="transport-desc">Walking tours and hiking</p>
 
-  <button type="submit">Save</button>
-</form>
+            <div class="rating-buttons">
+              <button
+                type="button"
+                *ngFor="let rating of [0, 1, 2, 3]"
+                class="rating-btn"
+                [class.active]="prefForm.get('walkRating')?.value === rating"
+                (click)="prefForm.get('walkRating')?.setValue(rating)"
+              >
+                {{ rating }}
+              </button>
+            </div>
+
+            <input
+              type="number"
+              formControlName="walkRating"
+              min="0"
+              max="3"
+              class="hidden-input"
+              hidden
+            />
+          </div>
+        </div>
+
+        <!-- Bicycle -->
+        <div class="transport-card">
+          <div class="transport-icon">🚲</div>
+          <div class="transport-content">
+            <h3>Bicycle</h3>
+            <p class="transport-desc">Cycling tours and adventures</p>
+
+            <div class="rating-buttons">
+              <button
+                type="button"
+                *ngFor="let rating of [0, 1, 2, 3]"
+                class="rating-btn"
+                [class.active]="prefForm.get('bicycleRating')?.value === rating"
+                (click)="prefForm.get('bicycleRating')?.setValue(rating)"
+              >
+                {{ rating }}
+              </button>
+            </div>
+
+            <input
+              type="number"
+              formControlName="bicycleRating"
+              min="0"
+              max="3"
+              class="hidden-input"
+              hidden
+            />
+          </div>
+        </div>
+
+        <!-- Car -->
+        <div class="transport-card">
+          <div class="transport-icon">🚗</div>
+          <div class="transport-content">
+            <h3>Car</h3>
+            <p class="transport-desc">Road trips and travel by car</p>
+
+            <div class="rating-buttons">
+              <button
+                type="button"
+                *ngFor="let rating of [0, 1, 2, 3]"
+                class="rating-btn"
+                [class.active]="prefForm.get('carRating')?.value === rating"
+                (click)="prefForm.get('carRating')?.setValue(rating)"
+              >
+                {{ rating }}
+              </button>
+            </div>
+
+            <input
+              type="number"
+              formControlName="carRating"
+              min="0"
+              max="3"
+              class="hidden-input"
+              hidden
+            />
+          </div>
+        </div>
+
+        <!-- Boat -->
+        <div class="transport-card">
+          <div class="transport-icon">🚤</div>
+          <div class="transport-content">
+            <h3>Boat</h3>
+            <p class="transport-desc">Cruises, sailing, and water tours</p>
+
+            <div class="rating-buttons">
+              <button
+                type="button"
+                *ngFor="let rating of [0, 1, 2, 3]"
+                class="rating-btn"
+                [class.active]="prefForm.get('boatRating')?.value === rating"
+                (click)="prefForm.get('boatRating')?.setValue(rating)"
+              >
+                {{ rating }}
+              </button>
+            </div>
+
+            <input
+              type="number"
+              formControlName="boatRating"
+              min="0"
+              max="3"
+              class="hidden-input"
+              hidden
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tags -->
+    <div class="form-section">
+      <div class="section-header">
+        <h2><span class="icon">🏷️</span> Favorite Categories</h2>
+        <p class="section-subtitle">
+          Add tags for tours you’re interested in
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          <span class="icon">🔖</span> Tags (comma-separated)
+        </label>
+        <p class="form-hint">
+          e.g.: nature, history, adventure, relaxation, photography
+        </p>
+
+        <div class="tags-input-container">
+          <input
+            type="text"
+            formControlName="preferedTags"
+            placeholder="Enter tags separated by commas..."
+            class="tags-input"
+            (keyup.enter)="addTag()"
+          />
+
+          <div class="tags-preview" *ngIf="prefForm.get('preferedTags')?.value">
+            <div class="tag" *ngFor="let tag of getTagsArray()">
+              <span class="tag-text">{{ tag }}</span>
+              <button type="button" class="tag-remove" (click)="removeTag(tag)">
+                ×
+              </button>
+            </div>
+          </div>
+
+          <div class="tags-suggestions">
+            <span class="suggestion-label">Suggested tags:</span>
+            <div class="suggestion-tags">
+              <button
+                type="button"
+                class="suggestion-tag"
+                *ngFor="let tag of suggestedTags"
+                (click)="addSuggestionTag(tag)"
+              >
+                {{ tag }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="prefForm.invalid || saving"
+      >
+        <span *ngIf="!saving">
+          <span class="icon">💾</span> Save Preferences
+        </span>
+        <span *ngIf="saving" class="loading">
+          <span class="spinner"></span> Saving...
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="resetForm()"
+        [disabled]="saving"
+      >
+        <span class="icon">↻</span> Reset to Default
+      </button>
+    </div>
+
+    <!-- Info section -->
+    <div class="info-section">
+      <div class="info-icon">💡</div>
+      <div class="info-content">
+        <h4>How do preferences affect tours?</h4>
+        <ul>
+          <li>
+            Our platform will recommend tours that match your preferences
+          </li>
+          <li>
+            The more accurately you set your preferences, the better the recommendations
+          </li>
+          <li>You can always change these settings later</li>
+        </ul>
+      </div>
+    </div>
+  </form>
+</div>

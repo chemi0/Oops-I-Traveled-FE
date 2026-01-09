@@ -9,6 +9,7 @@ import { Login } from './model/login.model';
 import { AuthenticationResponse } from './model/authentication-response.model';
 import { User } from './model/user.model';
 import { Registration } from './model/registration.model';
+import { User as AccountUser } from '../../feature-modules/administration/model/user.model';
 
 @Injectable({
   providedIn: 'root'
@@ -75,5 +76,9 @@ export class AuthService {
       personId: decodedToken.personId ? +decodedToken.personId : undefined
     };
     this.user$.next(user);
+  }
+
+  getAllUsers(): Observable<AccountUser[]> {
+    return this.http.get<AccountUser[]>(environment.apiHost + 'administration/users/all');
   }
 }
