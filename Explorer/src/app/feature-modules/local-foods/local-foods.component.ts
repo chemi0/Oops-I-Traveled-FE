@@ -85,7 +85,6 @@ export class LocalFoodsComponent implements OnInit, OnDestroy {
         this.userLat = location.latitude;
         this.userLng = location.longitude;
 
-        // ako već postoji marker, sklonimo ga
         if (this.userMarker) {
           this.map.removeLayer(this.userMarker);
         }
@@ -94,14 +93,13 @@ export class LocalFoodsComponent implements OnInit, OnDestroy {
           radius: 7
         }).addTo(this.map);
 
-        this.userMarker.bindPopup('Ti si ovde 🙂').openPopup();
+        this.userMarker.bindPopup('You are here 🙂').openPopup();
         this.map.setView([this.userLat, this.userLng], 14);
       },
       error: (err) => {
         console.error('Error fetching user location', err);
         this.isLoading = false;
-        this.error =
-          'Lokacija nije postavljena. Idi na "My Location" / turističku lokaciju, klikni na mapu i sačuvaj lokaciju pa se vrati ovde.';
+        this.error = 'Location is not set. Go to "My Location" / tourist location, click on the map and save the location then come back here.';
       }
     });
   }
