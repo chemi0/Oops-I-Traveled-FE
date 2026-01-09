@@ -3,6 +3,8 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import * as L from 'leaflet';
 import { Restaurant } from '../../shared/model/restaurant.model';
 import { RestaurantService } from '../../shared/restaurant.service';
+import { TourExecutionService } from '../tour-execution/tour-execution.service';
+import { UserLocation } from '../tour-execution/model/userLocation.model';
 
 @Component({
   selector: 'app-local-foods',
@@ -23,8 +25,8 @@ export class LocalFoodsComponent implements OnInit, OnDestroy {
   maxResults = 10;
 
   private restaurantMarkers: L.Marker[] = [];
+  private userMarker?: L.CircleMarker;
   
-  private userMarker?: L.Marker;
   private userIcon: L.Icon = L.icon({
     iconUrl:
       'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
@@ -47,11 +49,11 @@ export class LocalFoodsComponent implements OnInit, OnDestroy {
     shadowSize: [41, 41],
   });
 
-  constructor(private restaurantService: RestaurantService) {}
+  constructor(private restaurantService: RestaurantService, private tourExecutionService: TourExecutionService) {}
 
   ngOnInit(): void {
     this.initMap();
-    this.useMyLocation();  // probaj odmah da uzme lokaciju
+    this.loadAppLocation();  // probaj odmah da uzme lokaciju
   }
 
   ngOnDestroy(): void {
@@ -72,35 +74,38 @@ export class LocalFoodsComponent implements OnInit, OnDestroy {
     }).addTo(this.map);
   }
 
-  useMyLocation(): void {
-    if (!navigator.geolocation) {
-      this.error = 'Your browser does not support geolocation.';
-      return;
-    }
+  loadAppLocation(): void {
+    this.isLoading = true;
+    this.error = null;
 
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        this.userLat = pos.coords.latitude;
-        this.userLng = pos.coords.longitude;
+    this.tourExecutionService.getLocation().subscribe({
+      next: (location: UserLocation) => {
+        this.isLoading = false;
 
-        this.error = null;
+        this.userLat = location.latitude;
+        this.userLng = location.longitude;
 
-        // prvo skloni stari marker ako postoji
+        // ako već postoji marker, sklonimo ga
         if (this.userMarker) {
-            this.map.removeLayer(this.userMarker);
+          this.map.removeLayer(this.userMarker);
         }
 
-        this.userMarker = L.marker([this.userLat, this.userLng], {
-            icon: this.userIcon,
-        }).addTo(this.map).bindPopup('You are here 🙂').openPopup();
+        this.userMarker = L.circleMarker([this.userLat, this.userLng], {
+          radius: 7
+        }).addTo(this.map);
 
+        this.userMarker.bindPopup('Ti si ovde 🙂').openPopup();
         this.map.setView([this.userLat, this.userLng], 14);
       },
-      () => {
-        this.error = 'We cannot read your location.';
+      error: (err) => {
+        console.error('Error fetching user location', err);
+        this.isLoading = false;
+        this.error =
+          'Lokacija nije postavljena. Idi na "My Location" / turističku lokaciju, klikni na mapu i sačuvaj lokaciju pa se vrati ovde.';
       }
-    );
+    });
   }
+
 
   findBestFood(): void {
     if (this.userLat == null || this.userLng == null) {
