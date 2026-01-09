@@ -46,8 +46,7 @@
              [alt]="blog.title" />
       </div>
 
-      <div class="blog-description">
-        <p>{{ blog.description }}</p>
+      <div class="blog-description" [innerHtml]="blog.htmlDescription">
       </div>
 
       <div class="blog-footer">
