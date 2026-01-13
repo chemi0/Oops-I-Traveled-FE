@@ -344,7 +344,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
     });
   }
 
-  abandonTour(): void {
+    abandonTour(): void {
     if (!this.tourExecution) return;
 
     const confirmed = confirm('Are you sure you want to abandon this tour? All progress will be lost.');
@@ -449,6 +449,6 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   goToTours(): void {
-    this.router.navigate(['/available-tours']);
+    this.router.navigate(['/home']);
   }
 }
