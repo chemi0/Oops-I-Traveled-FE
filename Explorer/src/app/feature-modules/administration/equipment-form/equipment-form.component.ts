@@ -35,7 +35,10 @@ export class EquipmentFormComponent implements OnChanges {
       description: this.equipmentForm.value.description || "",
     };
     this.service.addEquipment(equipment).subscribe({
-      next: () => { this.equimpentUpdated.emit() }
+      next: () => { 
+        this.equipmentForm.reset();
+        this.equimpentUpdated.emit();
+      }
     });
   }
 

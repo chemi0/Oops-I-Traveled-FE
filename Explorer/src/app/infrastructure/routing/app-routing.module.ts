@@ -48,6 +48,8 @@ import { ProblemDetailsComponent } from 'src/app/feature-modules/stakeholders/pr
 
 import { EncounterControlsComponent } from 'src/app/feature-modules/encounters/encounter-controls/encounter-controls.component';
 import { EncounterMapComponent } from 'src/app/feature-modules/encounters/encounter-map/encounter-map.component';
+// Local Foods  
+import { LocalFoodsComponent } from '../../feature-modules/local-foods/local-foods.component';
 
 const routes: Routes = [
   // Default
@@ -115,6 +117,9 @@ const routes: Routes = [
 
   // Preferences
   { path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
+
+  // Local Foods
+  { path: 'local-foods', component: LocalFoodsComponent }, // svi (autor + turist)
 
   // Lazy-loaded modules
   {

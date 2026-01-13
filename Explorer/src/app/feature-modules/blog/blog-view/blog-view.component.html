@@ -31,8 +31,7 @@
          [alt]="blog.title">
   </div>
 
-  <div class="blog-description">
-    <p>{{ blog.description }}</p>
+  <div class="blog-description" [innerHTML]="blog.htmlDescription">
   </div>
 
   <!-- VOTING SECTION -->

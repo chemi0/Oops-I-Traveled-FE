@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Sanitizer } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Blog, BlogStatus, VoteType } from '../model/blog.model';
 import { BlogService } from '../blog.service';
@@ -7,6 +7,8 @@ import { BlogCommentCreate } from '../model/comment-create.model';
 import { BlogCommentUpdate } from '../model/comment-update.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
+import { SafeHtml } from '@angular/platform-browser';
+
 
 @Component({
   selector: 'xp-blog-view',
@@ -27,7 +29,7 @@ export class BlogViewComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private blogService: BlogService,
-    private authService: AuthService
+    private authService: AuthService,
   ) {}
 
   ngOnInit(): void {
@@ -42,11 +44,12 @@ export class BlogViewComponent implements OnInit {
   
   private loadBlog(id: number): void {          //koristimo getVisibleBlogs jer nemamo poseban endpoint za dobijanje bloga po id-ju
     this.blogService.getVisibleBlogs().subscribe({
-    next: (blogs) => {
+    next: async (blogs) => {
       this.blog = blogs.find(b => b.id === id);
       if (!this.blog) {
         console.error('Blog not found for id', id);
       } else {
+        this.blog.htmlDescription = await this.blogService.getMarkedHtml(this.blog.description);
         this.blog.status = this.resolveStatus(this.blog.status);
       }
     },
