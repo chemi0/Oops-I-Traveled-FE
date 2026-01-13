@@ -25,8 +25,7 @@
         <img *ngFor="let image of blog.images" [src]="image" [alt]="blog.title" />
       </div>
 
-      <div class="blog-description">
-        <p>{{ blog.description }}</p>
+      <div class="blog-description" [innerHtml]="blog.htmlDescription">
       </div>
 
       <div class="blog-actions">        

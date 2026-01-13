@@ -1,0 +1,5 @@
+<h1 id="title">Map of all Encounters</h1>
+<div id="encounter-map">
+  <xp-map *ngIf="showMap && mapType === 'showWaypoints'" [mapType]="'showWaypoints'" [waypoints]="encounters" [waypointNames]="encounterNames" [width]="'1400px'" [height]="'600px'"></xp-map>
+  <xp-map *ngIf="showMap && mapType === 'default'" [mapType]="'default'" [width]="'1400px'" [height]="'600px'"></xp-map>
+</div>

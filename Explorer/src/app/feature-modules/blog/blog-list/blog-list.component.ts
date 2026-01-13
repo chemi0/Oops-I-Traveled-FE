@@ -21,7 +21,7 @@ export class BlogListComponent implements OnInit {
   loadBlogs(): void {
     this.blogService.getMyBlogs().subscribe({
       next: (result: Blog[]) => {
-        this.blogs = result;
+        this.blogs = this.blogService.getHtmlDescriptions(result);
       },
       error: (err) => {
         console.error('Error loading blogs:', err);

@@ -1,0 +1,77 @@
+<h1 id="title">Encounter Management</h1>
+<div id="encounter-map">
+	<xp-map [mapId]="'encounters'"
+					[mapType]="'showWaypoints'"
+					[waypoints]="encounterWaypoints"
+					[waypointNames]="encounterTitles"
+					[width]="'100%'"
+					[height]="'600px'"></xp-map>
+</div>
+<hr>
+<div id="encounter-details">
+	<div>
+		<table>
+			<thead>
+				<tr>
+					<th>Title</th>
+					<th>Description</th>
+					<th>XP</th>
+					<th>Type</th>
+					<th>Status</th>
+					<th>Latitude</th>
+					<th>Longitude</th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr *ngFor="let encounter of encounters">
+					<td>{{ encounter.title }}</td>
+					<td>{{ encounter.description }}</td>
+					<td>{{ encounter.xp }}</td>
+					<td>{{ encounter.type }}</td>
+					<td>{{ encounter.status }}</td>
+					<td>{{ encounter.latitude }}</td>
+					<td>{{ encounter.longitude }}</td>
+					<td>
+						<button color="accent" 
+                                (click)="deleteEncounter(encounter.id)" 
+                                mat-icon-button 
+                                matTooltip="Delete!">
+							<mat-icon>delete</mat-icon>
+						</button>
+						<button color="primary" 
+                                (click)="editEncounter(encounter)" 
+                                mat-icon-button 
+                                matTooltip="Edit!"
+                                [disabled]="encounter.status !== 'Draft'">
+							<mat-icon>edit</mat-icon>
+						</button>
+                        <button color="primary"
+                                (click)="publishEncounter(encounter.id)" 
+                                mat-icon-button 
+                                matTooltip="Publish!"
+                                [disabled]="encounter.status !== 'Draft'">
+							<mat-icon>done_outline</mat-icon>
+						</button>
+                        <button color="primary" 
+                                (click)="archiveEncounter(encounter.id)" 
+                                mat-icon-button 
+                                matTooltip="Archive!"
+                                [disabled]="encounter.status !== 'Active'">
+							<mat-icon>book</mat-icon>
+						</button>
+					</td>
+				</tr>
+				<tr>
+					<button color="primary" (click)="addEncounter()" mat-icon-button>
+						<mat-icon>add</mat-icon>
+					</button>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<xp-encounter-form *ngIf="showForm"
+                        [encounter]="selectedEncounter"
+                        [shouldEdit]="shouldEdit"
+                        (encounterUpdated)="loadEncounters()"></xp-encounter-form>
+</div>
