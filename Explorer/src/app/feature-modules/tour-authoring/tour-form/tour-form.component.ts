@@ -375,6 +375,21 @@ export class ToursFormComponent implements OnInit {
 
   showOverview(): void {
     if (this.tourForm.valid) {
+      //Update tour and update keypoints
+      if (this.isEditMode && this.editingTourId) {
+        const tourData = this.prepareTourData();
+        this.tourService.updateTour(tourData).subscribe({
+          next: () => {
+            this.showMessage('Tour updated successfully!', 'success');
+          },
+          error: (err) => {
+            const errorMessage = err.error?.message || err.message || 'Failed to update tour';
+            this.showMessage('Error updating tour: ' + errorMessage, 'error');
+          }
+        });
+      }
+
+      this.applyEquipmentChanges();
       this.isOverview = true;
       this.tourForm.disable();
       this.currentProgress = Progress.Publish;
@@ -394,12 +409,8 @@ export class ToursFormComponent implements OnInit {
     this.tourForm.enable();
     
     if (this.tourForm.valid && this.editingTourId) {
-      const tourData = this.prepareTourData();
-      
-      // First update the tour with any changes
-      this.updateTour(tourData);
-      
-      // Then publish the tour
+   
+      // Publish the tour
       this.tourService.publishTour(this.editingTourId).subscribe({
         next: () => {
           this.showMessage('Tour published successfully!', 'success');
