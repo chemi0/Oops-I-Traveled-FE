@@ -42,20 +42,43 @@ export class BlogViewComponent implements OnInit {
     }
   }
   
-  private loadBlog(id: number): void {          //koristimo getVisibleBlogs jer nemamo poseban endpoint za dobijanje bloga po id-ju
-    this.blogService.getVisibleBlogs().subscribe({
-    next: async (blogs) => {
-      this.blog = blogs.find(b => b.id === id);
-      if (!this.blog) {
-        console.error('Blog not found for id', id);
-      } else {
+  private loadBlog(id: number): void {
+    this.blogService.getBlog(id).subscribe({
+      next: async (blog) => {
+        this.blog = blog;
+
         this.blog.htmlDescription = await this.blogService.getMarkedHtml(this.blog.description);
         this.blog.status = this.resolveStatus(this.blog.status);
-      }
-    },
-    error: (err) => console.error('Error loading blog details: ', err)
-  });
+        // (BE često vrati 0/1/-1 ili enum broj; ovo mapira na VoteType)
+        this.blog.currentUserVote = this.normalizeVote(this.blog.currentUserVote);
+      },
+      error: (err) => console.error('Error loading blog details: ', err)
+    });
   }
+
+  private normalizeVote(v: any): VoteType | null {
+    if (v === null || v === undefined) return null;
+
+    // Ako BE nekad vrati broj (stari slučaj)
+    if (v === 1 || v === '1') return VoteType.Upvote;
+    if (v === -1 || v === '-1') return VoteType.Downvote;
+
+    // Ako BE vrati enum kao string
+    if (typeof v === 'string') {
+      const s = v.trim().toLowerCase();
+      if (s === 'upvote') return VoteType.Upvote;
+      if (s === 'downvote') return VoteType.Downvote;
+    }
+
+    // Ako BE vrati { voteType: "Upvote" } ili slično (dešava se nekad)
+    if (typeof v === 'object' && v.voteType) {
+      return this.normalizeVote(v.voteType);
+    }
+
+    return null;
+  }
+
+
 
   // Helper function to convert status into string
   private resolveStatus(status: any): BlogStatus {
@@ -108,8 +131,10 @@ public getStatusLabel(status: BlogStatus): string {
     if (previous === VoteType.Upvote) {
       this.blogService.removeVote(this.blog.id).subscribe({
         next: () => {
-          this.blog!.currentUserVote = undefined;
+          this.blog!.currentUserVote = null;
           this.blog!.voteScore = (this.blog!.voteScore || 0) - 1;
+
+          this.loadBlog(this.blog!.id);
         },
         error: (err) => console.error('Error removing vote:', err)
       });
@@ -126,8 +151,10 @@ public getStatusLabel(status: BlogStatus): string {
     if (previous === VoteType.Downvote) {
       this.blogService.removeVote(this.blog.id).subscribe({
         next: () => {
-          this.blog!.currentUserVote = undefined;
+          this.blog!.currentUserVote = null;
           this.blog!.voteScore = (this.blog!.voteScore || 0) + 1;
+          
+          this.loadBlog(this.blog!.id);
         },
         error: (err) => console.error('Error removing vote:', err)
       });
