@@ -1,0 +1,117 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { EncountersService } from '../encounters.service';
+import { LocationTrackerService } from '../location-tracker.service';
+import { ActiveEncounter } from '../model/encounter';
+import { Subscription } from 'rxjs';
+
+@Component({
+  selector: 'xp-active-encounters',
+  templateUrl: './active-encounters.component.html',
+  styleUrls: ['./active-encounters.component.css']
+})
+export class ActiveEncountersComponent implements OnInit, OnDestroy {
+  activeEncounters: ActiveEncounter[] = [];
+  isTracking = false;
+  private updateSubscription?: Subscription;
+  private completionSubscription?: Subscription;
+  private completedEncounterIds = new Set<number>();
+
+  constructor(
+    private encountersService: EncountersService,
+    private locationTracker: LocationTrackerService
+  ) {}
+
+  ngOnInit(): void {
+    this.loadActiveEncounters();
+    
+    // Subscribe to location tracker updates
+    this.updateSubscription = this.locationTracker.activeEncountersUpdated.subscribe(
+      (encounters) => {
+        this.activeEncounters = encounters;
+        console.log('Active encounters updated from tracker:', encounters);
+      }
+    );
+
+    // Subscribe to encounter completions
+    this.completionSubscription = this.locationTracker.encounterCompleted.subscribe(
+      (encounter) => {
+        this.onEncounterCompleted(encounter);
+      }
+    );
+
+    this.isTracking = this.locationTracker.isCurrentlyTracking();
+  }
+
+  ngOnDestroy(): void {
+    this.updateSubscription?.unsubscribe();
+    this.completionSubscription?.unsubscribe();
+  }
+
+  loadActiveEncounters(): void {
+    this.encountersService.getMyActiveEncounters().subscribe({
+      next: (encounters) => {
+        this.activeEncounters = encounters || [];
+        
+        // Start tracking if there are active encounters
+        if (encounters.length > 0 && !this.locationTracker.isCurrentlyTracking()) {
+          this.locationTracker.startTracking();
+          this.isTracking = true;
+        }
+      },
+      error: (err) => {
+        console.error('Error loading active encounters:', err);
+      }
+    });
+  }
+
+  startTracking(): void {
+    this.locationTracker.startTracking();
+    this.isTracking = true;
+  }
+
+  stopTracking(): void {
+    this.locationTracker.stopTracking();
+    this.isTracking = false;
+  }
+
+  private onEncounterCompleted(activeEncounter: ActiveEncounter): void {
+    // Prevent duplicate alerts for the same encounter
+    if (this.completedEncounterIds.has(activeEncounter.id)) {
+      return;
+    }
+    
+    this.completedEncounterIds.add(activeEncounter.id);
+    alert(`🎉 Congratulations! You completed "${activeEncounter.encounterTitle}" and earned ${activeEncounter.encounterXp} XP!`);
+    
+    // Reload active encounters to remove completed one
+    setTimeout(() => {
+      this.loadActiveEncounters();
+    }, 1000);
+  }
+
+  getProgressPercentage(activeEncounter: ActiveEncounter): number {
+    if (!activeEncounter.requiredPeopleCount) {
+      return 0;
+    }
+    
+    const current = activeEncounter.currentPeopleInRange || 0;
+    const required = activeEncounter.requiredPeopleCount;
+    return Math.min(100, (current / required) * 100);
+  }
+
+  getStatusColor(activeEncounter: ActiveEncounter): string {
+    if (!activeEncounter.isWithinRange) {
+      return '#f44336'; // Red - out of range
+    }
+    
+    if (activeEncounter.requiredPeopleCount !== undefined && activeEncounter.requiredPeopleCount !== null) {
+      const progress = this.getProgressPercentage(activeEncounter);
+      if (progress >= 100) {
+        return '#4caf50'; // Green - ready to complete
+      }
+      return '#ff9800'; // Orange - in progress
+    }
+    
+    return '#2196f3'; // Blue - active
+  }
+}

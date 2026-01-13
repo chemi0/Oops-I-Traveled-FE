@@ -1,0 +1,122 @@
+import { Injectable, OnDestroy } from '@angular/core';
+import { interval, Subscription, Subject } from 'rxjs';
+import { switchMap } from 'rxjs/operators';
+import { EncountersService } from './encounters.service';
+import { ActiveEncounter, LocationDto } from './model/encounter';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class LocationTrackerService implements OnDestroy {
+  private trackingSubscription?: Subscription;
+  private isTracking = false;
+  private currentPosition?: GeolocationPosition;
+  
+  // Observable that emits updated active encounters
+  public activeEncountersUpdated = new Subject<ActiveEncounter[]>();
+  
+  // Observable that emits when an encounter is completed
+  public encounterCompleted = new Subject<ActiveEncounter>();
+
+  constructor(private encountersService: EncountersService) {}
+
+  startTracking(): void {
+    if (this.isTracking) {
+      return;
+    }
+
+    this.isTracking = true;
+
+    // Get initial position
+    this.updateCurrentPosition();
+
+    // Send location update every 10 seconds
+    this.trackingSubscription = interval(10000)
+      .pipe(
+        switchMap(() => {
+          return new Promise<LocationDto>((resolve, reject) => {
+            if (navigator.geolocation) {
+              navigator.geolocation.getCurrentPosition(
+                (position) => {
+                  this.currentPosition = position;
+                  const location: LocationDto = {
+                    latitude: position.coords.latitude,
+                    longitude: position.coords.longitude
+                  };
+                  resolve(location);
+                },
+                (error) => {
+                  reject(error);
+                }
+              );
+            } else {
+              reject(new Error('Geolocation not supported'));
+            }
+          });
+        }),
+        switchMap((location: LocationDto) => {
+          return this.encountersService.updateLocation(location);
+        })
+      )
+      .subscribe({
+        next: (activeEncounters: ActiveEncounter[] | null) => {
+          if (activeEncounters === null || activeEncounters === undefined) {
+            return;
+          }
+          
+          this.activeEncountersUpdated.next(activeEncounters);
+          
+          // Check if any encounters were just completed
+          this.checkForCompletions(activeEncounters);
+        },
+        error: (error) => {
+          console.error('Error updating location:', error);
+        }
+      });
+  }
+
+  stopTracking(): void {
+    this.isTracking = false;
+    
+    if (this.trackingSubscription) {
+      this.trackingSubscription.unsubscribe();
+      this.trackingSubscription = undefined;
+    }
+  }
+
+  getCurrentPosition(): GeolocationPosition | undefined {
+    return this.currentPosition;
+  }
+
+  private updateCurrentPosition(): void {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          this.currentPosition = position;
+          console.log('Initial position obtained:', position.coords);
+        },
+        (error) => {
+          console.error('Error getting initial position:', error);
+        }
+      );
+    }
+  }
+
+  private checkForCompletions(activeEncounters: ActiveEncounter[]): void {
+    activeEncounters.forEach(ae => {
+      if (ae.requiredPeopleCount !== undefined && 
+          ae.currentPeopleInRange !== undefined &&
+          ae.currentPeopleInRange >= ae.requiredPeopleCount) {
+        this.encounterCompleted.next(ae);
+      }
+    });
+  }
+
+  isCurrentlyTracking(): boolean {
+    return this.isTracking;
+  }
+
+  ngOnDestroy(): void {
+    this.stopTracking();
+  }
+}
