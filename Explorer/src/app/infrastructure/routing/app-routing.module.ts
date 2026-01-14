@@ -39,6 +39,7 @@ import { BundlesComponent } from 'src/app/feature-modules/tour-authoring/bundles
 // Shopping cart
 import { ToursBrowserComponent } from 'src/app/feature-modules/shopping-cart/components/tours-browser/tours-browser.component';
 import { TokensComponent } from 'src/app/feature-modules/shopping-cart/components/tokens/tokens.component';
+import { BundlesBrowserComponent } from 'src/app/feature-modules/shopping-cart/components/bundles-browser/bundles-browser.component';
 
 // Tour execution
 import { TouristMapComponent } from 'src/app/feature-modules/tour-execution/tourist-map/tourist-map.component';
@@ -66,6 +67,7 @@ const routes: Routes = [
   // Shopping cart
   { path: 'browse', component: ToursBrowserComponent, canActivate: [AuthGuard] },
   { path: 'tokens', component: TokensComponent, canActivate: [AuthGuard] },
+  { path: 'bundle-browser', component: BundlesBrowserComponent, canActivate: [AuthGuard] },
 
   // Administration
   { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },

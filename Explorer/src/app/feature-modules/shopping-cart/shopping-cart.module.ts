@@ -5,6 +5,9 @@ import { FormsModule } from '@angular/forms';
 import { CartComponent } from './components/cart/cart.component';
 import { CheckoutDialogComponent } from './components/checkout-dialog/checkout-dialog.component';
 import { ToursBrowserComponent } from './components/tours-browser/tours-browser.component';
+import { BundlesBrowserComponent } from './components/bundles-browser/bundles-browser.component';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 // Angular Material
 import { MatDialogModule } from '@angular/material/dialog';
@@ -16,7 +19,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 
 @NgModule({
-  declarations: [CartComponent, CheckoutDialogComponent, ToursBrowserComponent],
+  declarations: [CartComponent, CheckoutDialogComponent, ToursBrowserComponent, BundlesBrowserComponent],
   imports: [
     CommonModule,
     FormsModule,
@@ -28,9 +31,11 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     MatCheckboxModule,
     MatSelectModule,
     MatFormFieldModule,
+    MatProgressSpinnerModule,
+    MatSnackBarModule
   ],
   exports: [
     CartComponent, // ⬅️ da može da se koristi kao <app-cart>
   ],
 })
-export class ShoppingCartModule {}
+export class ShoppingCartModule { }

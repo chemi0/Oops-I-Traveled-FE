@@ -28,6 +28,11 @@
         <span>Local foods</span>
       </button>
 
+      <button *ngIf="user?.role === 'tourist' || user?.role === 'author'" mat-menu-item routerLink="/bundle-browser">
+        <mat-icon>inventory_2</mat-icon>
+        <span>Tour Packages</span>
+      </button>
+
       <!-- Autor: može i njemu browse/map ako imate -->
       <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/available-tours">
         <mat-icon>travel_explore</mat-icon>

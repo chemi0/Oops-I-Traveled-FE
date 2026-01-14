@@ -26,7 +26,7 @@ export class ToursBrowserComponent implements OnInit {
     private publishedToursService: PublishedToursService,
     private cart: ShoppingCartService,
     private tokenService: TourPurchaseTokenService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     // Ucitavanje tura
@@ -43,8 +43,13 @@ export class ToursBrowserComponent implements OnInit {
 
     // Slusaj promene u korpi
     this.cart.cart$.subscribe((cart) => {
-      if (cart) this.cartItems = cart.items.map((i) => i.tourId);
-      else this.cartItems = [];
+      if (cart) {
+        this.cartItems = cart.items
+          .map((i) => i.tourId)
+          .filter((id): id is number => id !== undefined);
+      } else {
+        this.cartItems = [];
+      }
     });
 
     // inicijalno ucitavanje korpe
