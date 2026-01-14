@@ -37,7 +37,6 @@ export class BundleFormComponent implements OnInit {
     // Load tours
     this.toursService.getToursByCreator().subscribe(paged => {
       this.tours = paged.results;
-      // Ako je create, inicijalno automatski izračunata cena
       if (!this.isEdit) {
         this.updatePrice();
       }
@@ -61,47 +60,45 @@ export class BundleFormComponent implements OnInit {
     return this.bundleForm.get('tourIds') as FormArray;
   }
 
-  onCheckboxChange(event: any) {
-    const tourId = Number(event.target.value);
-
-    if (event.target.checked) {
-      this.tourIdsFormArray.push(this.fb.control(tourId));
-    } else {
-      const index = this.tourIdsFormArray.controls.findIndex(x => x.value === tourId);
-      if (index >= 0) this.tourIdsFormArray.removeAt(index);
-    }
-
-    this.updatePrice();
+onCheckboxChange(event: any, tourId: number) {
+  if (event.checked) {
+    this.tourIdsFormArray.push(this.fb.control(tourId));
+  } else {
+    const index = this.tourIdsFormArray.controls.findIndex(x => x.value === tourId);
+    if (index >= 0) this.tourIdsFormArray.removeAt(index);
   }
+
+  this.updatePrice();
+}
 
   updatePrice() {
     const selectedTours = this.tours.filter(t => this.tourIdsFormArray.value.includes(t.id));
     const autoPrice = selectedTours.reduce((sum, t) => sum + t.price, 0);
 
-    // Ako je create ili cena je 0, automatski popuni
     if (!this.isEdit || this.bundleForm.get('price')?.value === 0) {
       this.bundleForm.patchValue({ price: autoPrice });
     }
   }
 
   submit() {
-    if (this.bundleForm.invalid) return;
+  if (this.bundleForm.invalid) return;
 
-    const formValue = this.bundleForm.value;
-    const payload = {
-      name: formValue.name,
-      price: formValue.price,
-      tourIds: formValue.tourIds
-    };
+  const formValue = this.bundleForm.value;
+  const name = formValue.name;
+  const price = formValue.price;
+  const tourIds: number[] = formValue.tourIds;
 
-    if (this.isEdit && this.bundleId) {
-      this.bundlesService.updateBundle(this.bundleId, payload).subscribe(() => {
-        this.router.navigate(['/my-bundles']);
-      });
-    } else {
-      this.bundlesService.createBundle(payload).subscribe(() => {
-        this.router.navigate(['/my-bundles']);
-      });
-    }
+  if (this.isEdit && this.bundleId) {
+    // Update ne prima tourIds
+    this.bundlesService.updateBundle(this.bundleId, name, price).subscribe(() => {
+      this.router.navigate(['/my-bundles']);
+    });
+  } else {
+    // Create prima tourIds
+    this.bundlesService.createBundle(name, tourIds, price).subscribe(() => {
+      this.router.navigate(['/my-bundles']);
+    });
+  }
+
   }
 }

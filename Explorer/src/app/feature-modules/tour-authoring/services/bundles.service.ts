@@ -8,7 +8,7 @@ import { environment } from 'src/env/environment';
   providedIn: 'root'
 })
 export class BundlesService {
-  private baseUrl = environment.apiHost + 'author/tour-bundles'; // <-- ovde
+  private baseUrl = environment.apiHost + 'author/tour-bundles';
 
   constructor(private http: HttpClient) {}
 
@@ -20,12 +20,13 @@ export class BundlesService {
     return this.http.get<TourBundle>(`${this.baseUrl}/${id}`);
   }
 
-  createBundle(bundle: Partial<TourBundle>): Observable<TourBundle> {
-    return this.http.post<TourBundle>(this.baseUrl, bundle);
+  createBundle(name: string, tourIds: number[], price: number): Observable<TourBundle> {
+    return this.http.post<TourBundle>(this.baseUrl, { name, tourIds, price });
   }
 
-  updateBundle(id: number, bundle: Partial<TourBundle>): Observable<TourBundle> {
-    return this.http.put<TourBundle>(`${this.baseUrl}/${id}`, bundle);
+  updateBundle(id: number, name: string, price: number): Observable<TourBundle> {
+    // Backend UpdateBundleRequest samo prima name i price, NE prima tourIds
+    return this.http.put<TourBundle>(`${this.baseUrl}/${id}`, { name, price });
   }
 
   deleteBundle(id: number): Observable<void> {
