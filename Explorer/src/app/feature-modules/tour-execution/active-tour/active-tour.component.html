@@ -104,7 +104,7 @@
               [disabled]="loading"
               class="next-button">
               <mat-icon>arrow_forward</mat-icon>
-              Continue to Next Keypoint
+              {{ isLastKeypoint ? 'Complete Tour' : 'Continue to Next Keypoint' }}
             </button>
           </div>
         </mat-card-content>
@@ -119,17 +119,12 @@
             <mat-icon class="completion-icon">emoji_events</mat-icon>
             <h4>Congratulations!</h4>
             <p>You have reached all keypoints on this tour!</p>
-            <p>Click "Complete Tour" below to finish.</p>
           </mat-card-content>
         </mat-card>
       </div>
 
       <!-- Action Buttons -->
       <div class="action-buttons">
-        <button mat-raised-button color="primary" (click)="completeTour()" [disabled]="loading || nextKeypoint" *ngIf="!nextKeypoint">
-          <mat-icon>check_circle</mat-icon>
-          Complete Tour
-        </button>
         <button mat-raised-button color="warn" (click)="abandonTour()" [disabled]="loading && !nextKeypoint" *ngIf="nextKeypoint">
           <mat-icon>cancel</mat-icon>
           Abandon Tour

@@ -48,6 +48,9 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   mapWidth: string = '100%';
   mapHeight: string = '100%';
   currentLocationMarker: L.LatLng | undefined = undefined;
+  
+  // Button print logic
+  isLastKeypoint: boolean = false;
 
   // Subscriptions
   private statusCheckSubscription?: Subscription;
@@ -289,6 +292,8 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
         }
         
         this.loading = false;
+        this.isLastKeypoint = (this.visitedKeypointIds.length === this.routeWaypoints.length) // bangavo resenje ali radi
+        console.log(this.isLastKeypoint)
         this.showMessage('Secret revealed!');
       },
       error: (err) => {
