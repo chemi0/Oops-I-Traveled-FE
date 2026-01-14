@@ -1,0 +1,44 @@
+<div class="form-wrapper">
+    <div class="form-header">
+        <h2>{{bundle ? 'Edit Bundle' : 'Create New Bundle'}}</h2>
+        <button class="close-btn" (click)="cancel()">&times;</button>
+    </div>
+
+    <form [formGroup]="bundleForm" (ngSubmit)="submit()">
+        <div class="form-section">
+            <label for="name">Bundle Name</label>
+            <input id="name" type="text" formControlName="name" placeholder="Enter bundle name">
+        </div>
+
+        <div class="form-section">
+            <label for="price">Bundle Price (AC)</label>
+            <input id="price" type="number" formControlName="price" placeholder="Enter price">
+            <small class="hint">Sum of selected tours: {{totalTourPrice}} AC</small>
+        </div>
+
+        <div class="tour-selection">
+            <label>Select Tours</label>
+            <div class="tour-grid">
+                <div class="tour-item" *ngFor="let tour of tours" [class.selected]="selectedTourIds.includes(tour.id!)"
+                    (click)="toggleTour(tour.id!)">
+                    <div class="tour-check">
+                        <i class="fas"
+                            [ngClass]="selectedTourIds.includes(tour.id!) ? 'fa-check-circle' : 'fa-circle'"></i>
+                    </div>
+                    <div class="tour-details">
+                        <span class="tour-name">{{tour.title}}</span>
+                        <span class="tour-price">{{tour.price}} AC</span>
+                    </div>
+                </div>
+            </div>
+            <p *ngIf="tours.length === 0" class="no-tours">No published tours available.</p>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn-cancel" (click)="cancel()">Cancel</button>
+            <button type="submit" class="btn-submit" [disabled]="bundleForm.invalid || selectedTourIds.length === 0">
+                {{bundle ? 'Update Bundle' : 'Create Bundle'}}
+            </button>
+        </div>
+    </form>
+</div>
