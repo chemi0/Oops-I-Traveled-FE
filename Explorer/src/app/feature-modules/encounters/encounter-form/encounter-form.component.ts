@@ -66,6 +66,8 @@ export class EncounterFormComponent implements OnChanges, OnInit {
       });
       this.mapType = 'updateWaypoint';
       this.waypointToUpdate = L.latLng(this.encounter.latitude, this.encounter.longitude);
+      if (this.encounter.requirements)
+        this.requirements = this.encounter.requirements;
     } else {
       this.encounterForm.patchValue({
         title: '',
@@ -144,6 +146,9 @@ export class EncounterFormComponent implements OnChanges, OnInit {
   }
 
   addRequirement(): void {
+    if (this.newRequirementDescription.trim() === '') {
+      return;
+    }
     this.requirements.push(this.newRequirementDescription);
     this.newRequirementDescription = '';
   }
@@ -156,14 +161,44 @@ export class EncounterFormComponent implements OnChanges, OnInit {
     if (!this.encounter || !this.shouldEdit) { return; }
     if (!this.validateForm()) { this.encounterForm.markAllAsTouched(); return; }
 
-    const payload: EncounterCreate = {
-      title: this.encounterForm.value.title || '',
-      description: this.encounterForm.value.description || '',
-      latitude: this.encounterForm.value.latitude || 0,
-      longitude: this.encounterForm.value.longitude || 0,
-      xp: this.encounterForm.value.xp || 0,
-      type: this.encounterForm.value.type || '',
-    };
+    let payload: EncounterCreate;
+    if (this.encounterForm.value.type === 'Misc') {
+      payload = {
+        title: this.encounterForm.value.title || '',
+        description: this.encounterForm.value.description || '',
+        latitude: this.encounterForm.value.latitude || 0,
+        longitude: this.encounterForm.value.longitude || 0,
+        xp: this.encounterForm.value.xp || 0,
+        type: this.encounterForm.value.type || '',
+        requirements: this.requirements || [],
+        requiredPeopleCount: undefined,
+        range: this.encounterForm.value.range || 0
+      };
+    } else if (this.encounterForm.value.type === 'Social') {
+      payload = {
+        title: this.encounterForm.value.title || '',
+        description: this.encounterForm.value.description || '',
+        latitude: this.encounterForm.value.latitude || 0,
+        longitude: this.encounterForm.value.longitude || 0,
+        xp: this.encounterForm.value.xp || 0,
+        type: this.encounterForm.value.type || '',
+        requirements: [],
+        requiredPeopleCount: this.encounterForm.value.pplToSolve || 0,
+        range: this.encounterForm.value.range || 0
+      };
+    } else {
+      payload = {
+        title: this.encounterForm.value.title || '',
+        description: this.encounterForm.value.description || '',
+        latitude: this.encounterForm.value.latitude || 0,
+        longitude: this.encounterForm.value.longitude || 0,
+        xp: this.encounterForm.value.xp || 0,
+        type: this.encounterForm.value.type || '',
+        requirements: [],
+        requiredPeopleCount: undefined,
+        range: this.encounterForm.value.range || 0
+      };
+    }
 
     this.encountersService.update(this.encounter.id, payload).subscribe({
       next: () => this.encounterUpdated.emit()
