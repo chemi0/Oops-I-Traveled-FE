@@ -49,8 +49,8 @@ const EMBED_PROVIDERS: EmbedProvider[] = [
 export function createMarkedRenderer(): any{
   const renderer = new marked.Renderer();
 
-  renderer.link = function ({ href, title, tokens }) {
-    if (!href) return this.parser.parseInline(tokens);
+  renderer.link = function (href: string, title: string | null, text: string) {
+    if (!href) return text;
 
     for (const provider of EMBED_PROVIDERS) {
       const match = href.match(provider.match);
@@ -60,7 +60,6 @@ export function createMarkedRenderer(): any{
       }
     }
 
-    const text = this.parser.parseInline(tokens);
     const safeTitle = title ? ` title="${title}"` : '';
     return `<a href="${href}" target="_blank" rel="noopener noreferrer"${safeTitle}>${text}</a>`;
   };

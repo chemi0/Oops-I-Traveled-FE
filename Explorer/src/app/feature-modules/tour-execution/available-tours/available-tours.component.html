@@ -47,7 +47,13 @@
             <ng-container matColumnDef="price">
               <th mat-header-cell *matHeaderCellDef>Price</th>
               <td mat-cell *matCellDef="let tour">
-                <span class="price">${{ tour.price.toFixed(2) }}</span>
+                <div class="price-cell">
+                  <span *ngIf="tour.isOnSale" class="sale-badge-small">-{{ tour.saleDiscountPercentage }}%</span>
+                  <span *ngIf="tour.isOnSale" class="original-price-small">${{ (tour.originalPrice || tour.price).toFixed(2) }}</span>
+                  <span class="price" [class.discounted-price]="tour.isOnSale">
+                    ${{ tour.price.toFixed(2) }}
+                  </span>
+                </div>
               </td>
             </ng-container>
 
