@@ -5,7 +5,7 @@ import { EquipmentComponent } from './equipment/equipment.component';
 import { FacilityComponent } from './facility/facility.component';
 import { FacilityFormComponent } from './facility-form/facility-form.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { UserManagementComponent } from './user-management/user-management.component';
 import { MonumentComponent } from './monument/monument.component';
 import { SharedModule } from 'src/app/shared/shared.module';
@@ -21,7 +21,7 @@ import { MonumentFormComponent } from './monument-form/monument-form.component';
     MonumentComponent,
     MonumentFormComponent,
   ],
-  imports: [CommonModule, MaterialModule, ReactiveFormsModule, SharedModule],
+  imports: [CommonModule, MaterialModule, ReactiveFormsModule, FormsModule, SharedModule],
   exports: [
     EquipmentComponent,
     EquipmentFormComponent,
@@ -30,4 +30,4 @@ import { MonumentFormComponent } from './monument-form/monument-form.component';
     UserManagementComponent,
   ],
 })
-export class AdministrationModule {}
+export class AdministrationModule { }

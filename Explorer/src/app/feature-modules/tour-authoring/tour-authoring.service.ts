@@ -7,6 +7,7 @@ import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Keypoint } from './model/keypoint.model';
 import { Equipment } from './model/equipment.model';
 import { TransportTime } from './model/transport-time.model';
+import { TourSale } from './model/tour-sale.model';
 
 @Injectable({
   providedIn: 'root'
@@ -70,15 +71,15 @@ export class TourService {
   }
 
   publishTour(tourId: number): Observable<void> {
-    return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/publish`, tourId);
+  return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/publish`, {});
   }
 
   activateTour(tourId: number): Observable<void> {
-    return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/activate`, tourId);
+    return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/activate`, {});
   }
-
+  
   archiveTour(tourId: number): Observable<void> {
-    return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/archive`, tourId);
+    return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/archive`, {});
   }
 
   addTransportTime(tourId:number,transportTime: TransportTime): Observable<TransportTime> {
@@ -91,5 +92,26 @@ export class TourService {
 
   deleteTransportTime(tourId: number, transportTimeId: number): Observable<void> {
     return this.http.delete<void>(environment.apiHost + 'author/tours/' + tourId + '/transport-times/' + transportTimeId);
+  }
+
+  // Tour Sales methods
+  getSales(): Observable<PagedResults<TourSale>> {
+    return this.http.get<PagedResults<TourSale>>(environment.apiHost + 'author/sales?page=0&pageSize=100');
+  }
+
+  getSaleById(id: number): Observable<TourSale> {
+    return this.http.get<TourSale>(environment.apiHost + 'author/sales/' + id);
+  }
+
+  createSale(sale: TourSale): Observable<TourSale> {
+    return this.http.post<TourSale>(environment.apiHost + 'author/sales', sale);
+  }
+
+  updateSale(sale: TourSale): Observable<TourSale> {
+    return this.http.put<TourSale>(environment.apiHost + 'author/sales/' + sale.id, sale);
+  }
+
+  deleteSale(id: number): Observable<void> {
+    return this.http.delete<void>(environment.apiHost + 'author/sales/' + id);
   }
 }

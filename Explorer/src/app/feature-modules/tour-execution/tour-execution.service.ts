@@ -109,4 +109,11 @@ export class TourExecutionService {
       tourExecutionId
     );
   }
+
+  // Get tours with active sales
+  getToursOnSale(): Observable<PagedResults<Tour>> {
+    return this.http.get<PagedResults<Tour>>(
+      environment.apiHost + 'tourist/tours/on-sale?page=0&pageSize=100'
+    );
+  }
 }

@@ -97,10 +97,36 @@ hr {
   color: white;
 }
 
+.price-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sale-badge-small {
+  background: #ff4444;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.original-price-small {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 14px;
+}
+
 .price {
   font-weight: 600;
   color: #1976d2;
   font-size: 16px;
+}
+
+.discounted-price {
+  color: #ff4444;
+  font-size: 18px;
 }
 
 .no-tours {

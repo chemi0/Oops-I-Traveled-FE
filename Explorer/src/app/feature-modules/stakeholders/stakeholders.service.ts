@@ -198,4 +198,12 @@ export class StakeholdersService {
   getMyWallet(): Observable<Wallet> {
     return this.http.get<Wallet>(environment.apiHost + 'tourist/wallet');
   }
+
+  getWalletForUser(userId: number): Observable<Wallet> {
+    return this.http.get<Wallet>(environment.apiHost + 'tourist/wallet/' + userId);
+  }
+
+  updateWallet(wallet: Wallet): Observable<Wallet> {
+    return this.http.put<Wallet>(environment.apiHost + 'tourist/wallet/' + wallet.id, wallet);
+  }
 }
