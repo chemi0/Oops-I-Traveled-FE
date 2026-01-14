@@ -34,10 +34,12 @@ import { ToursFormComponent } from 'src/app/feature-modules/tour-authoring/tour-
 import { MyToursComponent } from 'src/app/feature-modules/tour-authoring/my-tours/my-tours.component';
 import { SalesListComponent } from 'src/app/feature-modules/tour-authoring/sales-list/sales-list.component';
 import { SaleFormComponent } from 'src/app/feature-modules/tour-authoring/sale-form/sale-form.component';
+import { BundlesComponent } from 'src/app/feature-modules/tour-authoring/bundles/bundles.component';
 
 // Shopping cart
 import { ToursBrowserComponent } from 'src/app/feature-modules/shopping-cart/components/tours-browser/tours-browser.component';
 import { TokensComponent } from 'src/app/feature-modules/shopping-cart/components/tokens/tokens.component';
+import { BundlesBrowserComponent } from 'src/app/feature-modules/shopping-cart/components/bundles-browser/bundles-browser.component';
 
 // Tour execution
 import { TouristMapComponent } from 'src/app/feature-modules/tour-execution/tourist-map/tourist-map.component';
@@ -65,6 +67,7 @@ const routes: Routes = [
   // Shopping cart
   { path: 'browse', component: ToursBrowserComponent, canActivate: [AuthGuard] },
   { path: 'tokens', component: TokensComponent, canActivate: [AuthGuard] },
+  { path: 'bundle-browser', component: BundlesBrowserComponent, canActivate: [AuthGuard] },
 
   // Administration
   { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
@@ -105,10 +108,11 @@ const routes: Routes = [
   { path: 'sales', component: SalesListComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
   { path: 'sale-form', component: SaleFormComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
   { path: 'sale-form/:id', component: SaleFormComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
+  { path: 'bundles', component: BundlesComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
 
   // Problems
-  { path: 'admin-problems', component: AdminProblemsComponent, canActivate: [AuthGuard]},
-  { path: 'problem-details/:id', component: ProblemDetailsComponent, canActivate: [AuthGuard]},
+  { path: 'admin-problems', component: AdminProblemsComponent, canActivate: [AuthGuard] },
+  { path: 'problem-details/:id', component: ProblemDetailsComponent, canActivate: [AuthGuard] },
 
   // Journals
   { path: 'journals', component: JournalComponent, canActivate: [AuthGuard] },
@@ -151,4 +155,4 @@ const routes: Routes = [
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule],
 })
-export class AppRoutingModule {}
+export class AppRoutingModule { }

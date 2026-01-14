@@ -8,6 +8,7 @@ import { Keypoint } from './model/keypoint.model';
 import { Equipment } from './model/equipment.model';
 import { TransportTime } from './model/transport-time.model';
 import { TourSale } from './model/tour-sale.model';
+import { Bundle, BundleCreation } from './model/bundle.model';
 
 @Injectable({
   providedIn: 'root'
@@ -48,7 +49,7 @@ export class TourService {
     return this.http.put<Keypoint>(environment.apiHost + 'author/tours/' + tourId + '/keypoints/' + keypoint.id, keypoint);
   }
 
-  deleteKeypoint(tourId: number, keypointId: number): Observable<Keypoint>{
+  deleteKeypoint(tourId: number, keypointId: number): Observable<Keypoint> {
     return this.http.delete<Keypoint>(environment.apiHost + 'author/tours/' + tourId + '/keypoints/' + keypointId);
   }
   addEquipment(tourId: number, equipmentId: number): Observable<void> {
@@ -82,11 +83,11 @@ export class TourService {
     return this.http.put<void>(environment.apiHost + `author/tours/${tourId}/archive`, {});
   }
 
-  addTransportTime(tourId:number,transportTime: TransportTime): Observable<TransportTime> {
+  addTransportTime(tourId: number, transportTime: TransportTime): Observable<TransportTime> {
     return this.http.post<TransportTime>(environment.apiHost + 'author/tours/' + tourId + '/transport-times', transportTime);
   }
 
-  updateTransportTime(tourId: number,transportTime: TransportTime): Observable<TransportTime> {
+  updateTransportTime(tourId: number, transportTime: TransportTime): Observable<TransportTime> {
     return this.http.put<TransportTime>(environment.apiHost + 'author/tours/' + tourId + '/transport-times/' + transportTime.id, transportTime);
   }
 
@@ -113,5 +114,34 @@ export class TourService {
 
   deleteSale(id: number): Observable<void> {
     return this.http.delete<void>(environment.apiHost + 'author/sales/' + id);
+  }
+
+  // Bundle methods
+  getBundles(): Observable<Bundle[]> {
+    return this.http.get<Bundle[]>(environment.apiHost + 'author/bundles');
+  }
+
+  getBundleById(id: number): Observable<Bundle> {
+    return this.http.get<Bundle>(environment.apiHost + 'author/bundles/' + id);
+  }
+
+  createBundle(bundle: BundleCreation): Observable<Bundle> {
+    return this.http.post<Bundle>(environment.apiHost + 'author/bundles', bundle);
+  }
+
+  updateBundle(id: number, bundle: BundleCreation): Observable<Bundle> {
+    return this.http.put<Bundle>(environment.apiHost + 'author/bundles/' + id, bundle);
+  }
+
+  deleteBundle(id: number): Observable<void> {
+    return this.http.delete<void>(environment.apiHost + 'author/bundles/' + id);
+  }
+
+  publishBundle(id: number): Observable<Bundle> {
+    return this.http.put<Bundle>(environment.apiHost + 'author/bundles/publish/' + id, {});
+  }
+
+  archiveBundle(id: number): Observable<Bundle> {
+    return this.http.put<Bundle>(environment.apiHost + 'author/bundles/archive/' + id, {});
   }
 }
