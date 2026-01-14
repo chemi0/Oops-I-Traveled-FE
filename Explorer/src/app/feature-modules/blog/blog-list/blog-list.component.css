@@ -114,6 +114,12 @@ hr {
   color: #555;
   margin-bottom: 15px;
   line-height: 1.6;
+
+  /* CLAMP */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .blog-description p {

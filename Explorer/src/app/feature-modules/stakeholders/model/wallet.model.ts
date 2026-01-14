@@ -1,5 +1,5 @@
 export interface Wallet {
     id: number;
-    tuoristId: number;
+    touristId: number;
     balance: number;
 }

@@ -32,6 +32,8 @@ import { AuthorProblemsComponent } from 'src/app/feature-modules/stakeholders/au
 // Tours
 import { ToursFormComponent } from 'src/app/feature-modules/tour-authoring/tour-form/tour-form.component';
 import { MyToursComponent } from 'src/app/feature-modules/tour-authoring/my-tours/my-tours.component';
+import { SalesListComponent } from 'src/app/feature-modules/tour-authoring/sales-list/sales-list.component';
+import { SaleFormComponent } from 'src/app/feature-modules/tour-authoring/sale-form/sale-form.component';
 
 // Shopping cart
 import { ToursBrowserComponent } from 'src/app/feature-modules/shopping-cart/components/tours-browser/tours-browser.component';
@@ -45,6 +47,11 @@ import { ActiveTourComponent } from 'src/app/feature-modules/tour-execution/acti
 import { AvailableToursComponent } from 'src/app/feature-modules/tour-execution/available-tours/available-tours.component';
 import { AdminProblemsComponent } from 'src/app/feature-modules/stakeholders/admin-problems/admin-problems.component';
 import { ProblemDetailsComponent } from 'src/app/feature-modules/stakeholders/problem-details/problem-details.component';
+
+import { EncounterControlsComponent } from 'src/app/feature-modules/encounters/encounter-controls/encounter-controls.component';
+import { EncounterMapComponent } from 'src/app/feature-modules/encounters/encounter-map/encounter-map.component';
+// Local Foods  
+import { LocalFoodsComponent } from '../../feature-modules/local-foods/local-foods.component';
 
 const routes: Routes = [
   // Default
@@ -78,6 +85,10 @@ const routes: Routes = [
   { path: 'blogs', component: BlogFeedComponent, canActivate: [AuthGuard] },          //list of visible blogs
   { path: 'blogs/:id', component: BlogViewComponent, canActivate: [AuthGuard] },
 
+  // Encounters
+  { path: 'encounter-controls', component: EncounterControlsComponent, canActivate: [AuthGuard], data: { roles: ['administrator'] } },
+  { path: 'encounter-map', component: EncounterMapComponent, canActivate: [AuthGuard], data: { roles: ['tourist'] } },
+
   // Meetup & Tours
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard], data: { roles: ['author', 'tourist'] } },
   { path: 'profile/:id', component: ProfileComponent, canActivate: [AuthGuard] },
@@ -89,6 +100,12 @@ const routes: Routes = [
   { path: 'tour/new', component: ToursFormComponent, canActivate: [AuthGuard] },
   { path: 'tour/:id', component: ToursFormComponent, canActivate: [AuthGuard] },
   { path: 'manage-tours', component: MyToursComponent, canActivate: [AuthGuard] },
+
+  // Sales
+  { path: 'sales', component: SalesListComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
+  { path: 'sale-form', component: SaleFormComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
+  { path: 'sale-form/:id', component: SaleFormComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
+
   // Problems
   { path: 'admin-problems', component: AdminProblemsComponent, canActivate: [AuthGuard]},
   { path: 'problem-details/:id', component: ProblemDetailsComponent, canActivate: [AuthGuard]},
@@ -108,6 +125,9 @@ const routes: Routes = [
 
   // Preferences
   { path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
+
+  // Local Foods
+  { path: 'local-foods', component: LocalFoodsComponent }, // svi (autor + turist)
 
   // Lazy-loaded modules
   {

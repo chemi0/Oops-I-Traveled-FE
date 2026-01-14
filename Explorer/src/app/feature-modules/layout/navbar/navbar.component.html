@@ -34,6 +34,16 @@
         <span>View Map</span>
       </button>
 
+      <!-- Local foods za i turista i autora -->
+      <button
+        *ngIf="user?.role === 'tourist' || user?.role === 'author'"
+        mat-menu-item
+        routerLink="/local-foods"
+      >
+        <mat-icon>restaurant</mat-icon>
+        <span>Local foods</span>
+      </button>
+
       <!-- Autor: može i njemu browse/map ako imate -->
       <button
         *ngIf="user?.role === 'author'"
@@ -102,6 +112,12 @@
       <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/tour">
         <mat-icon>edit_road</mat-icon>
         <span>Manage Tours</span>
+      </button>
+
+      <!-- Autor: manage sales -->
+      <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/sales">
+        <mat-icon>local_offer</mat-icon>
+        <span>Tour Sales</span>
       </button>
     </mat-menu>
 

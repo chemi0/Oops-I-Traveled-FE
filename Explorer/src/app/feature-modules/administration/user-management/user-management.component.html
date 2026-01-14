@@ -32,16 +32,12 @@
             </span>
           </td>
           <td>
-            <button
-              type="button"
-              class="block-btn"
-              [disabled]="!user.isActive"
-              (click)="blockUser(user)">
+            <button type="button" class="block-btn" [disabled]="!user.isActive" (click)="blockUser(user)">
               Block
             </button>
           </td>
         </tr>
-        
+
         <tr>
           <td colspan="7">
             <button class="register-btn" type="button" (click)="toggleRegisterForm()">
@@ -99,5 +95,33 @@
       </tbody>
     </table>
   </article>
+  <article>
+    <h2>Wallet Management</h2>
+    <table class="wallet-table">
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Balance (AC)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let user of users">
+          <tr *ngIf="convertRoleToSting(user.role) === 'Tourist' && userWallets[user.id]">
+            <td>{{ user.username }}</td>
+            <td>
+              <mat-form-field appearance="outline" class="balance-input">
+                <input matInput type="number" [(ngModel)]="userWallets[user.id].balance" />
+              </mat-form-field>
+            </td>
+            <td>
+              <button color="primary" mat-raised-button (click)="updateWalletBalance(user)">
+                Update Balance
+              </button>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </article>
 </section>
-
