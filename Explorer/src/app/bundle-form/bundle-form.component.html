@@ -2,7 +2,6 @@
   <h2>{{ isEdit ? 'Edit Bundle' : 'Create Bundle' }}</h2>
 
   <form [formGroup]="bundleForm" (ngSubmit)="submit()">
-    
     <!-- Bundle Name -->
     <mat-form-field appearance="fill" class="full-width">
       <mat-label>Bundle Name</mat-label>
@@ -12,17 +11,12 @@
       </mat-error>
     </mat-form-field>
 
-    <!-- Suggested Price -->
-    <div class="suggested-price" *ngIf="suggestedPrice > 0">
-      Suggested Price: {{ suggestedPrice | currency }}
-    </div>
-
-    <!-- Bundle Price -->
+    <!-- Total Price (editable) -->
     <mat-form-field appearance="fill" class="full-width">
-      <mat-label>Bundle Price</mat-label>
-      <input matInput type="number" formControlName="price" required />
-      <mat-error *ngIf="bundleForm.get('price')?.hasError('required')">
-        Price is required
+      <mat-label>Total Price</mat-label>
+      <input matInput type="number" formControlName="price" />
+      <mat-error *ngIf="bundleForm.get('price')?.hasError('min')">
+        Price must be at least 0
       </mat-error>
     </mat-form-field>
 
@@ -30,12 +24,13 @@
     <h3>Select Tours</h3>
     <div *ngIf="tours.length > 0; else noTours">
       <div *ngFor="let tour of tours" class="tour-checkbox">
-        <mat-checkbox
-          [value]="tour.id"
-          [checked]="tourIdsFormArray.value.includes(tour.id)"
-          (change)="onCheckboxChange($event)">
-          {{ tour.title }} - {{ tour.price | currency }} ({{ tour.status }})
-        </mat-checkbox>
+<mat-checkbox
+  [checked]="tourIdsFormArray.value.includes(tour.id)"
+  (change)="onCheckboxChange($event)"
+>
+  {{ tour.title }} - {{ tour.price | currency }}
+</mat-checkbox>
+
       </div>
     </div>
     <ng-template #noTours>
@@ -51,27 +46,5 @@
         Cancel
       </button>
     </div>
-
-    <!-- Publish / Archive / Delete -->
-    <div *ngIf="isEdit" class="bundle-actions">
-      <button mat-button color="accent"
-              *ngIf="bundle?.status === 'Draft' && canPublish(bundle)"
-              (click)="publishBundle(bundle.id)">
-        Publish
-      </button>
-
-      <button mat-button color="warn"
-              *ngIf="bundle?.status === 'Published'"
-              (click)="archiveBundle(bundle.id)">
-        Archive
-      </button>
-
-      <button mat-button color="warn"
-              *ngIf="bundle?.status === 'Draft'"
-              (click)="deleteBundle(bundle.id)">
-        Delete
-      </button>
-    </div>
-
   </form>
 </div>
