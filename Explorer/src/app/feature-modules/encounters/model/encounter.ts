@@ -10,6 +10,8 @@ export interface Encounter {
     requiredPeopleCount?: number;
     range?: number;
     requirements?: string[];
+    hints?: string[];
+    imagePath?: string;
 }
 
 export interface ActiveEncounter {

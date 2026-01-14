@@ -4,6 +4,7 @@ import * as L from 'leaflet';
 import { Encounter } from '../model/encounter';
 import { EncounterCreate } from '../model/createEncounter';
 import { EncountersService } from '../encounters.service';
+import { UploadService } from 'src/app/shared/upload.service';
 
 @Component({
   selector: 'xp-encounter-form',
@@ -22,6 +23,10 @@ export class EncounterFormComponent implements OnChanges, OnInit {
   waypointSelected = false;
   requirements: string[] = [];
   newRequirementDescription: string = '';
+  hints: string[] = [];
+  newHintsText: string = '';
+  imagePath: string = '';
+  selectedImageFile: File | null = null;
 
   typeOptions = [
     { value: 'Social', label: 'Social' },
@@ -29,7 +34,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
     { value: 'Misc', label: 'Misc' }
   ];
 
-  constructor(private encountersService: EncountersService) {}
+  constructor(private encountersService: EncountersService, private uploadService: UploadService) {}
 
   ngOnChanges(): void {
     this.resetFormState();
@@ -47,7 +52,9 @@ export class EncounterFormComponent implements OnChanges, OnInit {
     xp: new FormControl(0, [Validators.required, Validators.min(0)]),
     type: new FormControl('', [Validators.required]),
     range: new FormControl(0, [Validators.required, Validators.min(0)]),
-    pplToSolve: new FormControl(0, [Validators.required, Validators.min(0)])
+    pplToSolve: new FormControl(0, [Validators.required, Validators.min(0)]),
+    hints: new FormControl(''),
+    imagePath: new FormControl('')
   });
 
   private resetFormState(): void {
@@ -68,6 +75,11 @@ export class EncounterFormComponent implements OnChanges, OnInit {
       this.waypointToUpdate = L.latLng(this.encounter.latitude, this.encounter.longitude);
       if (this.encounter.requirements)
         this.requirements = this.encounter.requirements;
+      if (this.encounter.hints)
+        this.hints = this.encounter.hints;
+      if (this.encounter.imagePath)
+        this.imagePath = this.encounter.imagePath;
+      this.newHintsText = this.hints.join(', ');
     } else {
       this.encounterForm.patchValue({
         title: '',
@@ -77,11 +89,17 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         xp: 0,
         type: '',
         range: 0,
-        pplToSolve: 0
+        pplToSolve: 0,
+        hints: '',
+        imagePath: ''
       });
       this.mapType = 'createWaypoint';
       this.waypointToUpdate = undefined;
     }
+
+    this.hints = [];
+    this.newHintsText = '';
+    this.imagePath = '';
 
     this.waypointSelected = false;
     this.showMap = false;
@@ -101,6 +119,10 @@ export class EncounterFormComponent implements OnChanges, OnInit {
 
   addEncounter(): void {
     if (!this.validateForm()) { this.encounterForm.markAllAsTouched(); return; }
+    
+    // Parse hints from comma-separated text
+    const parsedHints = this.newHintsText.split(',').map(hint => hint.trim()).filter(hint => hint !== '');
+    
     let payload: EncounterCreate;
     if (this.encounterForm.value.type === 'Misc') {
       payload = {
@@ -125,6 +147,20 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         requirements: [],
         requiredPeopleCount: this.encounterForm.value.pplToSolve || 0,
         range: this.encounterForm.value.range || 0
+      };
+    } else if (this.encounterForm.value.type === 'Location') {
+      payload = {
+        title: this.encounterForm.value.title || '',
+        description: this.encounterForm.value.description || '',
+        latitude: this.encounterForm.value.latitude || 0,
+        longitude: this.encounterForm.value.longitude || 0,
+        xp: this.encounterForm.value.xp || 0,
+        type: this.encounterForm.value.type || '',
+        requirements: [],
+        requiredPeopleCount: undefined,
+        range: this.encounterForm.value.range || 0,
+        hints: parsedHints,
+        imagePath: this.imagePath || undefined
       };
     } else {
       payload = {
@@ -157,9 +193,38 @@ export class EncounterFormComponent implements OnChanges, OnInit {
     this.requirements.splice(index, 1);
   }
 
+  onImageUpload(event: Event): void {
+  const input = event.target as HTMLInputElement;
+  if (input.files && input.files.length > 0) {
+    this.selectedImageFile = input.files[0];
+    
+    // Upload the image and get back the URL
+    this.uploadService.uploadImage(this.selectedImageFile).subscribe({
+      next: (res) => {
+        console.log('Upload response:', res);
+        console.log('Image URL:', res.imageUrl);
+        
+        // Extract just the relative path from the full URL
+        // If res.imageUrl is "https://localhost:44333/images/aa17a1a3-3c21-4800-b65a-36d9bbe5e12c.png"
+        // Extract "images/aa17a1a3-3c21-4800-b65a-36d9bbe5e12c.png"
+        const url = new URL(res.imageUrl);
+        this.imagePath = url.pathname.substring(1); // Remove leading '/'
+        
+        console.log('Component imagePath set to:', this.imagePath);
+      },
+      error: (err) => {
+        console.error('Image upload failed:', err);
+      }
+    });
+  }
+}
+
   updateEncounter(): void {
     if (!this.encounter || !this.shouldEdit) { return; }
     if (!this.validateForm()) { this.encounterForm.markAllAsTouched(); return; }
+
+    // Parse hints from comma-separated text
+    const parsedHints = this.newHintsText.split(',').map(hint => hint.trim()).filter(hint => hint !== '');
 
     let payload: EncounterCreate;
     if (this.encounterForm.value.type === 'Misc') {
@@ -185,6 +250,20 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         requirements: [],
         requiredPeopleCount: this.encounterForm.value.pplToSolve || 0,
         range: this.encounterForm.value.range || 0
+      };
+    } else if (this.encounterForm.value.type === 'Location') {
+      payload = {
+        title: this.encounterForm.value.title || '',
+        description: this.encounterForm.value.description || '',
+        latitude: this.encounterForm.value.latitude || 0,
+        longitude: this.encounterForm.value.longitude || 0,
+        xp: this.encounterForm.value.xp || 0,
+        type: this.encounterForm.value.type || '',
+        requirements: [],
+        requiredPeopleCount: undefined,
+        range: this.encounterForm.value.range || 0,
+        hints: parsedHints,
+        imagePath: this.imagePath || undefined
       };
     } else {
       payload = {

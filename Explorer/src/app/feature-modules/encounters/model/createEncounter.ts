@@ -8,4 +8,6 @@ export interface EncounterCreate {
     requiredPeopleCount?: number;
     range?: number;
     requirements?: string[];
+    hints?: string[];
+    imagePath?: string;
 }
