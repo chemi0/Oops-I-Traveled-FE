@@ -20,6 +20,8 @@ export class EncounterFormComponent implements OnChanges, OnInit {
   waypointToUpdate?: L.LatLng;
   showMap = false;
   waypointSelected = false;
+  requirements: string[] = [];
+  newRequirementDescription: string = '';
 
   typeOptions = [
     { value: 'Social', label: 'Social' },
@@ -43,7 +45,9 @@ export class EncounterFormComponent implements OnChanges, OnInit {
     latitude: new FormControl(0, [Validators.required]),
     longitude: new FormControl(0, [Validators.required]),
     xp: new FormControl(0, [Validators.required, Validators.min(0)]),
-    type: new FormControl('', [Validators.required])
+    type: new FormControl('', [Validators.required]),
+    range: new FormControl(0, [Validators.required, Validators.min(0)]),
+    pplToSolve: new FormControl(0, [Validators.required, Validators.min(0)])
   });
 
   private resetFormState(): void {
@@ -56,7 +60,9 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         latitude: this.encounter.latitude,
         longitude: this.encounter.longitude,
         xp: this.encounter.xp,
-        type: this.encounter.type
+        type: this.encounter.type,
+        range: this.encounter.range,
+        pplToSolve: this.encounter.requiredPeopleCount
       });
       this.mapType = 'updateWaypoint';
       this.waypointToUpdate = L.latLng(this.encounter.latitude, this.encounter.longitude);
@@ -67,7 +73,9 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         latitude: 0,
         longitude: 0,
         xp: 0,
-        type: ''
+        type: '',
+        range: 0,
+        pplToSolve: 0
       });
       this.mapType = 'createWaypoint';
       this.waypointToUpdate = undefined;
@@ -91,17 +99,57 @@ export class EncounterFormComponent implements OnChanges, OnInit {
 
   addEncounter(): void {
     if (!this.validateForm()) { this.encounterForm.markAllAsTouched(); return; }
-    const payload: EncounterCreate = {
-      title: this.encounterForm.value.title || '',
-      description: this.encounterForm.value.description || '',
-      latitude: this.encounterForm.value.latitude || 0,
-      longitude: this.encounterForm.value.longitude || 0,
-      xp: this.encounterForm.value.xp || 0,
-      type: this.encounterForm.value.type || ''
-    };
+    let payload: EncounterCreate;
+    if (this.encounterForm.value.type === 'Misc') {
+      payload = {
+        title: this.encounterForm.value.title || '',
+        description: this.encounterForm.value.description || '',
+        latitude: this.encounterForm.value.latitude || 0,
+        longitude: this.encounterForm.value.longitude || 0,
+        xp: this.encounterForm.value.xp || 0,
+        type: this.encounterForm.value.type || '',
+        requirements: this.requirements || [],
+        requiredPeopleCount: undefined,
+        range: this.encounterForm.value.range || 0
+      };
+    } else if (this.encounterForm.value.type === 'Social') {
+      payload = {
+        title: this.encounterForm.value.title || '',
+        description: this.encounterForm.value.description || '',
+        latitude: this.encounterForm.value.latitude || 0,
+        longitude: this.encounterForm.value.longitude || 0,
+        xp: this.encounterForm.value.xp || 0,
+        type: this.encounterForm.value.type || '',
+        requirements: [],
+        requiredPeopleCount: this.encounterForm.value.pplToSolve || 0,
+        range: this.encounterForm.value.range || 0
+      };
+    } else {
+      payload = {
+        title: this.encounterForm.value.title || '',
+        description: this.encounterForm.value.description || '',
+        latitude: this.encounterForm.value.latitude || 0,
+        longitude: this.encounterForm.value.longitude || 0,
+        xp: this.encounterForm.value.xp || 0,
+        type: this.encounterForm.value.type || '',
+        requirements: [],
+        requiredPeopleCount: undefined,
+        range: this.encounterForm.value.range || 0
+      };
+    }
+    console.log('Creating encounter with payload:', payload);
     this.encountersService.create(payload).subscribe({
       next: () => this.encounterUpdated.emit()
     });
+  }
+
+  addRequirement(): void {
+    this.requirements.push(this.newRequirementDescription);
+    this.newRequirementDescription = '';
+  }
+
+  deleteRequirement(index: number): void {
+    this.requirements.splice(index, 1);
   }
 
   updateEncounter(): void {

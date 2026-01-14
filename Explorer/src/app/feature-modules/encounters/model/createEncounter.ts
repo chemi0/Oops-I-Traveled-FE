@@ -7,4 +7,5 @@ export interface EncounterCreate {
     type: string;
     requiredPeopleCount?: number;
     range?: number;
+    requirements?: string[];
 }

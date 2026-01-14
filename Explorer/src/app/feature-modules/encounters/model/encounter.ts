@@ -9,6 +9,7 @@ export interface Encounter {
     type: string;
     requiredPeopleCount?: number;
     range?: number;
+    requirements?: string[];
 }
 
 export interface ActiveEncounter {
@@ -27,9 +28,17 @@ export interface ActiveEncounter {
     requiredPeopleCount?: number;
     currentPeopleInRange?: number;
     range?: number;
+    requirements?: Requirement[];
 }
 
 export interface LocationDto {
     latitude: number;
     longitude: number;
+}
+
+export interface Requirement {
+    id: number;
+    activeEncounterId: number;
+    description: string;
+    isMet: boolean;
 }

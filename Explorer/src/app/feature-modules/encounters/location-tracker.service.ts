@@ -83,7 +83,7 @@ export class LocationTrackerService implements OnDestroy {
           if (activeEncounters === null || activeEncounters === undefined) {
             return;
           }
-          
+
           this.activeEncountersUpdated.next(activeEncounters);
           
           // Check if any encounters were just completed
@@ -124,11 +124,11 @@ export class LocationTrackerService implements OnDestroy {
 
   private checkForCompletions(activeEncounters: ActiveEncounter[]): void {
     activeEncounters.forEach(ae => {
-      if (ae.requiredPeopleCount !== undefined && 
-          ae.currentPeopleInRange !== undefined &&
-          ae.currentPeopleInRange >= ae.requiredPeopleCount) {
-        this.encounterCompleted.next(ae);
-      }
+        if (ae.requiredPeopleCount !== undefined && 
+            ae.currentPeopleInRange !== undefined &&
+            ae.currentPeopleInRange >= ae.requiredPeopleCount) {
+          this.encounterCompleted.next(ae);
+        }
     });
   }
 

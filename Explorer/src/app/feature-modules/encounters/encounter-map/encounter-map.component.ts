@@ -134,6 +134,7 @@ export class EncounterMapComponent implements OnInit, OnDestroy {
 
   onMarkerClick(index: number): void {
     this.selectedEncounter = this.encounters[index];
+    console.log('Selected Encounter:', this.selectedEncounter);
     this.checkIfCanActivate();
   }
 
@@ -186,7 +187,8 @@ export class EncounterMapComponent implements OnInit, OnDestroy {
             activeEncounter.requiredPeopleCount !== undefined &&
             activeEncounter.currentPeopleInRange >= activeEncounter.requiredPeopleCount) {
           const xp = activeEncounter.encounterXp || this.selectedEncounter!.xp || 0;
-          alert(`🎉 Congratulations! You completed "${this.selectedEncounter!.title}" and earned ${xp} XP!`);
+          if (activeEncounter.encounterType === 'Social')
+            alert(`🎉 Congratulations! You completed "${this.selectedEncounter!.title}" and earned ${xp} XP!`);
           this.selectedEncounter = undefined;
           return;
         }

@@ -39,6 +39,64 @@
             </mat-error>
 		</mat-form-field>
 
+		<div *ngIf="encounterForm.get('type')?.value === 'Misc'"
+			 id="misc-fields">
+			<h3>Requirements</h3>
+			<mat-form-field>
+				<mat-label>New Requirement</mat-label>
+				<input matInput 
+					   [(ngModel)]="newRequirementDescription" 
+					   [ngModelOptions]="{standalone: true}"
+					   style="width: 80%;"/>
+			</mat-form-field>
+			<button color="primary" 
+					type="button" 
+					(click)="addRequirement()" 
+					mat-raised-button>
+				Add Requirement
+			</button>
+			<table *ngIf="requirements.length > 0">
+				<thead>
+					<tr>
+						<th></th>
+						<th>Description</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr *ngFor="let req of requirements ; let i = index">
+						<td>{{ i + 1 }}.</td>
+						<td>{{ req }}</td>
+						<td>
+							<button color="accent" 
+									mat-icon-button
+									(click)="deleteRequirement(i)"
+									matTooltip="Delete!">
+								<mat-icon>delete</mat-icon>
+							</button>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div *ngIf="encounterForm.get('type')?.value === 'Social'"
+			 id="social-fields">
+			<h3>Social Encounter Details</h3>
+
+			<mat-form-field>
+				<mat-label>People to Solve</mat-label>
+				<input matInput formControlName="pplToSolve" type="number" min="1" />
+				<mat-error *ngIf="encounterForm.get('pplToSolve')?.hasError('required')">
+					People to Solve is required
+				</mat-error>
+				<mat-error *ngIf="encounterForm.get('pplToSolve')?.hasError('min')">
+					People to Solve must be greater than 0
+				</mat-error>
+			</mat-form-field>
+		</div>
+
+
 		<xp-map *ngIf="showMap"
 						[mapType]="mapType"
 						[waypointToUpdate]="waypointToUpdate"
@@ -49,6 +107,17 @@
 		<mat-error *ngIf="waypointSelected === false && !shouldEdit">
 			Location is required
 		</mat-error>
+
+		<mat-form-field>
+			<mat-label>Range</mat-label>
+			<input matInput formControlName="range" type="number" min="1" />
+            <mat-error *ngIf="encounterForm.get('range')?.hasError('required')">
+                Range is required
+            </mat-error>
+			<mat-error *ngIf="encounterForm.get('range')?.hasError('min')">
+				Range must be greater than 0
+			</mat-error>
+		</mat-form-field>
 
 		<mat-form-field>
 			<mat-label>Latitude</mat-label>
