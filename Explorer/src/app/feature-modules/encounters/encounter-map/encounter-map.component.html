@@ -34,6 +34,14 @@
         <p>Range: {{ selectedEncounter.range }}m</p>
       </div>
 
+      <div *ngIf="selectedEncounter.type === 'Misc'" style="margin-top: 10px; padding: 10px; background-color: #f5f5f5; border-radius: 4px;">
+        <p><strong>Miscellaneous Challenge:</strong></p>
+        <p>Required tasks:</p>
+        <ul>
+          <li *ngFor="let req of selectedEncounter.requirements">{{ req }}</li>
+        </ul>
+      </div>
+
       <div *ngIf="!canActivate" style="margin-top: 15px; padding: 10px; background-color: #fff3cd; border-radius: 4px;">
         <mat-icon style="color: #856404; vertical-align: middle;">warning</mat-icon>
         <span style="color: #856404;"> You are too far from this encounter to activate it.</span>

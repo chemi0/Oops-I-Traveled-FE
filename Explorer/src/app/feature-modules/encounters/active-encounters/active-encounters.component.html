@@ -56,35 +56,52 @@
           </div>
         </div>
 
-        <!-- Social Encounter Progress -->
-        <div *ngIf="ae.requiredPeopleCount !== undefined && ae.requiredPeopleCount !== null" 
-             style="margin-top: 15px; padding: 15px; background-color: #f5f5f5; border-radius: 8px;">
-          <p style="margin: 0 0 10px 0; font-weight: 500;">
-            <mat-icon style="vertical-align: middle; font-size: 20px;">group</mat-icon>
-            Social Challenge Progress
-          </p>
-          
-          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
-            <mat-progress-bar 
-              mode="determinate" 
-              [value]="getProgressPercentage(ae)"
-              style="flex: 1;"
-              [color]="getProgressPercentage(ae) >= 100 ? 'primary' : 'accent'">
-            </mat-progress-bar>
-            <span style="font-weight: 600; min-width: 45px;">
-              {{ ae.currentPeopleInRange || 0 }}/{{ ae.requiredPeopleCount }}
-            </span>
-          </div>
-          
-          <p style="margin: 5px 0 0 0; font-size: 12px; color: #666;">
-            <mat-icon style="vertical-align: middle; font-size: 16px;">radio_button_checked</mat-icon>
-            {{ ae.currentPeopleInRange || 0 }} people currently in {{ ae.range }}m range
-          </p>
+        <div *ngIf="ae.encounterType === 'Social'">
+          <!-- Social Encounter Progress -->
+          <div *ngIf="ae.requiredPeopleCount !== undefined && ae.requiredPeopleCount !== null" 
+              style="margin-top: 15px; padding: 15px; background-color: #f5f5f5; border-radius: 8px;">
+            <p style="margin: 0 0 10px 0; font-weight: 500;">
+              <mat-icon style="vertical-align: middle; font-size: 20px;">group</mat-icon>
+              Social Challenge Progress
+            </p>
+            
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <mat-progress-bar 
+                mode="determinate" 
+                [value]="getProgressPercentage(ae)"
+                style="flex: 1;"
+                [color]="getProgressPercentage(ae) >= 100 ? 'primary' : 'accent'">
+              </mat-progress-bar>
+              <span style="font-weight: 600; min-width: 45px;">
+                {{ ae.currentPeopleInRange || 0 }}/{{ ae.requiredPeopleCount }}
+              </span>
+            </div>
+            
+            <p style="margin: 5px 0 0 0; font-size: 12px; color: #666;">
+              <mat-icon style="vertical-align: middle; font-size: 16px;">radio_button_checked</mat-icon>
+              {{ ae.currentPeopleInRange || 0 }} people currently in {{ ae.range }}m range
+            </p>
 
-          <div *ngIf="getProgressPercentage(ae) >= 100" 
-               style="margin-top: 10px; padding: 10px; background-color: #4caf50; color: white; border-radius: 4px; text-align: center;">
-            <mat-icon style="vertical-align: middle;">check_circle</mat-icon>
-            <strong>Ready to Complete!</strong>
+            <div *ngIf="getProgressPercentage(ae) >= 100" 
+                style="margin-top: 10px; padding: 10px; background-color: #4caf50; color: white; border-radius: 4px; text-align: center;">
+              <mat-icon style="vertical-align: middle;">check_circle</mat-icon>
+              <strong>Ready to Complete!</strong>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="ae.encounterType === 'Misc'">
+          <!-- Miscellaneous Encounter Details -->
+          <div style="margin-top: 15px; padding: 15px; background-color: #f5f5f5; border-radius: 8px;">
+            <p style="margin: 0 0 10px 0; font-weight: 500;">
+              <mat-icon style="vertical-align: middle; font-size: 20px;">list</mat-icon>
+              Challenge Requirements
+            </p>
+            <ul>
+              <li *ngFor="let req of ae.requirements"><mat-checkbox [checked]="req.isMet" 
+                                                                    (change)="checkRequirement(ae, req)"
+                                                                    [disabled]="!ae.isWithinRange">{{ req.description }}</mat-checkbox></li>
+            </ul>
           </div>
         </div>
 

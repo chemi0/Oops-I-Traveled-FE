@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { EncountersService } from '../encounters.service';
 import { LocationTrackerService } from '../location-tracker.service';
-import { ActiveEncounter } from '../model/encounter';
+import { ActiveEncounter, Requirement } from '../model/encounter';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -50,7 +50,7 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
   loadActiveEncounters(): void {
     this.encountersService.getMyActiveEncounters().subscribe({
       next: (encounters) => {
-        this.activeEncounters = encounters || [];
+        this.activeEncounters = this.attachRequirements(encounters || []);
         
         // Start tracking if there are active encounters
         if (encounters.length > 0 && !this.locationTracker.isCurrentlyTracking()) {
@@ -60,6 +60,44 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         console.error('Error loading active encounters:', err);
+      }
+    });
+  }
+
+  attachRequirements(encounters: ActiveEncounter[]): ActiveEncounter[] {
+    encounters.forEach(encounter => {
+          this.encountersService.getRequirements(encounter.id).subscribe({
+            next: (reqs) => {
+              encounter.requirements = reqs;
+              console.log('Loaded requirements for encounter', encounter.id, reqs);
+            }
+          });
+        });
+    return encounters;
+  }
+
+  checkRequirement(activeEncounter: ActiveEncounter, requirement: Requirement): void {
+    if (requirement.isMet) {
+      requirement.isMet = false;
+    } else {
+      requirement.isMet = true;
+    }
+    this.encountersService.completeRequirement(activeEncounter.id, requirement.id).subscribe({
+      next: () => {
+        console.log(`Requirement ${requirement.id} for encounter ${activeEncounter.id} completed on server.`);
+        let allCompleted = true;
+        activeEncounter.requirements?.forEach(req => {
+          if (!req.isMet) {
+            allCompleted = false;
+          }
+        });
+
+        if (allCompleted) {
+          this.onEncounterCompleted(activeEncounter);
+        }
+      },
+      error: (err) => {
+        console.error('Error completing requirement:', err);
       }
     });
   }
