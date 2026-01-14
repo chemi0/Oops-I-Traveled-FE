@@ -12,6 +12,7 @@ export class LocationTrackerService implements OnDestroy {
   private trackingSubscription?: Subscription;
   private isTracking = false;
   private currentPosition?: GeolocationPosition;
+  private previousActiveEncounters: ActiveEncounter[] = [];
   
   // Observable that emits updated active encounters
   public activeEncountersUpdated = new Subject<ActiveEncounter[]>();
@@ -123,13 +124,34 @@ export class LocationTrackerService implements OnDestroy {
   }
 
   private checkForCompletions(activeEncounters: ActiveEncounter[]): void {
+    // Check for encounters that were removed from the active list (completed)
+    this.previousActiveEncounters.forEach(prevEncounter => {
+      const stillActive = activeEncounters.find(ae => ae.id === prevEncounter.id);
+      if (!stillActive) {
+        // Encounter was removed from active list - it completed!
+        console.log('Encounter completed and removed from active list:', prevEncounter);
+        this.encounterCompleted.next(prevEncounter);
+      }
+    });
+
+    // Check for encounters that just reached their threshold (immediate completion)
     activeEncounters.forEach(ae => {
-        if (ae.requiredPeopleCount !== undefined && 
-            ae.currentPeopleInRange !== undefined &&
-            ae.currentPeopleInRange >= ae.requiredPeopleCount) {
+      if (ae.requiredPeopleCount !== undefined && 
+          ae.currentPeopleInRange !== undefined &&
+          ae.currentPeopleInRange >= ae.requiredPeopleCount) {
+        
+        // Only emit if this wasn't already at threshold in previous update
+        const prevEncounter = this.previousActiveEncounters.find(prev => prev.id === ae.id);
+        if (!prevEncounter || 
+            (prevEncounter.currentPeopleInRange || 0) < (prevEncounter.requiredPeopleCount || 0)) {
+          console.log('Encounter just reached completion threshold:', ae);
           this.encounterCompleted.next(ae);
         }
+      }
     });
+
+    // Update previous encounters for next check
+    this.previousActiveEncounters = JSON.parse(JSON.stringify(activeEncounters));
   }
 
   isCurrentlyTracking(): boolean {

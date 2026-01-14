@@ -110,7 +110,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
-        requirements: this.requirements || [],
+        requirements: this.requirements.length > 0 ? this.requirements : undefined,
         requiredPeopleCount: undefined,
         range: this.encounterForm.value.range || 0
       };
@@ -122,7 +122,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
-        requirements: [],
+        requirements: undefined,
         requiredPeopleCount: this.encounterForm.value.pplToSolve || 0,
         range: this.encounterForm.value.range || 0
       };
@@ -134,14 +134,18 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
-        requirements: [],
+        requirements: undefined,
         requiredPeopleCount: undefined,
         range: this.encounterForm.value.range || 0
       };
     }
     console.log('Creating encounter with payload:', payload);
     this.encountersService.create(payload).subscribe({
-      next: () => this.encounterUpdated.emit()
+      next: () => this.encounterUpdated.emit(),
+      error: (err) => {
+        console.error('Error creating encounter:', err);
+        alert('Failed to create encounter: ' + (err.error?.message || err.message || 'Please try again'));
+      }
     });
   }
 

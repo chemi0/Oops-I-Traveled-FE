@@ -119,11 +119,16 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
     }
     
     this.completedEncounterIds.add(activeEncounter.id);
-    alert(`🎉 Congratulations! You completed "${activeEncounter.encounterTitle}" and earned ${activeEncounter.encounterXp} XP!`);
+    
+    const encounterName = activeEncounter.encounterTitle || 'Unknown Encounter';
+    const xpEarned = activeEncounter.encounterXp || 0;
+    
+    alert(`🎉 Congratulations! You completed "${encounterName}" and earned ${xpEarned} XP!`);
     
     // Reload active encounters to remove completed one
     setTimeout(() => {
       this.loadActiveEncounters();
+      this.completedEncounterIds.delete(activeEncounter.id);
     }, 1000);
   }
 

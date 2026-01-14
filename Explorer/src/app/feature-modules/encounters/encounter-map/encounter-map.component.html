@@ -42,19 +42,24 @@
         </ul>
       </div>
 
-      <div *ngIf="!canActivate" style="margin-top: 15px; padding: 10px; background-color: #fff3cd; border-radius: 4px;">
+      <div *ngIf="isAlreadyActivated" style="margin-top: 15px; padding: 10px; background-color: #d1ecf1; border-radius: 4px;">
+        <mat-icon style="color: #0c5460; vertical-align: middle;">info</mat-icon>
+        <span style="color: #0c5460;"> You activated this encounter</span>
+      </div>
+
+      <div *ngIf="!isAlreadyActivated && !canActivate" style="margin-top: 15px; padding: 10px; background-color: #fff3cd; border-radius: 4px;">
         <mat-icon style="color: #856404; vertical-align: middle;">warning</mat-icon>
         <span style="color: #856404;"> You are too far from this encounter to activate it.</span>
       </div>
 
-      <div *ngIf="canActivate" style="margin-top: 15px; padding: 10px; background-color: #d4edda; border-radius: 4px;">
+      <div *ngIf="!isAlreadyActivated && canActivate" style="margin-top: 15px; padding: 10px; background-color: #d4edda; border-radius: 4px;">
         <mat-icon style="color: #155724; vertical-align: middle;">check_circle</mat-icon>
         <span style="color: #155724;"> You can activate this encounter!</span>
       </div>
     </mat-card-content>
     
     <mat-card-actions>
-      <button mat-raised-button color="primary" 
+      <button *ngIf="!isAlreadyActivated" mat-raised-button color="primary" 
               [disabled]="!canActivate"
               (click)="activateEncounter()">
         <mat-icon>play_arrow</mat-icon>
