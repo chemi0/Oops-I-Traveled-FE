@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "marked": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/marked": "^6.0.0"
+  }
+}
