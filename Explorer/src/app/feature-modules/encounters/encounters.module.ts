@@ -7,6 +7,7 @@ import { ActiveEncountersComponent } from './active-encounters/active-encounters
 import { MaterialModule } from '../../infrastructure/material/material.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '../../shared/shared.module';
+import { TourExecutionModule } from '../tour-execution/tour-execution.module';
 
 @NgModule({
   declarations: [
@@ -19,7 +20,8 @@ import { SharedModule } from '../../shared/shared.module';
     CommonModule,
     MaterialModule,
     ReactiveFormsModule,
-    SharedModule
+    SharedModule,
+    TourExecutionModule
   ],
   exports: [
     EncounterControlsComponent,

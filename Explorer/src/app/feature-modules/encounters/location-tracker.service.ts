@@ -3,6 +3,7 @@ import { interval, Subscription, Subject } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { EncountersService } from './encounters.service';
 import { ActiveEncounter, LocationDto } from './model/encounter';
+import { TourExecutionService } from '../tour-execution/tour-execution.service';
 
 @Injectable({
   providedIn: 'root'
@@ -18,7 +19,9 @@ export class LocationTrackerService implements OnDestroy {
   // Observable that emits when an encounter is completed
   public encounterCompleted = new Subject<ActiveEncounter>();
 
-  constructor(private encountersService: EncountersService) {}
+  constructor(private encountersService: EncountersService,
+              private tourLocationService: TourExecutionService
+  ) {}
 
   startTracking(): void {
     if (this.isTracking) {
@@ -46,7 +49,24 @@ export class LocationTrackerService implements OnDestroy {
                   resolve(location);
                 },
                 (error) => {
-                  reject(error);
+                  console.error('Error getting current location:', error);
+                  let lat: number = 45.2671;
+                  let lon: number = 19.8335;
+                  this.tourLocationService.getLocation().subscribe({
+                    next: (loc) => {
+                      lat = loc.latitude;
+                      lon = loc.longitude;
+
+                      const location: LocationDto = {
+                        latitude: lat,
+                        longitude: lon
+                      };
+                      resolve(location);
+                    },
+                    error: () => {
+                      console.error('Error fetching last known location, using default fallback.');
+                    }
+                  });
                 }
               );
             } else {

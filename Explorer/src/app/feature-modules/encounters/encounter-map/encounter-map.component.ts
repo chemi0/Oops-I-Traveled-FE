@@ -4,7 +4,8 @@ import { Encounter, LocationDto } from '../model/encounter';
 import { LocationTrackerService } from '../location-tracker.service';
 import * as L from 'leaflet';
 import { MatDialog } from '@angular/material/dialog';
-import { Subscription } from 'rxjs';
+import { Subscription, timestamp } from 'rxjs';
+import { TourExecutionService } from '../../tour-execution/tour-execution.service';
 
 @Component({
   selector: 'xp-encounter-map',
@@ -27,7 +28,8 @@ export class EncounterMapComponent implements OnInit, OnDestroy {
   constructor(
     private encountersService: EncountersService,
     private locationTracker: LocationTrackerService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private tourLocationService: TourExecutionService
   ) {}
 
   ngOnInit(): void {
@@ -71,6 +73,13 @@ export class EncounterMapComponent implements OnInit, OnDestroy {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           this.currentLocation = position;
+          this.tourLocationService.addLocation({
+            id: 0,
+            userId: 0,
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            timestamp: new Date()
+          })
           if (this.selectedEncounter) {
             this.checkIfCanActivate();
           }
@@ -78,21 +87,32 @@ export class EncounterMapComponent implements OnInit, OnDestroy {
         (error) => {
           console.error('Error getting current location:', error);
           alert('Please enable location access in your browser to activate encounters. Using fallback location.');
-          this.currentLocation = {
-            coords: {
-              latitude: 45.2671,
-              longitude: 19.8335,
-              accuracy: 0,
-              altitude: null,
-              altitudeAccuracy: null,
-              heading: null,
-              speed: null
+          let lat: number = 45.2671;
+          let lon: number = 19.8335;
+          this.tourLocationService.getLocation().subscribe({
+            next: (loc) => {
+              lat = loc.latitude;
+              lon = loc.longitude;
+              this.currentLocation = {
+                coords: {
+                  latitude: lat,
+                  longitude: lon,
+                  accuracy: 0,
+                  altitude: null,
+                  altitudeAccuracy: null,
+                  heading: null,
+                  speed: null
+                },
+                timestamp: Date.now()
+              } as GeolocationPosition;
+              if (this.selectedEncounter) {
+                this.checkIfCanActivate();
+              }
             },
-            timestamp: Date.now()
-          } as GeolocationPosition;
-          if (this.selectedEncounter) {
-            this.checkIfCanActivate();
-          }
+            error: () => {
+              console.error('Error fetching last known location, using default fallback.');
+            }
+          });
         }
       );
     } else {
@@ -123,6 +143,7 @@ export class EncounterMapComponent implements OnInit, OnDestroy {
       return;
     }
     
+    console.log("Current Location:", this.currentLocation.coords);
     const distance = this.calculateDistance(
       this.currentLocation.coords.latitude,
       this.currentLocation.coords.longitude,
