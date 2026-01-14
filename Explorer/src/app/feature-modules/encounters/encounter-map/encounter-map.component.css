@@ -1,11 +1,12 @@
 #encounter-map {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: block;
+    width: 100%;
+    min-height: 600px;
 }
 
 xp-map {
-    padding: 10px;
+    display: block;
+    width: 100%;
 }
 
 #title {

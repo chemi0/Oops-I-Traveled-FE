@@ -5,4 +5,6 @@ export interface EncounterCreate {
     latitude: number;
     xp: number;
     type: string;
+    requiredPeopleCount?: number;
+    range?: number;
 }
