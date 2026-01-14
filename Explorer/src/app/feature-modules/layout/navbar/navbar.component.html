@@ -113,6 +113,10 @@
         <mat-icon>edit_road</mat-icon>
         <span>Manage Tours</span>
       </button>
+      <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/my-bundles">
+      <mat-icon>folder_special</mat-icon>
+      <span>Manage Bundles</span>
+    </button>
     </mat-menu>
 
     <!-- EQUIPMENT -->
