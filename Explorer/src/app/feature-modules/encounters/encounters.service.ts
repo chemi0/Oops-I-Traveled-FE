@@ -20,10 +20,6 @@ export class EncountersService {
     return this.http.get<Encounter[]>(environment.apiHost + 'Encounter/active');
   }
 
-  getAvailableForTourist(): Observable<Encounter[]> {
-    return this.http.get<Encounter[]>(environment.apiHost + 'Encounter/available-for-tourist');
-  }
-
   getById(id: number): Observable<Encounter> {
     return this.http.get<Encounter>(environment.apiHost + 'Encounter/' + id);
   }

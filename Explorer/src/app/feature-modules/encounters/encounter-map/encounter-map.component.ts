@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { EncountersService } from '../encounters.service';
-import { Encounter, LocationDto } from '../model/encounter';
+import { Encounter, LocationDto, ActiveEncounter } from '../model/encounter';
 import { LocationTrackerService } from '../location-tracker.service';
 import * as L from 'leaflet';
 import { MatDialog } from '@angular/material/dialog';
@@ -22,6 +22,8 @@ export class EncounterMapComponent implements OnInit, OnDestroy {
   selectedEncounter?: Encounter;
   currentLocation?: GeolocationPosition;
   canActivate = false;
+  isAlreadyActivated = false;
+  activeEncounters: ActiveEncounter[] = [];
   private completionSubscription?: Subscription;
   private refreshInterval?: any;
 
@@ -34,15 +36,18 @@ export class EncounterMapComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.getEncounters();
+    this.getActiveEncounters();
     this.getCurrentLocation();
     
     this.completionSubscription = this.locationTracker.encounterCompleted.subscribe(() => {
       this.selectedEncounter = undefined;
       this.getEncounters();
+      this.getActiveEncounters();
     });
     
     this.refreshInterval = setInterval(() => {
       this.getEncounters();
+      this.getActiveEncounters();
     }, 15000);
   }
 
@@ -64,6 +69,21 @@ export class EncounterMapComponent implements OnInit, OnDestroy {
         console.error('Error fetching encounters for map:', err);
         this.showMap = true;
         this.mapType = 'default';
+      }
+    });
+  }
+
+  getActiveEncounters(): void {
+    this.encountersService.getMyActiveEncounters().subscribe({
+      next: (results: ActiveEncounter[]) => {
+        this.activeEncounters = results;
+        if (this.selectedEncounter) {
+          this.checkIfAlreadyActivated();
+        }
+      },
+      error: (err) => {
+        console.error('Error fetching active encounters:', err);
+        this.activeEncounters = [];
       }
     });
   }
@@ -135,6 +155,7 @@ export class EncounterMapComponent implements OnInit, OnDestroy {
   onMarkerClick(index: number): void {
     this.selectedEncounter = this.encounters[index];
     console.log('Selected Encounter:', this.selectedEncounter);
+    this.checkIfAlreadyActivated();
     this.checkIfCanActivate();
   }
 
@@ -154,6 +175,17 @@ export class EncounterMapComponent implements OnInit, OnDestroy {
 
     const requiredRange = this.selectedEncounter.range || 999999999999999;
     this.canActivate = distance <= requiredRange;
+  }
+
+  checkIfAlreadyActivated(): void {
+    if (!this.selectedEncounter) {
+      this.isAlreadyActivated = false;
+      return;
+    }
+
+    this.isAlreadyActivated = this.activeEncounters.some(
+      activeEncounter => activeEncounter.encounterId === this.selectedEncounter!.id
+    );
   }
 
   private calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -203,7 +235,16 @@ export class EncounterMapComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         console.error('Error activating encounter:', err);
-        alert('Failed to activate encounter. ' + (err.error?.message || 'Please try again.'));
+        console.error('Error details:', err.error);
+        let errorMsg = 'Failed to activate encounter.';
+        if (err.error?.details) {
+          errorMsg += ' Details: ' + err.error.details;
+        } else if (err.error?.message) {
+          errorMsg += ' ' + err.error.message;
+        } else if (err.message) {
+          errorMsg += ' ' + err.message;
+        }
+        alert(errorMsg);
       }
     });
   }
