@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { BundlesService } from '../feature-modules/tour-authoring/services/bundles.service';
-import { TourService } from '../feature-modules/tour-authoring/tour-authoring.service';
-import { Tour } from '../feature-modules/tour-authoring/model/tour.model';
+import { BundlesService } from '../services/bundles.service';
+import { Tour } from '../model/tour.model';
+import { TourService } from '../tour-authoring.service';
 
 @Component({
   selector: 'xp-bundle-form',

@@ -6,6 +6,8 @@ import { HomeComponent } from 'src/app/feature-modules/layout/home/home.componen
 import { LoginComponent } from 'src/app/infrastructure/auth/login/login.component';
 import { RegistrationComponent } from 'src/app/infrastructure/auth/registration/registration.component';
 
+import { MyBundlesComponent } from 'src/app/feature-modules/tour-authoring/my-bundles/my-bundles.component';
+import { BundleFormComponent } from 'src/app/feature-modules/tour-authoring/bundle-form/bundle-form.component';
 // Guards
 import { AuthGuard } from 'src/app/infrastructure/auth/auth.guard';
 
@@ -50,8 +52,6 @@ import { EncounterControlsComponent } from 'src/app/feature-modules/encounters/e
 import { EncounterMapComponent } from 'src/app/feature-modules/encounters/encounter-map/encounter-map.component';
 // Local Foods  
 import { LocalFoodsComponent } from '../../feature-modules/local-foods/local-foods.component';
-import { MyBundlesComponent } from 'src/app/my-bundles/my-bundles.component';
-import { BundleFormComponent } from 'src/app/bundle-form/bundle-form.component';
 
 const routes: Routes = [
   // Default

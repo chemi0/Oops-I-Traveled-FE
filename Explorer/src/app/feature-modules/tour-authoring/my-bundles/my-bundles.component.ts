@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { TourBundle } from '../feature-modules/tour-authoring/model/tour-bundle.model';
-import { BundlesService } from '../feature-modules/tour-authoring/services/bundles.service';
+import { TourBundle } from '../model/tour-bundle.model';
+import { BundlesService } from '../services/bundles.service';
+
 
 @Component({
   selector: 'xp-my-bundles',
