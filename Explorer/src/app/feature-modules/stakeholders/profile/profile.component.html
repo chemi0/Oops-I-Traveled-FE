@@ -1,64 +1,55 @@
-<div class="profile-container">
-    <div class="header-section">
-        <h1>Profile</h1>
-        <button mat-raised-button color="primary" (click)="onEditClicked(profile)">
-<div id="profile">
-    <p>Profile</p>
-    <hr>
-    <div id="profile-details">
-        <img [src]="profile.profileImageUrl" />
-        <p>{{profile.name}}</p>
-        <p>{{profile.surname}}</p>
-        <p>{{profile.email}}</p>
-        <p>{{profile.biography}}</p>
-        <p>{{profile.quote}}</p>
-        <br />
-        <button color="primary" (click)="onEditClicked(profile)" mat-icon-button>
-            <mat-icon>edit</mat-icon>
-            Edit Profile
-        </button>
-        <div class="wallet-container" *ngIf="wallet">
-            <mat-icon>account_balance_wallet</mat-icon>
-            <span class="wallet-balance">{{wallet.balance}} AC</span>
-        </div>
-    </div>
-    <hr>
-    
-    <div class="profile-content">
-        <div class="profile-card">
-            <div class="profile-image-section">
-                <img [src]="profile.profileImageUrl" [alt]="profile.name + ' ' + profile.surname"/>
+<div class="section flex-center">
+    <div class="profile-container-inner" *ngIf="!shouldRenderProfileForm">
+        <div class="profile-header-minimal">
+            <div class="avatar-container">
+                <mat-icon *ngIf="!profile.profileImageUrl" class="default-avatar">account_circle</mat-icon>
+                <img *ngIf="profile.profileImageUrl" [src]="profile.profileImageUrl" [alt]="profile.name"
+                    class="img-rounded profile-avatar-img">
+                <button mat-mini-fab color="primary" class="edit-avatar-fab" (click)="onEditClicked(profile)">
+                    <mat-icon>edit</mat-icon>
+                </button>
             </div>
-            
-            <div class="profile-details">
-                <div class="profile-field">
-                    <label>Name:</label>
-                    <span>{{profile.name}}</span>
-                </div>
-                <div class="profile-field">
-                    <label>Surname:</label>
-                    <span>{{profile.surname}}</span>
-                </div>
-                <div class="profile-field">
-                    <label>Email:</label>
-                    <span>{{profile.email}}</span>
-                </div>
-                <div class="profile-field" *ngIf="profile.biography">
-                    <label>Biography:</label>
-                    <span>{{profile.biography}}</span>
-                </div>
-                <div class="profile-field" *ngIf="profile.quote">
-                    <label>Quote:</label>
-                    <span class="quote-text">"{{profile.quote}}"</span>
-                </div>
+
+            <div class="profile-title-area">
+                <h1 class="text-bold">{{profile.name}} {{profile.surname}}</h1>
+                <p class="text-muted">{{profile.email}}</p>
+            </div>
+        </div>
+
+        <div class="flex-row flex-center" style="margin-top: var(--space-md); margin-bottom: var(--space-xl);">
+            <button mat-flat-button color="primary" (click)="onEditClicked(profile)" class="btn-primary">
+                Edit Profile
+            </button>
+
+            <div class="wallet-info-minimal flex-row flex-center" *ngIf="wallet">
+                <mat-icon color="accent">account_balance_wallet</mat-icon>
+                <span class="text-bold">{{wallet.balance}} AC</span>
+            </div>
+        </div>
+
+        <div class="profile-details-section" *ngIf="profile.biography || profile.quote">
+            <div *ngIf="profile.biography" class="detail-block">
+                <span class="detail-label">Biography</span>
+                <p>{{profile.biography}}</p>
+            </div>
+
+            <div *ngIf="profile.quote" class="detail-block">
+                <span class="detail-label">Quote</span>
+                <p class="italic-quote">"{{profile.quote}}"</p>
             </div>
         </div>
     </div>
-    
-    <div class="profile-form-section">
-        <xp-profile-form *ngIf="shouldRenderProfileForm && profile.id != null" [profile]="profile" (profileUpdated)="getProfile(profile.id)"></xp-profile-form>
-    <div>
-        <xp-profile-form *ngIf="shouldRenderProfileForm && profile.id != null" [profile]="profile"
-            (profileUpdated)="getProfile(profile.id)"></xp-profile-form>
+
+    <!-- In-place Edit Form (removes one card layer) -->
+    <div class="profile-edit-container" *ngIf="shouldRenderProfileForm">
+        <div class="flex-row"
+            style="justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+            <h2 style="margin: 0;">Update Profile</h2>
+            <button mat-icon-button (click)="shouldRenderProfileForm = false">
+                <mat-icon>close</mat-icon>
+            </button>
+        </div>
+        <xp-profile-form [profile]="profile"
+            (profileUpdated)="getProfile(profile.id!); shouldRenderProfileForm = false"></xp-profile-form>
     </div>
 </div>
