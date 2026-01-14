@@ -52,7 +52,8 @@ export class EncounterFormComponent implements OnChanges, OnInit {
     xp: new FormControl(0, [Validators.required, Validators.min(0)]),
     type: new FormControl('', [Validators.required]),
     range: new FormControl(0, [Validators.required, Validators.min(0)]),
-    pplToSolve: new FormControl(0, [Validators.required, Validators.min(0)]),
+    // pplToSolve: new FormControl(0, [Validators.required, Validators.min(0)]),
+    pplToSolve: new FormControl(0),
     hints: new FormControl(''),
     imagePath: new FormControl('')
   });
@@ -97,9 +98,9 @@ export class EncounterFormComponent implements OnChanges, OnInit {
       this.waypointToUpdate = undefined;
     }
 
-    this.hints = [];
-    this.newHintsText = '';
-    this.imagePath = '';
+    // this.hints = [];
+    // this.newHintsText = '';
+    // this.imagePath = '';
 
     this.waypointSelected = false;
     this.showMap = false;
@@ -177,7 +178,10 @@ export class EncounterFormComponent implements OnChanges, OnInit {
     }
     console.log('Creating encounter with payload:', payload);
     this.encountersService.create(payload).subscribe({
-      next: () => this.encounterUpdated.emit()
+      next: () => this.encounterUpdated.emit(),
+      error: (err) => {
+        console.error('Error: ', err);
+      }
     });
   }
 
@@ -225,6 +229,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
 
     // Parse hints from comma-separated text
     const parsedHints = this.newHintsText.split(',').map(hint => hint.trim()).filter(hint => hint !== '');
+    console.log(parsedHints);
 
     let payload: EncounterCreate;
     if (this.encounterForm.value.type === 'Misc') {
@@ -280,7 +285,10 @@ export class EncounterFormComponent implements OnChanges, OnInit {
     }
 
     this.encountersService.update(this.encounter.id, payload).subscribe({
-      next: () => this.encounterUpdated.emit()
+      next: () => this.encounterUpdated.emit(),
+      error: (err) => {
+        console.error('Error: ', err);
+      }
     });
   }
 
