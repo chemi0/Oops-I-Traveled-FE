@@ -1,18 +1,22 @@
 <div class="home-container">
   <section class="hero-section">
     <div class="hero-content">
-      <h1 class="hero-title">Putuj. Doživi. Zapiši.</h1>
-      <p class="hero-subtitle">Tvoj lični vodič za najbolje uspomene</p>
+      <h1 class="hero-title">Travel. Experience. Remember.</h1>
+      <p class="hero-subtitle">Your personal guide to the best memories</p>
 
       <div class="hero-actions">
-        <button class="btn-primary">
-          <i class="fas fa-plus"></i> Pronađi najbolju turu za sebe
+        <button
+          class="btn-primary"
+          mat-raised-button
+          [routerLink]="['/browse']"
+        >
+          <i class="fas fa-plus"></i> Find the best tour for you
         </button>
       </div>
     </div>
 
     <div class="hero-image">
-      <!-- Slajder slika -->
+      <!-- Image slider -->
       <div class="slideshow-container">
         <div
           class="slides"
@@ -27,7 +31,7 @@
           </div>
         </div>
 
-        <!-- Navigacione tačke -->
+        <!-- Navigation dots -->
         <div class="slide-dots">
           <button
             *ngFor="let slide of slides; let i = index"
@@ -38,7 +42,7 @@
           ></button>
         </div>
 
-        <!-- Strelice za navigaciju (opciono) -->
+        <!-- Navigation arrows (optional) -->
         <button
           class="slide-nav prev"
           (click)="prevSlide()"
@@ -56,4 +60,223 @@
       </div>
     </div>
   </section>
+
+  <!-- About us section -->
+  <section class="about-section">
+    <div class="section-content">
+      <h2 class="section-title">Why choose us?</h2>
+      <p class="section-description">
+        Our platform is designed to turn your travel dreams into unforgettable
+        experiences. We connect you with local guides, authentic tours, and
+        unique destinations around the world.
+      </p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-map-marked-alt"></i>
+          </div>
+          <h3>The best experience</h3>
+          <p>
+            From adventure trips to cultural city walks — we have something for
+            every traveler.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Secure Checkout</h3>
+          <p>
+            A safe payment system and quality guarantee for every booked tour.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <h3>Local Guides</h3>
+          <p>
+            Experiences are led by local experts who know the best hidden gems.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-comments"></i>
+          </div>
+          <h3>Traveler Reviews</h3>
+          <p>
+            Read experiences from other travelers before you make a decision.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works section -->
+  <section class="how-it-works-section">
+    <div class="section-content">
+      <h2 class="section-title">How does it work?</h2>
+      <p class="section-description">
+        Finding and buying your perfect tour has never been easier
+      </p>
+
+      <div class="steps-container">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Browse tours</h3>
+          <p>
+            Use our filters to find tours by destination, price, duration, and
+            interests.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Meet the guide</h3>
+          <p>
+            Check guide profiles, their qualifications, and reviews from
+            previous travelers.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Buy online</h3>
+          <p>
+            Once you find the best tour, pay securely through our system.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Explore and enjoy</h3>
+          <p>
+            Get all the information you need about the tour and you’re ready for
+            an unforgettable experience!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular destinations -->
+  <section class="destinations-section">
+    <div class="section-content">
+      <h2 class="section-title">Popular Destinations</h2>
+      <p class="section-description">
+        Discover the most popular tours that our travelers love
+      </p>
+
+      <div class="destinations-grid">
+        <div class="destination-card">
+          <div class="destination-image city-image"></div>
+          <div class="destination-info">
+            <h3>City Tours</h3>
+            <p>Explore the rich history and culture of the world’s great cities.</p>
+            <button class="btn-secondary" [routerLink]="['/browse', 'city']">
+              Explore <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="destination-card">
+          <div class="destination-image nature-image"></div>
+          <div class="destination-info">
+            <h3>Natural Wonders</h3>
+            <p>Dive into untouched nature and national parks.</p>
+            <button class="btn-secondary" [routerLink]="['/browse', 'nature']">
+              Explore <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="destination-card">
+          <div class="destination-image adventure-image"></div>
+          <div class="destination-info">
+            <h3>Adventure Challenges</h3>
+            <p>For those seeking adrenaline and unique experiences.</p>
+            <button
+              class="btn-secondary"
+              [routerLink]="['/browse', 'adventure']"
+            >
+              Explore <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Ready for your next trip?</h2>
+      <p>
+        Join thousands of happy travelers who have already found their perfect
+        tours.
+      </p>
+      <div class="cta-buttons">
+        <button class="btn-primary btn-large" [routerLink]="['/browse']">
+          Browse all tours
+        </button>
+        <button class="btn-secondary btn-large" [routerLink]="['/register']">
+          Sign up for free
+        </button>
+      </div>
+      <p class="cta-note">
+        Already have an account? <a [routerLink]="['/login']">Sign in here</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="home-footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <h3>Explorer</h3>
+        <p>Your place for the best tours!</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Platform</h4>
+          <a [routerLink]="['/browse']">All tours</a>
+          <a [routerLink]="['/about']">About us</a>
+          <a [routerLink]="['/blog']">Blog</a>
+          <a [routerLink]="['/contact']">Contact</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Support</h4>
+          <a [routerLink]="['/help']">Help & FAQ</a>
+          <a [routerLink]="['/terms']">Terms of use</a>
+          <a [routerLink]="['/privacy']">Privacy policy</a>
+          <a [routerLink]="['/safety']">Safety tips</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Follow us</h4>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"
+              ><i class="fab fa-facebook"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+          <p>Subscribe to our newsletter</p>
+          <div class="newsletter">
+            <input type="email" placeholder="Your email" />
+            <button class="btn-small">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
 </div>

@@ -1,9 +1,13 @@
 <div class="blog-list-container">
   <div class="header-section">
     <h1>Blogs</h1>
+    <p class="subtitle">Explore and discover blogs from our community</p>
   </div>
+  <hr>
 
-  <div class="filter-section">
+  <div class="filters-section">
+    <h3>Filters</h3>
+    <div class="filter-section">
     <span>Filter by Status:</span>
     <input type="radio" 
            name="statusFilter" 
@@ -20,6 +24,7 @@
            value="Famous" 
            (click)="changeFilter('Famous')" />
     <span class="status-badge status-famous">Famous</span>
+    </div>
   </div>
 
   <div *ngIf="blogs.length === 0" class="no-blogs">
@@ -41,8 +46,7 @@
              [alt]="blog.title" />
       </div>
 
-      <div class="blog-description">
-        <p>{{ blog.description }}</p>
+      <div class="blog-description" [innerHtml]="blog.htmlDescription">
       </div>
 
       <div class="blog-footer">

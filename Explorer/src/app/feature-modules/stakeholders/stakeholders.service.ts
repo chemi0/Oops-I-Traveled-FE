@@ -9,6 +9,7 @@ import { Journal } from './model/journal.model';
 import { TourPreference } from './tour-preference/model/tour-preference.model';
 import { Problem, ProblemMessage } from './model/problem.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { Wallet } from './model/wallet.model';
 
 @Injectable({
   providedIn: 'root',
@@ -192,5 +193,17 @@ export class StakeholdersService {
 
   deleteNotification(notificationId: number): Observable<void> {
     return this.http.delete<void>(environment.apiHost + 'notifications/' + notificationId);
+  }
+
+  getMyWallet(): Observable<Wallet> {
+    return this.http.get<Wallet>(environment.apiHost + 'tourist/wallet');
+  }
+
+  getWalletForUser(userId: number): Observable<Wallet> {
+    return this.http.get<Wallet>(environment.apiHost + 'tourist/wallet/' + userId);
+  }
+
+  updateWallet(wallet: Wallet): Observable<Wallet> {
+    return this.http.put<Wallet>(environment.apiHost + 'tourist/wallet/' + wallet.id, wallet);
   }
 }

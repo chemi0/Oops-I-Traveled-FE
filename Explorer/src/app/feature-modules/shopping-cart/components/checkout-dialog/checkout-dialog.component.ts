@@ -6,13 +6,14 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-checkout-dialog',
   templateUrl: './checkout-dialog.component.html',
+  styleUrls: ['./checkout-dialog.component.css']
 })
 export class CheckoutDialogComponent {
   isBuying = false;
   error: string | null = null;
 
   constructor(
-    @Inject(MAT_DIALOG_DATA) public data: { cart: any }, // stavi ShoppingCart kad ti je model stabilan
+    @Inject(MAT_DIALOG_DATA) public data: { cart: any },
     private dialogRef: MatDialogRef<CheckoutDialogComponent>,
     private cartService: ShoppingCartService,
     private router: Router
@@ -33,13 +34,12 @@ export class CheckoutDialogComponent {
         this.isBuying = false;
         this.dialogRef.close(true);
 
-        this.router.navigate(['/tokens']);
+        this.router.navigate(['/available-tours']);
       },
       error: (err) => {
         this.isBuying = false;
 
-        // Angular često stavi tekst greške u err.error kao string
-        let msg = 'Kupovina nije uspela.';
+        let msg = 'Purchase failed. Please try again.';
 
         if (typeof err?.error === 'string') {
           msg = err.error;
@@ -51,8 +51,7 @@ export class CheckoutDialogComponent {
 
         this.error = msg;
 
-        console.error('Checkout error FULL:', err);
-        console.error('Checkout error body:', err?.error);
+        console.error('Checkout error:', err);
       },
     });
   }

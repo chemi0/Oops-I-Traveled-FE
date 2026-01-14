@@ -1,10 +1,10 @@
 <div class="tokens-page">
-  <h1>Moji tour tokeni</h1>
+  <h1>My Tour Tokens</h1>
 
   <div class="toolbar">
     <button mat-stroked-button (click)="loadTokens()">
       <mat-icon>refresh</mat-icon>
-      Osveži
+      Refresh
     </button>
   </div>
 
@@ -20,7 +20,7 @@
     *ngIf="!isLoading && !error && tokens.length === 0"
     class="center-block empty-text"
   >
-    Trenutno nemaš nijedan token.
+    You currently have no tokens.
   </div>
 
   <div *ngIf="!isLoading && !error && tokens.length > 0" class="tokens-grid">
@@ -29,9 +29,9 @@
         <div mat-card-avatar class="token-avatar">
           <mat-icon>confirmation_number</mat-icon>
         </div>
-        <mat-card-title> Token za turu #{{ token.tourId }} </mat-card-title>
+        <mat-card-title> Tour Token #{{ token.tourId }} </mat-card-title>
         <mat-card-subtitle>
-          Kupljeno: {{ formatDate(token.purchaseDate) }}
+          Purchased: {{ formatDate(token.purchaseDate) }}
         </mat-card-subtitle>
       </mat-card-header>
 
