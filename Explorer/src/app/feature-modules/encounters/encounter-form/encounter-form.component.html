@@ -96,6 +96,44 @@
 			</mat-form-field>
 		</div>
 
+		<div *ngIf="encounterForm.get('type')?.value === 'Location'"
+			 id="location-fields">
+			<h3>Location Encounter Details</h3>
+
+			<mat-form-field>
+				<mat-label>Hints (comma separated)</mat-label>
+				<textarea matInput 
+					   [(ngModel)]="newHintsText" 
+					   [ngModelOptions]="{standalone: true}"
+					   placeholder="Enter hints separated by commas..."
+					   rows="3">
+				</textarea>
+				<mat-hint>Separate multiple hints with commas</mat-hint>
+			</mat-form-field>
+
+			<mat-form-field>
+				<mat-label>Image</mat-label>
+				<input matInput 
+					   [(ngModel)]="imagePath" 
+					   [ngModelOptions]="{standalone: true}"
+					   placeholder="Image path will appear here..."
+					   readonly />
+			</mat-form-field>
+
+			<button color="primary" 
+					type="button" 
+					(click)="imageInput.click()" 
+					mat-raised-button>
+				Browse for Image
+			</button>
+			
+			<input #imageInput
+				   type="file" 
+				   accept="image/*" 
+				   (change)="onImageUpload($event)" 
+				   style="display: none;" />
+		</div>
+
 
 		<xp-map *ngIf="showMap"
 						[mapType]="mapType"
