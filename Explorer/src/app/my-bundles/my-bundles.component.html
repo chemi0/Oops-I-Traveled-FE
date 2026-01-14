@@ -1,0 +1,51 @@
+<div class="my-bundles-container">
+  <div class="header-section">
+    <h1>My Tour Bundles</h1>
+    <button mat-raised-button color="primary" (click)="createBundle()">
+      <mat-icon>add</mat-icon>
+      Create Bundle
+    </button>
+  </div>
+  <hr>
+
+  <table mat-table [dataSource]="bundles" class="mat-elevation-z8">
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Name</th>
+      <td mat-cell *matCellDef="let bundle">{{ bundle.name }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="price">
+      <th mat-header-cell *matHeaderCellDef>Price</th>
+      <td mat-cell *matCellDef="let bundle">{{ bundle.price | currency }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let bundle">{{ bundle.status }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let bundle">
+        <button mat-icon-button color="primary" (click)="editBundle(bundle.id)">
+          <mat-icon>edit</mat-icon>
+        </button>
+
+        <button mat-icon-button color="warn" *ngIf="bundle.status === 'Draft'" (click)="deleteBundle(bundle.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+
+        <button mat-button color="accent" *ngIf="bundle.status === 'Draft'" (click)="publishBundle(bundle.id)">
+          Publish
+        </button>
+
+        <button mat-button color="warn" *ngIf="bundle.status === 'Published'" (click)="archiveBundle(bundle.id)">
+          Archive
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['name','price','status','actions']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['name','price','status','actions']"></tr>
+  </table>
+</div>

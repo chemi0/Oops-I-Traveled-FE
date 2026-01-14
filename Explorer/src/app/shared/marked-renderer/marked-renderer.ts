@@ -3,9 +3,6 @@ import { EmbedProvider } from "./embed-provider.model";
 
 const EMBED_PROVIDERS: EmbedProvider[] = [
   // YouTube
-  // Examples:
-  // https://www.youtube.com/watch?v=VIDEOID
-  // https://youtu.be/VIDEOID
   {
     match: /(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/,
     getId: (_, match) => match[1],
@@ -24,8 +21,6 @@ const EMBED_PROVIDERS: EmbedProvider[] = [
   },
 
   // Instagram
-  // Example:
-  // https://www.instagram.com/p/POSTID/
   {
     match: /instagram\.com\/p\/([A-Za-z0-9_-]+)/,
     getId: (_, match) => match[1],
@@ -40,18 +35,17 @@ const EMBED_PROVIDERS: EmbedProvider[] = [
           allowfullscreen>
         </iframe>
       </div>
-      
     `
   },
 ];
 
-
-export function createMarkedRenderer(): any{
+export function createMarkedRenderer(): marked.Renderer {
   const renderer = new marked.Renderer();
 
-  renderer.link = function ({ href, title, tokens }) {
-    if (!href) return this.parser.parseInline(tokens);
+  renderer.link = function (href: string | null, title: string | null, text: string) {
+    if (!href) return text;
 
+    // Provera da li link odgovara nekom embed provider-u
     for (const provider of EMBED_PROVIDERS) {
       const match = href.match(provider.match);
       if (match) {
@@ -60,7 +54,7 @@ export function createMarkedRenderer(): any{
       }
     }
 
-    const text = this.parser.parseInline(tokens);
+    // Ako nije embed, običan link
     const safeTitle = title ? ` title="${title}"` : '';
     return `<a href="${href}" target="_blank" rel="noopener noreferrer"${safeTitle}>${text}</a>`;
   };

@@ -22,9 +22,11 @@ import { JwtInterceptor } from './infrastructure/auth/jwt/jwt.interceptor';
 import { ConversationsComponent } from './feature-modules/feature-modules/stakeholders/messaging/conversations/conversations.component';
 import { Token } from '@angular/compiler';
 import { TokensModule } from './feature-modules/shopping-cart/tokens.module';
+import { MyBundlesComponent } from './my-bundles/my-bundles.component';
+import { BundleFormComponent } from './bundle-form/bundle-form.component';
 
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, MyBundlesComponent, BundleFormComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,
@@ -41,6 +43,7 @@ import { TokensModule } from './feature-modules/shopping-cart/tokens.module';
     HttpClientModule,
     ShoppingCartModule,
     TokensModule,
+    MaterialModule, 
     RouterModule,
     LocalFoodsModule,
   ],

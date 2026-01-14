@@ -19,4 +19,9 @@ export class MyToursComponent {
   onCreateTour(): void {
     this.router.navigate(['/tour-form']);
   }
+
+  onCreateBundle(): void {
+  this.router.navigate(['/bundle/new']); // ruta ka formi za kreiranje bundle-a
+}
+
 }

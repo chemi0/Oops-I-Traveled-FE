@@ -50,6 +50,8 @@ import { EncounterControlsComponent } from 'src/app/feature-modules/encounters/e
 import { EncounterMapComponent } from 'src/app/feature-modules/encounters/encounter-map/encounter-map.component';
 // Local Foods  
 import { LocalFoodsComponent } from '../../feature-modules/local-foods/local-foods.component';
+import { MyBundlesComponent } from 'src/app/my-bundles/my-bundles.component';
+import { BundleFormComponent } from 'src/app/bundle-form/bundle-form.component';
 
 const routes: Routes = [
   // Default
@@ -120,6 +122,12 @@ const routes: Routes = [
 
   // Local Foods
   { path: 'local-foods', component: LocalFoodsComponent }, // svi (autor + turist)
+
+  { path: 'my-bundles', component: MyBundlesComponent },
+  { path: 'bundle-form', component: BundleFormComponent },
+  { path: 'bundle-form/:id', component: BundleFormComponent },
+  { path: 'bundle/new', component: BundleFormComponent },
+
 
   // Lazy-loaded modules
   {
