@@ -50,7 +50,7 @@ import { SaleFormComponent } from './sale-form/sale-form.component';
     SharedModule
   ],
   exports: [
-    MyToursComponent
+    MyToursComponent,
   ],
 })
 export class TourAuthoringModule { }
