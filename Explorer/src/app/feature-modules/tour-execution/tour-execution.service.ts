@@ -88,4 +88,11 @@ export class TourExecutionService {
       environment.apiHost + 'tourist/tours?page=0&pageSize=100'
     );
   }
+
+  // Get tours with active sales
+  getToursOnSale(): Observable<PagedResults<Tour>> {
+    return this.http.get<PagedResults<Tour>>(
+      environment.apiHost + 'tourist/tours/on-sale?page=0&pageSize=100'
+    );
+  }
 }

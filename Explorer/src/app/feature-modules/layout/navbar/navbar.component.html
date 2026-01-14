@@ -113,6 +113,12 @@
         <mat-icon>edit_road</mat-icon>
         <span>Manage Tours</span>
       </button>
+
+      <!-- Autor: manage sales -->
+      <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/sales">
+        <mat-icon>local_offer</mat-icon>
+        <span>Tour Sales</span>
+      </button>
     </mat-menu>
 
     <!-- EQUIPMENT -->
