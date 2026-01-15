@@ -20,7 +20,7 @@ export class ShoppingCartService {
   }
   cart$ = this.cartSubject.asObservable();
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getCart(): Observable<ShoppingCart> {
     return this.http
@@ -37,6 +37,18 @@ export class ShoppingCartService {
   removeFromCart(tourId: number): Observable<ShoppingCart> {
     return this.http
       .delete<ShoppingCart>(`${this.api}/remove/${tourId}`)
+      .pipe(tap((cart) => this.cartSubject.next(cart)));
+  }
+
+  addBundleToCart(bundleId: number): Observable<ShoppingCart> {
+    return this.http
+      .post<ShoppingCart>(`${this.api}/add-bundle/${bundleId}`, {})
+      .pipe(tap((cart) => this.cartSubject.next(cart)));
+  }
+
+  removeBundleFromCart(bundleId: number): Observable<ShoppingCart> {
+    return this.http
+      .delete<ShoppingCart>(`${this.api}/remove-bundle/${bundleId}`)
       .pipe(tap((cart) => this.cartSubject.next(cart)));
   }
 

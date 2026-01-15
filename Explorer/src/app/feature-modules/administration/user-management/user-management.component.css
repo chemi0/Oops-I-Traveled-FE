@@ -1,13 +1,21 @@
 section.user-management {
-  margin: 2rem;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
 header h1 {
-  margin: 0;
-  font-size: 2rem;
+  color: #333;
+  margin: 0 0 20px 0;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+header hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 0 0 20px 0;
 }
 
 table {
@@ -20,15 +28,38 @@ thead {
   text-align: center;
 }
 
-.block-button{
-    width: 20px;
-    border-radius: 0%;
+.block-button {
+  width: 20px;
+  border-radius: 0%;
 }
 
 .register-btn {
-    margin-top: 50px;
-    width: 200px;
-    height: 50px;
-    font-size: 16px;
+  margin-top: 50px;
+  width: 200px;
+  height: 50px;
+  font-size: 16px;
 }
 
+.wallet-table {
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.wallet-table th,
+.wallet-table td {
+  padding: 12px;
+  text-align: left;
+}
+
+.balance-input {
+  width: 120px;
+}
+
+.balance-input input {
+  font-weight: bold;
+}
+
+article h2 {
+  color: #444;
+  margin-top: 30px;
+}

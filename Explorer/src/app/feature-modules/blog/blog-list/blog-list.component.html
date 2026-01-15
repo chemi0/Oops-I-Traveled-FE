@@ -6,6 +6,7 @@
       Create New Blog
     </button>
   </div>
+  <hr>
   
   <div *ngIf="blogs.length === 0" class="no-blogs">
     <p>You haven't created any blogs yet.</p>
@@ -24,14 +25,18 @@
         <img *ngFor="let image of blog.images" [src]="image" [alt]="blog.title" />
       </div>
 
-      <div class="blog-description">
-        <p>{{ blog.description }}</p>
+      <div class="blog-description" [innerHtml]="blog.htmlDescription">
       </div>
 
       <div class="blog-actions">        
         <button mat-raised-button color="primary" [routerLink]="['/edit-blog', blog.id]">
           <mat-icon>edit</mat-icon>
           Edit
+        </button>
+        
+        <button mat-raised-button color="warn" (click)="onDelete(blog.id)">
+          <mat-icon>delete</mat-icon>
+          Delete
         </button>
       </div>
 

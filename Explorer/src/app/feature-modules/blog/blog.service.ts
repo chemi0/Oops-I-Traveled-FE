@@ -8,13 +8,22 @@ import { BlogUpdate } from './model/blog-update.model';
 import { Vote, VoteRequest } from './model/vote.model';
 import { BlogCommentCreate } from './model/comment-create.model';
 import { BlogCommentUpdate } from './model/comment-update.model';
+import { marked } from 'marked';
+import { createMarkedRenderer } from '../../shared/marked-renderer/marked-renderer';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BlogService {
 
-  constructor(private http: HttpClient) { } // injects HttpClient to make requests
+  constructor(
+    private http: HttpClient,
+    private sanitizer: DomSanitizer,
+  ) {
+    const renderer = createMarkedRenderer();
+    marked.use({ renderer });
+  }
 
   getMyBlogs(): Observable<Blog[]> {
     return this.http.get<Blog[]>(environment.apiHost + 'blog/my'); // getMyBlogs()
@@ -24,6 +33,19 @@ export class BlogService {
     const url = environment.apiHost + 'blog/' + id;
     console.log('Calling API:', url);
     return this.http.get<Blog>(url);
+  }
+
+  getHtmlDescriptions(blogs: Blog[]): Blog[]{
+    blogs.forEach(async (blog) => {
+      blog.htmlDescription = await this.getMarkedHtml(blog.description);
+    })
+    return blogs;
+  }
+
+  async getMarkedHtml(desc: string): Promise<SafeHtml> {
+    const html = await marked.parse(desc);
+    const htmlDesc = this.sanitizer.bypassSecurityTrustHtml(html);
+    return htmlDesc;
   }
 
   createBlog(blog: BlogCreate): Observable<Blog> {
@@ -40,6 +62,10 @@ export class BlogService {
 
   archiveBlog(id: number): Observable<Blog> {
     return this.http.put<Blog>(environment.apiHost + 'blog/' + id + '/archive', {});
+  }
+
+  deleteBlog(id: number): Observable<void> {
+    return this.http.delete<void>(environment.apiHost + 'blog/' + id);
   }
 
   getVisibleBlogs(): Observable<Blog[]> {

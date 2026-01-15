@@ -1,20 +1,99 @@
-#profile {
-    margin-top: 20px;
-    margin-left: 20px;
+.profile-container-inner,
+.profile-edit-container {
+    max-width: 600px;
+    width: 100%;
+    margin: var(--space-xl) auto;
+    animation: fadeIn 0.3s ease;
 }
 
-#equipment-details {
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-header-minimal {
     display: flex;
-    flex-direction: row;
-    gap: 50px;
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: var(--space-lg);
 }
 
-p {
-    font-size: 20px;
+.avatar-container {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-bottom: var(--space-md);
 }
 
-img {
-    width: 50px;
-    height: 50px;
+.profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--color-bg-card);
+    box-shadow: var(--shadow-soft);
+}
+
+.default-avatar {
+    font-size: 160px;
+    width: 160px;
+    height: 160px;
+    color: var(--color-bg-muted);
+}
+
+.edit-avatar-fab {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    transform: scale(0.9);
+}
+
+.wallet-info-minimal {
+    background: var(--color-bg-card);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-soft);
+    box-shadow: var(--shadow-soft);
+}
+
+.detail-block {
+    margin-bottom: var(--space-lg);
+    background: var(--color-bg-card);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--color-primary);
+    box-shadow: var(--shadow-soft);
+}
+
+.detail-label {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-xs);
+}
+
+.italic-quote {
+    font-style: italic;
+    color: var(--color-text-muted);
+    margin: 0;
+    font-size: var(--font-size-lg);
+}
+
+.profile-title-area h1 {
+    margin-bottom: var(--space-xs);
+}
+
+.profile-title-area p {
+    font-size: var(--font-size-sm);
 }
