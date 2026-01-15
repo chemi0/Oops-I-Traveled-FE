@@ -4,6 +4,7 @@ import { Encounter, ActiveEncounter, LocationDto, Requirement } from './model/en
 import { EncounterCreate } from './model/createEncounter';
 import { Observable } from 'rxjs';
 import { environment } from 'src/env/environment';
+import { TouristStats } from './model/touristStats';
 
 @Injectable({
   providedIn: 'root'
@@ -78,5 +79,9 @@ export class EncountersService {
     return this.http.put<void>(environment.apiHost + 'Encounter/' + activeEncounterId + '/requirements/' + requirementId + '/complete', {});
   }
 
+  // Get tourist stats
+  getTouristStats(): Observable<TouristStats> {
+    return this.http.get<TouristStats>(environment.apiHost + 'Encounter/stats/my');
+  }
 }
 

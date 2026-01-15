@@ -22,6 +22,11 @@
       <mat-icon>stop</mat-icon>
       Stop Tracking
     </button>
+
+    <div *ngIf="stats" style="margin-left: auto; text-align: right;">
+      <p style="margin: 0; font-weight: 500;">Total XP: {{ stats.totalXp }}</p>
+      <p style="margin: 0; font-weight: 500;">Level: {{ stats.level }}</p>
+    </div>
   </div>
 
   <div *ngIf="activeEncounters.length === 0" style="text-align: center; padding: 40px;">
