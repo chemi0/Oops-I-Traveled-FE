@@ -36,6 +36,7 @@ import { MyToursComponent } from 'src/app/feature-modules/tour-authoring/my-tour
 // Shopping cart
 import { ToursBrowserComponent } from 'src/app/feature-modules/shopping-cart/components/tours-browser/tours-browser.component';
 import { TokensComponent } from 'src/app/feature-modules/shopping-cart/components/tokens/tokens.component';
+import { AuthorCouponCreateComponent } from 'src/app/feature-modules/shopping-cart/components/coupons/author-coupon-create.component';
 
 // Tour execution
 import { TouristMapComponent } from 'src/app/feature-modules/tour-execution/tourist-map/tourist-map.component';
@@ -97,6 +98,12 @@ const routes: Routes = [
   { path: 'journals', component: JournalComponent, canActivate: [AuthGuard] },
   { path: 'journals/new', component: JournalFormComponent, canActivate: [AuthGuard] },
   { path: 'journals/edit/:id', component: JournalFormComponent, canActivate: [AuthGuard] },
+
+  {
+  path: 'author/coupons',
+  component: AuthorCouponCreateComponent,
+  canActivate: [AuthGuard], data: { role: 'author' }
+  },
 
   // Tour execution
   { path: 'tourist-map', component: TouristMapComponent, canActivate: [AuthGuard] },

@@ -1,0 +1,53 @@
+<div class="container">
+  <h1>Coupons</h1>
+  <p class="subtitle">Create discount codes for your tours.</p>
+
+  <div *ngIf="error" class="alert error">{{ error }}</div>
+  <div *ngIf="success" class="alert success">{{ success }}</div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="card">
+    <div class="row">
+      <label class="checkbox">
+        <input type="checkbox" formControlName="applyToAll" />
+        Apply to all my tours
+      </label>
+    </div>
+
+    <div class="row" *ngIf="!form.value.applyToAll">
+      <label>Tour</label>
+      <select formControlName="tourId">
+        <option [ngValue]="null">-- Select a tour --</option>
+        <option *ngFor="let t of tours" [ngValue]="t.id">
+          {{ t.title }}
+        </option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label>Coupon code (8 chars)</label>
+      <div class="inline">
+        <input formControlName="code" maxlength="8" placeholder="ABCDEFGH" />
+        <button type="button" class="btn-secondary" (click)="regenerate()">
+          Generate
+        </button>
+      </div>
+      <small>Send this code to tourists outside the app.</small>
+    </div>
+
+    <div class="row">
+      <label>Discount (%)</label>
+      <input type="number" formControlName="percentage" min="1" max="100" />
+    </div>
+
+    <div class="row">
+      <label>Valid until (optional)</label>
+      <input type="date" formControlName="validTo" />
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" type="submit" [disabled]="loading">
+        {{ loading ? 'Creating...' : 'Create coupon' }}
+      </button>
+    </div>
+  </form>
+</div>
