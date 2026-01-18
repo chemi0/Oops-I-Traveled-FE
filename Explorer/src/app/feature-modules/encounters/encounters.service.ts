@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Encounter } from './model/encounter';
+import { Encounter, ActiveEncounter, LocationDto, Requirement } from './model/encounter';
 import { EncounterCreate } from './model/createEncounter';
 import { Observable } from 'rxjs';
 import { environment } from 'src/env/environment';
+import { TouristStats } from './model/touristStats';
 
 @Injectable({
   providedIn: 'root'
@@ -44,5 +45,43 @@ export class EncountersService {
     return this.http.put<void>(environment.apiHost + 'Encounter/' + id + '/archive', {});
   }
 
+  // Tourist activates an encounter
+  activateEncounter(encounterId: number, location: LocationDto): Observable<ActiveEncounter> {
+    return this.http.post<ActiveEncounter>(
+      environment.apiHost + 'Encounter/' + encounterId + '/activate',
+      location
+    );
+  }
+
+  // Update tourist location (called every 10s)
+  updateLocation(location: LocationDto): Observable<ActiveEncounter[]> {
+    return this.http.post<ActiveEncounter[]>(
+      environment.apiHost + 'Encounter/location-update',
+      location
+    );
+  }
+
+  // Get tourist's active encounters
+  getMyActiveEncounters(): Observable<ActiveEncounter[]> {
+    return this.http.get<ActiveEncounter[]>(environment.apiHost + 'Encounter/my-active');
+  }
+
+  // Get count of active tourists in range for specific encounter
+  getActiveCount(encounterId: number): Observable<number> {
+    return this.http.get<number>(environment.apiHost + 'Encounter/' + encounterId + '/active-count');
+  }
+
+  getRequirements(activeEncounterId: number): Observable<Requirement[]> {
+    return this.http.get<Requirement[]>(environment.apiHost + 'Encounter/' + activeEncounterId + '/requirements');
+  }
+
+  completeRequirement(activeEncounterId: number, requirementId: number): Observable<void> {
+    return this.http.put<void>(environment.apiHost + 'Encounter/' + activeEncounterId + '/requirements/' + requirementId + '/complete', {});
+  }
+
+  // Get tourist stats
+  getTouristStats(): Observable<TouristStats> {
+    return this.http.get<TouristStats>(environment.apiHost + 'Encounter/stats/my');
+  }
 }
 

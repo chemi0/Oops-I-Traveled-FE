@@ -52,6 +52,7 @@ import { ProblemDetailsComponent } from 'src/app/feature-modules/stakeholders/pr
 
 import { EncounterControlsComponent } from 'src/app/feature-modules/encounters/encounter-controls/encounter-controls.component';
 import { EncounterMapComponent } from 'src/app/feature-modules/encounters/encounter-map/encounter-map.component';
+import { ActiveEncountersComponent } from 'src/app/feature-modules/encounters/active-encounters/active-encounters.component';
 // Local Foods  
 import { LocalFoodsComponent } from '../../feature-modules/local-foods/local-foods.component';
 
@@ -91,6 +92,7 @@ const routes: Routes = [
   // Encounters
   { path: 'encounter-controls', component: EncounterControlsComponent, canActivate: [AuthGuard], data: { roles: ['administrator'] } },
   { path: 'encounter-map', component: EncounterMapComponent, canActivate: [AuthGuard], data: { roles: ['tourist'] } },
+  { path: 'active-encounters', component: ActiveEncountersComponent, canActivate: [AuthGuard], data: { roles: ['tourist'] } },
 
   // Meetup & Tours
   { path: 'meetup', component: MeetupComponent, canActivate: [AuthGuard], data: { roles: ['author', 'tourist'] } },

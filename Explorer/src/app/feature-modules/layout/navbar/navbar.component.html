@@ -22,6 +22,15 @@
         <span>View Map</span>
       </button>
 
+      <button
+        *ngIf="user?.role === 'tourist'"
+        mat-menu-item
+        routerLink="/encounter-map"
+      >
+        <mat-icon>star</mat-icon>
+        <span>Encounters Map</span>
+      </button>
+
       <!-- Local foods za i turista i autora -->
       <button *ngIf="user?.role === 'tourist' || user?.role === 'author'" mat-menu-item routerLink="/local-foods">
         <mat-icon>restaurant</mat-icon>
@@ -37,12 +46,6 @@
       <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/available-tours">
         <mat-icon>travel_explore</mat-icon>
         <span>Browse Tours</span>
-      </button>
-
-      <!-- Svi mogu da vide blogove -->
-      <button mat-menu-item routerLink="/blogs">
-        <mat-icon>rss_feed</mat-icon>
-        <span>Blog Feed</span>
       </button>
     </mat-menu>
 
@@ -68,7 +71,20 @@
         <span>Purchased Tours</span>
       </button>
 
-      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/journals">
+      <button
+        *ngIf="user?.role === 'tourist'"
+        mat-menu-item
+        routerLink="/active-encounters"
+      >
+        <mat-icon>star</mat-icon>
+        <span>My Active Encounters</span>
+      </button>
+
+      <button
+        *ngIf="user?.role === 'tourist'"
+        mat-menu-item
+        routerLink="/journals"
+      >
         <mat-icon>menu_book</mat-icon>
         <span>Tour Journals</span>
       </button>
@@ -216,6 +232,11 @@
       <button mat-menu-item routerLink="/facility">
         <mat-icon>domain</mat-icon>
         <span>Manage Facilities</span>
+      </button>
+
+      <button mat-menu-item routerLink="/encounter-controls">
+        <mat-icon>star</mat-icon>
+        <span>Encounter Controls</span>
       </button>
     </mat-menu>
 

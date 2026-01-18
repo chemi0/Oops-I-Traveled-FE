@@ -7,4 +7,40 @@ export interface Encounter {
     xp: number;
     status: string;
     type: string;
+    requiredPeopleCount?: number;
+    range?: number;
+    requirements?: string[];
+    hints?: string[];
+    imagePath?: string;
+}
+
+export interface ActiveEncounter {
+    id: number;
+    touristId: number;
+    encounterId: number;
+    activationTime: Date;
+    lastLocationUpdate: Date;
+    isWithinRange: boolean;
+    encounterTitle: string;
+    encounterDescription: string;
+    encounterType: string;
+    encounterXp: number;
+    encounterLatitude: number;
+    encounterLongitude: number;
+    requiredPeopleCount?: number;
+    currentPeopleInRange?: number;
+    range?: number;
+    requirements?: Requirement[];
+}
+
+export interface LocationDto {
+    latitude: number;
+    longitude: number;
+}
+
+export interface Requirement {
+    id: number;
+    activeEncounterId: number;
+    description: string;
+    isMet: boolean;
 }
