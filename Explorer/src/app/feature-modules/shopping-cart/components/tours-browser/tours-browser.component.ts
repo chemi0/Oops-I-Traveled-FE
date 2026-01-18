@@ -11,7 +11,12 @@ import { TourPurchaseTokenService } from '../../services/tour-purchase-token.ser
 })
 export class ToursBrowserComponent implements OnInit {
   tours: Tour[] = [];
+  filteredTours: Tour[] = [];
   cartItems: number[] = [];
+
+  // Filters and sorting
+  showOnSaleOnly: boolean = false;
+  sortBy: string = 'none'; // 'none', 'discount-desc', 'discount-asc'
 
   // token status cache
   hasValidTokenByTourId: Record<number, boolean> = {};
@@ -21,13 +26,14 @@ export class ToursBrowserComponent implements OnInit {
     private publishedToursService: PublishedToursService,
     private cart: ShoppingCartService,
     private tokenService: TourPurchaseTokenService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     // Ucitavanje tura
     this.publishedToursService.getPublished().subscribe({
       next: (res) => {
         this.tours = res.results;
+        this.applyFiltersAndSorting();
 
         // nakon ucitavanja tura, proveri valid token za svaku
         this.preloadTokenValidity(this.tours.map((t) => t.id));
@@ -37,8 +43,13 @@ export class ToursBrowserComponent implements OnInit {
 
     // Slusaj promene u korpi
     this.cart.cart$.subscribe((cart) => {
-      if (cart) this.cartItems = cart.items.map((i) => i.tourId);
-      else this.cartItems = [];
+      if (cart) {
+        this.cartItems = cart.items
+          .map((i) => i.tourId)
+          .filter((id): id is number => id !== undefined);
+      } else {
+        this.cartItems = [];
+      }
     });
 
     // inicijalno ucitavanje korpe
@@ -89,5 +100,48 @@ export class ToursBrowserComponent implements OnInit {
   addToCart(tour: Tour): void {
     if (this.isAddDisabled(tour.id)) return;
     this.cart.addToCart(tour.id).subscribe();
+  }
+
+  applyFiltersAndSorting(): void {
+    // Filter by sale status
+    let filtered = this.tours;
+    if (this.showOnSaleOnly) {
+      filtered = filtered.filter(t => t.isOnSale === true);
+    }
+
+    // Sort by discount
+    if (this.sortBy === 'discount-desc') {
+      filtered = filtered.sort((a, b) => {
+        const discountA = a.saleDiscountPercentage || 0;
+        const discountB = b.saleDiscountPercentage || 0;
+        return discountB - discountA;
+      });
+    } else if (this.sortBy === 'discount-asc') {
+      filtered = filtered.sort((a, b) => {
+        const discountA = a.saleDiscountPercentage || 0;
+        const discountB = b.saleDiscountPercentage || 0;
+        return discountA - discountB;
+      });
+    }
+
+    this.filteredTours = filtered;
+  }
+
+  onFilterChange(): void {
+    this.applyFiltersAndSorting();
+  }
+
+  onSortChange(): void {
+    this.applyFiltersAndSorting();
+  }
+
+  getDisplayPrice(tour: Tour): number {
+    // If on sale, backend sends the discounted price in tour.price
+    // and original price in tour.originalPrice
+    return tour.price;
+  }
+
+  getOriginalPrice(tour: Tour): number {
+    return tour.originalPrice || tour.price;
   }
 }

@@ -49,11 +49,7 @@ const EMBED_PROVIDERS: EmbedProvider[] = [
 export function createMarkedRenderer(): any{
   const renderer = new marked.Renderer();
 
-  renderer.link = function (token: any) {
-    const href = token.href || '';
-    const title = token.title || '';
-    const text = token.text || href;
-    
+  renderer.link = function (href: string, title: string | null, text: string) {
     if (!href) return text;
 
     for (const provider of EMBED_PROVIDERS) {

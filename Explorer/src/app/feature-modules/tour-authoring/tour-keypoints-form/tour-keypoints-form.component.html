@@ -1,13 +1,14 @@
 <div class="tour-keypoints-container">
-  <h1>Keypoints</h1>
-  <div class="keypoints-container">
+  <h2 class="title">Keypoints</h2>
+  <h3 class="explanation" *ngIf="formMode !=='none'">Click on the map to place the new keypoint.</h3>
+  <div class="keypoints-container"> 
     <mat-card class="keypoint-list">
       <button mat-raised-button color="primary" type="button" (click)="newKeypoint()">
         New keypoint
       </button>
       <div *ngFor="let keypoint of tour?.keypoints; let isLast = last" (click)="selectKeypoint(keypoint)" class="keypoint-item">
         <div class="keypoint-list-item">  
-          <h2>{{keypoint.title}}</h2>
+          <span class="keypoint-item__title">{{keypoint.title}}</span>
           <button *ngIf="isLast" mat-icon-button color="warn" matTooltip="Delete" (click)="onDelete(keypoint.id)">
             <mat-icon>delete</mat-icon>
           </button>
@@ -22,7 +23,7 @@
       <form 
         *ngIf="formMode !=='none'"
         [formGroup]="keypointForm" (ngSubmit)="onSubmit()">
-        <mat-form-field appearance="outline">
+        <mat-form-field appearance="outline" class="keypoint-form-field">
           <mat-label>Title</mat-label>
           <input matInput formControlName="title" placeholder="Enter keypoint title">
           <mat-error *ngIf="keypointForm.get('title')?.hasError('required')">

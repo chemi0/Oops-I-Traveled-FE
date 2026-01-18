@@ -7,18 +7,18 @@
   <mat-dialog-content>
     <div class="dialog-section">
       <h3 class="section-title">Your Cart Items</h3>
-      
+
       <mat-list class="cart-items-list">
         <mat-list-item *ngFor="let item of data.cart.items" class="cart-item">
-          <mat-icon matListItemIcon color="primary">tour</mat-icon>
-          
+          <mat-icon matListItemIcon color="primary">{{ item.bundleId ? 'inventory_2' : 'tour' }}</mat-icon>
+
           <div matListItemTitle class="item-name">
             {{ item.tourName }}
           </div>
           <div matListItemLine class="item-details">
-            Tour #{{ item.tourId }}
+            {{ item.bundleId ? 'Bundle #' + item.bundleId : 'Tour #' + item.tourId }}
           </div>
-          
+
           <div matListItemMeta class="item-price">
             ${{ item.price | number : "1.2-2" }}
           </div>
@@ -44,19 +44,11 @@
   </mat-dialog-content>
 
   <mat-dialog-actions align="end">
-    <button 
-      mat-stroked-button 
-      (click)="close()" 
-      [disabled]="isBuying"
-      class="cancel-button">
+    <button mat-stroked-button (click)="close()" [disabled]="isBuying" class="cancel-button">
       Cancel
     </button>
 
-    <button
-      mat-raised-button
-      color="primary"
-      (click)="buy()"
-      [disabled]="isBuying || data.cart.items.length === 0"
+    <button mat-raised-button color="primary" (click)="buy()" [disabled]="isBuying || data.cart.items.length === 0"
       class="confirm-button">
       <mat-icon>check_circle</mat-icon>
       {{ isBuying ? "Processing..." : "Confirm Purchase" }}

@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AdministrationService } from '../administration.service';
 import { User } from '../model/user.model';
+import { StakeholdersService } from '../../stakeholders/stakeholders.service';
+import { Wallet } from '../../stakeholders/model/wallet.model';
 
 @Component({
   selector: 'xp-user-management',
@@ -25,8 +27,12 @@ export class UserManagementComponent implements OnInit {
     password: new FormControl('', [Validators.required, Validators.minLength(8)]),
     role: new FormControl('0', [Validators.required])
   });
+  userWallets: { [userId: number]: Wallet } = {};
 
-  constructor(private administrationService: AdministrationService) {}
+  constructor(
+    private administrationService: AdministrationService,
+    private stakeholdersService: StakeholdersService
+  ) { }
 
   ngOnInit(): void {
     this.getAllUsers();
@@ -37,9 +43,43 @@ export class UserManagementComponent implements OnInit {
     this.error = undefined;
     this.administrationService.getUsers()
       .subscribe({
-        next: (users) => this.users = users,
+        next: (users) => {
+          this.users = users;
+          this.fetchWallets();
+        },
         error: () => this.error = 'Can\'t load users.'
       });
+  }
+
+  fetchWallets(): void {
+    this.users.forEach(user => {
+      if (Number(user.role) === 2) { // Tourist
+        this.stakeholdersService.getWalletForUser(user.id).subscribe({
+          next: (wallet) => {
+            this.userWallets[user.id] = wallet;
+          },
+          error: () => {
+            console.log(`Could not fetch wallet for user ${user.id}`);
+          }
+        });
+      }
+    });
+  }
+
+  updateWalletBalance(user: User): void {
+    debugger;
+    const wallet = this.userWallets[user.id];
+    if (wallet) {
+      this.stakeholdersService.updateWallet(wallet).subscribe({
+        next: (updatedWallet) => {
+          this.userWallets[user.id] = updatedWallet;
+          alert(`Balance updated for ${user.username}`);
+        },
+        error: () => {
+          alert(`Failed to update balance for ${user.username}`);
+        }
+      });
+    }
   }
 
   convertRoleToSting(role: string): string {

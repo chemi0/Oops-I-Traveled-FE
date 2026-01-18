@@ -28,16 +28,22 @@ export class AvailableToursComponent implements OnInit {
     this.checkForActiveTour();
   }
 
+  // MODIFIED: Only redirect if there's an active tour IN PROGRESS (status 0)
   checkForActiveTour(): void {
     this.service.getActiveTourExecution().subscribe({
       next: (activeTour) => {
-        if (activeTour && activeTour.id) {
-          this.router.navigate(['/active-tour']);
+        // Only redirect if tour exists AND is still in progress (status 0)
+        // Status: 0 = In Progress, 1 = Completed, 2 = Abandoned
+        if (activeTour?.id && activeTour.status === 0) {
+          console.log('Found active tour in progress, redirecting...');
+          this.router.navigate(['/active-tour', activeTour.tourId]);
         } else {
+          // No active tour or it's completed/abandoned - show available tours
           this.loadAvailableTours();
         }
       },
       error: () => {
+        // No active tour - show available tours
         this.loadAvailableTours();
       }
     });
@@ -72,7 +78,6 @@ export class AvailableToursComponent implements OnInit {
         return;
 
       this.checkingTokenByTourId[tourId] = true;
-
       this.tokenService.hasValidToken(tourId).subscribe({
         next: (has) => {
           this.hasValidTokenByTourId[tourId] = has;
