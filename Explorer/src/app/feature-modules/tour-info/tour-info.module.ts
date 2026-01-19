@@ -1,14 +1,16 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReviewCardComponent } from './components/review-card/review-card.component';
-import { ReviewListComponent } from './components/review-list/review-list.component';
-
+import { RatingCardComponent } from './components/rating-card/rating-card.component';
+import { RatingListComponent } from './components/rating-list/rating-list.component';
+import { RatingSandboxComponent } from './components/rating-sandbox/rating-sandbox.component';
 
 
 @NgModule({
   declarations: [
-    ReviewCardComponent,
-    ReviewListComponent,
+  
+    RatingCardComponent,
+    RatingListComponent,
+    RatingSandboxComponent, // Temporary component for testing
   ],
   imports: [
     CommonModule
