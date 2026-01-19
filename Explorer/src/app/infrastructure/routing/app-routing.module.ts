@@ -55,10 +55,10 @@ import { EncounterMapComponent } from 'src/app/feature-modules/encounters/encoun
 import { ActiveEncountersComponent } from 'src/app/feature-modules/encounters/active-encounters/active-encounters.component';
 
 // Tour info
+import { RatingSandboxComponent } from '../../feature-modules/tour-info/components/rating-sandbox/rating-sandbox.component';
 
 // Local Foods  
 import { LocalFoodsComponent } from '../../feature-modules/local-foods/local-foods.component';
-import { RatingSandboxComponent } from 'src/app/feature-modules/tour-info/components/rating-sandbox/rating-sandbox.component';
 
 
 const routes: Routes = [
@@ -135,7 +135,7 @@ const routes: Routes = [
   { path: 'active-tour/:tourId', component: ActiveTourComponent, canActivate: [AuthGuard] },
 
   // Tour info
-  { path: 'rating-sandbox', component: RatingSandboxComponent, canActivate: [AuthGuard] },
+  { path: 'rating-sandbox', component: RatingSandboxComponent},
   // Preferences
   { path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
 

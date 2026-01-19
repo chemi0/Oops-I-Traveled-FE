@@ -1,1 +1,28 @@
-<p>rating-card works!</p>
+<div class="rating-card">
+  <!-- Header: User ID + Date -->
+  <div class="rating-header">
+    <span class="user">User: {{ rating.userId }}</span>
+    <span class="date">{{ getFormattedDate() }}</span>
+  </div>
+
+  <!-- Stars -->
+  <div class="rating-stars">
+    <span *ngFor="let star of getStarsArray()">⭐</span>
+    <span class="star-count">({{ rating.stars }})</span>
+  </div>
+
+  <!-- Comment -->
+  <p class="rating-comment">{{ rating.comment }}</p>
+
+  <!-- Completed Percentage -->
+  <div class="rating-progress">
+    <label>Completed:</label>
+    <progress [value]="rating.completedPercentage" max="100"></progress>
+    <span>{{ rating.completedPercentage }}%</span>
+  </div>
+
+  <!-- Thumbs Up -->
+  <div class="rating-thumbs">
+    👍 {{ rating.thumbsUpCount }}
+  </div>
+</div>
