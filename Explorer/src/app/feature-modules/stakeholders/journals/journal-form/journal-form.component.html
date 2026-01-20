@@ -1,41 +1,115 @@
 <div class="journal-form-container">
-  <h2>{{ isEditMode ? "Izmeni dnevnik" : "Kreiraj novi dnevnik" }}</h2>
+  <h2>{{ isEditMode ? "Edit journal" : "Create new journal" }}</h2>
 
   <form [formGroup]="journalForm" (ngSubmit)="onSubmit()">
     <!-- Naslov -->
     <div class="form-group">
-      <label for="title">Naslov *</label>
+      <label for="title">Title *</label>
       <input
         type="text"
         id="title"
         formControlName="title"
         class="form-control"
-        placeholder="Unesite naslov dnevnika"
+        placeholder="Enter journal title"
       />
+      <div class="error" *ngIf="f['title'].touched && f['title'].invalid">
+        <div *ngIf="f['title'].errors?.['required']">Title must be entered.</div>
+        <div *ngIf="f['title'].errors?.['minlength']">Title is too short.</div>
+      </div>
+
     </div>
 
-    <!-- Lokacija - samo za kreiranje -->
-    <div *ngIf="!isEditMode" class="form-group">
-      <label for="location">Lokacija *</label>
+    <!-- Lokacija -->
+    <div class="form-group">
+      <label for="location">Location *</label>
       <input
         type="text"
         id="location"
         formControlName="locationName"
         class="form-control"
-        placeholder="Unesite lokaciju"
+        placeholder="Enter location name"
       />
+      <div class="error" *ngIf="!isEditMode && f['locationName'].touched && f['locationName'].invalid">
+        <div *ngIf="f['locationName'].errors?.['required']">Location must be entered.</div>
+        <div *ngIf="f['locationName'].errors?.['minlength']">Location is too short.</div>
+      </div>
     </div>
 
     <!-- Sadržaj -->
     <div class="form-group">
-      <label for="content">Sadržaj *</label>
+      <label for="content">Content *</label>
       <textarea
         id="content"
         formControlName="content"
         class="form-control journal-content"
         rows="10"
-        placeholder="Napišite sadržaj dnevnika..."
+        placeholder="Write journal content..."
       ></textarea>
+      <div class="error" *ngIf="f['content'].touched && f['content'].invalid">
+        <div *ngIf="f['content'].errors?.['required']">Content must be entered.</div>
+        <div *ngIf="f['content'].errors?.['minlength']">Content is too short.</div>
+      </div>
+
+        <!-- MEDIA -->
+      <div class="media-section">
+        <h3>Media</h3>
+
+        <!-- IMAGES -->
+        <div class="media-block">
+          <label class="media-label">Images</label>
+
+          <input
+            #imageInput
+            class="file-hidden"
+            type="file"
+            accept="image/png,image/jpeg"
+            (change)="onImageSelected($event)"
+          />
+
+          <button type="button" class="file-btn file-btn-img" (click)="imageInput.click()">
+            Upload image
+          </button>
+
+          <div class="preview-grid" *ngIf="images.length > 0">
+            <div class="thumb" *ngFor="let img of images">
+              <img [src]="img" class="preview-img" />
+              <div class="thumb-actions">
+                <button type="button" class="mini danger" (click)="removeImage(img)">Remove</button>
+                <button type="button" class="mini" (click)="insertImageToContent(img)">Insert into text</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIDEOS -->
+        <div class="media-block">
+          <label class="media-label">Videos</label>
+
+          <input
+            #videoInput
+            class="file-hidden"
+            type="file"
+            accept="video/mp4,video/webm,video/quicktime"
+            (change)="onVideoSelected($event)"
+          />
+
+          <button type="button" class="file-btn file-btn-vid" (click)="videoInput.click()">
+            Upload video
+          </button>
+
+          <div class="preview-grid" *ngIf="videos.length > 0">
+            <div class="vid" *ngFor="let v of videos">
+              <video [src]="v" class="preview-video" controls></video>
+              <div class="thumb-actions">
+                <button type="button" class="mini danger" (click)="removeVideo(v)">Remove</button>
+                <button type="button" class="mini" (click)="insertVideoToContent(v)">Insert into text</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="uploading" *ngIf="isUploading">Uploading...</div>
+      </div>
     </div>
 
     <div class="form-actions">
@@ -47,7 +121,7 @@
         class="btn btn-primary"
         [disabled]="journalForm.invalid"
       >
-        {{ isEditMode ? "Sačuvaj izmene" : "Kreiraj" }}
+        {{ isEditMode ? "Save changes" : "Create" }}
       </button>
     </div>
   </form>

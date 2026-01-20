@@ -1,6 +1,6 @@
 <div class="details" *ngIf="!isLoading && journal as j">
   <div class="topbar">
-    <button class="btn" (click)="back()">← Nazad</button>
+    <button class="btn" (click)="back()">← Back</button>
 
     <div class="actions">
         <!-- NOTE + PUBLISH (samo ako je draft) -->
@@ -29,9 +29,27 @@
   <hr />
 
   <h3>Content</h3>
-  <pre class="content">{{ j.content || '(no content)' }}</pre>
+    <div class="content" *ngIf="(journal?.content ?? '').length > 0" [innerHTML]="htmlContent"></div>
+    <div class="content empty" *ngIf="(journal?.content ?? '').length === 0">(no content)</div>
 
-  <!-- kasnije: markdown render + images/videos -->
+  <h3>All media</h3>
+
+  <div *ngIf="getImages().length === 0 && getVideos().length === 0" style="color:#777">
+    No images/videos.
+  </div>
+
+  <!-- IMAGES -->
+  <div class="media-grid" *ngIf="getImages().length > 0">
+    <a *ngFor="let img of getImages()" [href]="img" target="_blank" rel="noopener noreferrer">
+        <img [src]="img" class="media-img" alt="journal image" />
+    </a>
+  </div>
+
+    <!-- VIDEOS -->
+  <div class="media-grid" *ngIf="getVideos().length > 0" style="margin-top:12px">
+    <video *ngFor="let v of getVideos()" [src]="v" class="media-video" controls></video>
+  </div>
+
 </div>
 
 <div *ngIf="isLoading" class="loading">Loading...</div>

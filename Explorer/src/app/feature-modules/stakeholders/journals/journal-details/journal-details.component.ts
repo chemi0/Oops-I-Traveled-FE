@@ -2,6 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StakeholdersService } from '../../stakeholders.service';
 import { Journal } from '../../model/journal.model';
+import { SafeHtml } from '@angular/platform-browser';
+import { BlogService } from 'src/app/feature-modules/blog/blog.service';
+
 
 @Component({
   selector: 'app-journal-details',
@@ -10,18 +13,22 @@ import { Journal } from '../../model/journal.model';
 })
 export class JournalDetailsComponent implements OnInit {
   journal?: Journal;
+  htmlContent?: SafeHtml;
   isLoading = true;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private stakeholdersService: StakeholdersService
+    private stakeholdersService: StakeholdersService,
+    private blogService: BlogService
   ) {}
 
   ngOnInit(): void {
     const navState = history.state?.journal as Journal | undefined;
     if (navState) {
       this.journal = navState;
+      this.blogService.getMarkedHtml(this.journal.content ?? '')
+        .then(html => this.htmlContent = html);
       this.isLoading = false;
       return;
     }
@@ -33,7 +40,14 @@ export class JournalDetailsComponent implements OnInit {
         const list: Journal[] = res.results || res;
         this.journal = list.find(j => j.id === id);
         this.isLoading = false;
-        if (!this.journal) this.router.navigate(['/journals']);
+        
+        if (!this.journal) {
+        this.router.navigate(['/journals']);
+        return;
+        }
+
+        this.blogService.getMarkedHtml(this.journal.content ?? '')
+        .then(html => this.htmlContent = html);
       },
       error: () => {
         this.isLoading = false;
@@ -60,7 +74,7 @@ export class JournalDetailsComponent implements OnInit {
 
     this.stakeholdersService.deleteJournal(this.journal.id).subscribe({
       next: () => this.router.navigate(['/journals']),
-      error: () => alert('Greška pri brisanju'),
+      error: () => alert('Error deleting journal.'),
     });
   }
 
@@ -99,6 +113,14 @@ export class JournalDetailsComponent implements OnInit {
   getLocationText(): string {
     const j: any = this.journal;
     return (j?.locationName ?? j?.location ?? '—');
-}
+ }   
+
+    getImages(): string[] {
+    return this.journal?.images ?? [];
+    }
+
+    getVideos(): string[] {
+    return this.journal?.videos ?? [];
+    }
 
 }

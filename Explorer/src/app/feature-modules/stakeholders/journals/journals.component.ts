@@ -65,16 +65,16 @@ export class JournalComponent implements OnInit {
   }
 
   deleteJournal(id: number): void {
-    if (confirm('Da li ste sigurni da želite da obrišete ovaj dnevnik?')) {
+    if (confirm('Are you sure you want to delete this journal?')) {
       this.stakeholdersService.deleteJournal(id).subscribe({
         next: () => {
-          console.log('Dnevnik obrisan');
+          console.log('Journal deleted successfully.');
           // Osveži listu nakon brisanja
           this.loadJournals();
         },
         error: (error) => {
-          console.error('Greška pri brisanju dnevnika:', error);
-          alert('Došlo je do greške pri brisanju dnevnika.');
+          console.error('Error deleting journal:', error);
+          alert('An error occurred while deleting the journal.');
         },
       });
     }

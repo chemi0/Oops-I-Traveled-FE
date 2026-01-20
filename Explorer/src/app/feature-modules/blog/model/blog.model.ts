@@ -11,6 +11,7 @@ export interface Blog {
     htmlDescription?: SafeHtml;
     creationDate: Date;
     images: string[];
+    videos: string[];
     status: BlogStatus;
     lastModifiedDate?: Date;
     
