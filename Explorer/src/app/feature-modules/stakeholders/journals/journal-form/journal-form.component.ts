@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { StakeholdersService } from '../../stakeholders.service';
-import { Journal } from '../../model/journal.model';
+import { Journal, JournalCreateDto } from '../../model/journal.model';
 
 @Component({
   selector: 'app-journal-form',
@@ -47,12 +47,11 @@ export class JournalFormComponent implements OnInit {
     this.journalForm = this.fb.group({
       title: [''],
       content: [''],
+      locationName: [''],       
+      latitude: [0],
+      longitude: [0],
+      publishAsBlog: [false],
     });
-
-    if (!this.isEditMode) {
-      this.journalForm.addControl('location', this.fb.control(''));
-      this.journalForm.addControl('status', this.fb.control('DRAFT'));
-    }
   }
 
   populateForm(journal: Journal): void {
@@ -60,6 +59,7 @@ export class JournalFormComponent implements OnInit {
     this.journalForm.patchValue({
       title: journal.title || '',
       content: journal.content || '',
+      locationName: journal.location || '',
     });
   }
 
@@ -85,19 +85,18 @@ export class JournalFormComponent implements OnInit {
       console.log('CREATING new journal');
       const formData = this.journalForm.value;
 
-      const newJournal: Journal = {
-        id: 0,
+      const dto: JournalCreateDto = {
         title: formData.title || '',
-        location: formData.location || '',
-        status: formData.status || 'DRAFT',
-        createdAt: new Date().toISOString(),
-        userId: 1,
-        content: formData.content || '',
+        content: formData.content || '',     
+        locationName: formData.locationName || '',  
+        latitude: formData.latitude ?? 0,
+        longitude: formData.longitude ?? 0,
+        images: [],
+        videos: [],
+        publishAsBlog: formData.publishAsBlog ?? false,
       };
 
-      console.log('Sending create:', newJournal);
-
-      this.stakeholdersService.addJournal(newJournal).subscribe({
+      this.stakeholdersService.addJournal(dto).subscribe({
         next: (response) => {
           console.log('Create successful:', response);
           alert('Dnevnik kreiran!');

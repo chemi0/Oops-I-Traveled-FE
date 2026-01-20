@@ -1,0 +1,37 @@
+<div class="details" *ngIf="!isLoading && journal as j">
+  <div class="topbar">
+    <button class="btn" (click)="back()">← Nazad</button>
+
+    <div class="actions">
+        <!-- NOTE + PUBLISH (samo ako je draft) -->
+        <div class="publish-note" *ngIf="isDraft()">
+        <strong>NOTE:</strong> Publishing will make this journal public and create a blog post.
+        </div>
+      <button class="btn warn" *ngIf="isDraft()" (click)="publish()">PUBLISH</button>
+      <button class="btn" (click)="edit()">Edit</button>
+      <button class="btn danger" (click)="delete()">Delete</button>
+    </div>
+  </div>
+
+  <div class="header">
+    <h2>{{ j.title }}</h2>
+
+    <span class="badge" [ngClass]="getStatusText(j.status).toLowerCase()">
+      {{ getStatusText(j.status) }}
+    </span>
+  </div>
+
+  <div class="meta">
+    <div><strong>Location:</strong> {{ getLocationText() }}</div>
+    <div><strong>Date:</strong> {{ journal.createdAt | date:'dd.MM.yyyy. HH:mm' }}</div>
+  </div>
+
+  <hr />
+
+  <h3>Content</h3>
+  <pre class="content">{{ j.content || '(no content)' }}</pre>
+
+  <!-- kasnije: markdown render + images/videos -->
+</div>
+
+<div *ngIf="isLoading" class="loading">Loading...</div>

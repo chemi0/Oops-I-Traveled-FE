@@ -29,7 +29,7 @@ export class JournalComponent implements OnInit {
 
     this.stakeholdersService.getMyJournals().subscribe({
       next: (result) => {
-        this.journals = result.results || result; // Zavisno od strukture odgovora
+        this.journals = (result as any).results || (result as any);
         this.isLoading = false;
         console.log('Dnevnici učitani:', this.journals);
       },
@@ -57,14 +57,11 @@ export class JournalComponent implements OnInit {
     });
   }
 
-  viewJournal(journal: Journal): void {
-    alert(
-      `Naslov: ${journal.title}\n\n` +
-        `Lokacija: ${journal.location}\n` +
-        `Datum: ${new Date(journal.createdAt).toLocaleDateString()}\n` +
-        `Status: ${this.getStatusText(journal.status)}\n\n` +
-        `Sadržaj:\n${journal.content || '(nema sadržaja)'}`
-    );
+  
+  openJournal(journal: Journal): void {
+    this.router.navigate(['/journals', journal.id], {
+      state: { journal }
+    });
   }
 
   deleteJournal(id: number): void {
@@ -83,13 +80,45 @@ export class JournalComponent implements OnInit {
     }
   }
 
-  getStatusText(status: string): string {
-    const statusMap: { [key: string]: string } = {
-      DRAFT: 'Skica',
-      FINISHED: 'Završeno',
-    };
-    return statusMap[status] || status;
+  isDraft(j: Journal): boolean {
+    // podrži i string i broj (zbog raznih mapiranja)
+    return j.status === 'Draft' || j.status === 'DRAFT' || j.status === 0;
   }
+
+publishJournal(id: number): void {
+  const ok = confirm(
+    'NOTE:\nPublishing will make this journal PUBLIC and create a BLOG POST.\n\nDo you want to continue?'
+  );
+  if (!ok) return;
+
+  this.stakeholdersService.publishJournal(id).subscribe({
+    next: () => {
+      alert('Journal published successfully.');
+      this.loadJournals();
+    },
+    error: (err) => {
+      console.error('Publish error:', err);
+      alert('Publish failed.');
+    },
+  });
+}
+
+
+  getStatusText(status: any): string {
+    // ako dodje broj
+    if (status === 0) return 'Draft';
+    if (status === 1) return 'Finished';
+    if (status === 2) return 'Published';
+
+    // ako dodje string
+    const s = status?.toString().toLowerCase();
+    if (s === 'draft') return 'Draft';
+    if (s === 'finished') return 'Finished';
+    if (s === 'published') return 'Published';
+
+    return 'Draft';
+  }
+
 
   trackByJournalId(index: number, journal: Journal): number {
     return journal.id;
