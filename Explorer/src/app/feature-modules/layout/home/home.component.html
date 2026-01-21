@@ -4,9 +4,34 @@
   <section class="admin-dashboard" *ngIf="isAdmin()">
     <div class="dashboard-container">
       
-      <h2 class="dashboard-title">System Overview</h2>
+      <h2 class="dashboard-title">Admin Dashboard</h2>
       
       <div class="dashboard-main-container">
+        
+        <!-- Charts Section -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+          <!-- Price Chart -->
+          <div class="chart-section" style="background: white; border-radius: 8px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <div style="height: 350px;">
+              <canvas baseChart
+                [data]="barChartData"
+                [options]="barChartOptions"
+                [type]="'bar'">
+              </canvas>
+            </div>
+          </div>
+
+          <!-- Tour Execution Status Chart -->
+          <div class="chart-section" style="background: white; border-radius: 8px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <div style="height: 350px;">
+              <canvas baseChart
+                [data]="pieChartData"
+                [options]="pieChartOptions"
+                [type]="'pie'">
+              </canvas>
+            </div>
+          </div>
+        </div>
         
       <div class="dashboard-grid">
         <div class="dashboard-card card-problems">
