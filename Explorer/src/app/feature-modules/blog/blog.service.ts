@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { environment } from 'src/env/environment';
 import { Blog } from './model/blog.model';
 import { BlogCreate } from './model/blog-create.model';
@@ -91,5 +91,18 @@ export class BlogService {
   deleteComment(blogId: number, commentId: number): Observable<void> {
     return this.http.delete<void>(environment.apiHost + 'blog/comments/delete/blogId=' + blogId + '/commentId=' + commentId);
   }
+
+    uploadImage(file: File): Observable<string> {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post<{ imageUrl: string }>(
+      `${environment.apiHost}upload/image`, 
+      formData
+    ).pipe(
+      map(res => res.imageUrl) 
+    );
+  }
+
 }
 

@@ -41,28 +41,28 @@
 
     <div class="images-section">
       <h3>Images (Optional)</h3>
-      
-      <div class="add-image"> <!-- Add input -->
-        <mat-form-field appearance="outline" class="image-input">
-          <mat-label>Image URL..</mat-label>
-          <input matInput [(ngModel)]="imageUrl" [ngModelOptions]="{standalone: true}" placeholder="https://example.com/image.jpg">
-        </mat-form-field>
-        <button mat-raised-button color="accent" type="button" (click)="addImage()">Add Image</button>
-      </div>
 
-      <div class="image-list" *ngIf="blogForm.getRawValue().images && blogForm.getRawValue().images.length > 0"> <!-- Images list -->
+      <button mat-raised-button color="warn" type="button" (click)="fileInput.click()">
+        Add Image
+      </button>
+      <input type="file" #fileInput style="display: none;" (change)="onFileSelected($event)" />
+
+      <div class="image-list" *ngIf="blogForm.getRawValue().images && blogForm.getRawValue().images.length > 0">
         <div *ngFor="let image of blogForm.getRawValue().images; let i = index" class="image-item">
           <img [src]="image" [alt]="'Image ' + (i + 1)">
 
-          <button *ngIf="blogStatus === BlogStatus.Draft" mat-icon-button color="warn" type="button" (click)="removeImage(i)"> <!-- Delete button -->
+          <button *ngIf="blogStatus === BlogStatus.Draft" mat-icon-button color="warn" type="button" (click)="removeImage(i)">
             <mat-icon>delete</mat-icon>
           </button>
         </div>
       </div>
-      <p *ngIf="blogStatus !== BlogStatus.Draft && (!blogForm.getRawValue().images || blogForm.getRawValue().images.length === 0)" style="color: #888; font-style: italic;">
+
+      <p *ngIf="blogStatus !== BlogStatus.Draft && (!blogForm.getRawValue().images || blogForm.getRawValue().images.length === 0)"
+        style="color: #888; font-style: italic;">
         No images attached.
       </p>
     </div>
+
 
     <div class="form-actions">
       <button mat-raised-button type="button" (click)="onCancel()">Cancel</button>

@@ -81,6 +81,20 @@ export class BlogFormComponent implements OnInit {
     }
   }
 
+  onFileSelected(event: any): void {
+  const file: File = event.target.files[0];
+  if (!file) return;
+
+  this.blogService.uploadImage(file).subscribe({
+    next: (url: string) => {
+      const currentImages = this.blogForm.value.images || [];
+      this.blogForm.patchValue({ images: [...currentImages, url] });
+    },
+    error: (err) => console.error('Image upload failed', err)
+  });
+}
+
+
   applyStatusConstraints(): void {
     if (this.blogStatus === BlogStatus.Published) {
       this.blogForm.get('title')?.disable(); // when the blog is published, you can only edit the description
