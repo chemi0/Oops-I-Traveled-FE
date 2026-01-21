@@ -15,22 +15,27 @@ export class CartComponent implements OnInit {
   constructor(
     private cartService: ShoppingCartService,
     private dialog: MatDialog
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.cartService.cart$.subscribe((cart) => (this.cart = cart ?? undefined));
     this.cartService.getCart().subscribe();
   }
 
-  removeItem(tourId: number): void {
-    this.cartService.removeFromCart(tourId).subscribe({
-      next: () => {
-        window.location.reload();
-      },
-      error: (err) => {
-        console.error('Error removing item from cart:', err);
-      }
-    });
+  removeItem(item: any): void {
+    if (item.tourId) {
+      this.cartService.removeFromCart(item.tourId).subscribe({
+        next: () => {
+          this.cartService.getCart().subscribe();
+        }
+      });
+    } else if (item.bundleId) {
+      this.cartService.removeBundleFromCart(item.bundleId).subscribe({
+        next: () => {
+          this.cartService.getCart().subscribe();
+        }
+      });
+    }
   }
 
   openCheckout(): void {

@@ -76,13 +76,22 @@
   background: white;
 }
 
-.send-box input {
+.send-box textarea {
   flex: 1;
   padding: 10px;
   border-radius: 8px;
   border: 1px solid #bbb;
   margin-right: 10px;
   font-size: 15px;
+
+  height: 38px;        /* ista visina kao input */
+  min-height: 38px;
+  max-height: 38px;
+
+  resize: none;        /* nema resize drške */
+  overflow: hidden;    /* nema scrollbara */
+  line-height: 18px;
+  box-sizing: border-box;
 }
 
 .send-box button {

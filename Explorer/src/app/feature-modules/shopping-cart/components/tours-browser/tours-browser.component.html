@@ -3,13 +3,41 @@
   <div class="tours-column">
     <h2>Available Tours</h2>
 
-    <div *ngIf="tours.length === 0" class="empty-message">
+    <!-- Filters and Sorting -->
+    <div class="filters-container">
+      <mat-checkbox [(ngModel)]="showOnSaleOnly" (change)="onFilterChange()">
+        Show only tours on sale
+      </mat-checkbox>
+
+      <mat-form-field appearance="outline" class="sort-field">
+        <mat-label>Sort by</mat-label>
+        <mat-select [(ngModel)]="sortBy" (selectionChange)="onSortChange()">
+          <mat-option value="none">Default</mat-option>
+          <mat-option value="discount-desc">Discount % (High to Low)</mat-option>
+          <mat-option value="discount-asc">Discount % (Low to High)</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="filteredTours.length === 0" class="empty-message">
       No tours available.
     </div>
 
-    <div *ngFor="let tour of tours" class="tour-card">
+    <div *ngFor="let tour of filteredTours" class="tour-card">
       <h3 class="tour-title">{{ tour.title }}</h3>
-      <p class="tour-price">{{ tour.price }} €</p>
+      
+      <!-- Price display with sale badge -->
+      <div class="price-container">
+        <div *ngIf="tour.isOnSale" class="sale-badge">
+          -{{ tour.saleDiscountPercentage }}% OFF
+        </div>
+        <div class="price-display">
+          <span *ngIf="tour.isOnSale" class="original-price">{{ getOriginalPrice(tour) }} €</span>
+          <span class="current-price" [class.discounted]="tour.isOnSale">
+            {{ getDisplayPrice(tour) }} €
+          </span>
+        </div>
+      </div>
 
       <button
         class="add-btn"
