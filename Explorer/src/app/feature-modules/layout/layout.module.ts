@@ -14,6 +14,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { NgChartsModule } from 'ng2-charts';
 
 @NgModule({
   declarations: [HomeComponent, NavbarComponent],
@@ -31,6 +32,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     MatProgressSpinnerModule,
     MatSelectModule,
     MatFormFieldModule,
+    NgChartsModule,
   ],
   exports: [NavbarComponent, HomeComponent],
 })

@@ -77,6 +77,11 @@ export class TourExecutionService {
     return this.http.get<any[]>(environment.apiHost + 'tourist/tour-execution/history');
   }
 
+  // Admin: Get all tour executions
+  getAllTourExecutions(): Observable<any[]> {
+    return this.http.get<any[]>(environment.apiHost + 'administration/tour-execution/all');
+  }
+
   canLeaveReview(tourId: number): Observable<{ canReview: boolean }> {
     return this.http.get<{ canReview: boolean }>(
       environment.apiHost + 'tourist/tour-execution/can-review/' + tourId

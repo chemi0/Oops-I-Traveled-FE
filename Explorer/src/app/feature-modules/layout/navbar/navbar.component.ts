@@ -172,8 +172,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
     return notificationDate.toLocaleDateString();
   }
-
-  // helperi za template
   get isLoggedIn(): boolean {
     return !!this.user && this.user.username !== '';
   }
