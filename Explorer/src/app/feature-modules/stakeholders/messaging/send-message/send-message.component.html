@@ -17,5 +17,10 @@
   <label>Message:</label>
   <textarea [(ngModel)]="content"></textarea>
 
-  <button (click)="sendMessage()" [disabled]="receiverId === 0 || !content">Send</button>
+  <button
+  (click)="sendMessage()"
+  [disabled]="receiverId === 0 || !content.trim()">
+  Send
+</button>
+
 </div>

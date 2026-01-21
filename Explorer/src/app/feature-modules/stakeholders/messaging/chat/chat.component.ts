@@ -76,23 +76,26 @@ export class ChatComponent implements OnInit {
     });
   }
 
-  // ✉ SEND MESSAGE
   send() {
-    const receiverId = this.messages.length > 0
-      ? (this.messages[0].senderId === this.userId
-          ? this.messages[0].receiverId
-          : this.messages[0].senderId)
-      : Number(this.route.snapshot.queryParamMap.get("receiverId"));
+  const trimmed = this.newMessage.trim();
+  if (!trimmed) return;
 
-    this.messagingService.sendMessage({
-      senderId: this.userId,
-      receiverId,
-      content: this.newMessage
-    }).subscribe({
-      next: () => {
-        this.newMessage = '';
-        this.load();
-      }
-    });
-  }
+  const receiverId = this.messages.length > 0
+    ? (this.messages[0].senderId === this.userId
+        ? this.messages[0].receiverId
+        : this.messages[0].senderId)
+    : Number(this.route.snapshot.queryParamMap.get("receiverId"));
+
+  this.messagingService.sendMessage({
+    senderId: this.userId,
+    receiverId,
+    content: trimmed
+  }).subscribe({
+    next: () => {
+      this.newMessage = '';
+      this.load();
+    }
+  });
+}
+
 }
