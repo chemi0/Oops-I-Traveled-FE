@@ -52,10 +52,19 @@
 
   <!-- SEND NEW MESSAGE -->
   <div class="send-box">
-    <input [(ngModel)]="newMessage" placeholder="Type a message..." />
-    <button (click)="send()" [disabled]="!newMessage.trim()">
+<textarea
+  [(ngModel)]="newMessage"
+  placeholder="Type a message..."
+  rows="2"
+  (keydown.enter)="onEnter($event)">
+</textarea>
+
+<button
+  (click)="send()"
+  [disabled]="!newMessage?.trim()">
   Send
 </button>
+
 
   </div>
 

@@ -76,7 +76,7 @@ export class ChatComponent implements OnInit {
     });
   }
 
-  send() {
+ send() {
   const trimmed = this.newMessage.trim();
   if (!trimmed) return;
 
@@ -97,5 +97,18 @@ export class ChatComponent implements OnInit {
     }
   });
 }
+
+onEnter(event: Event) {
+  const keyboardEvent = event as KeyboardEvent;
+
+  if (keyboardEvent.shiftKey) {
+    return;
+  }
+
+  event.preventDefault();
+  this.send();
+}
+
+
 
 }
