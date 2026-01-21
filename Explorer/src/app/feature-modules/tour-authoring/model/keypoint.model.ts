@@ -7,5 +7,14 @@ export interface Keypoint {
   secret?: string,
   latitude: number,
   longitude: number,
-  sequenceNumber?: number
+  sequenceNumber?: number,
+  encounter?: KeypointEncounter
+}
+
+export interface KeypointEncounter {
+  title: string,
+  description: string,
+  xp: number,
+  type: string,
+  requirements?: string[]
 }
