@@ -1,65 +1,192 @@
 <div class="home-container">
-  <section class="hero-section">
-    <div class="hero-content">
-      <h1 class="hero-title">Travel. Experience. Remember.</h1>
-      <p class="hero-subtitle">Your personal guide to the best memories</p>
-
-      <div class="hero-actions">
-        <button
-          class="btn-primary"
-          mat-raised-button
-          [routerLink]="['/browse']"
-        >
-          <i class="fas fa-plus"></i> Find the best tour for you
-        </button>
-      </div>
-    </div>
-
-    <div class="hero-image">
-      <!-- Image slider -->
-      <div class="slideshow-container">
-        <div
-          class="slides"
-          [style.transform]="'translateX(-' + currentSlide * 100 + '%)'"
-        >
-          <div *ngFor="let slide of slides; let i = index" class="slide">
-            <img
-              [src]="slide"
-              [alt]="'Travel image ' + (i + 1)"
-              class="hero-pic"
-            />
+  
+  <!-- Admin Dashboard Section -->
+  <section class="admin-dashboard" *ngIf="isAdmin()">
+    <div class="dashboard-container">
+      
+      <h2 class="dashboard-title">System Overview</h2>
+      
+      <div class="dashboard-main-container">
+        
+      <div class="dashboard-grid">
+        <div class="dashboard-card card-problems">
+          <div class="card-header">
+            <h3><i class="fas fa-exclamation-triangle"></i> Latest Tour Problems</h3>
+            <a [routerLink]="['/admin-problems']" class="view-all-link">View All</a>
+          </div>
+          <div class="card-content">
+            <div *ngIf="loadingDashboard" class="loading-state">
+              <mat-spinner diameter="40"></mat-spinner>
+              <p>Loading problems...</p>
+            </div>
+            <div *ngIf="!loadingDashboard && latestProblems.length === 0" class="empty-state">
+              <i class="fas fa-check-circle"></i>
+              <p>No problems reported</p>
+            </div>
+            <div *ngIf="!loadingDashboard && latestProblems.length > 0" class="problems-list">
+              <div *ngFor="let problem of latestProblems" class="problem-item">
+                <div class="problem-header">
+                  <span class="problem-tour">{{ problem.tourName || 'Tour #' + problem.tourId }}</span>
+                  <span class="priority-badge" [ngClass]="getPriorityClass(problem.priority)">
+                    {{ getPriorityText(problem.priority) }}
+                  </span>
+                </div>
+                <p class="problem-description">{{ problem.description }}</p>
+                <div class="problem-meta">
+                  <span><i class="fas fa-user"></i> {{ problem.creatorName || 'User #' + problem.creatorId }}</span>
+                  <span><i class="fas fa-clock"></i> {{ problem.creationTime | date:'short' }}</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Navigation dots -->
-        <div class="slide-dots">
-          <button
-            *ngFor="let slide of slides; let i = index"
-            class="dot"
-            [class.active]="i === currentSlide"
-            (click)="goToSlide(i)"
-            [attr.aria-label]="'Go to slide ' + (i + 1)"
-          ></button>
+        <div class="dashboard-card card-tours">
+          <div class="card-header">
+            <h3><i class="fas fa-signal"></i> Tours by Difficulty</h3>
+            <mat-form-field appearance="outline" class="difficulty-select">
+              <mat-label>Difficulty Level</mat-label>
+              <mat-select [(value)]="selectedDifficulty" (selectionChange)="onDifficultyChange($event.value)">
+                <mat-option [value]="1">⭐</mat-option>
+                <mat-option [value]="2">⭐⭐</mat-option>
+                <mat-option [value]="3">⭐⭐⭐</mat-option>
+                <mat-option [value]="4">⭐⭐⭐⭐</mat-option>
+                <mat-option [value]="5">⭐⭐⭐⭐⭐</mat-option>
+                <mat-option [value]="6">All Tours</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="card-content">
+            <div *ngIf="loadingDashboard" class="loading-state">
+              <mat-spinner diameter="40"></mat-spinner>
+              <p>Loading tours...</p>
+            </div>
+            <div *ngIf="!loadingDashboard && lowRatedTours.length === 0" class="empty-state">
+              <i class="fas fa-trophy"></i>
+              <p>No tours found with this difficulty level</p>
+            </div>
+            <div *ngIf="!loadingDashboard && lowRatedTours.length > 0" class="tours-list">
+              <div *ngFor="let tour of lowRatedTours" class="tour-item">
+                <div class="tour-header">
+                  <span class="tour-title">{{ tour.title }}</span>
+                  <span class="difficulty-stars">{{ getStars(tour.averageRating || 0) }}</span>
+                </div>
+                <p class="tour-description">{{ tour.description }}</p>
+                <div class="tour-meta">
+                  <span><i class="fas fa-dollar-sign"></i> ${{ tour.price }}</span>
+                  <span><i class="fas fa-signal"></i> Difficulty: {{ tour.difficulty }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Navigation arrows (optional) -->
-        <button
-          class="slide-nav prev"
-          (click)="prevSlide()"
-          aria-label="Previous slide"
-        >
-          <i class="fas fa-chevron-left"></i>
-        </button>
-        <button
-          class="slide-nav next"
-          (click)="nextSlide()"
-          aria-label="Next slide"
-        >
-          <i class="fas fa-chevron-right"></i>
-        </button>
+        <div class="dashboard-card card-users">
+          <div class="card-header">
+            <h3><i class="fas fa-users"></i> Newest Users</h3>
+            <a [routerLink]="['/users']" class="view-all-link">Manage Users</a>
+          </div>
+          <div class="card-content">
+            <div *ngIf="loadingDashboard" class="loading-state">
+              <mat-spinner diameter="40"></mat-spinner>
+              <p>Loading users...</p>
+            </div>
+            <div *ngIf="!loadingDashboard && newestUsers.length === 0" class="empty-state">
+              <i class="fas fa-user-slash"></i>
+              <p>No users found</p>
+            </div>
+            <div *ngIf="!loadingDashboard && newestUsers.length > 0" class="users-list">
+              <div *ngFor="let user of newestUsers" class="user-item">
+                <div class="user-avatar">
+                  <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                  <div class="user-header">
+                    <span class="user-name">{{ user.name }} {{ user.surname }}</span>
+                    <span class="role-badge" [ngClass]="'role-' + user.role">{{ getRoleLabel(user.role) }}</span>
+                  </div>
+                  <div class="user-details">
+                    <span><i class="fas fa-envelope"></i> {{ user.email }}</span>
+                    <span><i class="fas fa-user"></i> @{{ user.username }}</span>
+                  </div>
+                  <div class="user-status">
+                    <span class="status-indicator" [class.active]="user.isActive" [class.inactive]="!user.isActive">
+                      {{ user.isActive ? 'Active' : 'Inactive' }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+      
+      </div>
+
     </div>
   </section>
+
+  <!-- Regular Home Page -->
+  <ng-container *ngIf="!isAdmin()">
+    
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Travel. Experience. Remember.</h1>
+        <p class="hero-subtitle">Your personal guide to the best memories</p>
+
+        <div class="hero-actions">
+          <button
+            class="btn-primary"
+            mat-raised-button
+            [routerLink]="['/browse']"
+          >
+            <i class="fas fa-plus"></i> Find the best tour for you
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="slideshow-container">
+          <div
+            class="slides"
+            [style.transform]="'translateX(-' + currentSlide * 100 + '%)'"
+          >
+            <div *ngFor="let slide of slides; let i = index" class="slide">
+              <img
+                [src]="slide"
+                [alt]="'Travel image ' + (i + 1)"
+                class="hero-pic"
+              />
+            </div>
+          </div>
+
+          <div class="slide-dots">
+            <button
+              *ngFor="let slide of slides; let i = index"
+              class="dot"
+              [class.active]="i === currentSlide"
+              (click)="goToSlide(i)"
+              [attr.aria-label]="'Go to slide ' + (i + 1)"
+            ></button>
+          </div>
+
+          <button
+            class="slide-nav prev"
+            (click)="prevSlide()"
+            aria-label="Previous slide"
+          >
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button
+            class="slide-nav next"
+            (click)="nextSlide()"
+            aria-label="Next slide"
+          >
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
 
   <!-- About us section -->
   <section class="about-section">
@@ -279,4 +406,7 @@
       </div>
     </div>
   </footer>
+
+  </ng-container>
+
 </div>
