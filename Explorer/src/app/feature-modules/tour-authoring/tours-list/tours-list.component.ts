@@ -3,6 +3,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { Tour, TourStatus } from '../model/tour.model';
 import { TourService } from '../tour-authoring.service';
+
 @Component({
   selector: 'xp-tours-list',
   templateUrl: './tours-list.component.html',
