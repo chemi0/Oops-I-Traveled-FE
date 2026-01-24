@@ -1,7 +1,14 @@
 <div class="rating-card">
   <!-- Header: User ID + Date -->
   <div class="rating-header">
-    <span class="user">User: {{ rating.userId }}</span>
+      <span class="user">
+      User: {{ rating.userId }}
+
+      <!-- Local Guide badge -->
+      <span *ngIf="rating.isLocalGuide" class="local-guide-badge">
+        🏅 Local Guide
+      </span>
+    </span>
     <span class="date">{{ getFormattedDate() }}</span>
   </div>
 
@@ -21,11 +28,32 @@
     <span>{{ rating.completedPercentage }}%</span>
   </div>
 
-  <!-- Thumbs Up -->
+  <!-- Actions -->
   <div class="rating-thumbs">
-    <button type="button" (click)="onThumbsUp()">
+    <!-- Thumbs-up button if not owner -->
+    <button
+      *ngIf="!isOwner"
+      type="button"
+      class="thumb-btn"
+      (click)="onThumbsUp()"
+      [ngClass]="{ 'reacted': rating.isThumbedUpByCurrentUser }"
+    >
       👍
     </button>
-    {{ rating.thumbsUpCount }}
+    <span *ngIf="isOwner" class="thumb">👍</span>
+
+    <span class="thumb-count">
+      {{ rating.thumbsUpCount }}
+    </span>
+
+    <!-- Edit only if owner -->
+    <button
+      *ngIf="isOwner"
+      type="button"
+      class="edit-btn"
+      (click)="onEdit()"
+    >
+      ✏️ Edit
+    </button>
   </div>
 </div>

@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { RatingCardComponent } from './components/rating-card/rating-card.component';
 import { RatingListComponent } from './components/rating-list/rating-list.component';
 import { RatingSandboxComponent } from './components/rating-sandbox/rating-sandbox.component';
+import { RatingEditComponent } from './components/rating-edit/rating-edit.component';
+import { FormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -10,10 +12,12 @@ import { RatingSandboxComponent } from './components/rating-sandbox/rating-sandb
   
     RatingCardComponent,
     RatingListComponent,
-    RatingSandboxComponent, // Temporary component for testing
+    RatingSandboxComponent,
+    RatingEditComponent, // Temporary component for testing
   ],
   imports: [
-    CommonModule
+    CommonModule,
+    FormsModule
   ]
 })
 export class TourInfoModule { }
