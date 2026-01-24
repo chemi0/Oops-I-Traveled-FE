@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
 
 import { MeetupComponent } from './meetup/meetup.component';
 import { MeetupFormComponent } from './meetup-form/meetup-form.component';
@@ -20,6 +22,8 @@ import { ProblemDetailsComponent } from './problem-details/problem-details.compo
 import { NotificationsComponent } from './notifications/notifications.component';
 import { SetDeadlineDialogComponent } from './set-deadline-dialog/set-deadline-dialog.component';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { VisitedPlacePreviewDialog } from './journals/dialogs/visited-place-preview.dialog';
+import { CreateJournalConfirmDialog } from './journals/dialogs/create-journal-confirm.dialog';
 
 @NgModule({
   declarations: [
@@ -30,6 +34,8 @@ import { SharedModule } from 'src/app/shared/shared.module';
     JournalComponent,
     JournalFormComponent,
     JournalDetailsComponent,
+    CreateJournalConfirmDialog,
+    VisitedPlacePreviewDialog,
     TourPreferenceComponent,
     ProblemComponent,
     ProblemFormComponent,
@@ -41,6 +47,8 @@ import { SharedModule } from 'src/app/shared/shared.module';
   ],
   imports: [
     CommonModule,
+    MatDialogModule,
+    MatButtonModule,
     MaterialModule,
     ReactiveFormsModule,
     FormsModule,

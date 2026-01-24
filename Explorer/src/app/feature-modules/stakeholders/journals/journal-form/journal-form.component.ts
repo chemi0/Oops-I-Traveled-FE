@@ -40,6 +40,7 @@ export class JournalFormComponent implements OnInit {
   ngOnInit(): void {
     this.initForm();
     this.checkMode();
+    this.prefillFromMapClick();
   }
 
   checkMode(): void {
@@ -76,6 +77,74 @@ export class JournalFormComponent implements OnInit {
     });
   }
 
+  private prefillFromMapClick(): void {
+    if (this.isEditMode) return;
+
+    this.route.queryParams.subscribe(async params => {
+      const lat = params['lat'];
+      const lng = params['lng'];
+      if (lat == null || lng == null) return;
+
+      const latN = Number(lat);
+      const lngN = Number(lng);
+
+      this.journalForm.patchValue({
+        latitude: latN,
+        longitude: lngN
+      });
+
+      // auto-popuni locationName (adresa + grad + drzava)
+      const name = await this.reverseGeocodeFull(latN, lngN);
+      if (name) {
+        this.journalForm.patchValue({ locationName: name });
+      }
+    });
+  }
+  private async reverseGeocodeFull(lat: number, lng: number): Promise<string | null> {
+    try {
+      const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&addressdetails=1`;
+      const res = await fetch(url, { headers: { Accept: 'application/json' } });
+      const data = await res.json();
+
+      const a = data?.address;
+      if (!a) return null;
+
+      // ADRESA (bez grada/drzave)
+      const house = a.house_number;
+      const road = a.road || a.pedestrian || a.footway;
+
+      const streetLine =
+        road && house ? `${road} ${house}` :
+        road ? `${road}` :
+        null;
+
+      // GRAD
+      const city =
+        a.city ||
+        a.town ||
+        a.village ||
+        a.municipality ||
+        a.city_district ||
+        a.county;
+
+      // DRZAVA
+      const country = a.country;
+
+      // sastavi: "Ulica 12, Grad, Država" ili "Grad, Država"
+      const parts = [streetLine, city, country].filter(Boolean);
+      if (parts.length >= 2) return parts.join(', ');
+
+      // fallback
+      const display = data?.display_name;
+      if (!display) return null;
+      return String(display);
+    } catch {
+      return null;
+    }
+  }
+
+
+
 
   initForm(): void {
     this.journalForm = this.fb.group({
@@ -97,7 +166,7 @@ export class JournalFormComponent implements OnInit {
     });
   }
 
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     this.submitted = true;
     this.serverErrors = [];
 
@@ -128,12 +197,24 @@ export class JournalFormComponent implements OnInit {
       console.log('CREATING new journal');
       const formData = this.journalForm.value;
 
+      let lat = Number(formData.latitude ?? 0);
+      let lng = Number(formData.longitude ?? 0);
+
+      if ((!lat && !lng) || (lat === 0 && lng === 0)) {
+        const coords = await this.forwardGeocode(formData.locationName);
+        if (coords) {
+          lat = coords.lat;
+          lng = coords.lng;
+          this.journalForm.patchValue({ latitude: lat, longitude: lng });
+        }
+      }
+
       const dto: JournalCreateDto = {
         title: formData.title || '',
         content: formData.content || '',     
         locationName: formData.locationName || '',  
-        latitude: formData.latitude ?? 0,
-        longitude: formData.longitude ?? 0,
+        latitude: lat,
+        longitude: lng,
         images: this.images,
         videos: this.videos,
         publishAsBlog: formData.publishAsBlog ?? false,
@@ -164,6 +245,18 @@ export class JournalFormComponent implements OnInit {
     this.router.navigate(['/journals']);
   }
 
+  private async forwardGeocode(query: string): Promise<{lat:number,lng:number} | null> {
+    try {
+      const q = encodeURIComponent(query);
+      const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${q}&limit=1`;
+      const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      const data = await res.json();
+      if (!data?.length) return null;
+      return { lat: Number(data[0].lat), lng: Number(data[0].lon) };
+    } catch {
+      return null;
+    }
+  }
 
 
   onImageSelected(event: Event) {
