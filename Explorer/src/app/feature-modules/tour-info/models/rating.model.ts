@@ -6,5 +6,7 @@ export interface Rating {
   comment: string;
   completedPercentage: number;
   thumbsUpCount: number;
+  isThumbedUpByCurrentUser: boolean;
+  isLocalGuide: boolean;
   createdAt: string; // string because backend sends ISO date
 }

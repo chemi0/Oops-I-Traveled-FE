@@ -12,14 +12,20 @@ export class RatingCardComponent {
 
   /** Emits rating id when thumbs-up is clicked */
   @Output() thumbsUp = new EventEmitter<number>();
+  @Output() removeThumbsUp = new EventEmitter<number>();
   /** Emits rating when edit is clicked */
   @Output() edit = new EventEmitter<Rating>();
 
   // ----- event methods -----
 
-  onThumbsUp(): void {
-    this.thumbsUp.emit(this.rating.id);
+onThumbsUp(): void {
+  if (this.rating.isThumbedUpByCurrentUser) {
+    this.removeThumbsUp.emit(this.rating.id); // remove reaction
+  } else {
+    this.thumbsUp.emit(this.rating.id);       // add reaction
   }
+}
+
 
   onEdit(): void {
     this.edit.emit(this.rating);

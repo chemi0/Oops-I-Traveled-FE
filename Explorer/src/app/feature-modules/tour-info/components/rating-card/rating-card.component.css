@@ -47,20 +47,32 @@
     }
   }
 
-  .rating-thumbs {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+  .thumb-btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    opacity: 0.6;
+    transition: transform 0.1s ease, opacity 0.1s ease;
 
-    button {
-      border: none;
-      background: none;
-      cursor: pointer;
-      font-size: 1.1rem;
-
-      &:hover {
-        transform: scale(1.1);
-      }
+    &:hover {
+      transform: scale(1.15);
     }
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    &.reacted {
+      opacity: 1;
+      color: #1976d2;
+      cursor: default;
+    }
+  }
+
+  .thumb {
+    font-size: 1.2rem;
+    margin-right: 0.25rem;
+    margin-left: 0.25rem;
   }
 }
