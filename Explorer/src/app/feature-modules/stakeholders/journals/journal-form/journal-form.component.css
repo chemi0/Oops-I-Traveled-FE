@@ -135,3 +135,117 @@ label {
     min-height: 250px;
   }
 }
+
+/* Preview wrapper (ako imaš neki div oko preview-a) */
+.preview-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* Slike preview */
+.preview-img {
+  width: 220px;        
+  height: 140px;
+  object-fit: cover;      /* da ne bude rastegnuto */
+  border-radius: 10px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+}
+
+/* Video preview */
+.preview-video {
+  width: 220px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e6e6e6;
+  background: #000;
+}
+.error{
+  margin-top: 6px;
+  color: #c0392b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-control.ng-touched.ng-invalid{
+  border: 1px solid #e74c3c !important;
+  box-shadow: 0 0 0 2px rgba(231,76,60,0.12);
+}.media-section { margin-top: 18px; }
+.media-block { margin-top: 12px; }
+
+.media-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #34495e;
+}
+
+.file-hidden { display: none; }
+
+.file-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+}
+
+.file-btn-img { background: #2ecc71; }  /* zeleno za slike */
+.file-btn-vid { background: #9b59b6; }  /* ljubičasto za video */
+.file-btn:hover { filter: brightness(0.95); }
+
+.preview-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.preview-img {
+  width: 220px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+}
+
+.preview-video {
+  width: 220px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e6e6e6;
+  background: #000;
+}
+
+.thumb-actions {
+  margin-top: 6px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mini {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-weight: 700;
+  background: #ecf0f1;
+  color: #2c3e50;
+}
+
+.mini:hover { filter: brightness(0.97); }
+
+.danger {
+  background: #e74c3c;
+  color: #fff;
+}
+
+.uploading { margin-top: 10px; font-style: italic; color: #666; }
+

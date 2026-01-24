@@ -10,6 +10,7 @@ import { ProfileFormComponent } from './profile-form/profile-form.component';
 import { ProfileComponent } from './profile/profile.component';
 import { JournalComponent } from './journals/journals.component';
 import { JournalFormComponent } from './journals/journal-form/journal-form.component';
+import { JournalDetailsComponent } from './journals/journal-details/journal-details.component';
 import { TourPreferenceComponent } from './tour-preference/tour-preference-form/tour-preference.component';
 import { ProblemComponent } from './problem/problem.component';
 import { ProblemFormComponent } from './problem-form/problem-form.component';
@@ -28,6 +29,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
     ProfileFormComponent,
     JournalComponent,
     JournalFormComponent,
+    JournalDetailsComponent,
     TourPreferenceComponent,
     ProblemComponent,
     ProblemFormComponent,
