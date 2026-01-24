@@ -13,13 +13,66 @@ export class RatingService {
 
   constructor(private http: HttpClient) {}
 
+  /** GET single rating by id */
   getRating(id: number): Observable<Rating> {
-    return this.http.get<Rating>(environment.apiHost + this.apiUrl + id);
+    throw new Error('Method not implemented.');
+    return this.http.get<Rating>(
+      environment.apiHost + this.apiUrl + id
+    );
   }
 
-  // doesn't exist in backend yet
-  getRatingsForTour(tourId: number): Observable<Rating[]> {
-    throw new Error('Method not implemented.');
-    return this.http.get<Rating[]>(environment.apiHost + this.apiUrl + `tour/${tourId}`);
+  /** GET ratings for a specific tour (paged on backend) */
+  getByTour(
+    tourId: number,
+    page: number,
+    pageSize: number
+  ): Observable<any> {
+    return this.http.get<any>(
+      environment.apiHost + this.apiUrl + `tour/${tourId}`,
+      {
+        params: {
+          page: page.toString(),
+          pageSize: pageSize.toString()
+        }
+      }
+    );
+  }
+
+  /** CREATE rating */
+  create(rating: Rating): Observable<Rating> {
+    return this.http.post<Rating>(
+      environment.apiHost + this.apiUrl,
+      rating
+    );
+  }
+
+  /** UPDATE rating */
+  update(id: number, rating: Rating): Observable<Rating> {
+    return this.http.put<Rating>(
+      environment.apiHost + this.apiUrl + id,
+      rating
+    );
+  }
+
+  /** DELETE rating */
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(
+      environment.apiHost + this.apiUrl + id
+    );
+  }
+
+  /** THUMBS UP */
+  thumbsUp(id: number): Observable<Rating> {
+    return this.http.put<Rating>(
+      environment.apiHost + this.apiUrl + `${id}/thumbs-up`,
+      {}
+    );
+  }
+
+  /** REMOVE THUMBS UP */
+  removeThumbsUp(id: number): Observable<Rating> {
+    return this.http.delete<Rating>(
+      environment.apiHost + this.apiUrl + `${id}/thumbs-up`
+    );
   }
 }

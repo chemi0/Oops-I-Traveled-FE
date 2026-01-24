@@ -23,6 +23,9 @@
 
   <!-- Thumbs Up -->
   <div class="rating-thumbs">
-    👍 {{ rating.thumbsUpCount }}
+    <button type="button" (click)="onThumbsUp()">
+      👍
+    </button>
+    {{ rating.thumbsUpCount }}
   </div>
 </div>
