@@ -19,4 +19,10 @@ export class UploadService {
       formData
     );
   }
+
+  uploadVideo(file: File): Observable<{ videoUrl: string }> {
+    const fd = new FormData();
+    fd.append('file', file);
+    return this.http.post<{ videoUrl: string }>(environment.apiHost + 'upload/video', fd);
+  }
 }

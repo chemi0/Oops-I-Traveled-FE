@@ -25,6 +25,7 @@ import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/mee
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
 import { JournalComponent } from 'src/app/feature-modules/stakeholders/journals/journals.component';
 import { JournalFormComponent } from 'src/app/feature-modules/stakeholders/journals/journal-form/journal-form.component';
+import { JournalDetailsComponent } from 'src/app/feature-modules/stakeholders/journals/journal-details/journal-details.component';
 import { TourPreferenceComponent } from 'src/app/feature-modules/stakeholders/tour-preference/tour-preference-form/tour-preference.component';
 import { NotificationsComponent } from 'src/app/feature-modules/stakeholders/notifications/notifications.component';
 import { AuthorProblemsComponent } from 'src/app/feature-modules/stakeholders/author-problems/author-problems.component';
@@ -120,6 +121,8 @@ const routes: Routes = [
   { path: 'journals', component: JournalComponent, canActivate: [AuthGuard] },
   { path: 'journals/new', component: JournalFormComponent, canActivate: [AuthGuard] },
   { path: 'journals/edit/:id', component: JournalFormComponent, canActivate: [AuthGuard] },
+  { path: 'journals/:id', component: JournalDetailsComponent, canActivate: [AuthGuard] },
+
 
   // Tour execution
   { path: 'tourist-map', component: TouristMapComponent, canActivate: [AuthGuard] },

@@ -70,6 +70,20 @@
   object-fit: cover;
   border-radius: 4px;
 }
+.blog-videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.blog-videos video {
+  width: 100%;
+  max-height: 360px;
+  border-radius: 10px;
+  background: #000;
+}
+
 
 .blog-description {
   margin-bottom: 30px;
@@ -246,4 +260,23 @@
   align-items: flex-end;
   vertical-align: middle;
   gap: 10px;
+}
+
+::ng-deep .blog-description img{
+  display: block;
+  max-width: 700px;    /* ili 350px ako hoćeš isto kao journal */
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+::ng-deep .blog-description video{
+  display: block;
+  max-width: 700px;
+  width: 100%;
+  max-height: 400px;
+  border-radius: 10px;
+  margin: 10px 0;
+  background: #000;
 }
