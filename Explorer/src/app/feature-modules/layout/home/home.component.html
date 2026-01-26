@@ -165,7 +165,7 @@
             mat-raised-button
             [routerLink]="['/browse']"
           >
-            <i class="fas fa-plus"></i> Find the best tour for you
+            <i class="fas fa-plus"></i> {{ isAuthor() ? 'View all tours' : 'Find the best tour for you' }}
           </button>
         </div>
       </div>

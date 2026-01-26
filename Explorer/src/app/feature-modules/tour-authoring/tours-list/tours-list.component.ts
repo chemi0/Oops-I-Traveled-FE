@@ -39,6 +39,7 @@ export class ToursListComponent implements OnInit {
   }
 
   viewTour(tour: Tour): void {
+    this.router.navigate(['/tour-details', tour.id]);
   }
 
   editTour(tour: Tour): void {
