@@ -169,6 +169,11 @@ export class HomeComponent implements OnInit, OnDestroy {
     return !!(user && user.role && user.role.toLowerCase() === 'administrator');
   }
 
+  isAuthor(): boolean {
+    const user = this.authService.user$.value;
+    return !!(user && user.role && user.role.toLowerCase() === 'author');
+  }
+
   loadAdminDashboard(): void {
     this.loadingDashboard = true;
     
