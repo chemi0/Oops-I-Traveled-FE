@@ -31,7 +31,15 @@
   transform: translateY(-1px);
 }
 
+.login-btn {
+  color: white !important;
+  font-weight: 600;
+}
+
 .register-btn {
+  background-color: white !important;
+  color: #5678a8 !important;
+  font-weight: 600;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
@@ -42,6 +50,10 @@
   padding: 0 16px;
   min-width: 100px;
   justify-content: center;
+  background-color: white !important;
+  color: #5678a8 !important;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 /* Notifikacije */
@@ -53,13 +65,20 @@
 /* Brand/logo stil */
 .brand {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 300;
+  font-style: italic;
   color: white;
   text-decoration: none;
   margin-right: 2rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.05rem;
+}
+
+.brand-logo {
+  height: 205px;
+  width: auto;
+  object-fit: contain;
 }
 
 .brand:hover {
@@ -263,4 +282,13 @@
     width: calc(100% - 20px);
     max-width: 400px;
   }
+}
+
+/* Navbar button links - tanja slova */
+mat-toolbar button[mat-button] {
+  font-weight: 400 !important;
+}
+
+mat-toolbar .mat-mdc-menu-item {
+  font-weight: 400 !important;
 }

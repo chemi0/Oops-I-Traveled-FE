@@ -1,8 +1,8 @@
 <div class="available-tours-container">
   <div class="header-section">
     <h1>Browse Tours</h1>
-    <p class="subtitle">Browse and start published and archived tours</p>
   </div>
+  <p class="subtitle">Browse and start published and archived tours</p>
   <hr>
 
   <div class="loading-container" *ngIf="loading">
@@ -64,7 +64,8 @@
                   mat-raised-button 
                   [color]="hasValidToken(tour.id) ? 'primary' : 'accent'"
                   (click)="handleTourAction(tour.id)"
-                  [disabled]="checkingTokenByTourId[tour.id]">
+                  [disabled]="checkingTokenByTourId[tour.id]"
+                  class="tour-action-btn">
                   <mat-icon>{{ hasValidToken(tour.id) ? 'play_arrow' : 'shopping_cart' }}</mat-icon>
                   <ng-container *ngIf="checkingTokenByTourId[tour.id]">
                     Checking...
@@ -93,6 +94,7 @@
     mat-raised-button
     color="accent"
     routerLink="/browse"
+    class="cart-btn"
   >
     <mat-icon>shopping_cart</mat-icon>
     Go to Shopping Cart

@@ -1,7 +1,10 @@
 <mat-toolbar color="primary" class="topbar">
   <mat-toolbar-row class="topbar-row">
     <!-- BRAND -->
-    <a class="brand" routerLink="/home">Explorer</a>
+    <a class="brand" routerLink="/home">
+      <img src="assets/images/logo.png" alt="Logo" class="brand-logo">
+      The world is too big to stay in one place.
+    </a>
 
     <span class="spacer"></span>
 
@@ -277,7 +280,7 @@
 
       <!-- AUTH BUTTONS -->
       <ng-container *ngIf="!isLoggedIn">
-        <button mat-button color="accent" routerLink="/login" class="auth-btn">
+        <button mat-button color="accent" routerLink="/login" class="auth-btn login-btn">
           Login
         </button>
         <button mat-raised-button color="accent" routerLink="/register" class="auth-btn register-btn">

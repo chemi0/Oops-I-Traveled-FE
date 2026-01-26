@@ -1,31 +1,60 @@
 .cart-table {
-  width: 60%;
+  width: 100%;
   border-collapse: collapse;
   margin-top: 20px;
+  background: white;
 }
 
 .cart-table th,
 .cart-table td {
-  border: 1px solid #ccc;
-  padding: 8px 12px;
+  padding: 12px 15px;
+  text-align: left;
+  border: 1px solid #ddd;
+}
+
+.cart-table thead {
+  height: 40px;
+  background: #b8c8da;
+  text-align: center;
 }
 
 .cart-table th {
-  background-color: #f0f0f0;
-  text-align: left;
+  color: #000000;
+  font-weight: 600;
+}
+
+/* Uža kolona za tour name */
+.cart-table th:nth-child(1),
+.cart-table td:nth-child(1) {
+  width: 200px;
+}
+
+/* Uža kolona za cenu */
+.cart-table th:nth-child(2),
+.cart-table td:nth-child(2) {
+  width: 80px;
+}
+
+/* Uža kolona za remove dugme */
+.cart-table th:nth-child(3),
+.cart-table td:nth-child(3) {
+  width: 100px;
+  text-align: center;
 }
 
 .delete-btn {
-  background-color: #e74c3c;
+  background-color: transparent;
   border: none;
-  color: white;
+  color: #e74c3c;
   padding: 6px 10px;
   cursor: pointer;
   border-radius: 4px;
+  font-weight: 600;
 }
 
 .delete-btn:hover {
-  background-color: #c0392b;
+  background-color: rgba(231, 76, 60, 0.1);
+  color: #c0392b;
 }
 
 .total {
