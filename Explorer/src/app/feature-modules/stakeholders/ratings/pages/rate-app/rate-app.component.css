@@ -82,7 +82,7 @@
 }
 
 .star-btn.active {
-  color: var(--color-accent);
+  color: #3f51b5;
 }
 
 .star-btn mat-icon {
@@ -101,7 +101,7 @@
 }
 
 .score-value {
-  color: var(--color-accent);
+  color: #3f51b5;
   font-size: 2rem;
 }
 
@@ -118,7 +118,7 @@
 .comment-textarea {
   width: 100%;
   padding: 1rem;
-  border: 2px solid var(--color-border);
+  border: 2px solid #3f51b5;
   border-radius: var(--radius-md);
   font-family: inherit;
   font-size: 1rem;
@@ -131,8 +131,8 @@
 
 .comment-textarea:focus {
   outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.1);
+  border-color: #3f51b5;
+  box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.1);
 }
 
 .comment-textarea::placeholder {
@@ -171,9 +171,21 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 2rem;
-  font-weight: 600;
+  font-weight: 500;
   min-width: 160px;
   justify-content: center;
+  background: #3f51b5;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px 0 rgba(0,0,0,.14), 0 1px 10px 0 rgba(0,0,0,.12);
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #303f9f;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 .submit-btn:disabled {
@@ -185,6 +197,18 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  color: #666;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.cancel-btn:hover {
+  background: #f5f5f5;
 }
 
 /* Tips section */
@@ -250,7 +274,7 @@
   width: 20px;
   height: 20px;
   border: 2px solid #f3f3f3;
-  border-top: 2px solid var(--color-primary);
+  border-top: 2px solid #3f51b5;
   border-radius: 50%;
   animation: spin 1s linear infinite;
   display: inline-block;
@@ -285,7 +309,7 @@
 .comment-textarea {
   width: 100%;
   padding: 1rem;
-  border: 2px solid var(--color-border);
+  border: 2px solid #3f51b5;
   border-radius: var(--radius-md);
   font-family: inherit;
   font-size: 1rem;
@@ -294,14 +318,14 @@
   transition: all 0.3s ease;
   background: var(--color-bg-main);
   color: var(--color-text-main);
-  box-shadow: 0 0 0 3px var(--color-accent);
+  box-shadow: 0 0 0 0px transparent;
   min-height: 120px;
 }
 
 .comment-textarea:focus {
   outline: none;
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px var(--color-accent);
+  border-color: #3f51b5;
+  box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.1);
   color: var(--color-text-main);
 }
 
@@ -323,7 +347,7 @@
 }
 
 .char-counter-border:hover {
-  border-color: var(--color-primary);
+  border-color: #3f51b5;
 }
 
 .char-counter {
@@ -362,7 +386,7 @@
 
 /* Dizajniranje bordera kada je textarea fokusirana */
 .comment-textarea:focus + .char-counter-box .char-counter-border {
-  border-color: var(--color-primary);
+  border-color: #3f51b5;
 }
 
 /* Progress bar stil (opciono) */
@@ -377,7 +401,7 @@
 
 .char-progress-bar {
   height: 100%;
-  background: var(--color-primary);
+  background: #3f51b5;
   transition: width 0.3s ease, background-color 0.3s ease;
 }
 
@@ -399,7 +423,7 @@
 
 .char-progress-bar {
   height: 100%;
-  background: var(--color-primary);
+  background: #3f51b5;
   transition: width 0.3s ease, background-color 0.3s ease;
 }
 
