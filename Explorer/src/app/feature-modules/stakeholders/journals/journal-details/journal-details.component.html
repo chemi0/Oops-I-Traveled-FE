@@ -28,6 +28,50 @@
 
   <hr />
 
+  <!-- COLLABORATORS -->
+  <div class="collabs">
+    <h3>Collaborators</h3>
+
+    <div *ngIf="collaborators.length === 0" class="muted">No collaborators.</div>
+
+    <div class="collab-list" *ngIf="collaborators.length > 0">
+      <div class="collab-item" *ngFor="let c of collaborators">
+        <div>
+          <strong>{{ c.username || ('User #' + c.userId) }}</strong>
+          <span class="muted"> (id: {{ c.userId }})</span>
+        </div>
+
+        <button
+          *ngIf="canManageCollabs"
+          class="btn btn-collab-remove"
+          [disabled]="collabLoading"
+          (click)="removeCollaborator(c.userId)"
+        >
+          Remove
+        </button>
+      </div>
+    </div>
+
+    <!-- ADD COLLAB (owner only) -->
+    <div *ngIf="canManageCollabs" class="collab-add">
+      <input
+        class="input"
+        [formControl]="collabUsername"
+        placeholder="Enter username (e.g. pera123)"
+      />
+      <button class="btn btn-collab-add" [disabled]="collabLoading || collabUsername.invalid" (click)="addCollaborator()">
+        + Add
+      </button>
+    </div>
+
+    <div class="muted" *ngIf="canManageCollabs">
+      Only the owner can add/remove collaborators.
+    </div>
+  </div>
+
+  <hr />
+
+
   <h3>Content</h3>
     <div class="content" *ngIf="(journal?.content ?? '').length > 0" [innerHTML]="htmlContent"></div>
     <div class="content empty" *ngIf="(journal?.content ?? '').length === 0">(no content)</div>

@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StakeholdersService } from '../../stakeholders.service';
-import { Journal } from '../../model/journal.model';
+import { Journal, CollaboratorDto } from '../../model/journal.model';
 import { SafeHtml } from '@angular/platform-browser';
 import { BlogService } from 'src/app/feature-modules/blog/blog.service';
-
+import { FormControl, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-journal-details',
@@ -15,6 +15,8 @@ export class JournalDetailsComponent implements OnInit {
   journal?: Journal;
   htmlContent?: SafeHtml;
   isLoading = true;
+  collabUsername = new FormControl('', [Validators.required, Validators.minLength(2)]);
+  collabLoading = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -115,12 +117,67 @@ export class JournalDetailsComponent implements OnInit {
     return (j?.locationName ?? j?.location ?? '—');
  }   
 
-    getImages(): string[] {
-    return this.journal?.images ?? [];
-    }
+  getImages(): string[] {
+  return this.journal?.images ?? [];
+  }
 
-    getVideos(): string[] {
-    return this.journal?.videos ?? [];
-    }
+  getVideos(): string[] {
+  return this.journal?.videos ?? [];
+  }
 
+
+    
+  get canManageCollabs(): boolean {
+    return !!this.journal?.canManageCollaborators;
+  }
+
+  get collaborators(): CollaboratorDto[] {
+    return this.journal?.collaborators ?? [];
+  }
+
+  addCollaborator(): void {
+    if (!this.journal) return;
+    if (!this.canManageCollabs) return;
+
+    const username = (this.collabUsername.value ?? '').trim();
+    if (!username) return;
+
+    this.collabLoading = true;
+
+    this.stakeholdersService.addJournalCollaborator(this.journal.id, username).subscribe({
+      next: (updated) => {
+        this.journal = updated;
+        this.collabUsername.setValue('');
+        this.collabLoading = false;
+      },
+      error: (err) => {
+        console.error(err);
+        alert(err?.error?.message || 'Failed to add collaborator.');
+        this.collabLoading = false;
+      }
+    });
+  }
+
+  removeCollaborator(userId: number): void {
+    if (!this.journal) return;
+    if (!this.canManageCollabs) return;
+
+    const ok = confirm('Remove collaborator?');
+    if (!ok) return;
+
+    this.collabLoading = true;
+
+    this.stakeholdersService.removeJournalCollaborator(this.journal.id, userId).subscribe({
+      next: (updated) => {
+        this.journal = updated;
+        this.collabLoading = false;
+      },
+      error: (err) => {
+        console.error(err);
+        alert(err?.error?.message || 'Failed to remove collaborator.');
+        this.collabLoading = false;
+      }
+    });
+  }
+      
 }

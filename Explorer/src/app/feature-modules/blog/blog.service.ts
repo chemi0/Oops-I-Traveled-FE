@@ -91,5 +91,19 @@ export class BlogService {
   deleteComment(blogId: number, commentId: number): Observable<void> {
     return this.http.delete<void>(environment.apiHost + 'blog/comments/delete/blogId=' + blogId + '/commentId=' + commentId);
   }
+
+  addBlogCollaborator(blogId: number, collaboratorUsername: string) {
+    return this.http.post<Blog>(
+      environment.apiHost + 'blog/' + blogId + '/collaborators',
+      { collaboratorUsername }
+    );
+  }
+
+  removeBlogCollaborator(blogId: number, collaboratorUserId: number) {
+    return this.http.delete<Blog>(
+      environment.apiHost + 'blog/' + blogId + '/collaborators/' + collaboratorUserId
+    );
+  }
+
 }
 
