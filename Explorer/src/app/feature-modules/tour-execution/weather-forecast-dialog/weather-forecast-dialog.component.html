@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>Weather (next {{ data.hours }}h)</h2>
+
+<mat-dialog-content>
+  <p class="sub">
+    For: <strong>{{ data.tourTitle }}</strong>
+  </p>
+
+  <div *ngIf="loading" class="center">
+    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+    <p>Loading forecast...</p>
+  </div>
+
+  <div *ngIf="!loading && error" class="error">
+    <mat-icon>error</mat-icon>
+    <span>{{ error }}</span>
+  </div>
+
+  <div *ngIf="!loading && dataResp">
+    <div class="meta">
+      <span>Timezone: {{ dataResp.timezone || 'n/a' }}</span>
+      <span>Lat/Lon: {{ dataResp.latitude }}, {{ dataResp.longitude }}</span>
+    </div>
+
+    <mat-list>
+      <mat-list-item *ngFor="let h of dataResp.hours">
+        <div class="row">
+          <strong class="time">{{ fmtTime(h.time) }}</strong>
+          <span>{{ h.temperatureC ?? '-' }}°C</span>
+          <span>💧 {{ h.precipitationMm ?? 0 }} mm</span>
+          <span>🌬 {{ h.windSpeedKmh ?? '-' }} km/h</span>
+        </div>
+      </mat-list-item>
+    </mat-list>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>

@@ -63,7 +63,7 @@
                 <button 
                   mat-raised-button 
                   [color]="hasValidToken(tour.id) ? 'primary' : 'accent'"
-                  (click)="handleTourAction(tour.id)"
+                  (click)="handleTourAction(tour)"
                   [disabled]="checkingTokenByTourId[tour.id]">
                   <mat-icon>{{ hasValidToken(tour.id) ? 'play_arrow' : 'shopping_cart' }}</mat-icon>
                   <ng-container *ngIf="checkingTokenByTourId[tour.id]">

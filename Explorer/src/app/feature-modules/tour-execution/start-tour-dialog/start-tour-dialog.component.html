@@ -1,0 +1,62 @@
+<h2 mat-dialog-title>
+  <div class="title-row">
+    <span>Start tour</span>
+    <span class="tour-id-badge">ID {{ data.tour.id }}</span>
+  </div>
+</h2>
+
+<mat-dialog-content>
+  <div class="tour-header">
+    <div class="tour-title-section">
+      <h3>{{ data.tour.title }}</h3>
+
+      <div class="difficulty-row" *ngIf="data.tour.difficulty != null">
+        <mat-icon class="difficulty-icon">signal_cellular_alt</mat-icon>
+        <span class="difficulty-text">Difficulty: {{ data.tour.difficulty }}/5</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tour-description-section" *ngIf="data.tour.description">
+    <h4>Description</h4>
+    <p class="description-text">{{ data.tour.description }}</p>
+  </div>
+
+  <div class="weather-section">
+    <button
+      mat-stroked-button
+      color="primary"
+      (click)="openWeather()"
+      class="weather-button"
+      [disabled]="loadingCoords || !hasCoordinates()"
+    >
+      <mat-icon>cloud</mat-icon>
+      Weather forecast
+    </button>
+
+    <span class="hint" *ngIf="loadingCoords">
+      (Loading start coordinates...)
+    </span>
+    <span class="hint" *ngIf="!loadingCoords && !hasCoordinates() && !coordsError">
+      (No start coordinates found)
+    </span>
+  </div>
+
+  <div class="coordinates-info" *ngIf="hasCoordinates()">
+    <mat-icon>place</mat-icon>
+    <span>Coordinates: {{ startLatitude }}, {{ startLongitude }}</span>
+  </div>
+
+  <div class="coords-error" *ngIf="coordsError">
+    <mat-icon>error</mat-icon>
+    <span>{{ coordsError }}</span>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="start()">
+    <mat-icon>play_arrow</mat-icon>
+    Start
+  </button>
+</mat-dialog-actions>

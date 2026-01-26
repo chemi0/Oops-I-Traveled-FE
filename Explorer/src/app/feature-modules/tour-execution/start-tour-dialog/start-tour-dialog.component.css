@@ -1,0 +1,54 @@
+.title-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.tour-id-badge{
+  font-size: 12px;
+  opacity: 0.75;
+  background: #f1f1f1;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.difficulty-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top: 6px;
+  opacity: 0.85;
+  font-size: 0.9rem;
+}
+
+.difficulty-icon{
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+.coords-error{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#c62828;
+  margin-top:8px;
+  font-size:0.9rem;
+}
+
+.title-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.tour-id-badge{
+  font-size:12px;
+  opacity:.75;
+  background:#f1f1f1;
+  padding:2px 8px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+
