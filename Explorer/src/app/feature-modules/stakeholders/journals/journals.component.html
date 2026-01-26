@@ -5,6 +5,9 @@
     <button *ngIf="journals.length > 0" (click)="addJournal()" class="btn-add">+ New journal</button>
   </div>
 
+  <h2 class="map-title">Visited Places</h2>
+  <div id="visitedMap" class="visited-map"></div>
+
   <div *ngIf="journals.length === 0" class="no-journals">
     <p>You don’t have any journals yet.</p>
     <button (click)="addJournal()" class="btn-add">
