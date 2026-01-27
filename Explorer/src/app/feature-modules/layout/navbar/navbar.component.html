@@ -1,7 +1,10 @@
 <mat-toolbar color="primary" class="topbar">
   <mat-toolbar-row class="topbar-row">
     <!-- BRAND -->
-    <a class="brand" routerLink="/home">Explorer</a>
+    <a class="brand" routerLink="/home">
+      <img src="assets/images/logo.png" alt="Logo" class="brand-logo">
+      The world is too big to stay in one place.
+    </a>
 
     <span class="spacer"></span>
 
@@ -250,11 +253,6 @@
         <mat-icon>report</mat-icon>
         <span>All Problems</span>
       </button>
-
-      <button mat-menu-item [routerLink]="['/problem-details', 0]">
-        <mat-icon>info</mat-icon>
-        <span>Problem Details</span>
-      </button>
     </mat-menu>
 
     <!-- RATINGS -->
@@ -282,7 +280,7 @@
 
       <!-- AUTH BUTTONS -->
       <ng-container *ngIf="!isLoggedIn">
-        <button mat-button color="accent" routerLink="/login" class="auth-btn">
+        <button mat-button color="accent" routerLink="/login" class="auth-btn login-btn">
           Login
         </button>
         <button mat-raised-button color="accent" routerLink="/register" class="auth-btn register-btn">
@@ -299,3 +297,36 @@
     </div>
   </mat-toolbar-row>
 </mat-toolbar>
+<!-- Notification Panel -->
+<div class="notification-panel" *ngIf="showNotificationPanel" (click)="$event.stopPropagation()">
+  <div class="notification-header">
+    <h3>Notifications</h3>
+    <button mat-icon-button (click)="toggleNotificationPanel()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  
+  <div class="notification-list">
+    <div *ngIf="unreadNotifications.length === 0" class="no-notifications">
+      <mat-icon>notifications_none</mat-icon>
+      <p>No new notifications</p>
+    </div>
+    
+    <div *ngFor="let notification of unreadNotifications" 
+         class="notification-item"
+         [ngClass]="getNotificationClass(notification.type)"
+         (click)="openNotification(notification)">
+      <mat-icon class="notification-icon">{{ getNotificationIcon(notification.type) }}</mat-icon>
+      <div class="notification-content">
+        <p class="notification-text">{{ notification.message }}</p>
+        <span class="notification-time">{{ formatTime(notification.timestamp) }}</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="notification-footer">
+    <button mat-button color="primary" (click)="viewAllNotifications()">
+      View All Notifications
+    </button>
+  </div>
+</div>

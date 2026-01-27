@@ -1,43 +1,58 @@
 .bundle-container {
-    padding: 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
+    padding: 0;
+    max-width: 100%;
+    margin: 0;
     font-family: 'Inter', sans-serif;
     color: #333;
+    min-height: 100vh;
+    background-color: #e3e8ef;
 }
 
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
+.header-section {
+    margin-bottom: 0;
+    padding: 20px 20px 0 20px;
 }
 
-h1 {
-    font-size: 2.5rem;
-    font-weight: 800;
-    color: #2c3e50;
+.header-section h1 {
+    color: #333;
+    margin: 0 0 5px 0;
+    font-size: 28px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 14px;
     margin: 0;
+    padding-left: 0;
+    text-align: left;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 20px 0;
 }
 
 .add-btn {
     padding: 0.8rem 1.5rem;
-    background-color: #1d976c;
+    background-color: #3f51b5;
     color: #fff;
     border: none;
-    border-radius: 12px;
-    font-weight: 600;
+    border-radius: 4px;
+    font-weight: 500;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(29, 151, 108, 0.3);
+    box-shadow: 0 3px 1px -2px rgba(0,0,0,.2), 0 2px 2px 0 rgba(0,0,0,.14), 0 1px 5px 0 rgba(0,0,0,.12);
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
 .add-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(29, 151, 108, 0.4);
+    background-color: #303f9f;
+    box-shadow: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px 0 rgba(0,0,0,.14), 0 1px 10px 0 rgba(0,0,0,.12);
 }
 
 .bundle-list {
@@ -120,8 +135,9 @@ h1 {
 }
 
 .price .value {
-    color: #d63031;
+    color: #000000;
     font-size: 1.1rem;
+    font-weight: normal;
 }
 
 .bundle-actions {
@@ -146,23 +162,23 @@ h1 {
 }
 
 .action-btn.publish {
-    background: #e8f5e9;
+    background: transparent;
     color: #2e7d32;
 }
 
 .action-btn.publish:hover {
-    background: #2e7d32;
-    color: #fff;
+    background: rgba(46, 125, 50, 0.1);
+    color: #2e7d32;
 }
 
 .action-btn.edit {
-    background: #fff3e0;
+    background: transparent;
     color: #ef6c00;
 }
 
 .action-btn.edit:hover {
-    background: #ef6c00;
-    color: #fff;
+    background: rgba(239, 108, 0, 0.1);
+    color: #ef6c00;
 }
 
 .action-btn.archive {
@@ -176,13 +192,13 @@ h1 {
 }
 
 .action-btn.delete {
-    background: #ffebee;
+    background: transparent;
     color: #c62828;
 }
 
 .action-btn.delete:hover {
-    background: #c62828;
-    color: #fff;
+    background: rgba(198, 40, 40, 0.1);
+    color: #c62828;
 }
 
 .empty-state {

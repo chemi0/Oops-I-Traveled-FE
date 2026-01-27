@@ -1,35 +1,46 @@
 <!-- journals.component.html -->
 <div class="journals-container">
-  <div class="header">
-    <h2>Moji dnevnici</h2>
-    <button (click)="addJournal()" class="btn-add">+ Novi dnevnik</button>
+  <div class="header-section">
+    <h1>My Journals</h1>
+    <p class="subtitle">Document and share your travel experiences</p>
   </div>
+  <hr>
+  <div class="button-section" *ngIf="journals.length > 0">
+    <button (click)="addJournal()" class="btn-add">+ New journal</button>
+  </div>
+
+  <h2 class="map-title">Visited Places</h2>
+  <div id="visitedMap" class="visited-map"></div>
 
   <div *ngIf="journals.length === 0" class="no-journals">
-    <p>Nemate dnevnika. Kreirajte prvi!</p>
+    <p>You don’t have any journals yet.</p>
+    <button (click)="addJournal()" class="btn-add">
+      Create your first journal 📓
+    </button>
   </div>
 
-  <div class="journals-list">
-    <div *ngFor="let journal of journals" class="journal-item">
-      <div class="journal-info">
-        <h3 class="journal-title">{{ journal.title }}</h3>
-        <div class="journal-meta">
-          <span class="location">{{ journal.location }}</span>
-          <span class="date">{{
-            journal.createdAt | date : "dd.MM.yyyy."
-          }}</span>
-        </div>
+
+  <div class="journals-grid" *ngIf="journals.length > 0">
+    <div
+      class="journal-card"
+      *ngFor="let journal of journals; trackBy: trackByJournalId"
+      (click)="openJournal(journal)"
+      tabindex="0"
+    >
+      <div class="card-top">
+        <div class="title">{{ journal.title }}</div>
+
+        <span class="badge" [ngClass]="getStatusText(journal.status).toLowerCase()">
+          {{ getStatusText(journal.status) }}
+        </span>
       </div>
 
-      <div class="journal-actions">
-        <button (click)="viewJournal(journal)" class="btn-view">
-          Pogledaj
-        </button>
-        <button (click)="editJournal(journal)" class="btn-edit">Izmeni</button>
-        <button (click)="deleteJournal(journal.id)" class="btn-delete">
-          Obriši
-        </button>
+      <div class="meta">
+        <div class="loc">{{ journal.locationName || '—' }}</div>
+        <div class="date">{{ journal.createdAt | date:'dd.MM.yyyy.' }}</div>
       </div>
+      
+      <div class="hint">Click to see details →</div>
     </div>
   </div>
 </div>

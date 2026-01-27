@@ -1,10 +1,12 @@
 import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { Tour } from '../model/tour.model';
 import { Keypoint } from '../model/keypoint.model';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormArray } from '@angular/forms';
 import { TourService } from '../tour-authoring.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { UploadService } from 'src/app/shared/upload.service';
+import { EncountersService } from '../../encounters/encounters.service';
+import { EncounterCreate } from '../../encounters/model/createEncounter';
 import * as L from 'leaflet';
 import { MapKeypoint } from '../model/map-keypoint.model';
 
@@ -32,12 +34,17 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
 
   // For form rendering
   formMode: KeypointFormMode = 'none';
+  
+  // Challenge toggle
+  hasChallenge: boolean = false;
+  existingKeypointHasChallenge: boolean = false;
 
   constructor(
     private fb: FormBuilder,
     private tourService: TourService,
     private snackBar: MatSnackBar,
-    private uploadService: UploadService
+    private uploadService: UploadService,
+    private encountersService: EncountersService
   ){
     this.keypointForm = this.fb.group({
       title: ['', [Validators.required]],
@@ -46,6 +53,11 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
       secret: [''],
       latitude: [45.246362, [Validators.required, Validators.min(-90), Validators.max(90)]],
       longitude: [19.852179, [Validators.required, Validators.min(-180), Validators.max(180)]],
+      // Challenge fields
+      challengeTitle: [''],
+      challengeDescription: [''],
+      challengeXp: [0, [Validators.min(0)]],
+      challengeRequirements: this.fb.array([])
     });
   }
 
@@ -94,8 +106,37 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
       this.formModeOutput.emit('view');
     }
     else {
-      this.showMessage('Please fill in all required fields corectly', 'error');
+      this.showMessage('Please fill in all required fields correctly', 'error');
     }
+  }
+
+  get challengeRequirements(): FormArray {
+    return this.keypointForm.get('challengeRequirements') as FormArray;
+  }
+
+  addRequirement(): void {
+    this.challengeRequirements.push(this.fb.control('', Validators.required));
+  }
+
+  removeRequirement(index: number): void {
+    this.challengeRequirements.removeAt(index);
+  }
+
+  toggleChallenge(checked: boolean): void {
+    this.hasChallenge = checked;
+    if (checked) {
+      this.keypointForm.get('challengeTitle')?.setValidators([Validators.required]);
+      this.keypointForm.get('challengeDescription')?.setValidators([Validators.required]);
+      this.keypointForm.get('challengeXp')?.setValidators([Validators.required, Validators.min(1)]);
+    } else {
+      this.keypointForm.get('challengeTitle')?.clearValidators();
+      this.keypointForm.get('challengeDescription')?.clearValidators();
+      this.keypointForm.get('challengeXp')?.clearValidators();
+      this.challengeRequirements.clear();
+    }
+    this.keypointForm.get('challengeTitle')?.updateValueAndValidity();
+    this.keypointForm.get('challengeDescription')?.updateValueAndValidity();
+    this.keypointForm.get('challengeXp')?.updateValueAndValidity();
   }
 
   showMessage(message: string, type: 'success' | 'error'): void {
@@ -160,15 +201,33 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
   addKeypoint(keypoint: Keypoint): void {
     const add$ = (imageUrl?: string) => {
         keypoint.imageUrl = imageUrl ?? '';
+        
+        // If challenge is enabled, include encounter data in keypoint
+        if (this.hasChallenge) {
+          keypoint.encounter = {
+            title: this.keypointForm.value.challengeTitle,
+            description: this.keypointForm.value.challengeDescription,
+            xp: this.keypointForm.value.challengeXp,
+            type: 'KeypointChallenge'
+            // No requirements for keypoint challenges - they're instant-complete
+          };
+        }
 
         this.tourService.addKeypoint(this.tour.id, keypoint).subscribe({
           next: (addedKeypoint) => {
             this.tour.keypoints.push(addedKeypoint);
             this.emitKeypoints();
-            this.showMessage('Keypoint added successfully!', 'success');
+            
+            const message = this.hasChallenge 
+              ? 'Keypoint and challenge added successfully!' 
+              : 'Keypoint added successfully!';
+            this.showMessage(message, 'success');
+            
             this.formMode = 'view';
             this.currentKeypoint = addedKeypoint;
             this.setFormEnabled(false);
+            this.hasChallenge = false;
+            this.challengeRequirements.clear();
           },
           error: (err) => {
             this.showMessage('Error adding keypoint: ' + err.message, 'error');
@@ -267,6 +326,39 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
       this.imagePreview = keypoint.imageUrl || null;
       this.selectedImageFile = null;
       this.setFormEnabled(false);
+      
+      // Check if keypoint has a challenge
+      if (keypoint.id) {
+        this.encountersService.hasKeypointEncounter(keypoint.id).subscribe({
+          next: (hasChallenge) => {
+            this.existingKeypointHasChallenge = hasChallenge;
+            if (hasChallenge) {
+              // Load challenge details
+              this.encountersService.getKeypointEncounter(keypoint.id!).subscribe({
+                next: (encounter) => {
+                  this.keypointForm.patchValue({
+                    challengeTitle: encounter.title,
+                    challengeDescription: encounter.description,
+                    challengeXp: encounter.xp
+                  });
+                  // Load requirements
+                  this.challengeRequirements.clear();
+                  if (encounter.requirements) {
+                    encounter.requirements.forEach(req => {
+                      this.challengeRequirements.push(this.fb.control(req));
+                    });
+                  }
+                },
+                error: (err) => console.error('Error loading challenge details:', err)
+              });
+            }
+          },
+          error: (err) => {
+            this.existingKeypointHasChallenge = false;
+            console.error('Error checking for challenge:', err);
+          }
+        });
+      }
 
       this.keypointSelected.emit(L.latLng(this.currentKeypoint.latitude, this.currentKeypoint.longitude));
   }

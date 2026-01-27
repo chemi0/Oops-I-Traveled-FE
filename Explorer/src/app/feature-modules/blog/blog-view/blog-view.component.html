@@ -30,6 +30,9 @@
          [src]="img"
          [alt]="blog.title">
   </div>
+  <div class="blog-videos" *ngIf="blog.videos && blog.videos.length > 0">
+    <video *ngFor="let v of blog.videos" [src]="v" controls></video>
+  </div>
 
   <div class="blog-description" [innerHTML]="blog.htmlDescription">
   </div>

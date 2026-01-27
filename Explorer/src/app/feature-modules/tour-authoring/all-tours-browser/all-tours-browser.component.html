@@ -1,0 +1,214 @@
+<div class="tours-browser-container">
+  <!-- Header Section -->
+  <div class="browser-header">
+    <div class="header-content">
+      <h1 class="page-title">
+        <i class="fas fa-compass"></i>
+        {{ isAuthor() ? 'All Published Tours' : 'Discover Your Perfect Tour' }}
+      </h1>
+      <p class="page-subtitle">
+        {{ isAuthor() ? 'Number of published tours at this moment: ' + allTours.length : 'Explore our collection of ' + allTours.length + ' amazing tours and find your next adventure' }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="filters-section">
+    <div class="filters-container">
+      
+      <!-- Search Bar -->
+      <div class="filter-group search-group">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>
+            <i class="fas fa-search"></i> Search tours
+          </mat-label>
+          <input
+            matInput
+            [(ngModel)]="searchText"
+            (ngModelChange)="onSearchChange()"
+            placeholder="Search by title, description, or tags..."
+          />
+          <button
+            *ngIf="searchText"
+            matSuffix
+            mat-icon-button
+            (click)="searchText = ''; onSearchChange()"
+          >
+            <mat-icon>clear</mat-icon>
+          </button>
+        </mat-form-field>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="filter-controls">
+        
+        <!-- Difficulty Filter -->
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>
+            <i class="fas fa-signal"></i> Difficulty
+          </mat-label>
+          <mat-select [(ngModel)]="selectedDifficulty" (selectionChange)="onDifficultyChange()">
+            <mat-option [value]="0">All Difficulties</mat-option>
+            <mat-option [value]="1">⭐ Easy</mat-option>
+            <mat-option [value]="2">⭐⭐ Moderate</mat-option>
+            <mat-option [value]="3">⭐⭐⭐ Challenging</mat-option>
+            <mat-option [value]="4">⭐⭐⭐⭐ Hard</mat-option>
+            <mat-option [value]="5">⭐⭐⭐⭐⭐ Expert</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Price Range Filter -->
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>
+            <i class="fas fa-dollar-sign"></i> Price Range
+          </mat-label>
+          <mat-select [(ngModel)]="selectedPriceRange" (selectionChange)="onPriceRangeChange()">
+            <mat-option *ngFor="let range of priceRanges" [value]="range.value">
+              {{ range.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Sort By -->
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>
+            <i class="fas fa-sort"></i> Sort By
+          </mat-label>
+          <mat-select [(ngModel)]="sortBy" (selectionChange)="onSortChange()">
+            <mat-option value="none">Default</mat-option>
+            <mat-option value="price-asc">Price: Low to High</mat-option>
+            <mat-option value="price-desc">Price: High to Low</mat-option>
+            <mat-option value="difficulty-asc">Difficulty: Easy First</mat-option>
+            <mat-option value="difficulty-desc">Difficulty: Hard First</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Clear Filters Button -->
+        <button
+          mat-raised-button
+          color="accent"
+          class="clear-filters-btn"
+          (click)="clearFilters()"
+          *ngIf="selectedDifficulty > 0 || selectedPriceRange !== 'all' || searchText || sortBy !== 'none'"
+        >
+          <mat-icon>clear_all</mat-icon>
+          Clear Filters
+        </button>
+      </div>
+
+      <!-- Results Count -->
+      <div class="results-info">
+        <span class="results-count">
+          <i class="fas fa-list"></i>
+          Showing {{ filteredTours.length }} of {{ allTours.length }} tours
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="60"></mat-spinner>
+    <p class="loading-text">Loading amazing tours for you...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && filteredTours.length === 0" class="empty-state">
+    <div class="empty-icon">
+      <i class="fas fa-search"></i>
+    </div>
+    <h2>No tours found</h2>
+    <p>Try adjusting your filters or search criteria</p>
+    <button mat-raised-button color="primary" (click)="clearFilters()">
+      <mat-icon>refresh</mat-icon>
+      Reset Filters
+    </button>
+  </div>
+
+  <!-- Tours Grid -->
+  <div *ngIf="!loading && filteredTours.length > 0" class="tours-grid">
+    <div *ngFor="let tour of filteredTours" class="tour-card">
+      
+      <!-- Tour Thumbnail Image -->
+      <div class="tour-thumbnail">
+        <img 
+          [src]="getThumbnail(tour)" 
+          [alt]="tour.title"
+          class="thumbnail-image"
+          (error)="onImageError($event)"
+        />
+        <!-- Sale Badge -->
+        <div *ngIf="tour.isOnSale" class="sale-badge">
+          <i class="fas fa-tag"></i>
+          {{ tour.saleDiscountPercentage }}% OFF
+        </div>
+      </div>
+
+      <!-- Card Header -->
+      <div class="card-header">
+        <h3 class="tour-title">{{ tour.title }}</h3>
+        <div class="difficulty-badge">
+          {{ getStars(tour.difficulty) }}
+        </div>
+      </div>
+
+      <!-- Card Content -->
+      <div class="card-content">
+        <p class="tour-description">
+          {{ tour.description }}
+        </p>
+
+        <!-- Tour Details -->
+        <div class="tour-details">
+          <div class="detail-item keypoint-preview-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Click for route details</span>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-hiking"></i>
+            <span>View equipment list</span>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-signal"></i>
+            <span>Difficulty {{ tour.difficulty }}/5</span>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div class="tags-container" *ngIf="tour.tags && tour.tags.length > 0">
+          <mat-chip-set>
+            <mat-chip *ngFor="let tag of tour.tags.slice(0, 3)" class="tour-tag">
+              {{ tag }}
+            </mat-chip>
+            <mat-chip *ngIf="tour.tags.length > 3" class="tour-tag more-tags">
+              +{{ tour.tags.length - 3 }} more
+            </mat-chip>
+          </mat-chip-set>
+        </div>
+      </div>
+
+      <!-- Card Footer -->
+      <div class="card-footer">
+        <div class="price-section">
+          <div *ngIf="tour.isOnSale" class="price-with-sale">
+            <span class="original-price">${{ tour.price }}</span>
+            <span class="sale-price">${{ getDiscountedPrice(tour) | number:'1.2-2' }}</span>
+          </div>
+          <div *ngIf="!tour.isOnSale" class="regular-price">
+            <span class="price">${{ tour.price }}</span>
+          </div>
+        </div>
+
+        <button
+          mat-raised-button
+          color="primary"
+          class="view-details-btn"
+          (click)="viewTourDetails(tour.id)"
+        >
+          <i class="fas fa-eye"></i>
+          View Details
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

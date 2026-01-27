@@ -39,30 +39,60 @@
       <span *ngIf="blogForm.get('description')?.hasError('minlength')">Description must be at least 10 characters long</span>
     </div>
 
-    <div class="images-section">
-      <h3>Images (Optional)</h3>
-      
-      <div class="add-image"> <!-- Add input -->
-        <mat-form-field appearance="outline" class="image-input">
-          <mat-label>Image URL..</mat-label>
-          <input matInput [(ngModel)]="imageUrl" [ngModelOptions]="{standalone: true}" placeholder="https://example.com/image.jpg">
-        </mat-form-field>
-        <button mat-raised-button color="accent" type="button" (click)="addImage()">Add Image</button>
-      </div>
 
-      <div class="image-list" *ngIf="blogForm.getRawValue().images && blogForm.getRawValue().images.length > 0"> <!-- Images list -->
-        <div *ngFor="let image of blogForm.getRawValue().images; let i = index" class="image-item">
-          <img [src]="image" [alt]="'Image ' + (i + 1)">
+    <div class="media-section" *ngIf="blogStatus === BlogStatus.Draft">
+      <h3>Media</h3>
 
-          <button *ngIf="blogStatus === BlogStatus.Draft" mat-icon-button color="warn" type="button" (click)="removeImage(i)"> <!-- Delete button -->
-            <mat-icon>delete</mat-icon>
-          </button>
+      <!-- IMAGES -->
+      <div class="media-block">
+        <label class="media-label">Images</label>
+
+        <!-- hidden native input -->
+        <input #imageInput class="file-hidden" type="file"
+              accept="image/png,image/jpeg"
+              (change)="onImageSelected($event)" />
+
+        <!-- custom button -->
+        <button type="button" class="file-btn file-btn-img" (click)="imageInput.click()">
+          Upload image
+        </button>
+
+        <div class="preview-grid" *ngIf="images.length > 0">
+          <div class="thumb" *ngFor="let img of images">
+            <img [src]="img" class="preview-img" />
+            <div class="thumb-actions">
+              <button type="button" class="mini danger" (click)="removeImage(img)">Remove</button>
+            </div>
+          </div>
         </div>
       </div>
-      <p *ngIf="blogStatus !== BlogStatus.Draft && (!blogForm.getRawValue().images || blogForm.getRawValue().images.length === 0)" style="color: #888; font-style: italic;">
-        No images attached.
-      </p>
+
+      <!-- VIDEOS -->
+      <div class="media-block">
+        <label class="media-label">Videos</label>
+
+        <input #videoInput class="file-hidden" type="file"
+              accept="video/mp4,video/webm,video/quicktime"
+              (change)="onVideoSelected($event)" />
+
+        <button type="button" class="file-btn file-btn-vid" (click)="videoInput.click()">
+          Upload video
+        </button>
+
+        <div class="preview-grid" *ngIf="videos.length > 0">
+          <div class="vid" *ngFor="let v of videos">
+            <video [src]="v" class="preview-video" controls></video>
+            <div class="thumb-actions">
+              <button type="button" class="mini danger" (click)="removeVideo(v)">Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="uploading" *ngIf="isUploading">Uploading...</div>
     </div>
+
+
 
     <div class="form-actions">
       <button mat-raised-button type="button" (click)="onCancel()">Cancel</button>
