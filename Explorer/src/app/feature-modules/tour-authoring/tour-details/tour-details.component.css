@@ -307,6 +307,29 @@
   transform: translateX(5px);
 }
 
+.hidden-keypoints {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--color-text-disabled);
+  box-shadow: var(--shadow-soft);
+  opacity: 0.9;
+  align-items: center;
+}
+
+.hidden-keypoints .kp-number {
+  background: var(--color-text-disabled);
+}
+
+.hidden-keypoints .kp-info h3 {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
 .kp-number {
   flex-shrink: 0;
   width: 32px;

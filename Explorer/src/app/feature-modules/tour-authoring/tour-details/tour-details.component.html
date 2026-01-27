@@ -105,14 +105,21 @@
       <div class="map-header">
         <h2 class="category-title">Tour Route & Keypoints</h2>
         <div class="keypoints-list">
-          <div class="keypoint-item" *ngFor="let kp of tour.keypoints; let i = index">
+          <div class="keypoint-item" *ngFor="let kp of tour.keypoints | slice:0:2; let i = index">
             <span class="kp-number">{{ i + 1 }}</span>
             <div class="kp-info">
               <h3>{{ kp.title }}</h3>
               <p>{{ kp.description }}</p>
             </div>
           </div>
+          <div class="hidden-keypoints" *ngIf="tour.keypoints.length > 2">
+            <span class="kp-number">+</span>
+            <div class="kp-info">
+              <h3>{{ tour.keypoints.length - 2 }} hidden</h3>
+            </div>
+          </div>
         </div>
+
       </div>
       <div class="map-wrapper">
         <xp-map [mapType]="'showWaypoints'" [waypoints]="mapWaypoints" [waypointNames]="mapWaypointNames"
