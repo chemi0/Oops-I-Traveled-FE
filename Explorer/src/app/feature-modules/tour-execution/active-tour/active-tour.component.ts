@@ -9,6 +9,8 @@ import * as L from 'leaflet';
 import { Keypoint } from '../../tour-authoring/model/keypoint.model';
 import { AuthService } from '../../../infrastructure/auth/auth.service';
 import { UserLocation } from '../model/userLocation.model';
+import { EncountersService } from '../../encounters/encounters.service';
+import { Encounter, ActiveEncounter } from '../../encounters/model/encounter';
 
 enum KeypointState {
   NOT_REACHED,
@@ -29,6 +31,12 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   unlockedKeypointSecret: string = '';
   visitedKeypointIds: number[] = [];
   loading: boolean = false;
+
+  // Challenge state
+  hasChallenge: boolean = false;
+  challenge: Encounter | null = null;
+  canActivateChallenge: boolean = false;
+  challengeAlreadyActivated: boolean = false;
 
   // Location state
   private readonly DEFAULT_LAT = 45.2396;
@@ -75,7 +83,8 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
     private route: ActivatedRoute,
     private router: Router,
     private snackBar: MatSnackBar,
-    private authService: AuthService
+    private authService: AuthService,
+    private encountersService: EncountersService
   ) {}
 
   ngOnInit(): void {
@@ -192,6 +201,8 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
         if (keypoint) {
           this.nextKeypointLatLng = L.latLng(keypoint.latitude, keypoint.longitude);
           this.calculateDistance();
+          // Check for challenge
+          this.checkForChallenge(keypoint.id!);
         }
       },
       error: (error) => {
@@ -411,6 +422,11 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
       
       // Update route waypoints
       this.routeWaypoints = [currentPos, this.nextKeypointLatLng];
+      
+      // Update challenge activation status based on new distance
+      if (this.hasChallenge) {
+        this.updateChallengeActivationStatus();
+      }
     }
   }
 
@@ -455,5 +471,116 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
 
   goToTours(): void {
     this.router.navigate(['/available-tours']);
+  }
+
+  // Challenge methods
+  private checkForChallenge(keypointId: number): void {
+    console.log('Checking for challenge on keypoint:', keypointId);
+    // Instead of using /exists endpoint (which has backend issues), 
+    // directly try to fetch the encounter. If 404, no challenge exists.
+    this.encountersService.getKeypointEncounter(keypointId).subscribe({
+      next: (encounter) => {
+        console.log('Challenge found:', encounter);
+        this.hasChallenge = true;
+        this.challenge = encounter;
+        this.checkIfChallengeActivated();
+        this.updateChallengeActivationStatus();
+      },
+      error: (err) => {
+        console.log('No challenge for this keypoint (or error):', err.status);
+        this.hasChallenge = false;
+        this.challenge = null;
+      }
+    });
+  }
+
+  private checkIfChallengeActivated(): void {
+    if (!this.challenge) {
+      return;
+    }
+    
+    this.encountersService.getMyActiveEncounters().subscribe({
+      next: (activeEncounters) => {
+        console.log('Active encounters:', activeEncounters);
+        console.log('Challenge ID:', this.challenge?.id);
+        this.challengeAlreadyActivated = activeEncounters.some(
+          ae => ae.encounterId === this.challenge?.id
+        );
+        console.log('Challenge already activated:', this.challengeAlreadyActivated);
+        this.updateChallengeActivationStatus();
+      },
+      error: (err) => {
+        console.error('Error checking if challenge activated:', err);
+        this.challengeAlreadyActivated = false;
+      }
+    });
+  }
+
+  private updateChallengeActivationStatus(): void {
+    if (!this.challenge || this.challengeAlreadyActivated) {
+      this.canActivateChallenge = false;
+      return;
+    }
+
+    // Check distance - within 500m of keypoint
+    if (this.distanceToNextKeypoint <= 500) {
+      this.canActivateChallenge = true;
+      // Show proximity notification
+      if (this.distanceToNextKeypoint <= 100 && !this.challengeAlreadyActivated) {
+        this.showChallengeProximityNotification();
+      }
+    } else {
+      this.canActivateChallenge = false;
+    }
+  }
+
+  private showChallengeProximityNotification(): void {
+    this.snackBar.open(
+      `🎯 Challenge "${this.challenge?.title}" is nearby! You can activate it now.`,
+      'Close',
+      { duration: 5000 }
+    );
+  }
+
+  activateChallenge(): void {
+    if (!this.challenge || !this.canActivateChallenge) {
+      return;
+    }
+
+    const location = {
+      latitude: this.currentLatitude,
+      longitude: this.currentLongitude
+    };
+
+    this.encountersService.activateEncounter(this.challenge.id, location).subscribe({
+      next: (response: any) => {
+        console.log('Challenge activation response:', response);
+        
+        // Check if this is an instant-complete challenge (KeypointChallenge)
+        if (response.isInstantComplete) {
+          // Instant complete - award XP immediately
+          const xpAwarded = response.xpAwarded || this.challenge?.xp || 0;
+          this.showMessage(`🎉 Challenge complete! You earned ${xpAwarded} XP!`, 5000);
+          
+          // Hide the challenge section
+          this.hasChallenge = false;
+          this.challenge = null;
+          this.canActivateChallenge = false;
+          this.challengeAlreadyActivated = true;
+        } else {
+          // Regular encounter - add to active encounters
+          this.challengeAlreadyActivated = true;
+          this.canActivateChallenge = false;
+          this.showMessage(`Challenge "${this.challenge?.title}" activated! Check Active Encounters tab.`, 5000);
+          // Navigate to active encounters
+          this.router.navigate(['/active-encounters']);
+        }
+      },
+      error: (err) => {
+        console.error('Error activating challenge:', err);
+        const errorMsg = err.error?.message || 'Failed to activate challenge';
+        this.snackBar.open(errorMsg, 'Close', { duration: 3000 });
+      }
+    });
   }
 }

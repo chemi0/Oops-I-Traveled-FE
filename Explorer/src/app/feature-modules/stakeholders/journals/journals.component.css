@@ -116,3 +116,15 @@
 .btn-publish:hover{
   filter: brightness(0.97);
 }
+.map-title {
+  margin: 16px 0 8px;
+  font-weight: 700;
+}
+
+.visited-map {
+  height: 360px;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}

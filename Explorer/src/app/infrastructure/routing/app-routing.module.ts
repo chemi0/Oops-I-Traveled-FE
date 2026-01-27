@@ -36,6 +36,8 @@ import { MyToursComponent } from 'src/app/feature-modules/tour-authoring/my-tour
 import { SalesListComponent } from 'src/app/feature-modules/tour-authoring/sales-list/sales-list.component';
 import { SaleFormComponent } from 'src/app/feature-modules/tour-authoring/sale-form/sale-form.component';
 import { BundlesComponent } from 'src/app/feature-modules/tour-authoring/bundles/bundles.component';
+import { AllToursBrowserComponent } from 'src/app/feature-modules/tour-authoring/all-tours-browser/all-tours-browser.component';
+import { TourDetailsComponent } from 'src/app/feature-modules/tour-authoring/tour-details/tour-details.component';
 
 // Shopping cart
 import { ToursBrowserComponent } from 'src/app/feature-modules/shopping-cart/components/tours-browser/tours-browser.component';
@@ -67,7 +69,9 @@ const routes: Routes = [
   { path: 'register', component: RegistrationComponent },
 
   // Shopping cart
-  { path: 'browse', component: ToursBrowserComponent, canActivate: [AuthGuard] },
+  { path: 'browse', component: AllToursBrowserComponent },
+  { path: 'tour-details/:id', component: TourDetailsComponent },
+  { path: 'shopping-cart', component: ToursBrowserComponent, canActivate: [AuthGuard] },
   { path: 'tokens', component: TokensComponent, canActivate: [AuthGuard] },
   { path: 'bundle-browser', component: BundlesBrowserComponent, canActivate: [AuthGuard] },
 
