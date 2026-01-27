@@ -1,14 +1,41 @@
 .journals-container{
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 16px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #e3e8ef;
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 18px;
+.header-section {
+  margin-bottom: 0;
+  padding: 20px 20px 0 20px;
+}
+
+.header-section h1 {
+  color: #333;
+  margin: 0 0 5px 0;
+  font-size: 28px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+  padding-left: 0;
+  text-align: left;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 20px 0;
+}
+
+.button-section {
+  padding: 0 20px 10px 20px;
+  text-align: right;
 }
 
 .btn-add {
@@ -117,14 +144,16 @@
   filter: brightness(0.97);
 }
 .map-title {
-  margin: 16px 0 8px;
+  margin: 16px 20px 8px 20px;
   font-weight: 700;
+  padding-left: 0;
 }
 
 .visited-map {
   height: 360px;
-  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 18px auto;
   border-radius: 12px;
   overflow: hidden;
-  margin-bottom: 18px;
+  padding: 0 20px;
 }

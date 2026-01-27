@@ -1,8 +1,12 @@
 <!-- journals.component.html -->
 <div class="journals-container">
-  <div class="header">
-    <h2>My journals</h2>
-    <button *ngIf="journals.length > 0" (click)="addJournal()" class="btn-add">+ New journal</button>
+  <div class="header-section">
+    <h1>My Journals</h1>
+    <p class="subtitle">Document and share your travel experiences</p>
+  </div>
+  <hr>
+  <div class="button-section" *ngIf="journals.length > 0">
+    <button (click)="addJournal()" class="btn-add">+ New journal</button>
   </div>
 
   <h2 class="map-title">Visited Places</h2>

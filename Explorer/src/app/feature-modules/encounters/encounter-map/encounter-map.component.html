@@ -1,8 +1,12 @@
-<h1 id="title">Map of all Encounters</h1>
-
-<div style="display: flex; gap: 20px; padding: 20px; max-width: 1800px; margin: 0 auto;">
-  <div id="encounter-map" style="flex: 1; min-width: 0;">
-    <xp-map *ngIf="showMap && mapType === 'showWaypoints'" 
+<div class="encounter-map-container">
+  <div class="header-section">
+    <h1>Map of all Encounters</h1>
+  </div>
+  <hr>
+  
+  <div style="display: flex; gap: 20px; padding: 0 20px 20px 20px; max-width: 1800px; margin: 0 auto;">
+    <div id="encounter-map" style="flex: 1; min-width: 0;">
+      <xp-map *ngIf="showMap && mapType === 'showWaypoints'" 
             [mapType]="'showWaypoints'" 
             [waypoints]="waypoints" 
             [waypointNames]="encounterNames" 
@@ -68,4 +72,5 @@
       <button mat-button (click)="closeDetails()">Close</button>
     </mat-card-actions>
   </mat-card>
+  </div>
 </div>

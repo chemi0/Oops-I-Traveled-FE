@@ -4,6 +4,8 @@
   gap: 32px;
   align-items: flex-start;
   margin-top: 20px;
+  min-height: 100vh;
+  background-color: #e3e8ef;
 }
 
 /* LEFT SIDE */

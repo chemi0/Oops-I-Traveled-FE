@@ -5,7 +5,8 @@ import { RatingDto, PagedResult } from '../../models/rating.models';
 
 @Component({
   selector: 'xp-admin-ratings',
-  templateUrl: './admin-ratings.component.html'
+  templateUrl: './admin-ratings.component.html',
+  styleUrls: ['./admin-ratings.component.css']
 })
 export class AdminRatingsComponent implements OnInit {
   page = 1; size = 10; total = 0;
