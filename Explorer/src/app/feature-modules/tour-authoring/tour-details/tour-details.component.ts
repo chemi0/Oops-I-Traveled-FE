@@ -4,6 +4,9 @@ import { TourService } from '../tour-authoring.service';
 import { Tour } from '../model/tour.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { ShoppingCartService } from '../../shopping-cart/services/shopping-cart.service';
+import * as L from 'leaflet';
+import { TransportType } from '../model/transport-time.model';
+import { StakeholdersService } from '../../stakeholders/stakeholders.service';
 
 @Component({
   selector: 'app-tour-details',
@@ -15,13 +18,18 @@ export class TourDetailsComponent implements OnInit {
   loading = true;
   placeholderImage = 'assets/images/tour-placeholder.jpg';
   addingToCart = false;
+  mapWaypoints: L.LatLng[] = [];
+  mapWaypointNames: string[] = [];
+  busScheduleLink = 'http://www.gspns.rs/';
+  creatorName = '';
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private tourService: TourService,
     private authService: AuthService,
-    private cartService: ShoppingCartService
+    private cartService: ShoppingCartService,
+    private stakeholdersService: StakeholdersService
   ) { }
 
   ngOnInit(): void {
@@ -40,6 +48,8 @@ export class TourDetailsComponent implements OnInit {
       next: (tour) => {
         this.tour = tour;
         this.loading = false;
+        this.processMapData();
+        this.loadCreatorProfile(tour.creatorId);
       },
       error: (err) => {
         console.error('Error loading tour details:', err);
@@ -105,6 +115,48 @@ export class TourDetailsComponent implements OnInit {
   isLoggedIn(): boolean {
     const user = this.authService.user$.value;
     return user && user.id > 0;
+  }
+
+  processMapData(): void {
+    if (this.tour && this.tour.keypoints && this.tour.keypoints.length > 0) {
+      this.mapWaypoints = this.tour.keypoints.map(kp => L.latLng(kp.latitude, kp.longitude));
+      this.mapWaypointNames = this.tour.keypoints.map(kp => kp.title);
+    }
+  }
+
+  loadCreatorProfile(creatorId: number): void {
+    this.stakeholdersService.getProfile(creatorId).subscribe({
+      next: (profile) => {
+        this.creatorName = `${profile.name} ${profile.surname}`;
+      },
+      error: (err) => {
+        console.error('Error loading creator profile:', err);
+        this.creatorName = `Creator #${creatorId}`;
+      }
+    });
+  }
+
+  getTransportIcon(type: number): string {
+    switch (type) {
+      case 1: return 'directions_walk';
+      case 2: return 'directions_bike';
+      case 3: return 'directions_car';
+      default: return 'help';
+    }
+  }
+
+  getTransportLabel(type: number): string {
+    switch (type) {
+      case 1: return 'On Foot';
+      case 2: return 'By Bike';
+      case 3: return 'By Car';
+      default: return 'Other';
+    }
+  }
+
+  getDifficultyColor(difficulty: number): string {
+    const colors = ['#4caf50', '#8bc34a', '#ffc107', '#ff9800', '#f44336', '#b71c1c'];
+    return colors[difficulty] || '#757575';
   }
 
   shouldShowAddToCart(): boolean {
