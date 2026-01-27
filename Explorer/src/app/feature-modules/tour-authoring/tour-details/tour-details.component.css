@@ -2,7 +2,7 @@
 
 .tour-details-container {
   min-height: calc(100vh - 64px);
-  background-color: var(--color-bg-main);
+  background-color: #e3e8ef;
   padding-bottom: 80px;
   /* Space for sticky bar */
 }

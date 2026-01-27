@@ -78,11 +78,7 @@ export class TourDetailsComponent implements OnInit {
     }
     return this.placeholderImage;
   }
-
-  goBack(): void {
-    this.router.navigate(['/browse']);
-  }
-
+  
   getDifficultyLabel(difficulty: number): string {
     const labels = ['', 'Easy', 'Moderate', 'Challenging', 'Hard', 'Expert'];
     return labels[difficulty] || 'Unknown';
