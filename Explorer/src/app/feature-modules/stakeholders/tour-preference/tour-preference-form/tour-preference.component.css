@@ -1,29 +1,37 @@
 .preferences-container {
-  max-width: 1000px;
-  margin: 2rem auto;
-  padding: 0 1.5rem;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #e3e8ef;
 }
 
 /* Header */
-.preferences-header {
-  text-align: center;
-  margin-bottom: 3rem;
+.header-section {
+  margin-bottom: 0;
+  padding: 20px 20px 0 20px;
 }
 
-.preferences-header h1 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  color: var(--color-text-main);
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
+.header-section h1 {
+  color: #333;
+  margin: 0 0 5px 0;
+  font-size: 28px;
+  font-weight: 600;
+  text-align: left;
 }
 
-.preferences-header .subtitle {
-  color: var(--color-text-secondary);
-  font-size: 1.1rem;
-  opacity: 0.8;
+.subtitle {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+  padding-left: 0;
+  text-align: left;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 20px 0;
 }
 
 /* Loading state */
