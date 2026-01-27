@@ -27,7 +27,11 @@
   <!-- COLLABORATORS -->
   <section class="collabs">
     <h2>Collaborators</h2>
-
+    
+    <span class="owner">
+      Owner: User #{{ blog.userId }}
+    </span>
+    
     <div *ngIf="(collaborators?.length ?? 0) === 0" class="muted">
       No collaborators.
     </div>
