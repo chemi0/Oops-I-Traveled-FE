@@ -112,8 +112,13 @@ export class FacilityComponent implements OnInit, AfterViewInit {
   }
 
   getCategoryName(category: number): string {
-    const categories = ['WC', 'Restaurant', 'Parking', 'Other'];
+    const categories = ['WC', 'Store', 'Parking', 'Other'];
     return categories[category] || 'Unknown';
+  }
+
+  getPriceEstimateName(estimate: number): string {
+    const estimates = ['$', '$$', '$$$'];
+    return estimates[estimate] || 'Unknown';
   }
 
   showRouteBetweenFacilities(facilityA: Facility, facilityB: Facility): void {

@@ -25,6 +25,12 @@ export class FacilityFormComponent implements OnChanges, AfterViewInit {
     { value: 3, label: 'Other' }
   ];
 
+  priceEstimates = [
+    { value: 0, label: '$' },
+    { value: 1, label: '$$' },
+    { value: 2, label: '$$$' },
+  ];
+
   constructor(private service: AdministrationService) {
   }
 
@@ -105,6 +111,7 @@ export class FacilityFormComponent implements OnChanges, AfterViewInit {
     latitude: new FormControl(0, [Validators.required]),
     longitude: new FormControl(0, [Validators.required]),
     category: new FormControl(3, [Validators.required]),
+    priceEstimate: new FormControl(0, [Validators.required])
   });
 
   addFacility(): void {
@@ -113,6 +120,7 @@ export class FacilityFormComponent implements OnChanges, AfterViewInit {
       latitude: this.facilityForm.value.latitude || 0,
       longitude: this.facilityForm.value.longitude || 0,
       category: this.facilityForm.value.category || 3,
+      estimatedPrice: this.facilityForm.value.priceEstimate || 0
     };
     this.service.addFacility(facility).subscribe({
       next: () => { this.facilityUpdated.emit() }
@@ -127,6 +135,7 @@ export class FacilityFormComponent implements OnChanges, AfterViewInit {
       latitude: this.facilityForm.value.latitude || 0,
       longitude: this.facilityForm.value.longitude || 0,
       category: this.facilityForm.value.category || 3,
+      estimatedPrice: this.facilityForm.value.priceEstimate || 0
     };
     facility.id = this.facility.id;
     this.service.updateFacility(facility).subscribe({
