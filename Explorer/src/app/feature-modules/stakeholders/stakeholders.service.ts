@@ -63,6 +63,10 @@ export class StakeholdersService {
   getMyJournals(): Observable<Journal[]> {
     return this.http.get<Journal[]>(environment.apiHost + 'tourist/journal/mine');
   }
+ 
+  getJournalById(id: number) {
+    return this.http.get<Journal>(environment.apiHost + 'tourist/journal/' + id);
+  }
 
   addJournal(dto: JournalCreateDto): Observable<Journal> {
     return this.http.post<Journal>(environment.apiHost + 'tourist/journal', dto);

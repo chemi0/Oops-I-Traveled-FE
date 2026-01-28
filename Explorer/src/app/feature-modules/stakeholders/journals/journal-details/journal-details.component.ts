@@ -37,24 +37,17 @@ export class JournalDetailsComponent implements OnInit {
 
     // fallback ako user refreshuje /journals/:id
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.stakeholdersService.getMyJournals().subscribe({
-      next: (res: any) => {
-        const list: Journal[] = res.results || res;
-        this.journal = list.find(j => j.id === id);
+    this.stakeholdersService.getJournalById(id).subscribe({
+      next: (j) => {
+        this.journal = j;
         this.isLoading = false;
-        
-        if (!this.journal) {
-        this.router.navigate(['/journals']);
-        return;
-        }
-
         this.blogService.getMarkedHtml(this.journal.content ?? '')
-        .then(html => this.htmlContent = html);
+          .then(html => this.htmlContent = html);
       },
       error: () => {
         this.isLoading = false;
         this.router.navigate(['/journals']);
-      },
+      }
     });
   }
 
