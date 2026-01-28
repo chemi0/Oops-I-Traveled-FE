@@ -1,0 +1,30 @@
+.rating-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+label {
+  display: block;
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+select,
+textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+}
+
+button {
+  margin-top: 24px;
+  width: 100%;
+}
+
+.error {
+  color: #d32f2f;
+  font-size: 12px;
+}

@@ -5,6 +5,8 @@ import { RatingListComponent } from './components/rating-list/rating-list.compon
 import { RatingSandboxComponent } from './components/rating-sandbox/rating-sandbox.component';
 import { RatingEditComponent } from './components/rating-edit/rating-edit.component';
 import { FormsModule } from '@angular/forms';
+import { TourRatingComponent } from './components/tour-rating/tour-rating.component';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -13,10 +15,12 @@ import { FormsModule } from '@angular/forms';
     RatingCardComponent,
     RatingListComponent,
     RatingSandboxComponent,
-    RatingEditComponent, // Temporary component for testing
+    RatingEditComponent,
+    TourRatingComponent, // Temporary component for testing
   ],
   imports: [
     CommonModule,
+    ReactiveFormsModule,
     FormsModule
   ]
 })

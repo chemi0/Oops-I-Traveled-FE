@@ -56,6 +56,8 @@ import { ActiveEncountersComponent } from 'src/app/feature-modules/encounters/ac
 
 // Tour info
 import { RatingSandboxComponent } from '../../feature-modules/tour-info/components/rating-sandbox/rating-sandbox.component';
+import { TourRatingComponent } from 'src/app/feature-modules/tour-info/components/tour-rating/tour-rating.component';
+
 
 // Local Foods  
 import { LocalFoodsComponent } from '../../feature-modules/local-foods/local-foods.component';
@@ -136,6 +138,12 @@ const routes: Routes = [
 
   // Tour info
   { path: 'rating-sandbox', component: RatingSandboxComponent},
+  { 
+  path: 'tour-rating/:id', 
+  component: TourRatingComponent, 
+  canActivate: [AuthGuard] 
+  },
+
   // Preferences
   { path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
 
