@@ -28,7 +28,7 @@
 
         <mat-form-field>
             <mat-label>Price Estimate</mat-label>
-            <mat-select formControlName="priceEstimate">
+            <mat-select formControlName="estimatedPrice">
                 <mat-option *ngFor="let est of priceEstimates" [value]="est.value">
                     {{est.label}}
                 </mat-option>

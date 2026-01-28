@@ -67,6 +67,7 @@ const routes: Routes = [
   { path: 'home', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegistrationComponent },
+  { path: 'unified-map', component: UnifiedMapComponent },
 
   // Shopping cart
   { path: 'browse', component: AllToursBrowserComponent },

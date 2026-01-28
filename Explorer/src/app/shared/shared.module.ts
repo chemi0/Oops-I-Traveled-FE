@@ -25,7 +25,8 @@ import { MatSelectModule } from '@angular/material/select';
   ],
   exports: [
     MapComponent,
-    FilterPipe
+    FilterPipe,
+    UnifiedMapComponent
   ]
 })
 export class SharedModule { }
