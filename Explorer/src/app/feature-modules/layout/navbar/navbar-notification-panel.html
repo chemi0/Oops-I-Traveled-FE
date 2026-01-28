@@ -1,0 +1,34 @@
+
+<!-- Notification Panel -->
+<div class="notification-panel" *ngIf="showNotificationPanel" (click)="$event.stopPropagation()">
+  <div class="notification-header">
+    <h3>Notifications</h3>
+    <button mat-icon-button (click)="toggleNotificationPanel()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  
+  <div class="notification-list">
+    <div *ngIf="unreadNotifications.length === 0" class="no-notifications">
+      <mat-icon>notifications_none</mat-icon>
+      <p>No new notifications</p>
+    </div>
+    
+    <div *ngFor="let notification of unreadNotifications" 
+         class="notification-item"
+         [ngClass]="getNotificationClass(notification.type)"
+         (click)="openNotification(notification)">
+      <mat-icon class="notification-icon">{{ getNotificationIcon(notification.type) }}</mat-icon>
+      <div class="notification-content">
+        <p class="notification-text">{{ notification.message }}</p>
+        <span class="notification-time">{{ formatTime(notification.timestamp) }}</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="notification-footer">
+    <button mat-button color="primary" (click)="viewAllNotifications()">
+      View All Notifications
+    </button>
+  </div>
+</div>

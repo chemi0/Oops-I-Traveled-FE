@@ -1,0 +1,132 @@
+<div class="active-encounters-container">
+  <div class="header-section">
+    <h1>My Active Encounters</h1>
+    <p class="subtitle">Track and complete your ongoing encounters</p>
+  </div>
+  <hr>
+
+  <div class="tracking-controls">
+    <div [style.padding]="'8px 16px'" 
+         [style.border-radius]="'16px'"
+         [style.display]="'inline-flex'"
+         [style.align-items]="'center'"
+         [style.gap]="'8px'"
+         [style.background-color]="isTracking ? '#1976d2' : '#e0e0e0'"
+         [style.color]="isTracking ? 'white' : '#666'">
+      <mat-icon>{{ isTracking ? 'gps_fixed' : 'gps_off' }}</mat-icon>
+      {{ isTracking ? 'Location Tracking Active' : 'Location Tracking Inactive' }}
+    </div>
+
+    <button mat-raised-button color="primary" *ngIf="!isTracking" (click)="startTracking()">
+      <mat-icon>play_arrow</mat-icon>
+      Start Tracking
+    </button>
+    
+    <button mat-raised-button color="warn" *ngIf="isTracking" (click)="stopTracking()">
+      <mat-icon>stop</mat-icon>
+      Stop Tracking
+    </button>
+
+    <div *ngIf="stats" style="margin-left: auto; text-align: right;">
+      <p style="margin: 0; font-weight: 500;">Total XP: {{ stats.totalXp }}</p>
+      <p style="margin: 0; font-weight: 500;">Level: {{ stats.level }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="activeEncounters.length === 0" style="text-align: center; padding: 40px;">
+    <mat-icon style="font-size: 64px; width: 64px; height: 64px; color: #999;">explore_off</mat-icon>
+    <p style="color: #999; font-size: 18px;">No active encounters</p>
+    <p style="color: #999;">Visit the Encounters Map to activate encounters near you!</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px;">
+    <mat-card *ngFor="let ae of activeEncounters" 
+              [style.border-left]="'5px solid ' + getStatusColor(ae)">
+      <mat-card-header>
+        <mat-card-title>{{ ae.encounterTitle }}</mat-card-title>
+        <mat-card-subtitle>
+          {{ ae.encounterType }} Encounter • {{ ae.encounterXp }} XP
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p>{{ ae.encounterDescription }}</p>
+
+        <div style="margin-top: 15px;">
+          <div [style.padding]="'6px 12px'" 
+               [style.border-radius]="'12px'"
+               [style.display]="'inline-flex'"
+               [style.align-items]="'center'"
+               [style.gap]="'6px'"
+               [style.background-color]="ae.isWithinRange ? '#1976d2' : '#f44336'"
+               [style.color]="'white'">
+            <mat-icon>{{ ae.isWithinRange ? 'location_on' : 'location_off' }}</mat-icon>
+            {{ ae.isWithinRange ? 'In Range' : 'Out of Range' }}
+          </div>
+        </div>
+
+        <div *ngIf="ae.encounterType === 'Social'">
+          <!-- Social Encounter Progress -->
+          <div *ngIf="ae.requiredPeopleCount !== undefined && ae.requiredPeopleCount !== null" 
+              style="margin-top: 15px; padding: 15px; background-color: #f5f5f5; border-radius: 8px;">
+            <p style="margin: 0 0 10px 0; font-weight: 500;">
+              <mat-icon style="vertical-align: middle; font-size: 20px;">group</mat-icon>
+              Social Challenge Progress
+            </p>
+            
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <mat-progress-bar 
+                mode="determinate" 
+                [value]="getProgressPercentage(ae)"
+                style="flex: 1;"
+                [color]="getProgressPercentage(ae) >= 100 ? 'primary' : 'accent'">
+              </mat-progress-bar>
+              <span style="font-weight: 600; min-width: 45px;">
+                {{ ae.currentPeopleInRange || 0 }}/{{ ae.requiredPeopleCount }}
+              </span>
+            </div>
+            
+            <p style="margin: 5px 0 0 0; font-size: 12px; color: #666;">
+              <mat-icon style="vertical-align: middle; font-size: 16px;">radio_button_checked</mat-icon>
+              {{ ae.currentPeopleInRange || 0 }} people currently in range
+            </p>
+
+            <div *ngIf="getProgressPercentage(ae) >= 100" 
+                style="margin-top: 10px; padding: 10px; background-color: #4caf50; color: white; border-radius: 4px; text-align: center;">
+              <mat-icon style="vertical-align: middle;">check_circle</mat-icon>
+              <strong>Ready to Complete!</strong>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="ae.encounterType === 'Misc'">
+          <!-- Miscellaneous Encounter Details -->
+          <div style="margin-top: 15px; padding: 15px; background-color: #f5f5f5; border-radius: 8px;">
+            <p style="margin: 0 0 10px 0; font-weight: 500;">
+              <mat-icon style="vertical-align: middle; font-size: 20px;">list</mat-icon>
+              Challenge Requirements
+            </p>
+            <ul>
+              <li *ngFor="let req of ae.requirements"><mat-checkbox [checked]="req.isMet" 
+                                                                    (change)="checkRequirement(ae, req)"
+                                                                    [disabled]="!ae.isWithinRange">{{ req.description }}</mat-checkbox></li>
+            </ul>
+          </div>
+        </div>
+
+        <p style="margin-top: 15px; font-size: 12px; color: #666;">
+          <mat-icon style="vertical-align: middle; font-size: 16px;">access_time</mat-icon>
+          Activated: {{ ae.activationTime | date:'short' }}
+        </p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div *ngIf="activeEncounters.length > 0" style="margin-top: 30px; padding: 15px; background-color: #e3f2fd; border-radius: 8px;">
+    <p style="margin: 0;">
+      <mat-icon style="vertical-align: middle; color: #1976d2;">info</mat-icon>
+      <strong>Tip:</strong> Your location is automatically sent every 10 seconds while tracking is active. 
+      Social encounters complete automatically when enough people are in range!
+    </p>
+  </div>
+</div>

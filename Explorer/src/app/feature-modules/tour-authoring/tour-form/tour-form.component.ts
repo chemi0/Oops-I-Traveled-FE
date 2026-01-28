@@ -235,17 +235,17 @@ export class ToursFormComponent implements OnInit {
           forkJoin(transportTimeObservables).subscribe({
             next: () => {
               this.showMessage('Tour and transport times created successfully!', 'success');
-              this.router.navigate(['/tour', createdTour.id]);
+              this.router.navigate(['/manage-tours']);
             },
             error: (err) => {
               const errorMessage = err.error?.message || err.message || 'Failed to add transport times';
               this.showMessage('Tour created but error adding transport times: ' + errorMessage, 'error');
-              this.router.navigate(['/tour', createdTour.id]);
+              this.router.navigate(['/manage-tours']);
             }
           });
         } else {
           this.showMessage('Tour created successfully!', 'success');
-          this.router.navigate(['/tour', createdTour.id]);
+          this.router.navigate(['/manage-tours']);
         }
       },
       error: (err) => {

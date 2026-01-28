@@ -1,8 +1,8 @@
 <div class="available-tours-container">
   <div class="header-section">
     <h1>Browse Tours</h1>
-    <p class="subtitle">Browse and start published and archived tours</p>
   </div>
+  <p class="subtitle">Browse and start published and archived tours</p>
   <hr>
 
   <div class="loading-container" *ngIf="loading">
@@ -92,7 +92,8 @@
   <button
     mat-raised-button
     color="accent"
-    routerLink="/browse"
+    routerLink="/shopping-cart"
+    class="cart-btn"
   >
     <mat-icon>shopping_cart</mat-icon>
     Go to Shopping Cart

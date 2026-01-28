@@ -439,3 +439,8 @@ mat-card-content {
   margin: var(--space-xs) 0;
   font-size: var(--font-size-base);
 }
+
+.active-tour-container {
+    background-color: #e3e8ef;
+    min-height: 100vh;
+}

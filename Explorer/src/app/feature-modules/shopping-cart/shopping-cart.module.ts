@@ -7,6 +7,7 @@ import { ToursBrowserComponent } from './components/tours-browser/tours-browser.
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { BundlesBrowserComponent } from './components/bundles-browser/bundles-browser.component';
+import { BundleConfirmationDialogComponent } from './components/bundle-confirmation-dialog/bundle-confirmation-dialog.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 
@@ -22,7 +23,7 @@ import { MatInputModule } from '@angular/material/input';
 import { AuthorCouponCreateComponent } from './components/coupons/author-coupon-create.component';
 
 @NgModule({
-  declarations: [CartComponent, CheckoutDialogComponent, ToursBrowserComponent, BundlesBrowserComponent, AuthorCouponCreateComponent],
+  declarations: [CartComponent, CheckoutDialogComponent, ToursBrowserComponent, BundlesBrowserComponent, BundleConfirmationDialogComponent, AuthorCouponCreateComponent],
   imports: [
     CommonModule,
     FormsModule,

@@ -77,6 +77,32 @@
             <span class="status-text">You've arrived! Unlock this keypoint to continue.</span>
           </div>
 
+          <!-- Challenge Section -->
+          <div *ngIf="hasChallenge && challenge" class="challenge-section" style="margin-top: 15px; padding: 15px; border: 2px solid #ff9800; border-radius: 8px; background-color: #fff3e0;">
+            <div style="display: flex; align-items: center; margin-bottom: 10px;">
+              <mat-icon style="color: #ff9800; margin-right: 10px;">emoji_events</mat-icon>
+              <h4 style="margin: 0; color: #e65100;">Challenge: {{challenge.title}}</h4>
+            </div>
+            
+            <p style="margin: 5px 0; font-size: 14px;">{{challenge.description}}</p>
+            <p style="margin: 5px 0; font-size: 14px;"><strong>Reward:</strong> {{challenge.xp}} XP</p>
+            
+            <div *ngIf="!canActivateChallenge && distanceToNextKeypoint > 500" style="margin-top: 10px; padding: 8px; background-color: #fff3cd; border-radius: 4px;">
+              <mat-icon style="color: #856404; vertical-align: middle; font-size: 18px;">info</mat-icon>
+              <span style="color: #856404; font-size: 14px;"> Get within 500m to complete</span>
+            </div>
+
+            <button 
+              mat-raised-button 
+              color="accent"
+              (click)="activateChallenge()" 
+              [disabled]="!canActivateChallenge"
+              style="margin-top: 10px; width: 100%;">
+              <mat-icon>done_all</mat-icon>
+              Complete Challenge
+            </button>
+          </div>
+
           <!-- Secret section (shown after unlock) -->
           <div *ngIf="keypointUnlocked" class="secret-revealed">
             <p class="secret-text">{{ unlockedKeypointSecret }}</p>

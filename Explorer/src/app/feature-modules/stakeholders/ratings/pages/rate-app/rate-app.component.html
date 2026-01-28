@@ -1,6 +1,6 @@
 <div class="rating-container">
   <div class="rating-header">
-    <h2><span class="icon">⭐</span> Rate the App</h2>
+    <h2>Rate the App</h2>
     <p class="subtitle">
       Share your experience and help us improve the app
     </p>
@@ -10,7 +10,7 @@
     <!-- Star rating -->
     <div class="form-group">
       <label class="form-label">
-        <span class="icon">★</span> Your Rating
+        Your Rating
         <span class="required">*</span>
       </label>
       <p class="form-hint">Choose a rating from 1 (Poor) to 5 (Excellent)</p>
@@ -37,7 +37,7 @@
     <!-- Comment -->
     <div class="form-group">
       <label class="form-label" for="comment">
-        <span class="icon">💬</span> Your Comments
+        Your Comments
       </label>
       <p class="form-hint">
         Share your thoughts (optional, maximum 500 characters)
@@ -87,7 +87,7 @@
         [disabled]="!score || score < 1 || score > 5 || saving"
       >
         <span *ngIf="!saving">
-          {{ idForEdit ? "💾 Save Changes" : "📤 Submit Rating" }}
+          {{ idForEdit ? "Save Changes" : "Submit Rating" }}
         </span>
         <span *ngIf="saving" class="loading">
           <span class="spinner"></span> Saving...
@@ -100,14 +100,13 @@
         class="cancel-btn"
         (click)="cancelEdit()"
       >
-        <span>✕ Cancel</span>
+        <span>Cancel</span>
       </button>
     </div>
   </form>
 
   <!-- Tips -->
   <div class="tips-section">
-    <span class="icon">💡</span>
     <div class="tips-content">
       <h4>Tips for a helpful review:</h4>
       <ul>

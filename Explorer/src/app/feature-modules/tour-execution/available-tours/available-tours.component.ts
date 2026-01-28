@@ -6,6 +6,7 @@ import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { TourPurchaseTokenService } from '../../shopping-cart/services/tour-purchase-token.service';
 import { MatDialog } from '@angular/material/dialog';
 import { StartTourDialogComponent } from '../start-tour-dialog/start-tour-dialog.component';
+import { ShoppingCartService } from '../../shopping-cart/services/shopping-cart.service';
 
 @Component({
   selector: 'xp-available-tours',
@@ -24,6 +25,7 @@ export class AvailableToursComponent implements OnInit {
     private service: TourExecutionService,
     private router: Router,
     private tokenService: TourPurchaseTokenService,
+    private shoppingCartService: ShoppingCartService,
     private dialog: MatDialog
   ) {}
 
@@ -116,7 +118,16 @@ export class AvailableToursComponent implements OnInit {
     if (this.hasValidToken(tour.id)) {
       this.openStartTourDialog(tour);
     } else {
-      this.router.navigate(['/browse']);
+      this.shoppingCartService.addToCart(tourId).subscribe({
+        next: (cart) => {
+          console.log('Tour added to cart:', cart);
+          this.router.navigate(['/shopping-cart']);
+        },
+        error: (err) => {
+          console.error('Error adding tour to cart:', err);
+          this.router.navigate(['/shopping-cart']);
+        }
+      });
     }
   }
 

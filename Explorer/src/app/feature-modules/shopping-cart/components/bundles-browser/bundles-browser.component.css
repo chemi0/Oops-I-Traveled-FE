@@ -1,34 +1,41 @@
 .browser-container {
-    padding: 3rem 2rem;
-    max-width: 1400px;
-    margin: 0 auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
     font-family: 'Inter', sans-serif;
-    min-height: 80vh;
+    min-height: 100vh;
+    background-color: #e3e8ef;
 }
 
-.header {
-    text-align: center;
-    margin-bottom: 4rem;
+.header-section {
+    margin-bottom: 0;
+    padding: 20px 20px 0 20px;
 }
 
-h1 {
-    font-size: 3.5rem;
-    font-weight: 900;
-    color: #1a1a1a;
-    margin-bottom: 0.5rem;
-    letter-spacing: -2px;
+.header-section h1 {
+    color: #333;
+    margin: 0 0 5px 0;
+    font-size: 28px;
+    font-weight: 600;
 }
 
 .subtitle {
-    font-size: 1.25rem;
-    color: #636e72;
-    font-weight: 500;
+    color: #666;
+    font-size: 14px;
+    margin: 0;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 20px 0;
 }
 
 .bundle-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 2.5rem;
+    padding: 0 20px 20px 20px;
 }
 
 .bundle-card {
@@ -55,7 +62,7 @@ h1 {
     position: absolute;
     top: 1.5rem;
     right: -2rem;
-    background: #1a1a1a;
+    background: #3f51b5;
     color: #fff;
     padding: 0.5rem 3rem;
     transform: rotate(45deg);
@@ -100,37 +107,38 @@ h1 {
 
 .currency {
     font-size: 1rem;
-    font-weight: 700;
-    color: #d63031;
+    font-weight: normal;
+    color: #000000;
 }
 
 .amount {
     font-size: 2.5rem;
-    font-weight: 900;
-    color: #d63031;
+    font-weight: normal;
+    color: #000000;
     letter-spacing: -1px;
 }
 
 .buy-btn {
     width: 100%;
-    padding: 1.2rem;
-    background: #1a1a1a;
+    padding: 0.75rem 1rem;
+    background: #3f51b5;
     color: #fff;
     border: none;
-    border-radius: 20px;
-    font-weight: 700;
-    font-size: 1rem;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.9rem;
     cursor: pointer;
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.8rem;
+    box-shadow: 0 3px 1px -2px rgba(0,0,0,.2), 0 2px 2px 0 rgba(0,0,0,.14), 0 1px 5px 0 rgba(0,0,0,.12);
 }
 
 .buy-btn:hover {
-    background: #4ca1af;
-    transform: scale(1.02);
+    background: #303f9f;
+    box-shadow: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px 0 rgba(0,0,0,.14), 0 1px 10px 0 rgba(0,0,0,.12);
 }
 
 .loading-state,
@@ -139,7 +147,7 @@ h1 {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 5rem;
+    padding: 5rem 20px;
     color: #b2bec3;
 }
 

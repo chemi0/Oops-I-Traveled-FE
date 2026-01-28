@@ -19,3 +19,28 @@ xp-map {
 button {
     margin-top: 10px;
 }
+
+table {
+    width: 70%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+td {
+    max-width: 300px;
+    word-wrap: break-word;
+    height: fit-content;
+    font-size: 15px;
+}
+
+th {
+    background-color: #143b75;
+    font-weight: bold;
+    color: #F7F4EA;
+}

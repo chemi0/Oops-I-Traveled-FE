@@ -1,7 +1,9 @@
 <div id="equipment-management">
     <div class="equipment-section">
-        <h2>Available Equipment</h2>
-        <p>Select equipment you want to add or remove from your collection</p>
+        <div class="header-section">
+            <h1>Available Equipment</h1>
+            <p class="subtitle">Select equipment you want to add or remove from your collection</p>
+        </div>
         <hr>
         
         <div class="equipment-grid" *ngIf="availableEquipment.length > 0; else noEquipment">
@@ -28,8 +30,10 @@
     </div>
 
     <div class="equipment-section">
-        <h2>My Equipment</h2>
-        <p>Equipment you currently own</p>
+        <div class="header-section">
+            <h1>My Equipment</h1>
+            <p class="subtitle">Equipment you currently own</p>
+        </div>
         <hr>
         
         <div *ngIf="myEquipment.length > 0; else noMyEquipment">
