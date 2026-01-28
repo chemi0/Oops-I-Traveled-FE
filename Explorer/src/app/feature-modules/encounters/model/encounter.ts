@@ -12,6 +12,8 @@ export interface Encounter {
     requirements?: string[];
     hints?: string[];
     imagePath?: string;
+    hiddenLongitude?: number;
+    hiddenLatitude?: number;
 }
 
 export interface ActiveEncounter {
@@ -27,6 +29,10 @@ export interface ActiveEncounter {
     encounterXp: number;
     encounterLatitude: number;
     encounterLongitude: number;
+    encounterHiddenLatitude?: number;
+    encounterHiddenLongitude?: number;
+    encounterImagePath?: string;
+    encounterHints?: string[];
     requiredPeopleCount?: number;
     currentPeopleInRange?: number;
     range?: number;

@@ -132,6 +132,24 @@
 				   accept="image/*" 
 				   (change)="onImageUpload($event)" 
 				   style="display: none;" />
+
+			<mat-form-field>
+				<mat-label>Hidden Latitude</mat-label>
+				<input matInput formControlName="hiddenLatitude" type="number" step="any" readonly />
+			</mat-form-field>
+
+			<mat-form-field>
+				<mat-label>Hidden Longitude</mat-label>
+				<input matInput formControlName="hiddenLongitude" type="number" step="any" readonly />
+			</mat-form-field>
+
+			<h4>Hidden Location Map</h4>
+			<xp-map 
+				[mapType]="'createWaypoint'"
+				[width]="'100%'"
+				[height]="'300px'"
+				(newWaypoint)="onHiddenMapClick($event)">
+			</xp-map>
 		</div>
 
 
@@ -167,7 +185,7 @@
 			<input matInput formControlName="longitude" readonly />
 		</mat-form-field>
 
-		<button *ngIf="!shouldEdit" color="primary" type="submit" (click)="addEncounter()" mat-raised-button>Add</button>
+		<button *ngIf="!shouldEdit" color="primary" type="button" (click)="addEncounter()" mat-raised-button>Add</button>
 		<button *ngIf="shouldEdit" color="primary" type="submit" (click)="updateEncounter()" mat-raised-button>Update</button>
 		<button color="warn" type="button" (click)="cancel()" mat-raised-button>Cancel</button>
 	</div>

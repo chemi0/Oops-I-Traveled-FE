@@ -78,5 +78,9 @@ export class EncountersService {
     return this.http.put<void>(environment.apiHost + 'Encounter/' + activeEncounterId + '/requirements/' + requirementId + '/complete', {});
   }
 
+  completeEncounter(activeEncounterId: number): Observable<void> {
+    return this.http.put<void>(environment.apiHost + 'Encounter/' + activeEncounterId + '/complete', {});
+  }
+
 }
 

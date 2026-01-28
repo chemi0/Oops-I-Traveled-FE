@@ -15,6 +15,7 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
   private updateSubscription?: Subscription;
   private completionSubscription?: Subscription;
   private completedEncounterIds = new Set<number>();
+  currentPosition?: GeolocationPosition;
 
   constructor(
     private encountersService: EncountersService,
@@ -28,6 +29,7 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
     this.updateSubscription = this.locationTracker.activeEncountersUpdated.subscribe(
       (encounters) => {
         this.activeEncounters = encounters;
+        this.currentPosition = this.locationTracker.getCurrentPosition();
         console.log('Active encounters updated from tracker:', encounters);
       }
     );
@@ -40,6 +42,7 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
     );
 
     this.isTracking = this.locationTracker.isCurrentlyTracking();
+    this.currentPosition = this.locationTracker.getCurrentPosition();
   }
 
   ngOnDestroy(): void {
@@ -147,6 +150,13 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
       return '#f44336'; // Red - out of range
     }
     
+    if (activeEncounter.encounterType === 'Location') {
+      if (this.isNearHiddenLocation(activeEncounter)) {
+        return '#4caf50'; // Green - treasure found
+      }
+      return '#ff9800'; // Orange - in range but not at treasure
+    }
+    
     if (activeEncounter.requiredPeopleCount !== undefined && activeEncounter.requiredPeopleCount !== null) {
       const progress = this.getProgressPercentage(activeEncounter);
       if (progress >= 100) {
@@ -156,5 +166,64 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
     }
     
     return '#2196f3'; // Blue - active
+  }
+
+  isNearHiddenLocation(activeEncounter: ActiveEncounter): boolean {
+    if (!this.currentPosition || activeEncounter.encounterType !== 'Location') {
+      return false;
+    }
+
+    // Use the same range as the encounter proximity check
+    // Default to 50 meters if range is not specified
+    const proximityThreshold = activeEncounter.range || 50; // meters
+
+    // Use the hidden location fields if available, otherwise fall back to regular location
+    const hiddenLat = activeEncounter.encounterHiddenLatitude || activeEncounter.encounterLatitude;
+    const hiddenLng = activeEncounter.encounterHiddenLongitude || activeEncounter.encounterLongitude;
+
+    if (!hiddenLat || !hiddenLng) {
+      return false;
+    }
+
+    const distance = this.calculateDistance(
+      this.currentPosition.coords.latitude,
+      this.currentPosition.coords.longitude,
+      hiddenLat,
+      hiddenLng
+    );
+
+    return distance <= proximityThreshold;
+  }
+
+  calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+    const R = 6371000; // Earth's radius in meters
+    const dLat = this.toRadians(lat2 - lat1);
+    const dLon = this.toRadians(lon2 - lon1);
+    const a = 
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(this.toRadians(lat1)) * Math.cos(this.toRadians(lat2)) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c;
+  }
+
+  toRadians(degrees: number): number {
+    return degrees * (Math.PI / 180);
+  }
+
+  completeLocationEncounter(activeEncounter: ActiveEncounter): void {
+    if (!this.isNearHiddenLocation(activeEncounter)) {
+      return;
+    }
+
+    this.encountersService.completeEncounter(activeEncounter.id).subscribe({
+      next: () => {
+        console.log(`Location encounter ${activeEncounter.id} completed`);
+        this.onEncounterCompleted(activeEncounter);
+      },
+      error: (err: any) => {
+        console.error('Error completing location encounter:', err);
+      }
+    });
   }
 }

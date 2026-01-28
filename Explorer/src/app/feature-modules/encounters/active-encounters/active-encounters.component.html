@@ -41,7 +41,27 @@
       </mat-card-header>
 
       <mat-card-content>
+        <!-- Encounter Image -->
+        <div *ngIf="ae.encounterImagePath" style="margin-bottom: 15px;">
+          <img [src]="ae.encounterImagePath" 
+               [alt]="ae.encounterTitle" 
+               style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;"
+               onerror="this.src='assets/images/placeholder.png'; this.onerror=null;">
+        </div>
+
         <p>{{ ae.encounterDescription }}</p>
+
+        <!-- Hints Section -->
+        <div *ngIf="ae.encounterHints && ae.encounterHints.length > 0" 
+             style="margin-top: 15px; padding: 15px; background-color: #e8f5e8; border-radius: 8px; border-left: 4px solid #4caf50;">
+          <p style="margin: 0 0 10px 0; font-weight: 500; color: #2e7d32;">
+            <mat-icon style="vertical-align: middle; font-size: 20px; color: #4caf50;">lightbulb</mat-icon>
+            Hints
+          </p>
+          <ul style="margin: 0; padding-left: 20px; color: #2e7d32;">
+            <li *ngFor="let hint of ae.encounterHints" style="margin-bottom: 5px;">{{ hint }}</li>
+          </ul>
+        </div>
 
         <div style="margin-top: 15px;">
           <div [style.padding]="'6px 12px'" 
@@ -86,6 +106,38 @@
                 style="margin-top: 10px; padding: 10px; background-color: #4caf50; color: white; border-radius: 4px; text-align: center;">
               <mat-icon style="vertical-align: middle;">check_circle</mat-icon>
               <strong>Ready to Complete!</strong>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="ae.encounterType === 'Location'">
+          <!-- Location Encounter Treasure Detection -->
+          <div style="margin-top: 15px; padding: 15px; background-color: #f5f5f5; border-radius: 8px;">
+            <p style="margin: 0 0 10px 0; font-weight: 500;">
+              <mat-icon style="vertical-align: middle; font-size: 20px;">emoji_events</mat-icon>
+              Treasure Hunt Progress
+            </p>
+            
+            <div *ngIf="!isNearHiddenLocation(ae)" 
+                 style="padding: 10px; background-color: #fff3cd; color: #856404; border-radius: 4px; text-align: center;">
+              <mat-icon style="vertical-align: middle;">search</mat-icon>
+              <span>Keep searching for the hidden treasure...</span>
+            </div>
+            
+            <div *ngIf="isNearHiddenLocation(ae)" 
+                 style="padding: 10px; background-color: #4caf50; color: white; border-radius: 4px; text-align: center;">
+              <mat-icon style="vertical-align: middle;">emoji_events</mat-icon>
+              <strong>Treasure Found!</strong>
+            </div>
+            
+            <div style="margin-top: 10px; text-align: center;">
+              <button mat-raised-button 
+                      color="primary" 
+                      [disabled]="!isNearHiddenLocation(ae)"
+                      (click)="completeLocationEncounter(ae)">
+                <mat-icon>check_circle</mat-icon>
+                Complete Encounter
+              </button>
             </div>
           </div>
         </div>

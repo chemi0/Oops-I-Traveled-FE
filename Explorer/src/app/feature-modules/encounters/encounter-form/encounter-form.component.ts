@@ -51,6 +51,8 @@ export class EncounterFormComponent implements OnChanges, OnInit {
     longitude: new FormControl(0, [Validators.required]),
     xp: new FormControl(0, [Validators.required, Validators.min(0)]),
     type: new FormControl('', [Validators.required]),
+    hiddenLatitude: new FormControl(0),
+    hiddenLongitude: new FormControl(0),
     range: new FormControl(0, [Validators.required, Validators.min(0)]),
     // pplToSolve: new FormControl(0, [Validators.required, Validators.min(0)]),
     pplToSolve: new FormControl(0),
@@ -69,6 +71,8 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounter.longitude,
         xp: this.encounter.xp,
         type: this.encounter.type,
+        hiddenLatitude: this.encounter.hiddenLatitude || 0,
+        hiddenLongitude: this.encounter.hiddenLongitude || 0,
         range: this.encounter.range,
         pplToSolve: this.encounter.requiredPeopleCount
       });
@@ -118,6 +122,13 @@ export class EncounterFormComponent implements OnChanges, OnInit {
     }
   }
 
+  onHiddenMapClick(latLng: L.LatLng): void {
+    this.encounterForm.patchValue({
+      hiddenLatitude: latLng.lat,
+      hiddenLongitude: latLng.lng
+    });
+  }
+
   addEncounter(): void {
     if (!this.validateForm()) { this.encounterForm.markAllAsTouched(); return; }
     
@@ -157,6 +168,8 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
+        hiddenLatitude: this.encounterForm.value.hiddenLatitude || 0,
+        hiddenLongitude: this.encounterForm.value.hiddenLongitude || 0,
         requirements: [],
         requiredPeopleCount: undefined,
         range: this.encounterForm.value.range || 0,
@@ -199,29 +212,27 @@ export class EncounterFormComponent implements OnChanges, OnInit {
   }
 
   onImageUpload(event: Event): void {
-  const input = event.target as HTMLInputElement;
-  if (input.files && input.files.length > 0) {
-    this.selectedImageFile = input.files[0];
-    
-    // Upload the image and get back the URL
-    this.uploadService.uploadImage(this.selectedImageFile).subscribe({
-      next: (res) => {
-        console.log('Upload response:', res);
-        console.log('Image URL:', res.imageUrl);
-        
-        // Extract just the relative path from the full URL
-        // If res.imageUrl is "https://localhost:44333/images/aa17a1a3-3c21-4800-b65a-36d9bbe5e12c.png"
-        // Extract "images/aa17a1a3-3c21-4800-b65a-36d9bbe5e12c.png"
-        const url = new URL(res.imageUrl);
-        this.imagePath = url.pathname.substring(1); // Remove leading '/'
-        
-        console.log('Component imagePath set to:', this.imagePath);
-      },
-      error: (err) => {
-        console.error('Image upload failed:', err);
-      }
-    });
-  }
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedImageFile = input.files[0];
+      
+      this.uploadService.uploadImage(this.selectedImageFile).subscribe({
+        next: (res) => {
+          console.log('Upload response:', res);
+          
+          // Extract filename without using URL constructor
+          const urlParts = res.imageUrl.split('/');
+          const filename = urlParts[urlParts.length - 1];
+          this.imagePath = `images/${filename}`;
+          
+          console.log('Component imagePath set to:', this.imagePath);
+        },
+        error: (err) => {
+          console.error('Image upload failed:', err);
+          alert('Image upload failed. Please try again.');
+        }
+      });
+    }
 }
 
   updateEncounter(): void {
@@ -265,6 +276,8 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
+        hiddenLatitude: this.encounterForm.value.latitude || 0,
+        hiddenLongitude: this.encounterForm.value.longitude || 0,
         requirements: [],
         requiredPeopleCount: undefined,
         range: this.encounterForm.value.range || 0,
