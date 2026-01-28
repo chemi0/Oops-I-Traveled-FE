@@ -1,39 +1,72 @@
-<h2 mat-dialog-title>Weather (next {{ data.hours }}h)</h2>
+<h2 mat-dialog-title class="w-title">
+  <div class="w-title-row">
+    <div class="w-left">
+      <mat-icon class="w-icon">cloud</mat-icon>
+      <div class="w-texts">
+        <div class="w-main">Weather forecast</div>
+        <div class="w-sub">
+          Next <strong>{{ data.hours }}</strong> hours · {{ data.tourTitle }}
+        </div>
+      </div>
+    </div>
+  </div>
+</h2>
 
-<mat-dialog-content>
-  <p class="sub">
-    For: <strong>{{ data.tourTitle }}</strong>
-  </p>
+<mat-dialog-content class="w-content">
 
-  <div *ngIf="loading" class="center">
-    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
-    <p>Loading forecast...</p>
+  <div *ngIf="loading" class="w-loading">
+    <mat-progress-spinner mode="indeterminate" diameter="38"></mat-progress-spinner>
+    <div class="w-loading-text">
+      <div class="w-loading-title">Loading forecast…</div>
+      <div class="w-loading-sub">Fetching hourly data from Open-Meteo.</div>
+    </div>
   </div>
 
-  <div *ngIf="!loading && error" class="error">
+  <div *ngIf="!loading && error" class="w-error">
     <mat-icon>error</mat-icon>
-    <span>{{ error }}</span>
+    <div class="w-error-text">
+      <div class="w-error-title">Couldn’t load forecast</div>
+      <div class="w-error-sub">{{ error }}</div>
+    </div>
   </div>
 
-  <div *ngIf="!loading && dataResp">
-    <div class="meta">
-      <span>Timezone: {{ dataResp.timezone || 'n/a' }}</span>
-      <span>Lat/Lon: {{ dataResp.latitude }}, {{ dataResp.longitude }}</span>
+  <ng-container *ngIf="!loading && dataResp">
+    <div class="w-meta">
+      <div class="chip">
+        <mat-icon>public</mat-icon>
+        <span>{{ dataResp.timezone || 'n/a' }}</span>
+      </div>
+      <div class="chip subtle">
+        <mat-icon>place</mat-icon>
+        <span>{{ dataResp.latitude }}, {{ dataResp.longitude }}</span>
+      </div>
     </div>
 
-    <mat-list>
-      <mat-list-item *ngFor="let h of dataResp.hours">
-        <div class="row">
-          <strong class="time">{{ fmtTime(h.time) }}</strong>
-          <span>{{ h.temperatureC ?? '-' }}°C</span>
-          <span>💧 {{ h.precipitationMm ?? 0 }} mm</span>
-          <span>🌬 {{ h.windSpeedKmh ?? '-' }} km/h</span>
+    <div class="w-list">
+      <div class="hour-card" *ngFor="let h of dataResp.hours">
+        <div class="hour-left">
+          <div class="hour-time">{{ fmtTime(h.time) }}</div>
+          <div class="hour-temp">
+            {{ h.temperatureC ?? '-' }}<span class="deg">°C</span>
+          </div>
         </div>
-      </mat-list-item>
-    </mat-list>
-  </div>
+
+        <div class="hour-right">
+          <div class="metric">
+            <mat-icon>water_drop</mat-icon>
+            <span><strong>{{ h.precipitationMm ?? 0 }}</strong> mm</span>
+          </div>
+          <div class="metric">
+            <mat-icon>air</mat-icon>
+            <span><strong>{{ h.windSpeedKmh ?? '-' }}</strong> km/h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
 </mat-dialog-content>
 
-<mat-dialog-actions align="end">
+<mat-dialog-actions align="end" class="w-actions">
   <button mat-button mat-dialog-close>Close</button>
 </mat-dialog-actions>

@@ -1,54 +1,196 @@
+.dialog-title{
+  padding-bottom: 8px;
+  margin-bottom: 6px;
+}
+
 .title-row{
   display:flex;
-  align-items:center;
+  align-items:flex-start;
   justify-content:space-between;
   gap:12px;
 }
 
-.tour-id-badge{
-  font-size: 12px;
-  opacity: 0.75;
-  background: #f1f1f1;
-  padding: 2px 8px;
-  border-radius: 999px;
-  white-space: nowrap;
+.title-left{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
 }
 
-.difficulty-row{
+.title-icon{
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  opacity: 0.9;
+}
+
+.title-texts{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+.title-main{
+  font-weight: 700;
+  letter-spacing: .2px;
+  line-height: 1.1;
+}
+
+.title-sub{
+  font-size: 0.95rem;
+  opacity: 0.85;
+  line-height: 1.2;
+}
+
+.tour-id-badge{
+  font-size:12px;
+  opacity:.75;
+  background:#f1f1f1;
+  padding:4px 10px;
+  border-radius:999px;
+  white-space:nowrap;
+  margin-top: 2px;
+}
+
+.dialog-content{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding-top: 6px;
+}
+
+.meta-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.meta-chip{
   display:flex;
   align-items:center;
   gap:6px;
-  margin-top: 6px;
-  opacity: 0.85;
-  font-size: 0.9rem;
+  padding:6px 10px;
+  border-radius:999px;
+  background:#f6f6f6;
+  font-size: 0.85rem;
 }
 
-.difficulty-icon{
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
+.meta-chip mat-icon{
+  font-size:18px;
+  width:18px;
+  height:18px;
+  opacity: .85;
 }
+
+.meta-chip.subtle{
+  opacity: 0.85;
+}
+
+.meta-chip.warn{
+  background:#fff3e0;
+}
+
+.card{
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fafafa;
+}
+
+.card-title{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  opacity: 0.95;
+}
+
+.card-title mat-icon{
+  font-size:18px;
+  width:18px;
+  height:18px;
+}
+
+.card-body{
+  margin:0;
+  line-height:1.55;
+  font-size: 0.92rem;
+  opacity: 0.92;
+}
+
+.weather-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #e6eefc;
+  background: #f3f7ff;
+}
+
+.weather-left{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.weather-title{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight: 700;
+}
+
+.weather-title mat-icon{
+  font-size:18px;
+  width:18px;
+  height:18px;
+}
+
+.weather-sub{
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.weather-sub.warn{
+  color: #b26a00;
+  opacity: 1;
+}
+
+.weather-btn{
+  white-space:nowrap;
+}
+
+.coordinates-info{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:0.85rem;
+  color:#555;
+  background:#f0f8ff;
+  padding:10px 12px;
+  border-radius:10px;
+}
+
+.coordinates-info mat-icon{
+  font-size:18px;
+  width:18px;
+  height:18px;
+  opacity: 0.9;
+}
+
 .coords-error{
   display:flex;
   align-items:center;
   gap:8px;
   color:#c62828;
-  margin-top:8px;
-  font-size:0.9rem;
+  padding:10px 12px;
+  border-radius:10px;
+  background:#ffebee;
 }
 
-.title-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
+.dialog-actions{
+  padding-top: 6px;
 }
-.tour-id-badge{
-  font-size:12px;
-  opacity:.75;
-  background:#f1f1f1;
-  padding:2px 8px;
-  border-radius:999px;
-  white-space:nowrap;
-}
-

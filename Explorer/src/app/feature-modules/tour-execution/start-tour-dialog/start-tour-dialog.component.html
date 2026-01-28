@@ -1,59 +1,91 @@
-<h2 mat-dialog-title>
+<h2 mat-dialog-title class="dialog-title">
   <div class="title-row">
-    <span>Start tour</span>
+    <div class="title-left">
+      <mat-icon class="title-icon">tour</mat-icon>
+      <div class="title-texts">
+        <div class="title-main">Start tour</div>
+        <div class="title-sub">{{ data.tour.title }}</div>
+      </div>
+    </div>
+
     <span class="tour-id-badge">ID {{ data.tour.id }}</span>
   </div>
 </h2>
 
-<mat-dialog-content>
-  <div class="tour-header">
-    <div class="tour-title-section">
-      <h3>{{ data.tour.title }}</h3>
+<mat-dialog-content class="dialog-content">
+  <!-- Meta row -->
+  <div class="meta-row">
+    <div class="meta-chip" *ngIf="data.tour.difficulty != null">
+      <mat-icon>signal_cellular_alt</mat-icon>
+      <span>Difficulty: <strong>{{ data.tour.difficulty }}/5</strong></span>
+    </div>
 
-      <div class="difficulty-row" *ngIf="data.tour.difficulty != null">
-        <mat-icon class="difficulty-icon">signal_cellular_alt</mat-icon>
-        <span class="difficulty-text">Difficulty: {{ data.tour.difficulty }}/5</span>
-      </div>
+    <div class="meta-chip subtle" *ngIf="hasCoordinates()">
+      <mat-icon>place</mat-icon>
+      <span>Start location available</span>
+    </div>
+
+    <div class="meta-chip subtle warn" *ngIf="!loadingCoords && !hasCoordinates()">
+      <mat-icon>info</mat-icon>
+      <span>Missing start location</span>
     </div>
   </div>
 
-  <div class="tour-description-section" *ngIf="data.tour.description">
-    <h4>Description</h4>
-    <p class="description-text">{{ data.tour.description }}</p>
+  <!-- Description -->
+  <div class="card" *ngIf="data.tour.description">
+    <div class="card-title">
+      <mat-icon>notes</mat-icon>
+      <span>Description</span>
+    </div>
+    <p class="card-body">{{ data.tour.description }}</p>
   </div>
 
-  <div class="weather-section">
+  <!-- Weather block -->
+  <div class="weather-card">
+    <div class="weather-left">
+      <div class="weather-title">
+        <mat-icon>cloud</mat-icon>
+        <span>Weather before you start</span>
+      </div>
+      <div class="weather-sub" *ngIf="loadingCoords">
+        Loading start coordinates…
+      </div>
+      <div class="weather-sub" *ngIf="!loadingCoords && hasCoordinates()">
+        Next hours forecast for tour start point.
+      </div>
+      <div class="weather-sub warn" *ngIf="!loadingCoords && !hasCoordinates()">
+        No start coordinates found (check keypoints).
+      </div>
+    </div>
+
     <button
-      mat-stroked-button
+      mat-raised-button
       color="primary"
+      class="weather-btn"
       (click)="openWeather()"
-      class="weather-button"
       [disabled]="loadingCoords || !hasCoordinates()"
     >
       <mat-icon>cloud</mat-icon>
-      Weather forecast
+      Forecast
     </button>
-
-    <span class="hint" *ngIf="loadingCoords">
-      (Loading start coordinates...)
-    </span>
-    <span class="hint" *ngIf="!loadingCoords && !hasCoordinates() && !coordsError">
-      (No start coordinates found)
-    </span>
   </div>
 
+  <!-- Coordinates -->
   <div class="coordinates-info" *ngIf="hasCoordinates()">
-    <mat-icon>place</mat-icon>
-    <span>Coordinates: {{ startLatitude }}, {{ startLongitude }}</span>
+    <mat-icon>my_location</mat-icon>
+    <span>
+      <strong>Start:</strong> {{ startLatitude }}, {{ startLongitude }}
+    </span>
   </div>
 
+  <!-- Error -->
   <div class="coords-error" *ngIf="coordsError">
     <mat-icon>error</mat-icon>
     <span>{{ coordsError }}</span>
   </div>
 </mat-dialog-content>
 
-<mat-dialog-actions align="end">
+<mat-dialog-actions align="end" class="dialog-actions">
   <button mat-button (click)="cancel()">Cancel</button>
   <button mat-raised-button color="primary" (click)="start()">
     <mat-icon>play_arrow</mat-icon>
