@@ -158,7 +158,8 @@
 /* Stats Bar */
 .stats-bar {
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
+  gap: var(--space-xxl, 64px);
   padding: var(--space-lg);
   background: var(--color-bg-card);
   border-top: 1px solid var(--color-border-light);
@@ -201,6 +202,9 @@
 /* Transport Section */
 .transport-section {
   padding: 0 var(--space-lg) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .transport-grid {
@@ -255,6 +259,7 @@
   font-size: 1.8rem;
   font-weight: 700;
   margin-bottom: var(--space-md);
+  text-align: center;
 }
 
 .link-container {
@@ -377,6 +382,7 @@
   font-weight: 700;
   margin-bottom: var(--space-xl);
   color: var(--color-text-main);
+  text-align: center;
 }
 
 .equipment-grid {

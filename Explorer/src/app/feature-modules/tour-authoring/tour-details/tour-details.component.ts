@@ -78,7 +78,7 @@ export class TourDetailsComponent implements OnInit {
     }
     return this.placeholderImage;
   }
-  
+
   getDifficultyLabel(difficulty: number): string {
     const labels = ['', 'Easy', 'Moderate', 'Challenging', 'Hard', 'Expert'];
     return labels[difficulty] || 'Unknown';
@@ -115,8 +115,9 @@ export class TourDetailsComponent implements OnInit {
 
   processMapData(): void {
     if (this.tour && this.tour.keypoints && this.tour.keypoints.length > 0) {
-      this.mapWaypoints = this.tour.keypoints.map(kp => L.latLng(kp.latitude, kp.longitude));
-      this.mapWaypointNames = this.tour.keypoints.map(kp => kp.title);
+      const visibleKeypoints = this.tour.keypoints.slice(0, 2);
+      this.mapWaypoints = visibleKeypoints.map(kp => L.latLng(kp.latitude, kp.longitude));
+      this.mapWaypointNames = visibleKeypoints.map(kp => kp.title);
     }
   }
 
