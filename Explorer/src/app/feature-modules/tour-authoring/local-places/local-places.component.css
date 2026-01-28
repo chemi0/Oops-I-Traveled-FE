@@ -1,0 +1,74 @@
+.local-places-container {
+  padding: 20px;
+}
+
+.local-places-container h1 {
+  margin-bottom: 20px;
+}
+
+.content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.left-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.right-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.facilities-list {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.facility-item {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.facility-item:hover {
+  background-color: #f5f5f5;
+  border-color: #1976d2;
+}
+
+.facility-item.selected {
+  background-color: #e3f2fd;
+  border-color: #1976d2;
+  border-width: 2px;
+}
+
+.facility-name {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.facility-coords {
+  font-size: 12px;
+  color: #666;
+}
+
+.map-card {
+  height: 100%;
+}
+
+#localPlacesMap {
+  height: 500px;
+  border-radius: 4px;
+}
+
+@media (max-width: 1024px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;
+  }
+}

@@ -9,6 +9,7 @@ import { Equipment } from './model/equipment.model';
 import { TransportTime } from './model/transport-time.model';
 import { TourSale } from './model/tour-sale.model';
 import { Bundle, BundleCreation } from './model/bundle.model';
+import { Facility } from '../administration/model/facility.model';
 
 @Injectable({
   providedIn: 'root'
@@ -143,5 +144,30 @@ export class TourService {
 
   archiveBundle(id: number): Observable<Bundle> {
     return this.http.put<Bundle>(environment.apiHost + 'author/bundles/archive/' + id, {});
+  }
+
+  // Local Places (Author's Facilities)
+  getMyLocalPlaces(page: number = 0): Observable<PagedResults<Facility>> {
+    return this.http.get<PagedResults<Facility>>(environment.apiHost + 'author/local-place?page=' + page + '&pageSize=5');
+  }
+
+  getAllLocalPlaces(): Observable<Facility[]> {
+    return this.http.get<Facility[]>(environment.apiHost + 'author/local-place/all');
+  }
+
+  getLocalPlace(id: number): Observable<Facility> {
+    return this.http.get<Facility>(environment.apiHost + 'author/local-place/' + id);
+  }
+
+  createLocalPlace(facility: Facility): Observable<Facility> {
+    return this.http.post<Facility>(environment.apiHost + 'author/local-place', facility);
+  }
+
+  updateLocalPlace(id: number, facility: Facility): Observable<Facility> {
+    return this.http.put<Facility>(environment.apiHost + 'author/local-place/' + id, facility);
+  }
+
+  deleteLocalPlace(id: number): Observable<void> {
+    return this.http.delete<void>(environment.apiHost + 'author/local-place/' + id);
   }
 }
