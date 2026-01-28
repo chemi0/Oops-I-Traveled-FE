@@ -118,7 +118,7 @@ export class AvailableToursComponent implements OnInit {
     if (this.hasValidToken(tour.id)) {
       this.openStartTourDialog(tour);
     } else {
-      this.shoppingCartService.addToCart(tourId).subscribe({
+      this.shoppingCartService.addToCart(tour.id).subscribe({
         next: (cart) => {
           console.log('Tour added to cart:', cart);
           this.router.navigate(['/shopping-cart']);
