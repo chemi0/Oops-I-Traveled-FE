@@ -1,7 +1,11 @@
 <div class="notifications-container">
-  <div class="header">
-    <h2>Notifications</h2>
-    <span class="unread-badge" *ngIf="unreadCount > 0">{{unreadCount}} unread</span>
+  <div class="header-section">
+    <h1>Notifications</h1>
+    <p class="subtitle">Stay updated with your latest activities</p>
+  </div>
+  <hr>
+  <div class="unread-info" *ngIf="unreadCount > 0">
+    <span class="unread-badge">{{unreadCount}} unread</span>
   </div>
   
   <div *ngIf="notifications.length === 0" class="no-notifications">

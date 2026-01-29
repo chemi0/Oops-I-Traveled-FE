@@ -4,6 +4,7 @@ import { Encounter, ActiveEncounter, LocationDto, Requirement } from './model/en
 import { EncounterCreate } from './model/createEncounter';
 import { Observable } from 'rxjs';
 import { environment } from 'src/env/environment';
+import { TouristStats } from './model/touristStats';
 
 @Injectable({
   providedIn: 'root'
@@ -78,6 +79,20 @@ export class EncountersService {
     return this.http.put<void>(environment.apiHost + 'Encounter/' + activeEncounterId + '/requirements/' + requirementId + '/complete', {});
   }
 
+  // Get tourist stats
+  getTouristStats(): Observable<TouristStats> {
+    return this.http.get<TouristStats>(environment.apiHost + 'Encounter/stats/my');
+  }
+
+  // Get encounter for specific keypoint
+  getKeypointEncounter(keypointId: number): Observable<Encounter> {
+    return this.http.get<Encounter>(environment.apiHost + 'Encounter/keypoint/' + keypointId);
+  }
+
+  // Check if keypoint has a challenge
+  hasKeypointEncounter(keypointId: number): Observable<boolean> {
+    return this.http.get<boolean>(environment.apiHost + 'Encounter/keypoint/' + keypointId + '/exists');
+  }
   completeEncounter(activeEncounterId: number): Observable<void> {
     return this.http.put<void>(environment.apiHost + 'Encounter/' + activeEncounterId + '/complete', {});
   }

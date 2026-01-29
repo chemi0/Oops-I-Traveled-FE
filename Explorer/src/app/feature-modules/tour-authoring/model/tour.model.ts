@@ -14,6 +14,12 @@ export interface Tour {
     keypoints: Keypoint[];
     equipment: Equipment[];
     transportTimes: TransportTime[];
+    // Sale information (populated by backend if active sale exists)
+    isOnSale?: boolean;
+    saleDiscountPercentage?: number;
+    originalPrice?: number;
+    saleId?: number;
+    saleName?: string;
 }
 
 export enum TourStatus {

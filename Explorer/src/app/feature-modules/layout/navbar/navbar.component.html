@@ -1,35 +1,26 @@
 <mat-toolbar color="primary" class="topbar">
   <mat-toolbar-row class="topbar-row">
     <!-- BRAND -->
-    <a class="brand" routerLink="/home">Explorer</a>
+    <a class="brand" routerLink="/home">
+      <img src="assets/images/logo.png" alt="Logo" class="brand-logo">
+      The world is too big to stay in one place.
+    </a>
 
     <span class="spacer"></span>
 
     <!-- EXPLORE -->
-    <button
-      *ngIf="isLoggedIn && isAuthorOrTourist"
-      mat-button
-      [matMenuTriggerFor]="menuExplore"
-    >
+    <button *ngIf="isLoggedIn && isAuthorOrTourist" mat-button [matMenuTriggerFor]="menuExplore">
       Explore <mat-icon>expand_more</mat-icon>
     </button>
 
     <mat-menu #menuExplore="matMenu">
       <!-- Turista: browse + map -->
-      <button
-        *ngIf="user?.role === 'tourist'"
-        mat-menu-item
-        routerLink="/browse"
-      >
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/browse">
         <mat-icon>travel_explore</mat-icon>
         <span>Browse Tours</span>
       </button>
 
-      <button
-        *ngIf="user?.role === 'tourist'"
-        mat-menu-item
-        routerLink="/tourist-map"
-      >
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/tourist-map">
         <mat-icon>map</mat-icon>
         <span>View Map</span>
       </button>
@@ -44,60 +35,41 @@
       </button>
 
       <!-- Local foods za i turista i autora -->
-      <button
-        *ngIf="user?.role === 'tourist' || user?.role === 'author'"
-        mat-menu-item
-        routerLink="/local-foods"
-      >
+      <button *ngIf="user?.role === 'tourist' || user?.role === 'author'" mat-menu-item routerLink="/local-foods">
         <mat-icon>restaurant</mat-icon>
         <span>Local foods</span>
       </button>
 
+      <button *ngIf="user?.role === 'tourist' || user?.role === 'author'" mat-menu-item routerLink="/bundle-browser">
+        <mat-icon>inventory_2</mat-icon>
+        <span>Tour Packages</span>
+      </button>
+
       <!-- Autor: može i njemu browse/map ako imate -->
-      <button
-        *ngIf="user?.role === 'author'"
-        mat-menu-item
-        routerLink="/available-tours"
-      >
+      <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/available-tours">
         <mat-icon>travel_explore</mat-icon>
         <span>Browse Tours</span>
       </button>
     </mat-menu>
 
     <!-- MY TOURS -->
-    <button
-      *ngIf="isLoggedIn && isAuthorOrTourist"
-      mat-button
-      [matMenuTriggerFor]="menuMyTours"
-    >
+    <button *ngIf="isLoggedIn && isAuthorOrTourist" mat-button [matMenuTriggerFor]="menuMyTours">
       My Tours <mat-icon>expand_more</mat-icon>
     </button>
 
     <mat-menu #menuMyTours="matMenu">
       <!-- Turista: active tour + location, purchased tours, journals -->
-      <button
-        *ngIf="user?.role === 'tourist'"
-        mat-menu-item
-        routerLink="/active-tour"
-      >
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/active-tour">
         <mat-icon>play_arrow</mat-icon>
         <span>Active Tour</span>
       </button>
 
-      <button
-        *ngIf="user?.role === 'tourist'"
-        mat-menu-item
-        routerLink="/tourist-location"
-      >
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/tourist-location">
         <mat-icon>my_location</mat-icon>
         <span>My Location</span>
       </button>
 
-      <button
-        *ngIf="user?.role === 'tourist'"
-        mat-menu-item
-        routerLink="/available-tours"
-      >
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/available-tours">
         <mat-icon>confirmation_number</mat-icon>
         <span>Purchased Tours</span>
       </button>
@@ -125,24 +97,28 @@
         <mat-icon>edit_road</mat-icon>
         <span>Manage Tours</span>
       </button>
+
+      <!-- Autor: manage sales -->
+      <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/sales">
+        <mat-icon>local_offer</mat-icon>
+        <span>Tour Sales</span>
+      </button>
+
+      <!-- Autor: manage bundles -->
+      <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/bundles">
+        <mat-icon>inventory_2</mat-icon>
+        <span>Tour Bundles</span>
+      </button>
     </mat-menu>
 
     <!-- EQUIPMENT -->
-    <button
-      *ngIf="isLoggedIn && user?.role === 'tourist'"
-      mat-button
-      [matMenuTriggerFor]="menuEquipment"
-    >
+    <button *ngIf="isLoggedIn && user?.role === 'tourist'" mat-button [matMenuTriggerFor]="menuEquipment">
       Equipment <mat-icon>expand_more</mat-icon>
     </button>
 
     <mat-menu #menuEquipment="matMenu">
       <!-- Turista: lična oprema -->
-      <button
-        *ngIf="user?.role === 'tourist'"
-        mat-menu-item
-        routerLink="/my-equipment"
-      >
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/my-equipment">
         <mat-icon>backpack</mat-icon>
         <span>My Equipment</span>
       </button>
@@ -152,11 +128,7 @@
     </mat-menu>
 
     <!-- COMMUNITY -->
-    <button
-      *ngIf="isLoggedIn && isAuthorOrTourist"
-      mat-button
-      [matMenuTriggerFor]="menuCommunity"
-    >
+    <button *ngIf="isLoggedIn && isAuthorOrTourist" mat-button [matMenuTriggerFor]="menuCommunity">
       Community <mat-icon>expand_more</mat-icon>
     </button>
 
@@ -185,35 +157,23 @@
       </button>
 
       <!-- Problemi po ulogama -->
-      <button
-        *ngIf="user?.role === 'tourist'"
-        mat-menu-item
-        routerLink="/problems"
-      >
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/problems">
         <mat-icon>report_problem</mat-icon>
         <span>My Problems</span>
       </button>
 
-      <button
-        *ngIf="user?.role === 'author'"
-        mat-menu-item
-        routerLink="/problems"
-      >
+      <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/problems">
         <mat-icon>bug_report</mat-icon>
         <span>Tour Problems</span>
       </button>
     </mat-menu>
 
     <!-- PROFILE -->
-    <button
-      *ngIf="
+    <button *ngIf="
         user &&
         user.username !== '' &&
         (user.role === 'tourist' || user.role === 'author')
-      "
-      mat-button
-      [matMenuTriggerFor]="menuProfile"
-    >
+      " mat-button [matMenuTriggerFor]="menuProfile">
       Profile <mat-icon>expand_more</mat-icon>
     </button>
 
@@ -249,12 +209,8 @@
     </mat-menu>
 
     <!-- ADMIN -->
-      <!-- USERS -->
-    <button
-      *ngIf="isLoggedIn && isAdmin"
-      mat-button
-      [matMenuTriggerFor]="menuUsers"
-    >
+    <!-- USERS -->
+    <button *ngIf="isLoggedIn && isAdmin" mat-button [matMenuTriggerFor]="menuUsers">
       Users <mat-icon>expand_more</mat-icon>
     </button>
 
@@ -266,11 +222,7 @@
     </mat-menu>
 
     <!-- CONTENT -->
-    <button
-      *ngIf="isLoggedIn && isAdmin"
-      mat-button
-      [matMenuTriggerFor]="menuContent"
-    >
+    <button *ngIf="isLoggedIn && isAdmin" mat-button [matMenuTriggerFor]="menuContent">
       Content <mat-icon>expand_more</mat-icon>
     </button>
 
@@ -292,11 +244,7 @@
     </mat-menu>
 
     <!-- PROBLEMS -->
-    <button
-      *ngIf="isLoggedIn && isAdmin"
-      mat-button
-      [matMenuTriggerFor]="menuProblems"
-    >
+    <button *ngIf="isLoggedIn && isAdmin" mat-button [matMenuTriggerFor]="menuProblems">
       Problems <mat-icon>expand_more</mat-icon>
     </button>
 
@@ -305,19 +253,10 @@
         <mat-icon>report</mat-icon>
         <span>All Problems</span>
       </button>
-
-      <button mat-menu-item [routerLink]="['/problem-details', 0]">
-        <mat-icon>info</mat-icon>
-        <span>Problem Details</span>
-      </button>
     </mat-menu>
 
     <!-- RATINGS -->
-    <button
-      *ngIf="isLoggedIn && isAdmin"
-      mat-button
-      [matMenuTriggerFor]="menuRatings"
-    >
+    <button *ngIf="isLoggedIn && isAdmin" mat-button [matMenuTriggerFor]="menuRatings">
       Ratings <mat-icon>expand_more</mat-icon>
     </button>
 
@@ -331,46 +270,26 @@
     <!-- Desna strana: Notifikacije i Auth dugmad -->
     <div class="right-side-actions">
       <!-- NOTIFICATIONS -->
-      <button
-        *ngIf="isLoggedIn && isAuthorOrTourist"
-        mat-icon-button
-        class="notification-bell"
-        (click)="toggleNotificationPanel()"
-        matTooltip="Notifications"
-      >
-        <mat-icon
-          [matBadge]="unreadCount"
-          [matBadgeHidden]="unreadCount === 0"
-          matBadgeColor="warn"
-          matBadgeSize="small"
-          aria-hidden="false"
-        >
+      <button *ngIf="isLoggedIn && isAuthorOrTourist" mat-icon-button class="notification-bell"
+        (click)="toggleNotificationPanel()" matTooltip="Notifications">
+        <mat-icon [matBadge]="unreadCount" [matBadgeHidden]="unreadCount === 0" matBadgeColor="warn"
+          matBadgeSize="small" aria-hidden="false">
           notifications
         </mat-icon>
       </button>
 
       <!-- AUTH BUTTONS -->
       <ng-container *ngIf="!isLoggedIn">
-        <button mat-button color="accent" routerLink="/login" class="auth-btn">
+        <button mat-button color="accent" routerLink="/login" class="auth-btn login-btn">
           Login
         </button>
-        <button
-          mat-raised-button
-          color="accent"
-          routerLink="/register"
-          class="auth-btn register-btn"
-        >
+        <button mat-raised-button color="accent" routerLink="/register" class="auth-btn register-btn">
           Register
         </button>
       </ng-container>
 
       <ng-container *ngIf="isLoggedIn">
-        <button
-          mat-raised-button
-          color="accent"
-          (click)="onLogout()"
-          class="auth-btn logout-btn"
-        >
+        <button mat-raised-button color="accent" (click)="onLogout()" class="auth-btn logout-btn">
           <mat-icon>exit_to_app</mat-icon>
           <span>Logout</span>
         </button>
@@ -378,3 +297,36 @@
     </div>
   </mat-toolbar-row>
 </mat-toolbar>
+<!-- Notification Panel -->
+<div class="notification-panel" *ngIf="showNotificationPanel" (click)="$event.stopPropagation()">
+  <div class="notification-header">
+    <h3>Notifications</h3>
+    <button mat-icon-button (click)="toggleNotificationPanel()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  
+  <div class="notification-list">
+    <div *ngIf="unreadNotifications.length === 0" class="no-notifications">
+      <mat-icon>notifications_none</mat-icon>
+      <p>No new notifications</p>
+    </div>
+    
+    <div *ngFor="let notification of unreadNotifications" 
+         class="notification-item"
+         [ngClass]="getNotificationClass(notification.type)"
+         (click)="openNotification(notification)">
+      <mat-icon class="notification-icon">{{ getNotificationIcon(notification.type) }}</mat-icon>
+      <div class="notification-content">
+        <p class="notification-text">{{ notification.message }}</p>
+        <span class="notification-time">{{ formatTime(notification.timestamp) }}</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="notification-footer">
+    <button mat-button color="primary" (click)="viewAllNotifications()">
+      View All Notifications
+    </button>
+  </div>
+</div>

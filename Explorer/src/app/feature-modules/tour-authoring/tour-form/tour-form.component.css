@@ -1,53 +1,136 @@
+/* Tours Container */
 .tours-container {
-  padding: 24px;
-  width: 2000px;
+  padding: var(--space-lg);
+  width: 100%;
   height: calc(100vh - 100px);
-  margin: 0 auto;
+  margin: 0;
   display: flex;
+  flex-direction: row;
+  gap: var(--space-lg);
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
+.tours-container .header {
+  font-size: 28px;
+  align-content: center;
+}
+
+.header{
+  height: 105px;
+  margin-top: 50px;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md) 0;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  border: 2px solid var(--color-border-light, #bdbdbd);
+  color: var(--color-text-secondary, #757575);
+}
+
+.step-circle mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: white;
+}
+
+/* Active state: success outline with grey fill */
+.progress-step.active .step-circle {
+  background-color: var(--color-bg-hover, #e0e0e0);
+  border: 2px solid var(--color-accent);
+  color: var(--color-text-primary, #424242);
+}
+
+/* Completed state: success with white checkmark */
+.progress-step.completed .step-circle {
+  background-color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  color: white;
+}
+
+.step-label {
+  margin-top: var(--space-xs);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary, #424242);
+  white-space: nowrap;
+}
+
+.progress-line {
+  width: 120px;
+  height: 2px;
+  background-color: var(--color-border-light, #bdbdbd);
+  margin: 0 var(--space-md);
+  position: relative;
+  top: -15px;
+}
+
+/* Tour Form */
 .tour-form {
   width: 40%;
+  min-width: 400px;
   overflow-y: auto;
-  padding-right: 8px;
+  padding-right: var(--space-md);
   box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
 }
 
+/* Map */
 .map {
-  flex: 1;             
-  height: 100%;        
-  border: 2px solid black;
+  flex: 1;
+  height: 100%;
+  min-height: 500px;
+  border-bottom: 2px solid var(--color-text-primary, #111111);
+  border-radius: var(--radius-sm, 4px);
   position: relative;
+  overflow: hidden;
 }
 
 .map-overlay {
   position: absolute;
-  bottom: 10px;   /* distance from bottom */
-  right: 10px;    /* distance from right */
-  background-color: rgba(0, 0, 0, 0.6); /* semi-transparent */
+  bottom: var(--space-sm);
+  right: var(--space-sm);
+  background-color: rgba(0, 0, 0, 0.6);
   color: white;
-  padding: 6px 12px;
-  border-radius: 4px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm, 4px);
   font-size: 14px;
-  z-index: 1000;  /* ensure it’s above the map */
+  z-index: 1000;
 }
 
-.form-card, .tours-list-card {
-  margin-bottom: 24px;
-}
-
-mat-card-header {
-  margin-bottom: 16px;
-}
-
-mat-card-title {
-  font-size: 24px;
-  font-weight: 500;
-  color: #3f51b5;
+/* Form Layout */
+.form-card {
+  margin-bottom: var(--space-lg);
 }
 
 .form-row {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-md);
 }
 
 .full-width {
@@ -57,96 +140,39 @@ mat-card-title {
 .two-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
+/* Button Row */
 .button-row {
   display: flex;
-  gap: 12px;
-  margin-top: 20px;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  width: 100%;
+}
+
+.button-row .left-buttons {
+  display: flex;
+  gap: var(--space-sm);
 }
 
 .button-row button {
   min-width: 150px;
 }
 
-.table-container {
-  overflow-x: auto;
-  margin-top: 16px;
-}
-
-.tours-table {
-  width: 100%;
-  background: white;
-}
-
-.tours-table th {
-  background-color: #f5f5f5;
-  font-weight: 600;
-  color: #424242;
-}
-
-.tours-table td {
-  padding: 12px 8px;
-}
-
-.description-cell {
-  max-width: 300px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
+/* Material Overrides */
 mat-chip {
   font-size: 12px;
 }
 
-.status-draft {
-  background-color: #ffd54f;
-  color: #000;
-}
-
-.status-published {
-  background-color: #66bb6a;
-  color: white;
-}
-
-.status-archived {
-  background-color: #bdbdbd;
-  color: white;
-}
-
-mat-chip-set {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.no-data {
-  text-align: center;
-  padding: 40px;
-  color: #757575;
-}
-
-.no-data mat-icon {
-  font-size: 48px;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 16px;
-}
-
-.no-data p {
-  margin: 0;
-  font-size: 16px;
-}
-
 ::ng-deep .success-snackbar {
-  background-color: #4caf50;
+  background-color: var(--color-accent);
   color: white;
 }
 
 ::ng-deep .error-snackbar {
-  background-color: #f44336;
+  background-color: var(--color-error, #f44336);
   color: white;
 }
 
@@ -155,27 +181,55 @@ mat-form-field {
 }
 
 button mat-icon {
-  margin-right: 8px;
+  margin-right: var(--space-xs);
 }
 
+/* Responsive */
 @media (max-width: 768px) {
   .two-columns {
     grid-template-columns: 1fr;
   }
-
-  .tours-container {
-    padding: 12px;
+  
+  .tour-form {
+    width: 100%;
+    min-width: 100%;
+    padding-right: 0;
+    margin-bottom: var(--space-md);
   }
-
+  
+  .map {
+    width: 100%;
+    min-height: 400px;
+  }
+  
   .button-row {
     flex-direction: column;
   }
-
+  
+  .button-row .left-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  
   .button-row button {
     width: 100%;
   }
-
-  .table-container {
+  
+  .progress-line {
+    width: 60px;
+  }
+  
+  .step-circle {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  
+  .step-label {
     font-size: 12px;
+  }
+  
+  .next_btn {
+    margin-left: auto;
   }
 }

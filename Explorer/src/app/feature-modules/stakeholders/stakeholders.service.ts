@@ -5,7 +5,7 @@ import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Profile } from './model/profile.model';
-import { Journal } from './model/journal.model';
+import { Journal, JournalCreateDto } from './model/journal.model';
 import { TourPreference } from './tour-preference/model/tour-preference.model';
 import { Problem, ProblemMessage } from './model/problem.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -65,11 +65,8 @@ export class StakeholdersService {
       environment.apiHost + 'tourist/journal/mine'
     );
   }
-  addJournal(journal: Journal): Observable<Journal> {
-    return this.http.post<Journal>(
-      environment.apiHost + 'tourist/journal',
-      journal
-    );
+  addJournal(dto: JournalCreateDto): Observable<Journal> {
+    return this.http.post<Journal>(environment.apiHost + 'tourist/journal', dto);
   }
   editJournal(
     id: number,
@@ -80,9 +77,16 @@ export class StakeholdersService {
       dto
     );
   }
-  deleteJournal(id: number): Observable<Journal> {
-    return this.http.delete<Journal>(
+  deleteJournal(id: number): Observable<void> {
+    return this.http.delete<void>(
       environment.apiHost + 'tourist/journal/' + id
+    );
+  }
+
+  publishJournal(id: number) {
+    return this.http.put(
+      environment.apiHost + 'tourist/journal/' + id + '/publish',
+      {}
     );
   }
 
@@ -197,5 +201,13 @@ export class StakeholdersService {
 
   getMyWallet(): Observable<Wallet> {
     return this.http.get<Wallet>(environment.apiHost + 'tourist/wallet');
+  }
+
+  getWalletForUser(userId: number): Observable<Wallet> {
+    return this.http.get<Wallet>(environment.apiHost + 'tourist/wallet/' + userId);
+  }
+
+  updateWallet(wallet: Wallet): Observable<Wallet> {
+    return this.http.put<Wallet>(environment.apiHost + 'tourist/wallet/' + wallet.id, wallet);
   }
 }

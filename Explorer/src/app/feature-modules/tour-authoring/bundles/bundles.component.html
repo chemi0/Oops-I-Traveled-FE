@@ -1,0 +1,64 @@
+<div class="bundle-container">
+    <div class="header-section">
+        <h1>Tour Bundles</h1>
+        <p class="subtitle">Create and manage bundled tour packages</p>
+    </div>
+    <hr>
+    <div style="text-align:right; padding: 0 20px 10px 20px;">
+        <button class="add-btn" (click)="onAddBundle()">
+            <i class="fas fa-plus"></i> Create New Bundle
+        </button>
+    </div>
+
+    <div class="bundle-list" *ngIf="bundles.length > 0; else noBundles">
+        <div class="bundle-card" *ngFor="let b of bundles">
+            <div class="bundle-header">
+                <h2>{{b.name}}</h2>
+                <span class="status-badge" [ngClass]="b.status?.toLowerCase()">{{b.status}}</span>
+            </div>
+
+            <div class="bundle-info">
+                <div class="price">
+                    <span class="label">Price:</span>
+                    <span class="value">{{b.price}} AC</span>
+                </div>
+                <div class="tours">
+                    <span class="label">Tours:</span>
+                    <span class="value">{{b.tourIds.length}} tours included</span>
+                </div>
+            </div>
+
+            <div class="bundle-actions">
+                <button *ngIf="b.status === 'Draft'" class="action-btn publish" (click)="onPublishBundle(b.id!)"
+                    title="Publish">
+                    <i class="fas fa-paper-plane"></i> Publish
+                </button>
+                <button *ngIf="b.status === 'Published'" class="action-btn archive" (click)="onArchiveBundle(b.id!)"
+                    title="Archive">
+                    <i class="fas fa-archive"></i> Archive
+                </button>
+                <button *ngIf="b.status === 'Draft'" class="action-btn edit" (click)="onEditBundle(b)" title="Edit">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+                <button *ngIf="b.status === 'Draft'" class="action-btn delete" (click)="onDeleteBundle(b.id!)"
+                    title="Delete">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <ng-template #noBundles>
+        <div class="empty-state">
+            <i class="fas fa-box-open"></i>
+            <p>No bundles created yet. Start by adding one!</p>
+        </div>
+    </ng-template>
+
+    <div class="modal" *ngIf="showForm">
+        <div class="modal-content">
+            <xp-bundle-form [bundle]="editingBundle" [tours]="publishedTours" (onClose)="onFormClose()">
+            </xp-bundle-form>
+        </div>
+    </div>
+</div>

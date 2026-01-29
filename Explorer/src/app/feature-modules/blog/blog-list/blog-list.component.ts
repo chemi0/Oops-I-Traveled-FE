@@ -28,4 +28,16 @@ export class BlogListComponent implements OnInit {
       }
     });
   }
+
+  onDelete(blogId: number): void {
+    const ok = confirm('Are you sure you want to delete this blog? This cannot be undone.');
+    if (!ok) return;
+
+    this.blogService.deleteBlog(blogId).subscribe({
+      next: () => this.loadBlogs(),
+      error: (err) => console.error('Error deleting blog:', err)
+    });
+  }
+
 }
+

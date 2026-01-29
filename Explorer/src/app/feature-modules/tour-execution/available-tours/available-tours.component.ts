@@ -4,6 +4,7 @@ import { TourExecutionService } from '../tour-execution.service';
 import { Tour, TourStatus } from '../../tour-authoring/model/tour.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { TourPurchaseTokenService } from '../../shopping-cart/services/tour-purchase-token.service';
+import { ShoppingCartService } from '../../shopping-cart/services/shopping-cart.service';
 
 @Component({
   selector: 'xp-available-tours',
@@ -21,23 +22,30 @@ export class AvailableToursComponent implements OnInit {
   constructor(
     private service: TourExecutionService,
     private router: Router,
-    private tokenService: TourPurchaseTokenService
+    private tokenService: TourPurchaseTokenService,
+    private shoppingCartService: ShoppingCartService
   ) {}
 
   ngOnInit(): void {
     this.checkForActiveTour();
   }
 
+  // MODIFIED: Only redirect if there's an active tour IN PROGRESS (status 0)
   checkForActiveTour(): void {
     this.service.getActiveTourExecution().subscribe({
       next: (activeTour) => {
-        if (activeTour && activeTour.id) {
-          this.router.navigate(['/active-tour']);
+        // Only redirect if tour exists AND is still in progress (status 0)
+        // Status: 0 = In Progress, 1 = Completed, 2 = Abandoned
+        if (activeTour?.id && activeTour.status === 0) {
+          console.log('Found active tour in progress, redirecting...');
+          this.router.navigate(['/active-tour', activeTour.tourId]);
         } else {
+          // No active tour or it's completed/abandoned - show available tours
           this.loadAvailableTours();
         }
       },
       error: () => {
+        // No active tour - show available tours
         this.loadAvailableTours();
       }
     });
@@ -72,7 +80,6 @@ export class AvailableToursComponent implements OnInit {
         return;
 
       this.checkingTokenByTourId[tourId] = true;
-
       this.tokenService.hasValidToken(tourId).subscribe({
         next: (has) => {
           this.hasValidTokenByTourId[tourId] = has;
@@ -100,7 +107,16 @@ export class AvailableToursComponent implements OnInit {
     if (this.hasValidToken(tourId)) {
       this.startTour(tourId);
     } else {
-      this.router.navigate(['/browse']);
+      this.shoppingCartService.addToCart(tourId).subscribe({
+        next: (cart) => {
+          console.log('Tour added to cart:', cart);
+          this.router.navigate(['/shopping-cart']);
+        },
+        error: (err) => {
+          console.error('Error adding tour to cart:', err);
+          this.router.navigate(['/shopping-cart']);
+        }
+      });
     }
   }
 

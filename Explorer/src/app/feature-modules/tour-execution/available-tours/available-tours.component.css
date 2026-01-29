@@ -2,6 +2,8 @@
   max-width: 100%;
   margin: 0;
   padding: 0;
+  min-height: 100vh;
+  background-color: #e3e8ef;
 }
 
 .header-section {
@@ -11,7 +13,7 @@
 
 .header-section h1 {
   color: #333;
-  margin: 0 0 5px 0;
+  margin: 0;
   font-size: 28px;
   font-weight: 600;
 }
@@ -19,7 +21,8 @@
 .subtitle {
   color: #666;
   font-size: 14px;
-  margin: 0;
+  margin: 5px 0 0 0;
+  padding: 0 20px;
 }
 
 hr {
@@ -97,10 +100,36 @@ hr {
   color: white;
 }
 
+.price-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sale-badge-small {
+  background: #ff4444;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.original-price-small {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 14px;
+}
+
 .price {
   font-weight: 600;
   color: #1976d2;
   font-size: 16px;
+}
+
+.discounted-price {
+  color: #ff4444;
+  font-size: 18px;
 }
 
 .no-tours {
@@ -180,3 +209,24 @@ button mat-icon {
   text-align: center;
 }
 
+.tour-action-btn {
+  background-color: #3f51b5 !important;
+  color: white !important;
+  font-weight: 500;
+}
+
+.tour-action-btn:hover:not(:disabled) {
+  background-color: #303f9f !important;
+}
+
+.cart-btn {
+  background-color: #3f51b5 !important;
+  color: white !important;
+  font-weight: 500;
+  box-shadow: 0 3px 1px -2px rgba(0,0,0,.2), 0 2px 2px 0 rgba(0,0,0,.14), 0 1px 5px 0 rgba(0,0,0,.12);
+}
+
+.cart-btn:hover {
+  background-color: #303f9f !important;
+  box-shadow: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px 0 rgba(0,0,0,.14), 0 1px 10px 0 rgba(0,0,0,.12);
+}

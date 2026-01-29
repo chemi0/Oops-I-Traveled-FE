@@ -12,4 +12,5 @@ export interface EncounterCreate {
     requirements?: string[];
     hints?: string[];
     imagePath?: string;
+    keypointId?: number;
 }

@@ -4,6 +4,8 @@
   gap: 32px;
   align-items: flex-start;
   margin-top: 20px;
+  min-height: 100vh;
+  background-color: #e3e8ef;
 }
 
 /* LEFT SIDE */
@@ -14,6 +16,32 @@
 .empty-message {
   opacity: 0.6;
   font-style: italic;
+}
+
+/* FILTERS */
+.filters-container {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+/* Plava boja za checkbox */
+::ng-deep .filters-container .mat-mdc-checkbox.mat-accent {
+  --mdc-checkbox-selected-checkmark-color: #fff;
+  --mdc-checkbox-selected-focus-icon-color: #3f51b5;
+  --mdc-checkbox-selected-hover-icon-color: #3f51b5;
+  --mdc-checkbox-selected-icon-color: #3f51b5;
+  --mdc-checkbox-selected-pressed-icon-color: #3f51b5;
+  --mat-checkbox-checked-ripple-color: #3f51b5;
+  --mat-checkbox-selected-ripple-color: #3f51b5;
+}
+
+.sort-field {
+  min-width: 200px;
 }
 
 /* TOUR CARDS */
@@ -37,6 +65,53 @@
   font-weight: 600;
 }
 
+/* PRICE DISPLAY */
+.price-container {
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sale-badge {
+  background: transparent;
+  color: #ff4444;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.price-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 16px;
+}
+
+.current-price {
+  font-size: 20px;
+  color: #000000;
+  font-weight: normal;
+}
+
+.current-price.discounted {
+  color: #ff4444;
+  font-size: 24px;
+  font-weight: normal;
+}
+
 .tour-price {
   margin: 4px 0 12px;
   font-size: 17px;
@@ -47,21 +122,25 @@
 .add-btn {
   padding: 10px 16px;
   border: none;
-  background: #ffcc66;
-  border-radius: 6px;
+  background: #3f51b5;
+  color: white;
+  border-radius: 4px;
   cursor: pointer;
-  font-weight: 600;
-  transition: 0.2s;
+  font-weight: 500;
+  transition: 0.3s;
+  box-shadow: 0 3px 1px -2px rgba(0,0,0,.2), 0 2px 2px 0 rgba(0,0,0,.14), 0 1px 5px 0 rgba(0,0,0,.12);
 }
 
-.add-btn:hover {
-  background: #ffbf40;
+.add-btn:hover:not(:disabled):not(.in-cart) {
+  background: #303f9f;
+  box-shadow: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px 0 rgba(0,0,0,.14), 0 1px 10px 0 rgba(0,0,0,.12);
 }
 
 .add-btn.in-cart,
 .add-btn:disabled {
   background: #c0c0c0;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 /* RIGHT SIDE - CART */

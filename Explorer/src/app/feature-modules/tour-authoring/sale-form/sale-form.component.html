@@ -1,0 +1,102 @@
+<div class="sale-form-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        {{ isEditMode ? 'Edit Sale' : 'Create New Sale' }}
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div *ngIf="isLoading" class="loading-container">
+        <mat-spinner></mat-spinner>
+      </div>
+
+      <form [formGroup]="saleForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
+        <!-- Sale Name -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Sale Name</mat-label>
+            <input matInput formControlName="name" placeholder="e.g., Summer Sale 2026">
+            <mat-error *ngIf="saleForm.get('name')?.hasError('required')">
+              Sale name is required
+            </mat-error>
+            <mat-error *ngIf="saleForm.get('name')?.hasError('minlength')">
+              Sale name must be at least 3 characters
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Tour Selection -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Select Tours</mat-label>
+            <mat-select formControlName="tourIds" multiple>
+              <mat-option *ngFor="let tour of tours" [value]="tour.id">
+                {{ tour.title }} ({{ getStatusLabel(tour.status) }})
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="saleForm.get('tourIds')?.hasError('required')">
+              Please select at least one tour
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Date Range -->
+        <div class="form-row date-row">
+          <mat-form-field appearance="outline" class="date-field">
+            <mat-label>Start Date</mat-label>
+            <input matInput [matDatepicker]="startPicker" formControlName="startDate" 
+                   [min]="minDate">
+            <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+            <mat-datepicker #startPicker></mat-datepicker>
+            <mat-error *ngIf="saleForm.get('startDate')?.hasError('required')">
+              Start date is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="date-field">
+            <mat-label>End Date</mat-label>
+            <input matInput [matDatepicker]="endPicker" formControlName="endDate" 
+                   [min]="saleForm.get('startDate')?.value" [max]="maxDate">
+            <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+            <mat-datepicker #endPicker></mat-datepicker>
+            <mat-hint>Maximum 2 weeks from start date</mat-hint>
+            <mat-error *ngIf="saleForm.get('endDate')?.hasError('required')">
+              End date is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Discount Percentage -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Discount Percentage</mat-label>
+            <input matInput type="number" formControlName="discountPercentage" 
+                   placeholder="Enter discount percentage (1-100)">
+            <span matSuffix>%</span>
+            <mat-error *ngIf="saleForm.get('discountPercentage')?.hasError('required')">
+              Discount percentage is required
+            </mat-error>
+            <mat-error *ngIf="saleForm.get('discountPercentage')?.hasError('min')">
+              Discount must be at least 1%
+            </mat-error>
+            <mat-error *ngIf="saleForm.get('discountPercentage')?.hasError('max')">
+              Discount cannot exceed 100%
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="form-actions">
+          <button mat-raised-button type="button" (click)="cancel()">
+            Cancel
+          </button>
+          <button mat-raised-button color="primary" type="submit" 
+                  [disabled]="!saleForm.valid || isLoading">
+            {{ isEditMode ? 'Update Sale' : 'Create Sale' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -3,6 +3,7 @@ import { EncountersService } from '../encounters.service';
 import { LocationTrackerService } from '../location-tracker.service';
 import { ActiveEncounter, Requirement } from '../model/encounter';
 import { Subscription } from 'rxjs';
+import { TouristStats } from '../model/touristStats';
 
 @Component({
   selector: 'xp-active-encounters',
@@ -17,6 +18,8 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
   private completedEncounterIds = new Set<number>();
   currentPosition?: GeolocationPosition;
 
+  stats: TouristStats | null = null;
+
   constructor(
     private encountersService: EncountersService,
     private locationTracker: LocationTrackerService
@@ -24,7 +27,7 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.loadActiveEncounters();
-    
+    this.loadTouristStats();
     // Subscribe to location tracker updates
     this.updateSubscription = this.locationTracker.activeEncountersUpdated.subscribe(
       (encounters) => {
@@ -48,6 +51,14 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.updateSubscription?.unsubscribe();
     this.completionSubscription?.unsubscribe();
+  }
+
+  loadTouristStats(): void {
+    this.encountersService.getTouristStats().subscribe({
+      next: (stats) => {
+        this.stats = stats;
+      }
+    });
   }
 
   loadActiveEncounters(): void {
@@ -127,6 +138,7 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
     const xpEarned = activeEncounter.encounterXp || 0;
     
     alert(`🎉 Congratulations! You completed "${encounterName}" and earned ${xpEarned} XP!`);
+    this.loadTouristStats();
     
     // Reload active encounters to remove completed one
     setTimeout(() => {

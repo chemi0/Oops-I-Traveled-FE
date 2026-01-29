@@ -1,0 +1,25 @@
+<div id="unified-map">
+    <mat-form-field appearance="outline" style="width: 150px;">
+    <mat-label>Show</mat-label>
+    <mat-select [(ngModel)]="selectedType" (selectionChange)="updateMarkers()">
+        <mat-option value="all">All</mat-option>
+        <mat-option value="restaurant">Restaurants</mat-option>
+        <mat-option value="facility">Facilities</mat-option>
+        <mat-option value="encounter">Encounters</mat-option>
+    </mat-select>
+    </mat-form-field>
+
+    <xp-map *ngIf="enableMap"
+            [mapType]="mapType"
+            [waypointMarkers]="waypointMarkers"
+            [width]="width"
+            [height]="height"
+            [mapId]="mapId"
+            (markerClicked)="onWaypointClicked($event)"
+            (newWaypoint)="onNewWaypoint($event)"
+            [routeWaypoints]="routeWaypoints"
+            [waypointNames]="waypointNames"
+            [waypoints]="waypoints"
+            [focusWaypoint]="focusWaypoint">
+    </xp-map>
+</div>
