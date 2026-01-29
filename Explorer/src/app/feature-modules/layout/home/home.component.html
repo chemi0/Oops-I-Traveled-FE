@@ -155,60 +155,28 @@
   <ng-container *ngIf="!isAdmin()">
     
     <section class="hero-section">
-      <div class="hero-content">
-        <h1 class="hero-title">Travel. Experience. Remember.</h1>
-        <p class="hero-subtitle">Your personal guide to the best memories</p>
-
-        <div class="hero-actions">
-          <button
-            class="btn-primary"
-            mat-raised-button
-            [routerLink]="['/browse']"
-          >
-            <i class="fas fa-plus"></i> {{ isAuthor() ? 'View all tours' : 'Find the best tour for you' }}
+      <video autoplay muted loop class="hero-video">
+        <source src="https://www.pexels.com/download/video/30743960/" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="video-overlay"></div>
+      
+      <div class="hero-search-box">
+        <div class="logo-section">
+          <i class="fas fa-star"></i>
+          <h1 class="explorer-title">Explorer</h1>
+        </div>
+        <h2 class="hero-question">Where would you like to travel?</h2>
+        <div class="search-bar-container">
+          <input type="text" placeholder="Search destinations, tours, or activities..." class="search-input">
+          <button class="search-button">
+            <i class="fas fa-search"></i>
           </button>
         </div>
-      </div>
-
-      <div class="hero-image">
-        <div class="slideshow-container">
-          <div
-            class="slides"
-            [style.transform]="'translateX(-' + currentSlide * 100 + '%)'"
-          >
-            <div *ngFor="let slide of slides; let i = index" class="slide">
-              <img
-                [src]="slide"
-                [alt]="'Travel image ' + (i + 1)"
-                class="hero-pic"
-              />
-            </div>
-          </div>
-
-          <div class="slide-dots">
-            <button
-              *ngFor="let slide of slides; let i = index"
-              class="dot"
-              [class.active]="i === currentSlide"
-              (click)="goToSlide(i)"
-              [attr.aria-label]="'Go to slide ' + (i + 1)"
-            ></button>
-          </div>
-
-          <button
-            class="slide-nav prev"
-            (click)="prevSlide()"
-            aria-label="Previous slide"
-          >
-            <i class="fas fa-chevron-left"></i>
-          </button>
-          <button
-            class="slide-nav next"
-            (click)="nextSlide()"
-            aria-label="Next slide"
-          >
-            <i class="fas fa-chevron-right"></i>
-          </button>
+        <p class="tagline">Find journeys you will remember.</p>
+        <div class="quick-links">
+          <a href="#" class="quick-link">Popular Tours</a>
+          <a href="#" class="quick-link">Best sellers</a>
         </div>
       </div>
     </section>
