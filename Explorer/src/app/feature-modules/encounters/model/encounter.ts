@@ -31,8 +31,6 @@ export interface ActiveEncounter {
     encounterXp: number;
     encounterLatitude: number;
     encounterLongitude: number;
-    encounterHiddenLatitude?: number;
-    encounterHiddenLongitude?: number;
     encounterImagePath?: string;
     encounterHints?: string[];
     requiredPeopleCount?: number;
@@ -41,6 +39,7 @@ export interface ActiveEncounter {
     requirements?: Requirement[];
     isInstantComplete?: boolean;
     xpAwarded?: number;
+    treasureFound?: boolean;
 }
 
 export interface LocationDto {

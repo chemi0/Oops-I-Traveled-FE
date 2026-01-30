@@ -93,9 +93,13 @@ export class EncountersService {
   hasKeypointEncounter(keypointId: number): Observable<boolean> {
     return this.http.get<boolean>(environment.apiHost + 'Encounter/keypoint/' + keypointId + '/exists');
   }
-  completeEncounter(activeEncounterId: number): Observable<void> {
-    return this.http.put<void>(environment.apiHost + 'Encounter/' + activeEncounterId + '/complete', {});
+
+  // Complete treasure for an encounter
+  completeTreasure(encounterId: number): Observable<void> {
+    return this.http.post<void>(environment.apiHost + 'Encounter/' + encounterId + '/complete-treasure', {});
   }
 
+  getHint(encounterId: number): Observable<string[]> {
+    return this.http.get<string[]>(environment.apiHost + 'Encounter/' + encounterId + '/hint');
+  }
 }
-

@@ -2,7 +2,8 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { EncountersService } from '../encounters.service';
 import { LocationTrackerService } from '../location-tracker.service';
 import { ActiveEncounter, Requirement } from '../model/encounter';
-import { Subscription } from 'rxjs';
+import { Subscription, interval } from 'rxjs';
+import { takeWhile } from 'rxjs/operators';
 import { TouristStats } from '../model/touristStats';
 
 @Component({
@@ -15,6 +16,7 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
   isTracking = false;
   private updateSubscription?: Subscription;
   private completionSubscription?: Subscription;
+  private locationUpdateSubscription?: Subscription;
   private completedEncounterIds = new Set<number>();
   currentPosition?: GeolocationPosition;
 
@@ -46,11 +48,17 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
 
     this.isTracking = this.locationTracker.isCurrentlyTracking();
     this.currentPosition = this.locationTracker.getCurrentPosition();
+    
+    // Start location updates if tracking is active
+    if (this.isTracking) {
+      this.startLocationUpdates();
+    }
   }
 
   ngOnDestroy(): void {
     this.updateSubscription?.unsubscribe();
     this.completionSubscription?.unsubscribe();
+    this.locationUpdateSubscription?.unsubscribe();
   }
 
   loadTouristStats(): void {
@@ -70,6 +78,7 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
         if (encounters.length > 0 && !this.locationTracker.isCurrentlyTracking()) {
           this.locationTracker.startTracking();
           this.isTracking = true;
+          this.startLocationUpdates();
         }
       },
       error: (err) => {
@@ -119,11 +128,46 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
   startTracking(): void {
     this.locationTracker.startTracking();
     this.isTracking = true;
+    this.startLocationUpdates();
   }
 
   stopTracking(): void {
     this.locationTracker.stopTracking();
     this.isTracking = false;
+    this.stopLocationUpdates();
+  }
+
+  private startLocationUpdates(): void {
+    // Update location every 10 seconds
+    this.locationUpdateSubscription = interval(10000)
+      .pipe(takeWhile(() => this.isTracking))
+      .subscribe(() => {
+        this.updateTouristLocation();
+      });
+  }
+
+  private stopLocationUpdates(): void {
+    this.locationUpdateSubscription?.unsubscribe();
+  }
+
+  private updateTouristLocation(): void {
+    if (this.currentPosition) {
+      const latitude = this.currentPosition.coords.latitude;
+      const longitude = this.currentPosition.coords.longitude;
+      
+      const locationDto = { latitude, longitude };
+      
+      this.encountersService.updateLocation(locationDto).subscribe({
+        next: (encounters: ActiveEncounter[]) => {
+          console.log('Location updated successfully:', encounters);
+          // Update active encounters with the response
+          this.activeEncounters = this.attachRequirements(encounters || []);
+        },
+        error: (err: any) => {
+          console.error('Error updating location:', err);
+        }
+      });
+    }
   }
 
   private onEncounterCompleted(activeEncounter: ActiveEncounter): void {
@@ -162,11 +206,8 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
       return '#f44336'; // Red - out of range
     }
     
-    if (activeEncounter.encounterType === 'Location') {
-      if (this.isNearHiddenLocation(activeEncounter)) {
-        return '#4caf50'; // Green - treasure found
-      }
-      return '#ff9800'; // Orange - in range but not at treasure
+    if (activeEncounter.encounterType === 'Location' && activeEncounter.treasureFound) {
+      return '#4caf50'; // Green - treasure found, ready to complete
     }
     
     if (activeEncounter.requiredPeopleCount !== undefined && activeEncounter.requiredPeopleCount !== null) {
@@ -180,61 +221,38 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
     return '#2196f3'; // Blue - active
   }
 
-  isNearHiddenLocation(activeEncounter: ActiveEncounter): boolean {
-    if (!this.currentPosition || activeEncounter.encounterType !== 'Location') {
-      return false;
-    }
-
-    // Use the same range as the encounter proximity check
-    // Default to 50 meters if range is not specified
-    const proximityThreshold = activeEncounter.range || 50; // meters
-
-    // Use the hidden location fields if available, otherwise fall back to regular location
-    const hiddenLat = activeEncounter.encounterHiddenLatitude || activeEncounter.encounterLatitude;
-    const hiddenLng = activeEncounter.encounterHiddenLongitude || activeEncounter.encounterLongitude;
-
-    if (!hiddenLat || !hiddenLng) {
-      return false;
-    }
-
-    const distance = this.calculateDistance(
-      this.currentPosition.coords.latitude,
-      this.currentPosition.coords.longitude,
-      hiddenLat,
-      hiddenLng
-    );
-
-    return distance <= proximityThreshold;
-  }
-
-  calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
-    const R = 6371000; // Earth's radius in meters
-    const dLat = this.toRadians(lat2 - lat1);
-    const dLon = this.toRadians(lon2 - lon1);
-    const a = 
-      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-      Math.cos(this.toRadians(lat1)) * Math.cos(this.toRadians(lat2)) *
-      Math.sin(dLon / 2) * Math.sin(dLon / 2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    return R * c;
-  }
-
-  toRadians(degrees: number): number {
-    return degrees * (Math.PI / 180);
-  }
-
-  completeLocationEncounter(activeEncounter: ActiveEncounter): void {
-    if (!this.isNearHiddenLocation(activeEncounter)) {
-      return;
-    }
-
-    this.encountersService.completeEncounter(activeEncounter.id).subscribe({
+  completeTreasure(activeEncounter: ActiveEncounter): void {
+    this.encountersService.completeTreasure(activeEncounter.encounterId).subscribe({
       next: () => {
-        console.log(`Location encounter ${activeEncounter.id} completed`);
+        console.log(`Treasure completed for encounter ${activeEncounter.encounterId}`);
         this.onEncounterCompleted(activeEncounter);
       },
+      error: (err) => {
+        console.error('Error completing treasure:', err);
+        alert('Error completing treasure. Please try again.');
+      }
+    });
+  }
+
+  getNextHint(activeEncounter: ActiveEncounter): void {
+    this.encountersService.getHint(activeEncounter.encounterId).subscribe({
+      next: (hints: string[]) => {
+        // The service returns the full list of hints (filled one by one)
+        const previousHintCount = activeEncounter.encounterHints?.length || 0;
+        activeEncounter.encounterHints = hints;
+        
+        // Show alert for the newest hint if a new one was added
+        if (hints.length > previousHintCount) {
+          const newHint = hints[hints.length - 1];
+          console.log('New hint received:', newHint);
+          alert(`💡 New Hint: ${newHint}`);
+        } else {
+          alert('No more hints available.');
+        }
+      },
       error: (err: any) => {
-        console.error('Error completing location encounter:', err);
+        console.error('Error getting next hint:', err);
+        alert('No more hints available or error occurred.');
       }
     });
   }
