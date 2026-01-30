@@ -99,7 +99,7 @@ export class EncountersService {
     return this.http.post<void>(environment.apiHost + 'Encounter/' + encounterId + '/complete-treasure', {});
   }
 
-  getHint(encounterId: number): Observable<string[]> {
-    return this.http.get<string[]>(environment.apiHost + 'Encounter/' + encounterId + '/hint');
+  getHint(activeId: number): Observable<ActiveEncounter> {
+    return this.http.get<ActiveEncounter>(environment.apiHost + 'Encounter/' + activeId + '/hint');
   }
 }

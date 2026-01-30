@@ -71,8 +71,9 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
 
   loadActiveEncounters(): void {
     this.encountersService.getMyActiveEncounters().subscribe({
-      next: (encounters) => {
-        this.activeEncounters = this.attachRequirements(encounters || []);
+      next: async (encounters) => {
+        // Wait for all requirements to be attached
+        this.activeEncounters = await this.attachRequirements(encounters || []);
         
         // Start tracking if there are active encounters
         if (encounters.length > 0 && !this.locationTracker.isCurrentlyTracking()) {
@@ -87,27 +88,45 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
     });
   }
 
-  attachRequirements(encounters: ActiveEncounter[]): ActiveEncounter[] {
-    encounters.forEach(encounter => {
-          this.encountersService.getRequirements(encounter.id).subscribe({
-            next: (reqs) => {
-              encounter.requirements = reqs;
-              console.log('Loaded requirements for encounter', encounter.id, reqs);
-            }
-          });
+  async attachRequirements(encounters: ActiveEncounter[]): Promise<ActiveEncounter[]> {
+    // Create an array of promises for all requirement loads
+    const requirementPromises = encounters.map(encounter => {
+      return new Promise<void>((resolve, reject) => {
+        this.encountersService.getRequirements(encounter.id).subscribe({
+          next: (reqs) => {
+            encounter.requirements = reqs;
+            console.log('Loaded requirements for encounter', encounter.id, reqs);
+            resolve();
+          },
+          error: (err) => {
+            console.error('Error loading requirements for encounter', encounter.id, err);
+            reject(err);
+          }
         });
+      });
+    });
+    
+    // Wait for all requirements to be loaded
+    try {
+      await Promise.all(requirementPromises);
+    } catch (err) {
+      console.error('Error loading some requirements:', err);
+    }
+    
     return encounters;
   }
 
   checkRequirement(activeEncounter: ActiveEncounter, requirement: Requirement): void {
-    if (requirement.isMet) {
-      requirement.isMet = false;
-    } else {
-      requirement.isMet = true;
-    }
+    const originalState = requirement.isMet;
+    
+    // Optimistically update UI
+    requirement.isMet = !requirement.isMet;
+    
     this.encountersService.completeRequirement(activeEncounter.id, requirement.id).subscribe({
       next: () => {
         console.log(`Requirement ${requirement.id} for encounter ${activeEncounter.id} completed on server.`);
+        
+        // Check if all requirements are met after successful API call
         let allCompleted = true;
         activeEncounter.requirements?.forEach(req => {
           if (!req.isMet) {
@@ -121,6 +140,8 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         console.error('Error completing requirement:', err);
+        // Revert the optimistic update on error
+        requirement.isMet = originalState;
       }
     });
   }
@@ -158,10 +179,10 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
       const locationDto = { latitude, longitude };
       
       this.encountersService.updateLocation(locationDto).subscribe({
-        next: (encounters: ActiveEncounter[]) => {
+        next: async (encounters: ActiveEncounter[]) => {
           console.log('Location updated successfully:', encounters);
-          // Update active encounters with the response
-          this.activeEncounters = this.attachRequirements(encounters || []);
+          // Wait for requirements to be attached before updating
+          this.activeEncounters = await this.attachRequirements(encounters || []);
         },
         error: (err: any) => {
           console.error('Error updating location:', err);
@@ -227,31 +248,23 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
         console.log(`Treasure completed for encounter ${activeEncounter.encounterId}`);
         this.onEncounterCompleted(activeEncounter);
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('Error completing treasure:', err);
         alert('Error completing treasure. Please try again.');
       }
     });
   }
 
-  getNextHint(activeEncounter: ActiveEncounter): void {
+  requestNextHint(activeEncounter: ActiveEncounter): void {
     this.encountersService.getHint(activeEncounter.encounterId).subscribe({
-      next: (hints: string[]) => {
-        // The service returns the full list of hints (filled one by one)
-        const previousHintCount = activeEncounter.encounterHints?.length || 0;
-        activeEncounter.encounterHints = hints;
-        
-        // Show alert for the newest hint if a new one was added
-        if (hints.length > previousHintCount) {
-          const newHint = hints[hints.length - 1];
-          console.log('New hint received:', newHint);
-          alert(`💡 New Hint: ${newHint}`);
-        } else {
-          alert('No more hints available.');
-        }
+      next: () => {
+        console.log('Next hint requested successfully');
+        // Reload active encounters to get the updated hints from the DTO
+        // The loadActiveEncounters method will wait for all data to load
+        this.loadActiveEncounters();
       },
       error: (err: any) => {
-        console.error('Error getting next hint:', err);
+        console.error('Error requesting next hint:', err);
         alert('No more hints available or error occurred.');
       }
     });

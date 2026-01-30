@@ -31,8 +31,9 @@ export interface ActiveEncounter {
     encounterXp: number;
     encounterLatitude: number;
     encounterLongitude: number;
-    encounterImagePath?: string;
+    imagePath?: string;
     encounterHints?: string[];
+    shownHints?: string[];
     requiredPeopleCount?: number;
     currentPeopleInRange?: number;
     range?: number;
