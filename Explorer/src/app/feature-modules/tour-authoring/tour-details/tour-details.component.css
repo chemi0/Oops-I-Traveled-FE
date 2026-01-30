@@ -522,7 +522,7 @@
 }
 
 .map-marker-section img {
-  max-width: 100%;
-  max-height: 100%;
+  width: 200px;
+  height: 200px;
   object-fit: contain;
 }
