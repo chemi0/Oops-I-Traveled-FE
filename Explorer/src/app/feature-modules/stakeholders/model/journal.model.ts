@@ -1,3 +1,7 @@
+export interface CollaboratorDto {
+  userId: number;
+  username: string;
+}
 export interface Journal {
   id: number;
   title: string;
@@ -13,6 +17,18 @@ export interface Journal {
 
   images: string[];
   videos: string[];
+
+  
+  collaborators?: CollaboratorDto[];
+
+  canManageCollaborators?: boolean;
+  canEdit?: boolean;
+  canDelete?: boolean;
+}
+
+
+export interface AddCollaboratorRequestDto {
+  collaboratorUsername: string;
 }
 
 export interface JournalCreateDto {
