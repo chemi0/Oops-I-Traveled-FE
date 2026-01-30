@@ -19,6 +19,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
 
   mapType: 'createWaypoint' | 'updateWaypoint' = 'createWaypoint';
   waypointToUpdate?: L.LatLng;
+  hiddenWaypointToUpdate?: L.LatLng;
   showMap = false;
   waypointSelected = false;
   requirements: string[] = [];
@@ -61,8 +62,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
   });
 
   private resetFormState(): void {
-    this.encounterForm.reset();
-
+    // Don't reset the form if we're editing, as this will clear the values we just set
     if (this.shouldEdit && this.encounter) {
       this.encounterForm.patchValue({
         title: this.encounter.title,
@@ -78,21 +78,49 @@ export class EncounterFormComponent implements OnChanges, OnInit {
       });
       this.mapType = 'updateWaypoint';
       this.waypointToUpdate = L.latLng(this.encounter.latitude, this.encounter.longitude);
-      if (this.encounter.requirements)
-        this.requirements = this.encounter.requirements;
-      if (this.encounter.hints)
-        this.hints = this.encounter.hints;
-      if (this.encounter.imagePath)
+      
+      // Set hidden waypoint if it exists
+      if (this.encounter.hiddenLatitude && this.encounter.hiddenLongitude) {
+        this.hiddenWaypointToUpdate = L.latLng(this.encounter.hiddenLatitude, this.encounter.hiddenLongitude);
+      } else {
+        this.hiddenWaypointToUpdate = undefined;
+      }
+      
+      // Initialize requirements
+      if (this.encounter.requirements) {
+        this.requirements = [...this.encounter.requirements];
+      } else {
+        this.requirements = [];
+      }
+      
+      // Initialize hints and hints text
+      if (this.encounter.hints && this.encounter.hints.length > 0) {
+        this.hints = [...this.encounter.hints];
+        this.newHintsText = this.hints.join(', ');
+      } else {
+        this.hints = [];
+        this.newHintsText = '';
+      }
+      
+      // Initialize image path
+      if (this.encounter.imagePath) {
         this.imagePath = this.encounter.imagePath;
-      this.newHintsText = this.hints.join(', ');
+      } else {
+        this.imagePath = '';
+      }
+      
+      this.waypointSelected = true; // Already have a waypoint when editing
     } else {
-      this.encounterForm.patchValue({
+      // Only reset when creating new encounter
+      this.encounterForm.reset({
         title: '',
         description: '',
         latitude: 0,
         longitude: 0,
         xp: 0,
         type: '',
+        hiddenLatitude: 0,
+        hiddenLongitude: 0,
         range: 0,
         pplToSolve: 0,
         hints: '',
@@ -100,13 +128,15 @@ export class EncounterFormComponent implements OnChanges, OnInit {
       });
       this.mapType = 'createWaypoint';
       this.waypointToUpdate = undefined;
+      this.hiddenWaypointToUpdate = undefined;
+      this.hints = [];
+      this.newHintsText = '';
+      this.imagePath = '';
+      this.requirements = [];
+      this.waypointSelected = false;
     }
 
-    // this.hints = [];
-    // this.newHintsText = '';
-    // this.imagePath = '';
-
-    this.waypointSelected = false;
+    // Always refresh the map display
     this.showMap = false;
     setTimeout(() => (this.showMap = true), 0);
   }
@@ -127,6 +157,9 @@ export class EncounterFormComponent implements OnChanges, OnInit {
       hiddenLatitude: latLng.lat,
       hiddenLongitude: latLng.lng
     });
+    
+    // Update the waypoint to display on the map
+    this.hiddenWaypointToUpdate = latLng;
   }
 
   addEncounter(): void {
@@ -276,8 +309,8 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
-        hiddenLatitude: this.encounterForm.value.latitude || 0,
-        hiddenLongitude: this.encounterForm.value.longitude || 0,
+        hiddenLatitude: this.encounterForm.value.hiddenLatitude || 0,
+        hiddenLongitude: this.encounterForm.value.hiddenLongitude || 0,
         requirements: [],
         requiredPeopleCount: undefined,
         range: this.encounterForm.value.range || 0,
