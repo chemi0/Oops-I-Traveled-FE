@@ -5,9 +5,20 @@
                 <mat-icon *ngIf="!profile.profileImageUrl" class="default-avatar">account_circle</mat-icon>
                 <img *ngIf="profile.profileImageUrl" [src]="profile.profileImageUrl" [alt]="profile.name"
                     class="img-rounded profile-avatar-img">
-                <button mat-mini-fab color="primary" class="edit-avatar-fab" (click)="onEditClicked(profile)">
+                <!-- Active map marker overlay -->
+                <div
+                    class="active-marker"
+                    *ngIf="profile.activeMapMarker"
+                    title="View active map marker"
+                >
+                    <img
+                    [src]="profile.activeMapMarker?.imageUrl"
+                    alt="Active map marker"
+                    />
+                </div>
+                <!-- <button mat-mini-fab color="primary" class="edit-avatar-fab" (click)="onEditClicked(profile)">
                     <mat-icon>edit</mat-icon>
-                </button>
+                </button> -->
             </div>
 
             <div class="profile-title-area">
