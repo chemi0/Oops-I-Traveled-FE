@@ -1,1 +1,25 @@
-<p>rating-list works!</p>
+<div class="rating-list">
+
+  <ng-container *ngFor="let rating of ratings">
+
+    <!-- Rating card -->
+    <app-rating-card
+      *ngIf="editingRating?.id !== rating.id"
+      [rating]="rating"
+      [currentUserId]="currentUserId"
+      (edit)="startEdit($event)"
+      (thumbsUp)="onThumbsUp($event)"
+      (removeThumbsUp)="onRemoveThumbsUp($event)"
+    ></app-rating-card>
+
+    <!-- Editable rating -->
+    <app-rating-edit
+      *ngIf="editingRating?.id === rating.id"
+      [rating]="editingRating!"
+      (save)="saveEdit($event)"
+      (cancel)="cancelEdit()"
+    ></app-rating-edit>
+
+  </ng-container>
+
+</div>

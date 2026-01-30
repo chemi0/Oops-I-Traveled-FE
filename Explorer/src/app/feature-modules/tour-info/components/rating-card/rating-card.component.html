@@ -2,7 +2,7 @@
   <!-- Header: User ID + Date -->
   <div class="rating-header">
       <span class="user">
-      User: {{ rating.userId }}
+      User: {{ rating.username || rating.userId }}
 
       <!-- Local Guide badge -->
       <span *ngIf="rating.isLocalGuide" class="local-guide-badge">

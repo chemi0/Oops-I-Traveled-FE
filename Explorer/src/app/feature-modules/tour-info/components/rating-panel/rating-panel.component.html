@@ -1,0 +1,19 @@
+<div class="rating-panel">
+  <div *ngIf="loading">Loading ratings...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <app-rating-list
+    *ngIf="ratings.length > 0"
+    [ratings]="ratings"
+    [currentUserId]="currentUserId"
+    (edit)="startEdit($event)"
+    (save)="saveEdit($event)"
+    (cancel)="cancelEdit()"
+    (thumbsUp)="onThumbsUp($event)"
+    (removeThumbsUp)="onRemoveThumbsUp($event)"
+  ></app-rating-list>
+
+  <div *ngIf="ratings.length === 0 && !loading">
+    No ratings yet.
+  </div>
+</div>

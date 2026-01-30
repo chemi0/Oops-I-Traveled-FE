@@ -1,6 +1,7 @@
 export interface Rating {
   id: number;
   userId: number;
+  username?: string;
   tourExecutionId: number;
   stars: number;
   comment: string;

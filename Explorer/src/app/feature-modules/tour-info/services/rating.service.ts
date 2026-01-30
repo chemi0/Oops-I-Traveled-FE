@@ -2,7 +2,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Rating } from '../models/rating.model';
+import { map } from 'rxjs';
 import { environment } from 'src/env/environment';
+
 
 @Injectable({
   providedIn: 'root'
@@ -21,13 +23,14 @@ export class RatingService {
     );
   }
 
+
   /** GET ratings for a specific tour (paged on backend) */
   getByTour(
     tourId: number,
     page: number,
     pageSize: number
-  ): Observable<any> {
-    return this.http.get<any>(
+  ): Observable<Rating[]> {
+    return this.http.get<{ results: Rating[] }>(
       environment.apiHost + this.apiUrl + `tour/${tourId}`,
       {
         params: {
@@ -35,8 +38,11 @@ export class RatingService {
           pageSize: pageSize.toString()
         }
       }
+    ).pipe(
+      map(response => response.results) // extract the array
     );
   }
+
 
   /** CREATE rating */
   create(rating: Rating): Observable<Rating> {
@@ -47,9 +53,9 @@ export class RatingService {
   }
 
   /** UPDATE rating */
-  update(id: number, rating: Rating): Observable<Rating> {
+  update(rating: Rating): Observable<Rating> {
     return this.http.put<Rating>(
-      environment.apiHost + this.apiUrl + id,
+      environment.apiHost + this.apiUrl + rating.id,
       rating
     );
   }
@@ -62,7 +68,7 @@ export class RatingService {
   }
 
   /** THUMBS UP */
-  thumbsUp(id: number): Observable<Rating> {
+  addThumbsUp(id: number): Observable<Rating> {
     return this.http.put<Rating>(
       environment.apiHost + this.apiUrl + `${id}/thumbs-up`,
       {}
