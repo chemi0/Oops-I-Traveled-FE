@@ -46,7 +46,8 @@ export class MapComponent implements AfterViewInit, OnChanges {
 
       this.updateMarkers();
 
-      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint') {
+      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint' || 
+          this.mapType === 'unified' || this.mapType === 'unified-static') {
         this.updateRoute();
       }
 
@@ -59,14 +60,16 @@ export class MapComponent implements AfterViewInit, OnChanges {
     if (changes['waypoints'] || changes['waypointNames'] || changes['waypointMarkers']) {
       this.updateMarkers();
 
-      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint') {
+      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint' || 
+          this.mapType === 'unified' || this.mapType === 'unified-static') {
         this.updateRoute();
       }
     }
 
     // Handle routeWaypoints changes
     if (changes['routeWaypoints']) {
-      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint') {
+      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint' || 
+          this.mapType === 'unified' || this.mapType === 'unified-static') {
         this.updateRoute();
       }
     }
@@ -368,13 +371,33 @@ export class MapComponent implements AfterViewInit, OnChanges {
           mp.addTo(this.map);
         }
       }
-      this.invalidateMapSize();
+
+      // Always show route for unified-static and showWaypoints
+      if ((this.routeWaypoints && this.routeWaypoints.length >= 2) || 
+          (this.waypoints && this.waypoints.length >= 2)) {
+        setTimeout(() => {
+          this.updateRoute();
+          this.invalidateMapSize();
+        }, 100);
+      } else {
+        this.invalidateMapSize();
+      }
       return;
     }
 
     // default
     this.initMap();
-    this.invalidateMapSize();
+    
+    // Show route if waypoints exist
+    if ((this.routeWaypoints && this.routeWaypoints.length >= 2) || 
+        (this.waypoints && this.waypoints.length >= 2)) {
+      setTimeout(() => {
+        this.updateRoute();
+        this.invalidateMapSize();
+      }, 100);
+    } else {
+      this.invalidateMapSize();
+    }
   }
 
   ngAfterViewInit(): void {

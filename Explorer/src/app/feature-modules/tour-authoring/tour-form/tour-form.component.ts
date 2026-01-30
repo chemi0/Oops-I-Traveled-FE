@@ -15,6 +15,7 @@ import { TourEquipmentSelectorComponent } from '../tour-equipment-selector/tour-
 import { TransportTimeComponent } from '../transport-time-form/transport-time.component';
 import { forkJoin } from 'rxjs';
 import { TransportTime } from '../model/transport-time.model';
+import { UnifiedMapComponent, EmittedWaypoint } from 'src/app/shared/unified-map/unified-map.component';
 
 // Enum for progress bar 
 export enum Progress {
@@ -31,6 +32,7 @@ export enum Progress {
 export class ToursFormComponent implements OnInit {
   @ViewChild(TransportTimeComponent) transportTimeComponent!: TransportTimeComponent;
   @ViewChild('equipmentSelector') equipmentSelector!: TourEquipmentSelectorComponent;
+  @ViewChild(UnifiedMapComponent) unifiedMapComponent!: UnifiedMapComponent;
 
   // Make Progress enum accessible in template
   Progress = Progress;
@@ -42,16 +44,18 @@ export class ToursFormComponent implements OnInit {
   currentTour: Tour;
   totalDistance: number = 0;
 
-  mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'showRoute';
+  mapType: 'unified' | 'unified-static' = 'unified';
   keypointCoordinates: L.LatLng[] = [];
   keypointNames: string[] = [];
   keypoints: MapKeypoint[] = [];
   keypointToUpdate: L.LatLng;
   mapWidth: string = '100%';
-  mapHeight: string = '100%';
+  mapHeight: string = '500px';
   selectedLatLng: L.LatLng;
   tourStatusAction: 'Publish' | 'Archive' | 'Activate';
   isOverview = false;
+  selectedMapType: 'all' | 'restaurant' | 'facility' | 'encounter' = 'all';
+  selectedMapObject: EmittedWaypoint | null = null;
 
   difficultyLevels = [1, 2, 3, 4, 5];
   displayColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions'];
@@ -126,19 +130,65 @@ export class ToursFormComponent implements OnInit {
     this.selectedLatLng = latLng;
   }
 
+  onMapMarkerClicked(emittedWaypoint: EmittedWaypoint): void {
+    // Handle clicks on restaurants, facilities, or encounters
+    console.log('Map marker clicked:', emittedWaypoint);
+    this.selectedMapObject = emittedWaypoint;
+    
+    // Set the selected location for the keypoint
+    const object = emittedWaypoint.object;
+    this.selectedLatLng = L.latLng(object.latitude, object.longitude);
+  }
+
+  onMapTypeChanged(type: 'all' | 'restaurant' | 'facility' | 'encounter'): void {
+    this.selectedMapType = type;
+  }
+
+  onMapObjectCleared(): void {
+    this.selectedMapObject = null;
+  }
+
+  onRefreshMap(): void {
+    // Force complete map refresh by changing map type temporarily
+    if (this.unifiedMapComponent) {
+      const currentMapType = this.mapType;
+      
+      // Temporarily change map type to force recreation
+      this.mapType = this.mapType === 'unified' ? 'unified-static' : 'unified';
+      
+      // Restore original map type after a short delay
+      setTimeout(() => {
+        this.mapType = currentMapType;
+      }, 100);
+    }
+  }
+
+  onWaypointUpdate(waypointIndex: number, newLatLng: L.LatLng): void {
+    // Handle waypoint updates if needed in the future
+    if (waypointIndex >= 0 && waypointIndex < this.keypointCoordinates.length) {
+      this.keypointCoordinates[waypointIndex] = newLatLng;
+      // Update the corresponding keypoint if it exists
+      if (waypointIndex < this.keypoints.length) {
+        this.keypoints[waypointIndex].latLng = newLatLng;
+      }
+      // Recalculate total distance
+      this.totalDistance = this.mapService.getTotalDistance(this.keypointCoordinates);
+    }
+  }
+
   onKeypointSelected(selectedKeypointLatLng: L.LatLng): void {
     this.selectedLatLng = selectedKeypointLatLng;
   }
 
   onKeypointFormActive(formModeOutput: KeypointFormMode): void {
     if (formModeOutput === 'create') {
-      this.mapType = 'createWaypoint';
+      this.mapType = 'unified';
     }
     if (formModeOutput === 'view') {
-      this.mapType = 'showRoute';
+      this.mapType = 'unified-static';
     }
     if (formModeOutput === 'edit') {
-      this.mapType = 'updateWaypoint';
+      this.mapType = 'unified';
     }
   }
 
@@ -317,6 +367,7 @@ export class ToursFormComponent implements OnInit {
     this.isEditMode = true;
     this.editingTourId = tour.id;
     this.currentProgress = Progress.Details;
+    this.mapType = 'unified-static';
 
     this.tourForm.patchValue({
       title: tour.title,
@@ -328,6 +379,17 @@ export class ToursFormComponent implements OnInit {
     });
 
     this.tourEquipment = tour.equipment;
+    
+    // Load existing keypoints into the map
+    if (tour.keypoints && tour.keypoints.length > 0) {
+      this.keypoints = tour.keypoints.map(kp => ({
+        latLng: L.latLng(kp.latitude, kp.longitude),
+        name: kp.title
+      }));
+      this.keypointCoordinates = [...this.keypoints.map(k => k.latLng)];
+      this.keypointNames = [...this.keypoints.map(k => k.name)];
+      this.totalDistance = this.mapService.getTotalDistance(this.keypointCoordinates);
+    }
   }
 
   deleteTour(id: number): void {
@@ -454,7 +516,7 @@ export class ToursFormComponent implements OnInit {
     this.tourEquipment = [];
     this.transportTimes = [];
     this.currentProgress = Progress.Creation;
-    this.mapType = 'default';
+    this.mapType = 'unified';
   }
 
   applyEquipmentChanges(): void {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, OnChanges, SimpleChanges } from '@angular/core';
 import { EncountersService } from 'src/app/feature-modules/encounters/encounters.service';
 import { RestaurantService } from '../restaurant.service';
 import { Facility } from 'src/app/feature-modules/tour-execution/model/facility.model';
@@ -24,7 +24,7 @@ export interface EmittedWaypoint {
   templateUrl: './unified-map.component.html',
   styleUrls: ['./unified-map.component.css']
 })
-export class UnifiedMapComponent implements OnInit {
+export class UnifiedMapComponent implements OnInit, OnChanges  {
   mapObjects: MapObjectInfo[] = [];
 
   @Input() width: string = '100%';
@@ -53,9 +53,18 @@ export class UnifiedMapComponent implements OnInit {
               private restaurantService: RestaurantService,
               private facilityService: AdministrationService
   ) { }
+  
 
   ngOnInit(): void {
     this.loadData();
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    // Watch for changes to waypoints and update markers accordingly
+    if ((changes['waypoints'] || changes['waypointNames']) && !changes['waypoints']?.firstChange) {
+      console.log('Waypoints changed, updating markers');
+      this.updateMarkers();
+    }
   }
   
   loadData(): void {
