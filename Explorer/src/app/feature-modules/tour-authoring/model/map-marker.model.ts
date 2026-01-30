@@ -1,4 +1,4 @@
 export interface MapMarker{
-  id: number;
+  id?: number;
   imageUrl: string;
 }
