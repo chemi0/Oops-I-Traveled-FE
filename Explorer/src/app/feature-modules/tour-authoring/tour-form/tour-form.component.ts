@@ -505,26 +505,27 @@ export class ToursFormComponent implements OnInit {
       this.tourService.updateMapMarker(tourId, mapMarker).subscribe();
     }
 
-    //Delete
-    if(this.currentTour.mapMarker && uploadedFile == null){
-      this.tourService.deleteMapMarker(tourId).subscribe()
-    }
+    if(this.mapMarkerForm.wasNewImageUploaded){
+      //Delete
+      if(this.currentTour.mapMarker && uploadedFile == null){
+        this.tourService.deleteMapMarker(tourId).subscribe()
+      }
 
-    // Update
-    if(this.currentTour.mapMarker && uploadedFile){
-      this.uploadService.uploadImage(uploadedFile).subscribe({
-          next: (res) => updateMarker$(res.imageUrl),
-          error: (err) => this.showMessage('Adding marker failed: ' + err.message, 'error')
-        });
-    }
+      // Update
+      if(this.currentTour.mapMarker && uploadedFile){
+        this.uploadService.uploadImage(uploadedFile).subscribe({
+            next: (res) => updateMarker$(res.imageUrl),
+            error: (err) => this.showMessage('Adding marker failed: ' + err.message, 'error')
+          });
+      }
 
-    // Add
-    if(!this.currentTour.mapMarker && uploadedFile){
-      this.uploadService.uploadImage(uploadedFile).subscribe({
-          next: (res) => addMarker$(res.imageUrl),
-          error: (err) => this.showMessage('Adding marker failed: ' + err.message, 'error')
-        });
+      // Add
+      if(!this.currentTour.mapMarker && uploadedFile){
+        this.uploadService.uploadImage(uploadedFile).subscribe({
+            next: (res) => addMarker$(res.imageUrl),
+            error: (err) => this.showMessage('Adding marker failed: ' + err.message, 'error')
+          });
+      }
     }
-
   }
 }

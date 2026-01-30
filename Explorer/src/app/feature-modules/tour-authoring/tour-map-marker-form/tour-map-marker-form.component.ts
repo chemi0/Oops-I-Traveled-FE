@@ -15,6 +15,8 @@ export class TourMapMarkerFormComponent implements OnInit{
 
   formMode: 'view' | 'edit' = 'edit'
 
+  newImageUploaded: boolean = false;
+
   ngOnInit(): void {
     if(this.mapMarker?.imageUrl){
       this.imagePreview = this.mapMarker.imageUrl;
@@ -29,6 +31,7 @@ export class TourMapMarkerFormComponent implements OnInit{
     const input = event.target as HTMLInputElement;
     if(input.files){
       this.selectedImageFile = input.files[0];
+      this.newImageUploaded = true;
       this.utilsService.loadImagePreview(input.files[0])
       .then(result => {
         this.imagePreview = result;
@@ -47,6 +50,10 @@ export class TourMapMarkerFormComponent implements OnInit{
   // For parent component
   get uploadedFile(): File | null {
     return this.selectedImageFile;
+  }
+
+  get wasNewImageUploaded(): boolean {
+    return this.newImageUploaded;
   }
 
   get currentMarkerId(): number | undefined {
