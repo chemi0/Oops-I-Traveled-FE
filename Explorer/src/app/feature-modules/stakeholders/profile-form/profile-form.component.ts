@@ -12,7 +12,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
   styleUrls: ['./profile-form.component.css']
 })
 export class ProfileFormComponent implements OnChanges {
-  @Output() profileUpdated = new EventEmitter<null>();
+  @Output() profileUpdated = new EventEmitter<PersonInfo>();
   @Input() profile: PersonInfo;
   error: boolean = false;
   selectedImageFile: File | null = null;
@@ -61,14 +61,14 @@ export class ProfileFormComponent implements OnChanges {
           profile.profileImageUrl = res.imageUrl;
 
           this.stakeholdersService.updateProfile(profile).subscribe({
-            next: () => { this.profileUpdated.emit(); }
+            next: () => { this.profileUpdated.emit(profile); }
           });
         }
       });
     }
     else{
       this.stakeholdersService.updateProfile(profile).subscribe({
-        next: () => { this.profileUpdated.emit(); }
+        next: () => { this.profileUpdated.emit(profile); }
       });
     }
   }

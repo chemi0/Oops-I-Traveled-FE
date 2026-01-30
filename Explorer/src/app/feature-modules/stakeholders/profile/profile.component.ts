@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { StakeholdersService } from '../stakeholders.service';
-import { Profile } from '../model/profile.model';
+import { PersonInfo, Profile } from '../model/profile.model';
 import { ActivatedRoute } from '@angular/router';
 import { Wallet } from '../model/wallet.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -29,6 +29,23 @@ export class ProfileComponent implements OnInit {
         if (this.authService.user$.value.role === 'tourist') {
             this.getWallet();
         }
+    }
+
+    onProfileUpdated(updatedPersonInfo: PersonInfo): void{
+        this.profile = this.updatePersonInfo(this.profile, updatedPersonInfo);
+        this.shouldRenderProfileForm = false;
+    }
+
+    private updatePersonInfo(currentProfile: Profile, personInfo: PersonInfo): Profile{
+        return {
+            ...currentProfile,
+            name: personInfo.name,
+            surname: personInfo.surname,
+            email: personInfo.email,
+            profileImageUrl: personInfo.profileImageUrl,
+            biography: personInfo.biography,
+            quote: personInfo.quote,
+        };
     }
 
     getProfile(id: number): void {

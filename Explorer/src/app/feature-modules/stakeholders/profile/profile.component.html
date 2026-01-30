@@ -50,6 +50,6 @@
             </button>
         </div>
         <xp-profile-form [profile]="profile"
-            (profileUpdated)="getProfile(profile.id!); shouldRenderProfileForm = false"></xp-profile-form>
+            (profileUpdated)="onProfileUpdated($event); shouldRenderProfileForm = false"></xp-profile-form>
     </div>
 </div>
