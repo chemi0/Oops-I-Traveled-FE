@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Inject, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { StakeholdersService } from '../stakeholders.service';
 import { UploadService } from '../../../shared/upload.service';
-import { Profile } from '../model/profile.model';
+import { PersonInfo, Profile } from '../model/profile.model';
 import { ActivatedRoute } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 
@@ -13,7 +13,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 })
 export class ProfileFormComponent implements OnChanges {
   @Output() profileUpdated = new EventEmitter<null>();
-  @Input() profile: Profile;
+  @Input() profile: PersonInfo;
   error: boolean = false;
   selectedImageFile: File | null = null;
 
@@ -44,7 +44,9 @@ export class ProfileFormComponent implements OnChanges {
       return;
     }
 
-    const profile: Profile = {
+    const profile: PersonInfo = {
+      userId: this.profile.userId,
+      id: this.profile.id,
       name: this.profileForm.value.name!,
       surname: this.profileForm.value.surname!,
       email: this.profileForm.value.email!,
@@ -52,8 +54,6 @@ export class ProfileFormComponent implements OnChanges {
       biography: this.profileForm.value.biography || "",
       quote: this.profileForm.value.quote || "",
     };
-    profile.id = this.profile.id;
-    profile.userId = this.profile.userId;
     
     if(this.selectedImageFile){
       this.uploadService.uploadImage(this.selectedImageFile).subscribe({
