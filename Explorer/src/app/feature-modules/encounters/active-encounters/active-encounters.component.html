@@ -61,16 +61,25 @@
         </div>
 
         <!-- Hints Section -->
-        <div *ngIf="ae.encounterHints && ae.encounterHints.length > 0" 
+        <div *ngIf="ae.shownHints && ae.shownHints.length > 0" 
              style="margin-top: 15px; padding: 15px; background-color: #e8f5e8; border-radius: 8px; border-left: 4px solid #4caf50;">
           <p style="margin: 0 0 10px 0; font-weight: 500; color: #2e7d32;">
             <mat-icon style="vertical-align: middle; font-size: 20px; color: #4caf50;">lightbulb</mat-icon>
-            Hints ({{ ae.encounterHints.length }})
+            Hints ({{ ae.shownHints.length }}{{ ae.encounterHints ? '/' + ae.encounterHints.length : '' }})
           </p>
-          <div *ngFor="let hint of ae.encounterHints; let i = index" 
+          <div *ngFor="let hint of ae.shownHints; let i = index" 
                style="margin-bottom: 8px; padding: 8px; background-color: white; border-radius: 4px;">
             <strong style="color: #2e7d32;">Hint {{ i + 1 }}:</strong> {{ hint }}
           </div>
+        </div>
+
+        <!-- Show "No hints revealed yet" message if no hints shown but hints are available -->
+        <div *ngIf="ae.encounterHints && ae.encounterHints.length > 0 && (!ae.shownHints || ae.shownHints.length === 0)" 
+             style="margin-top: 15px; padding: 15px; background-color: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+          <p style="margin: 0; font-weight: 500; color: #856404;">
+            <mat-icon style="vertical-align: middle; font-size: 20px; color: #ffc107;">lightbulb_outline</mat-icon>
+            No hints revealed yet. Click "Get Next Hint" to reveal a hint!
+          </p>
         </div>
 
         <div style="margin-top: 15px;">
