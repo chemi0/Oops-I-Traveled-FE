@@ -43,7 +43,7 @@
 					</mat-error>
 				</mat-form-field>
 
-				<mat-form-field appearance="outline">
+				<mat-form-field appearance="outline" *ngIf="encounterForm.get('type')?.value !== 'Location'">
 					<mat-label>Range</mat-label>
 					<input matInput formControlName="range" type="number" min="1" />
 					<mat-error *ngIf="encounterForm.get('range')?.hasError('required')">
@@ -77,6 +77,7 @@
 
 					<div class="map-container">
 						<xp-map *ngIf="showMap"
+							mapId="mainMap"
 							[mapType]="mapType"
 							[waypointToUpdate]="waypointToUpdate"
 							[width]="'100%'"
@@ -232,8 +233,11 @@
 					</div>
 
 					<div class="map-container">
-						<xp-map 
-							[mapType]="'createWaypoint'"
+						<xp-map *ngIf="showMap"
+							mapId="hiddenMap"
+							[mapType]="shouldEdit && hiddenWaypointToUpdate ? 'updateWaypoint' : 'createWaypoint'"
+							[waypointToUpdate]="hiddenWaypointToUpdate"
+							[waypoints]="hiddenWaypointToUpdate ? [hiddenWaypointToUpdate] : []"
 							[width]="'100%'"
 							[height]="'400px'"
 							(newWaypoint)="onHiddenMapClick($event)">

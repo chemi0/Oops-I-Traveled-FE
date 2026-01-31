@@ -191,10 +191,12 @@ tr:hover {
 
 /* Hidden Location Section */
 .hidden-location-section {
-    background: #fff9e6;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
     padding: 25px;
     border-radius: 8px;
-    border: 2px solid #ffc107;
+    border: 2px solid #6c757d;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
 }
 
 .hidden-location-section h3 {
