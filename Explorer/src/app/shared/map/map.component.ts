@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, OnInit } from '@angular/core';
 import * as L from 'leaflet';
 import { MapService } from './map.service';
 
@@ -7,7 +7,7 @@ import { MapService } from './map.service';
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.css'],
 })
-export class MapComponent implements AfterViewInit, OnChanges {
+export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   private map: any;
 
   @Input() mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' | 'unified' | 'unified-static' = 'default';
@@ -23,10 +23,10 @@ export class MapComponent implements AfterViewInit, OnChanges {
 
   // =============== LEAF ICON SECTION ===============
   private defaultMarkerUrl: string = "https://localhost:44333/images/defaultMarker.png";
-  private markerWidth: number = 70;
-  private markerHeight: number = 70;
+  private markerWidth: number = 60;
+  private markerHeight: number = 60;
   // Set to default marker
-  @Input() currentMarkerUrl: string = this.defaultMarkerUrl;
+  @Input() currentMarkerUrl: string | undefined;
   
 
   // Separate waypoints for routing (e.g., current location -> next keypoint)
@@ -42,7 +42,14 @@ export class MapComponent implements AfterViewInit, OnChanges {
 
   private currentMarker: L.Marker | null = null;
 
-  constructor(private mapService: MapService) {}
+  constructor(private mapService: MapService) {
+
+  }
+  
+  ngOnInit(): void {
+    // if parent didn't provide a URL, use the default
+    this.currentMarkerUrl = this.currentMarkerUrl ?? this.defaultMarkerUrl;
+  }
 
   // Making map react to changes in waypoints so new waypoints get rendered
   ngOnChanges(changes: SimpleChanges): void {

@@ -4,6 +4,8 @@ import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { UserLocation } from '../model/userLocation.model';
 import * as L from 'leaflet';
 import { timeout } from 'rxjs';
+import { Profile } from '../../stakeholders/model/profile.model';
+import { StakeholdersService } from '../../stakeholders/stakeholders.service';
 
 @Component({
     selector: 'xp-tourist-location',
@@ -19,7 +21,24 @@ export class TouristLocationComponent implements OnInit {
 
     selectedLocation: L.LatLng | null = null;
 
-    constructor(private service: TourExecutionService, private authService: AuthService) { }
+    currentTourist: Profile;
+
+    constructor(
+        private service: TourExecutionService, 
+        private stakeholdersService: StakeholdersService, // to get user to get their active marker
+        private authService: AuthService)
+    {
+        const touristId = this.authService.currentUser.id;
+        this.stakeholdersService.getProfile(touristId).subscribe({
+            next: (profile) => {
+                this.currentTourist = profile;
+            },
+            error: (err) =>{
+                const errorMessage = err.error?.message || err.message || 'Failed to load tourist';
+                console.error('Error loading tourist: ' + errorMessage, 'error');
+            }
+        })
+    }
 
     ngOnInit(): void {
         this.service.getLocation().subscribe({

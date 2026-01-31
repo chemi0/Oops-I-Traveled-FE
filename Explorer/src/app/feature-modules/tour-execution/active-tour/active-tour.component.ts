@@ -11,6 +11,8 @@ import { AuthService } from '../../../infrastructure/auth/auth.service';
 import { UserLocation } from '../model/userLocation.model';
 import { EncountersService } from '../../encounters/encounters.service';
 import { Encounter, ActiveEncounter } from '../../encounters/model/encounter';
+import { StakeholdersService } from '../../stakeholders/stakeholders.service';
+import { Profile } from '../../stakeholders/model/profile.model';
 
 enum KeypointState {
   NOT_REACHED,
@@ -61,6 +63,8 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   // Button print logic
   isLastKeypoint: boolean = false;
 
+  currentTourist: Profile;
+
   // Subscriptions
   private statusCheckSubscription?: Subscription;
   private readonly CHECK_INTERVAL = 10000;
@@ -81,12 +85,24 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   constructor(
     private service: TourExecutionService,
     private tourService: TourService,
+    private stakeholdersService: StakeholdersService, // for fetching active marker
     private route: ActivatedRoute,
     private router: Router,
     private snackBar: MatSnackBar,
     private authService: AuthService,
     private encountersService: EncountersService
-  ) {}
+  ) {
+    const touristId = this.authService.currentUser.id;
+    this.stakeholdersService.getProfile(touristId).subscribe({
+        next: (profile) => {
+            this.currentTourist = profile;
+        },
+        error: (err) =>{
+            const errorMessage = err.error?.message || err.message || 'Failed to load tourist';
+            console.error('Error loading tourist: ' + errorMessage, 'error');
+        }
+    })
+  }
 
   ngOnInit(): void {
     this.initializeTour();
