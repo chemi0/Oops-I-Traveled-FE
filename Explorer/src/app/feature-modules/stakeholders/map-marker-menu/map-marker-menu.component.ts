@@ -8,6 +8,7 @@ import { StakeholdersService } from '../stakeholders.service';
   styleUrls: ['./map-marker-menu.component.css']
 })
 export class MapMarkerMenuComponent {
+  columns = 3;
   @Input() markerCollection: MapMarker[] | undefined;
   @Input() activeMarker: MapMarker | undefined;
   @Output() activeMarkerChanged = new EventEmitter<MapMarker>();
@@ -43,13 +44,22 @@ export class MapMarkerMenuComponent {
     return this.markerCollection?.slice(start, start + this.pageSize);
   }
 
-  get pagedMarkerRows(): MapMarker[][] {
+  get pagedMarkerRows(): (MapMarker | null)[][] {
     if (!this.pagedMarkers) return [];
     
-    const rows: MapMarker[][] = [];
+    const rows: (MapMarker | null)[][] = [];
     for (let i = 0; i < this.pagedMarkers.length; i += 3) {
       rows.push(this.pagedMarkers.slice(i, i + 3));
     }
+
+    return rows.map(row => {
+      const padded: (MapMarker | null)[] = [...row];
+      while (padded.length < this.columns) {
+        padded.push(null);
+      }
+      return padded;
+    });
+
     return rows;
   }
 
