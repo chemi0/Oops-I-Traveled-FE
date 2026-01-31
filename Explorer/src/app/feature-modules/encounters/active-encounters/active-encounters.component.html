@@ -27,105 +27,89 @@
       Stop Tracking
     </button>
 
-    <div *ngIf="stats" style="margin-left: auto; text-align: right;">
-      <p style="margin: 0; font-weight: 500;">Total XP: {{ stats.totalXp }}</p>
-      <p style="margin: 0; font-weight: 500;">Level: {{ stats.level }}</p>
+    <div *ngIf="stats" class="stats-display">
+      <div class="level-badge">
+        <mat-icon>emoji_events</mat-icon>
+        Level {{ stats.level }}
+      </div>
+      <div class="xp-badge">
+        <mat-icon>star</mat-icon>
+        {{ stats.totalXp }} XP
+      </div>
     </div>
   </div>
 
-  <div *ngIf="activeEncounters.length === 0" style="text-align: center; padding: 40px;">
-    <mat-icon style="font-size: 64px; width: 64px; height: 64px; color: #999;">explore_off</mat-icon>
-    <p style="color: #999; font-size: 18px;">No active encounters</p>
-    <p style="color: #999;">Visit the Encounters Map to activate encounters near you!</p>
+  <div *ngIf="activeEncounters.length === 0" class="empty-state">
+    <mat-icon class="empty-icon">explore_off</mat-icon>
+    <p class="empty-title">No active encounters</p>
+    <p class="empty-subtitle">Visit the Encounters Map to activate encounters near you!</p>
   </div>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(450px, 1fr)); gap: 20px; margin-left: 20px;">
-    <mat-card *ngFor="let ae of activeEncounters" 
-              [style.border-left]="'5px solid ' + getStatusColor(ae)">
-       <div *ngIf="ae.encounterType != 'Location'" style="margin-top: 15px; margin-left: 5px;">
-        <div class="range-indicator"
-             [style.padding]="'6px 12px'" 
-             [style.border-radius]="'12px'"
-             [style.display]="'inline-flex'"
-             [style.align-items]="'center'"
-             [style.gap]="'6px'"
-             [style.background-color]="ae.isWithinRange ? '#1976d2' : '#f44336'"
-             [style.color]="'white'">
-          <mat-icon>{{ ae.isWithinRange ? 'location_on' : 'location_off' }}</mat-icon>
-          {{ ae.isWithinRange ? 'In Range' : 'Out of Range' }}
-        </div>
-      </div>    
+  <div class="encounters-grid">
+    <mat-card *ngFor="let ae of activeEncounters" class="encounter-card" [style.border-left-color]="getStatusColor(ae)">
       <mat-card-header>
-        <mat-card-title [style.border-bottom-color]="getStatusColor(ae)">{{ ae.encounterTitle }}</mat-card-title>
-        <mat-card-subtitle>
-          {{ ae.encounterType }} Encounter • {{ ae.encounterXp }} XP
-        </mat-card-subtitle>
-        <hr [style.border-top-color]="getStatusColor(ae)">
-          <!-- Range Indicator - Above Image -->
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+          <mat-card-title class="encounter-title" [style.border-bottom-color]="getStatusColor(ae)" style="flex: 1;">{{ ae.encounterTitle }}</mat-card-title>
+          <div *ngIf="ae.encounterType != 'Location'" class="range-indicator" [class.in-range]="ae.isWithinRange" [class.out-of-range]="!ae.isWithinRange" style="margin-left: 15px; flex-shrink: 0;">
+            <mat-icon>{{ ae.isWithinRange ? 'location_on' : 'location_off' }}</mat-icon>
+            {{ ae.isWithinRange ? 'In Range' : 'Out of Range' }}
+          </div>
+        </div>
       </mat-card-header>
 
       <mat-card-content>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span>{{ ae.encounterType }} Encounter</span>
+          <span style="font-weight: 500;">{{ ae.encounterXp }} XP</span>
+        </div>
         <p>{{ ae.encounterDescription }}</p>
-
         <!-- Encounter Image Above Hints -->
-        <div *ngIf="ae.imagePath" style="margin-top: 15px; margin-bottom: 15px;">
+        <div *ngIf="ae.imagePath" class="encounter-image">
           <img [src]="'https://localhost:44333/' + ae.imagePath" 
                [alt]="ae.encounterTitle" 
-               style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);"
+               class="encounter-img"
                onerror="this.style.display='none'">
         </div>
 
         <!-- Hints Section -->
-        <div *ngIf="ae.shownHints && ae.shownHints.length > 0" 
-             style="margin-top: 15px; padding: 15px; background-color: #e8f5e8; border-radius: 8px; border-left: 4px solid #4caf50;">
-          <p style="margin: 0 0 10px 0; font-weight: 500; color: #2e7d32;">
-            <mat-icon style="vertical-align: middle; font-size: 20px; color: #4caf50;">lightbulb</mat-icon>
+        <div *ngIf="ae.shownHints && ae.shownHints.length > 0" class="hints-section">
+          <p><mat-icon class="hint-icon">lightbulb</mat-icon>
             Hints ({{ ae.shownHints.length }}{{ ae.encounterHints ? '/' + ae.encounterHints.length : '' }})
           </p>
-          <div *ngFor="let hint of ae.shownHints; let i = index" 
-               style="margin-bottom: 8px; padding: 8px; background-color: white; border-radius: 4px;">
-            <strong style="color: #2e7d32;">Hint {{ i + 1 }}:</strong> {{ hint }}
+          <div *ngFor="let hint of ae.shownHints; let i = index" class="hint-item">
+            <strong>Hint {{ i + 1 }}:</strong> {{ hint }}
           </div>
         </div>
 
         <!-- Show "No hints revealed yet" message if no hints shown but hints are available -->
-        <div *ngIf="ae.encounterHints && ae.encounterHints.length > 0 && (!ae.shownHints || ae.shownHints.length === 0)" 
-             style="margin-top: 15px; padding: 15px; background-color: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
-          <p style="margin: 0; font-weight: 500; color: #856404;">
-            <mat-icon style="vertical-align: middle; font-size: 20px; color: #ffc107;">lightbulb_outline</mat-icon>
+        <div *ngIf="ae.encounterHints && ae.encounterHints.length > 0 && (!ae.shownHints || ae.shownHints.length === 0)" class="no-hints-message">
+          <p><mat-icon class="hint-icon">lightbulb_outline</mat-icon>
             No hints revealed yet. Click "Get Next Hint" to reveal a hint!
           </p>
         </div>
 
         <div *ngIf="ae.encounterType === 'Social'">
           <!-- Social Encounter Progress -->
-          <div *ngIf="ae.requiredPeopleCount !== undefined && ae.requiredPeopleCount !== null" 
-              style="margin-top: 15px; padding: 15px; background-color: #f5f5f5; border-radius: 8px;">
-            <p style="margin: 0 0 10px 0; font-weight: 500;">
-              <mat-icon style="vertical-align: middle; font-size: 20px;">group</mat-icon>
+          <div *ngIf="ae.requiredPeopleCount !== undefined && ae.requiredPeopleCount !== null" class="social-progress">
+            <p><mat-icon class="progress-icon">group</mat-icon>
               Social Challenge Progress
             </p>
             
-            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+            <div class="progress-bar-container">
               <mat-progress-bar 
                 mode="determinate" 
                 [value]="getProgressPercentage(ae)"
-                style="flex: 1;"
                 [color]="getProgressPercentage(ae) >= 100 ? 'primary' : 'accent'">
               </mat-progress-bar>
-              <span style="font-weight: 600; min-width: 45px;">
-                {{ ae.currentPeopleInRange || 0 }}/{{ ae.requiredPeopleCount }}
-              </span>
+              <span>{{ ae.currentPeopleInRange || 0 }}/{{ ae.requiredPeopleCount }}</span>
             </div>
             
-            <p style="margin: 5px 0 0 0; font-size: 12px; color: #666;">
-              <mat-icon style="vertical-align: middle; font-size: 16px;">radio_button_checked</mat-icon>
+            <p class="people-count"><mat-icon>radio_button_checked</mat-icon>
               {{ ae.currentPeopleInRange || 0 }} people currently in range
             </p>
 
-            <div *ngIf="getProgressPercentage(ae) >= 100" 
-                style="margin-top: 10px; padding: 10px; background-color: #4caf50; color: white; border-radius: 4px; text-align: center;">
-              <mat-icon style="vertical-align: middle;">check_circle</mat-icon>
+            <div *ngIf="getProgressPercentage(ae) >= 100" class="ready-to-complete">
+              <mat-icon>check_circle</mat-icon>
               <strong>Ready to Complete!</strong>
             </div>
           </div>
@@ -133,30 +117,26 @@
 
         <div *ngIf="ae.encounterType === 'Location'">
           <!-- Location-based Location Encounter Details -->
-          <div style="margin-top: 15px; padding: 15px; background-color: #f5f5f5; border-radius: 8px;">
-            <p style="margin: 0 0 10px 0; font-weight: 500;">
-              <mat-icon style="vertical-align: middle; font-size: 20px;">emoji_events</mat-icon>
+          <div class="location-encounter-details">
+            <p><mat-icon class="challenge-icon">emoji_events</mat-icon>
               Hidden Location Challenge
             </p>
             
-            <div *ngIf="!ae.treasureFound" 
-                style="padding: 10px; background-color: #fff3cd; color: #856404; border-radius: 4px; text-align: center; margin-bottom: 10px;">
-              <mat-icon style="vertical-align: middle;">search</mat-icon>
+            <div *ngIf="!ae.treasureFound" class="treasure-status searching">
+              <mat-icon>search</mat-icon>
               <span>Search the area to find the hidden location...</span>
             </div>
 
-            <div *ngIf="ae.treasureFound" 
-                style="padding: 10px; background-color: #4caf50; color: white; border-radius: 4px; text-align: center; margin-bottom: 10px;">
-              <mat-icon style="vertical-align: middle; font-size: 20px;">check_circle</mat-icon>
+            <div *ngIf="ae.treasureFound" class="treasure-status found">
+              <mat-icon>check_circle</mat-icon>
               <strong>Location Found!</strong>
             </div>
 
             <!-- Action Buttons -->
-            <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <div class="action-buttons">
               <button mat-raised-button 
                       color="accent" 
-                      (click)="requestNextHint(ae)"
-                      style="flex: 1;">
+                      (click)="requestNextHint(ae)">
                 <mat-icon>lightbulb</mat-icon>
                 Get Next Hint
               </button>
@@ -164,8 +144,7 @@
               <button mat-raised-button 
                       color="primary" 
                       (click)="completeTreasure(ae)"
-                      [disabled]="!ae.treasureFound"
-                      style="flex: 1;">
+                      [disabled]="!ae.treasureFound">
                 <mat-icon>emoji_events</mat-icon>
                 Complete
               </button>
@@ -175,9 +154,8 @@
 
         <div *ngIf="ae.encounterType === 'Misc'">
           <!-- Miscellaneous Encounter Details -->
-          <div style="margin-top: 15px; padding: 15px; background-color: #f5f5f5; border-radius: 8px;">
-            <p style="margin: 0 0 10px 0; font-weight: 500;">
-              <mat-icon style="vertical-align: middle; font-size: 20px;">list</mat-icon>
+          <div class="misc-encounter-details">
+            <p><mat-icon class="misc-icon">list</mat-icon>
               Challenge Requirements
             </p>
             <ul>
@@ -188,17 +166,15 @@
           </div>
         </div>
 
-        <p style="margin-top: 15px; font-size: 12px; color: #666;">
-          <mat-icon style="vertical-align: middle; font-size: 16px;">access_time</mat-icon>
+        <p class="activation-time"><mat-icon>access_time</mat-icon>
           Activated: {{ ae.activationTime | date:'short' }}
         </p>
       </mat-card-content>
     </mat-card>
   </div>
 
-  <div *ngIf="activeEncounters.length > 0" style="margin-top: 30px; padding: 15px; background-color: #e3f2fd; border-radius: 8px;">
-    <p style="margin: 0;">
-      <mat-icon style="vertical-align: middle; color: #1976d2;">info</mat-icon>
+  <div *ngIf="activeEncounters.length > 0" class="info-tip">
+    <p><mat-icon>info</mat-icon>
       <strong>Tip:</strong> Your location is automatically sent every 10 seconds while tracking is active. 
       Social encounters complete automatically when enough people are in range!
     </p>
