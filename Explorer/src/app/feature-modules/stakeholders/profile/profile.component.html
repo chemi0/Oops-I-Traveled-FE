@@ -9,17 +9,25 @@
                 <div
                     class="active-marker"
                     *ngIf="profile.activeMapMarker"
+                    (click)="openMarkerCollection($event, markerDiv)"
+                    #markerDiv
                     title="View active map marker"
                 >
                     <img
-                    [src]="profile.activeMapMarker?.imageUrl"
+                    [src]="profile.activeMapMarker.imageUrl"
                     alt="Active map marker"
                     />
                 </div>
-                <!-- <button mat-mini-fab color="primary" class="edit-avatar-fab" (click)="onEditClicked(profile)">
-                    <mat-icon>edit</mat-icon>
-                </button> -->
             </div>
+
+            <xp-map-marker-menu 
+            #mapMarkerMenu
+            *ngIf="showMapMarkerMenu"
+            [ngStyle]="{'top': menuPosition.top, 'left': menuPosition.left, 'position': 'absolute'}"
+            [markerCollection]="profile.mapMarkers"
+            [activeMarker]="profile.activeMapMarker"
+            (click)="$event.stopPropagation()"
+            ></xp-map-marker-menu>
 
             <div class="profile-title-area">
                 <h1 class="text-bold">{{profile.name}} {{profile.surname}}</h1>

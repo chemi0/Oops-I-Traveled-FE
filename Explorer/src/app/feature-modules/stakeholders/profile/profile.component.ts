@@ -1,10 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { StakeholdersService } from '../stakeholders.service';
 import { PersonInfo, Profile } from '../model/profile.model';
 import { ActivatedRoute } from '@angular/router';
 import { Wallet } from '../model/wallet.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { MapMarkerMenuComponent } from '../map-marker-menu/map-marker-menu.component';
+import { MatDialog } from '@angular/material/dialog';
 
+export interface PopupPosition {
+  top: string;
+  left: string;
+}
 
 @Component({
     selector: 'xp-profile',
@@ -16,11 +22,14 @@ export class ProfileComponent implements OnInit {
     profile: Profile = {} as Profile
     shouldRenderProfileForm: boolean = false;
     wallet: Wallet | undefined;
+    showMapMarkerMenu: boolean = false;
+    menuPosition: PopupPosition;
+    @ViewChild('mapMarkerMenu', {static: false}) mapMarkerMenu!: ElementRef;
 
     constructor(
         private service: StakeholdersService,
         private route: ActivatedRoute,
-        private authService: AuthService
+        private authService: AuthService,
     ) { }
 
     ngOnInit(): void {
@@ -72,5 +81,29 @@ export class ProfileComponent implements OnInit {
 
     onEditClicked(profile: Profile): void {
         this.shouldRenderProfileForm = true;
+    }
+
+    // ===================== MAP MARKER MENU LOGIC
+    openMarkerCollection(event: MouseEvent, element: HTMLElement): void{
+        event.stopPropagation();
+
+        if(this.showMapMarkerMenu){
+            this.showMapMarkerMenu = false;
+            return;
+        }
+
+        const rect = element.getBoundingClientRect();
+        const offset = 10;
+
+        this.menuPosition = {
+            top: rect.bottom - offset + window.scrollY + 'px',
+            left: rect.right - offset + window.scrollX + 'px',  
+        };
+        this.showMapMarkerMenu = true;
+    }
+
+    @HostListener('document:click', ['$event'])
+    onDocumentClick(event: MouseEvent) {
+        this.showMapMarkerMenu = false;
     }
 }

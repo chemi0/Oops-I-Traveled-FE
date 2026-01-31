@@ -1,0 +1,22 @@
+<div class="marker-grid">
+  <div class="marker-row" *ngFor="let row of pagedMarkerRows">
+    <div 
+      class="marker-item" 
+      *ngFor="let marker of row"
+      [class.active]="marker.id === activeMarker?.id"
+    >
+      <img [src]="marker.imageUrl" [alt]="marker.id" />
+
+      <!-- Active checkmark -->
+      <div class="checkmark" *ngIf="marker.id === activeMarker?.id">
+        <span>&#10003;</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pagination-controls">
+  <button (click)="prevPage()" [disabled]="page === 0">Prev</button>
+  <span>Page {{ page + 1 }} / {{ totalPages }}</span>
+  <button (click)="nextPage()" [disabled]="page >= totalPages - 1">Next</button>
+</div>

@@ -1,0 +1,71 @@
+:host {
+  display: block; /* ensures it can be positioned */
+  background-color: white; /* or whatever background you want */
+  border: 1px solid #ccc; /* thin gray border */
+  border-radius: 8px; /* rounded corners */
+  box-shadow: none; /* remove default shadow */
+  padding: 8px 12px; /* optional padding inside */
+  z-index: 1000; /* make sure it appears above other content */
+}
+
+/* Grid wrapper for all markers */
+.marker-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* space between markers */
+  padding: 8px;
+}
+
+/* Individual marker square */
+.marker-item {
+  position: relative; /* for checkmark overlay */
+  width: 70px;   /* adjust size as needed */
+  height: 70px;  /* square */
+  overflow: hidden; /* clip corners */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background-color: #fff;
+}
+
+/* Marker image fits inside */
+.marker-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.marker-row {
+  display: flex;
+}
+
+/* Checkmark overlay */
+.checkmark {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #4caf50; /* green background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid white;
+  box-sizing: border-box;
+}
+
+.checkmark span {
+  color: white;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.pagination-controls {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
