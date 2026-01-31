@@ -71,37 +71,39 @@ hr {
 .level-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
+  padding: 10px;
   background: linear-gradient(135deg, #4caf50, #66bb6a);
   color: white;
   border-radius: 20px;
   font-weight: 600;
-  font-size: 20px;
+  font-size: 16px;
   box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
 }
 
 .level-badge mat-icon {
-  font-size: 22px;
+  font-size: 18px;
   color: white;
+  display: inline-flex;
+  align-items: center;
 }
 
 .xp-badge {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
+  align-items: center;  
+  padding: 10px;
   background: linear-gradient(135deg, #ffd700, #ffed4e);
   color: #333;
   border-radius: 20px;
   font-weight: 600;
-  font-size: 18px;
+  font-size: 16px;
   box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
 }
 
 .xp-badge mat-icon {
-  font-size: 22px;
+  font-size: 18px;
   color: #333;
+  display: inline-flex;
+  align-items: center;
 }
 
 .stats-display p {
@@ -132,8 +134,8 @@ hr {
 
 .encounters-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 15px;
   margin-left: 20px;
 }
 
@@ -165,13 +167,13 @@ hr {
 }
 
 .encounter-image {
-  margin-top: 15px;
-  margin-bottom: 15px;
+  margin-top: 10px;
+  margin-bottom: 10px;
 }
 
 .encounter-img {
   width: 100%;
-  height: 300px;
+  height: 180px;
   object-fit: cover;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
@@ -179,71 +181,75 @@ hr {
 
 .encounter-image img {
   width: 100%;
-  height: 300px;
+  height: 240px;
   object-fit: cover;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
 .location-encounter-details {
-  margin-top: 15px;
-  padding: 15px;
+  margin-top: 12px;
+  padding: 12px;
   background-color: #f5f5f5;
   border-radius: 8px;
 }
 
 .location-encounter-details p {
-  margin: 0 0 10px 0;
+  margin: 0 0 8px 0;
   font-weight: 500;
+  font-size: 14px;
 }
 
 .location-encounter-details .challenge-icon {
   vertical-align: middle;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .misc-encounter-details {
-  margin-top: 15px;
-  padding: 15px;
+  margin-top: 12px;
+  padding: 12px;
   background-color: #f5f5f5;
   border-radius: 8px;
 }
 
 .misc-encounter-details p {
-  margin: 0 0 10px 0;
+  margin: 0 0 8px 0;
   font-weight: 500;
+  font-size: 14px;
 }
 
 .misc-encounter-details .misc-icon {
   vertical-align: middle;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .hints-section {
-  margin-top: 15px;
-  padding: 15px;
+  margin-top: 12px;
+  padding: 12px;
   background-color: #e8f5e8;
   border-radius: 8px;
   border-left: 4px solid #4caf50;
 }
 
 .hints-section p {
-  margin: 0 0 10px 0;
+  margin: 0 0 8px 0;
   font-weight: 500;
+  font-size: 14px;
   color: #2e7d32;
 }
 
 .hints-section .hint-icon {
   vertical-align: middle;
-  font-size: 20px;
+  font-size: 18px;
   color: #4caf50;
 }
 
 .hint-item {
-  margin-bottom: 8px;
-  padding: 8px;
+  margin-bottom: 6px;
+  padding: 6px;
   background-color: white;
   border-radius: 4px;
+  font-size: 13px;
 }
 
 .hint-item strong {
@@ -251,8 +257,8 @@ hr {
 }
 
 .no-hints-message {
-  margin-top: 15px;
-  padding: 15px;
+  margin-top: 12px;
+  padding: 12px;
   background-color: #fff3cd;
   border-radius: 8px;
   border-left: 4px solid #ffc107;
@@ -261,30 +267,32 @@ hr {
 .no-hints-message p {
   margin: 0;
   font-weight: 500;
+  font-size: 14px;
   color: #856404;
 }
 
 .no-hints-message .hint-icon {
   vertical-align: middle;
-  font-size: 20px;
+  font-size: 18px;
   color: #ffc107;
 }
 
 .social-progress {
-  margin-top: 15px;
-  padding: 15px;
+  margin-top: 12px;
+  padding: 12px;
   background-color: #f5f5f5;
   border-radius: 8px;
 }
 
 .social-progress p {
-  margin: 0 0 10px 0;
+  margin: 0 0 8px 0;
   font-weight: 500;
+  font-size: 14px;
 }
 
 .social-progress .progress-icon {
   vertical-align: middle;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .progress-bar-container {
@@ -301,6 +309,7 @@ hr {
 .progress-bar-container span {
   font-weight: 600;
   min-width: 45px;
+  font-size: 14px;
 }
 
 .social-progress .people-count {
@@ -315,12 +324,13 @@ hr {
 }
 
 .ready-to-complete {
-  margin-top: 10px;
-  padding: 10px;
+  margin-top: 8px;
+  padding: 8px;
   background-color: #4caf50;
   color: white;
   border-radius: 4px;
   text-align: center;
+  font-size: 14px;
 }
 
 .ready-to-complete mat-icon {
@@ -328,27 +338,29 @@ hr {
 }
 
 .location-challenge {
-  margin-top: 15px;
-  padding: 15px;
+  margin-top: 12px;
+  padding: 12px;
   background-color: #f5f5f5;
   border-radius: 8px;
 }
 
 .location-challenge p {
-  margin: 0 0 10px 0;
+  margin: 0 0 8px 0;
   font-weight: 500;
+  font-size: 14px;
 }
 
 .location-challenge .challenge-icon {
   vertical-align: middle;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .treasure-status {
-  padding: 10px;
+  padding: 8px;
   border-radius: 4px;
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  font-size: 14px;
 }
 
 .treasure-status.searching {
@@ -367,33 +379,35 @@ hr {
 
 .action-buttons {
   display: flex;
-  gap: 10px;
-  margin-top: 15px;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .action-buttons button {
   flex: 1;
+  font-size: 13px;
 }
 
 .misc-challenge {
-  margin-top: 15px;
-  padding: 15px;
+  margin-top: 12px;
+  padding: 12px;
   background-color: #f5f5f5;
   border-radius: 8px;
 }
 
 .misc-challenge p {
-  margin: 0 0 10px 0;
+  margin: 0 0 8px 0;
   font-weight: 500;
+  font-size: 14px;
 }
 
 .misc-challenge .misc-icon {
   vertical-align: middle;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .activation-time {
-  margin-top: 15px;
+  margin-top: 12px;
   font-size: 12px;
   color: #666;
 }
@@ -412,6 +426,7 @@ hr {
 
 .info-tip p {
   margin: 0;
+  font-size: 14px;
 }
 
 .info-tip mat-icon {
@@ -419,215 +434,20 @@ hr {
   color: #1976d2;
 }
 
-/* Enhanced card styling with animations */
+/* Basic card styling without hover effects */
 ::ng-deep mat-card {
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
-  transform: translateY(0) scale(1) !important;
-  position: relative !important;
-  overflow: hidden !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
   border-radius: 12px !important;
 }
 
-::ng-deep mat-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: left 0.5s;
-}
-
-::ng-deep mat-card:hover::before {
-  left: 100%;
-}
-
-::ng-deep mat-card:hover {
-  transform: translateY(-12px) scale(1.03) !important;
-  box-shadow: 
-    0 25px 50px rgba(0, 0, 0, 0.25),
-    0 0 30px rgba(25, 118, 210, 0.3),
-    0 5px 15px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
-}
-
-/* Card content animation */
+/* Card content */
 ::ng-deep mat-card mat-card-content {
-  transition: all 0.3s ease !important;
-}
-
-::ng-deep mat-card:hover mat-card-content {
-  transform: translateY(-2px) !important;
-}
-
-/* Icon animations on hover */
-::ng-deep mat-card mat-icon {
-  transition: all 0.3s ease !important;
-}
-
-::ng-deep mat-card:hover mat-icon {
-  transform: scale(1.1) rotate(5deg) !important;
-}
-
-/* Button animations on hover */
-::ng-deep mat-card .mat-raised-button {
-  transition: all 0.3s ease !important;
-  position: relative !important;
-  overflow: hidden !important;
-}
-
-::ng-deep mat-card .mat-raised-button::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.3);
-  transform: translate(-50%, -50%);
-  transition: width 0.4s, height 0.4s;
-}
-
-::ng-deep mat-card .mat-raised-button:hover::before {
-  width: 300px;
-  height: 300px;
-}
-
-::ng-deep mat-card .mat-raised-button:hover {
-  transform: translateY(-3px) scale(1.05) !important;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
-}
-
-/* Progress bar animation */
-::ng-deep mat-card mat-progress-bar {
-  transition: all 0.3s ease !important;
-}
-
-::ng-deep mat-card:hover mat-progress-bar {
-  transform: scaleX(1.02) !important;
-}
-
-/* Image animation on hover */
-::ng-deep mat-card img {
-  transition: all 0.4s ease !important;
-}
-
-::ng-deep mat-card:hover img {
-  filter: brightness(1.1) !important;
-}
-
-/* Pulse animation for range indicators */
-@keyframes cardPulse {
-  0% { 
-    box-shadow: 
-      0 8px 32px rgba(0, 0, 0, 0.1), 
-      0 0 0 0 rgba(25, 118, 210, 0.4),
-      0 2px 8px rgba(0, 0, 0, 0.1);
-  }
-  70% { 
-    box-shadow: 
-      0 8px 32px rgba(0, 0, 0, 0.1), 
-      0 0 0 20px rgba(25, 118, 210, 0),
-      0 2px 8px rgba(0, 0, 0, 0.1);
-  }
-  100% { 
-    box-shadow: 
-      0 8px 32px rgba(0, 0, 0, 0.1), 
-      0 0 0 0 rgba(25, 118, 210, 0),
-      0 2px 8px rgba(0, 0, 0, 0.1);
-  }
-}
-
-::ng-deep mat-card:hover {
-  animation: cardPulse 2s infinite !important;
-}
-
-/* Stagger animation for multiple cards */
-::ng-deep mat-card:nth-child(1) { transition-delay: 0.1s !important; }
-::ng-deep mat-card:nth-child(2) { transition-delay: 0.2s !important; }
-::ng-deep mat-card:nth-child(3) { transition-delay: 0.3s !important; }
-::ng-deep mat-card:nth-child(4) { transition-delay: 0.4s !important; }
-::ng-deep mat-card:nth-child(5) { transition-delay: 0.5s !important; }
-::ng-deep mat-card:nth-child(6) { transition-delay: 0.6s !important; }
-
-/* Text animations on hover */
-::ng-deep mat-card mat-card-title {
-  transition: all 0.3s ease !important;
-}
-
-::ng-deep mat-card:hover mat-card-title {
-  letter-spacing: 0.5px !important;
-}
-
-::ng-deep mat-card mat-card-subtitle {
-  transition: all 0.3s ease !important;
-}
-
-::ng-deep mat-card:hover mat-card-subtitle {
-  transform: translateX(3px) !important;
-}
-
-/* Checkbox animation */
-::ng-deep mat-card mat-checkbox {
-  transition: all 0.3s ease !important;
-}
-
-::ng-deep mat-card:hover mat-checkbox {
-  transform: scale(1.05) !important;
-}
-
-/* Hints section animation */
-::ng-deep mat-card .hints-section,
-::ng-deep mat-card .no-hints-message,
-::ng-deep mat-card .social-progress,
-::ng-deep mat-card .location-challenge {
-  transition: all 0.3s ease !important;
-}
-
-::ng-deep mat-card:hover .hints-section,
-::ng-deep mat-card:hover .no-hints-message,
-::ng-deep mat-card:hover .social-progress,
-::ng-deep mat-card:hover .location-challenge {
-  transform: translateY(-2px) !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
-}
-
-/* Range indicator enhanced animation */
-@keyframes rangeIndicatorGlow {
-  0%, 100% { 
-    box-shadow: 0 0 5px rgba(25, 118, 210, 0.5);
-  }
-  50% { 
-    box-shadow: 0 0 20px rgba(25, 118, 210, 0.8);
-  }
-}
-
-::ng-deep mat-card:hover .range-indicator {
-  animation: rangeIndicatorGlow 1.5s infinite !important;
-}
-
-/* Ready to complete animation */
-@keyframes readyComplete {
-  0%, 100% { 
-    transform: scale(1);
-    background-color: #4caf50;
-  }
-  50% { 
-    transform: scale(1.05);
-    background-color: #45a049;
-  }
-}
-
-::ng-deep mat-card .ready-to-complete {
-  animation: readyComplete 2s infinite !important;
+  font-size: 14px;
 }
 
 /* Card title styling */
 ::ng-deep mat-card-title {
-  font-size: 24px !important;
+  font-size: 18px !important;
   font-weight: 600 !important;
   border-bottom: 2px solid; 
   padding-bottom: 5px !important;
