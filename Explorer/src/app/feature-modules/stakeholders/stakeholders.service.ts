@@ -229,4 +229,9 @@ export class StakeholdersService {
   updateWallet(wallet: Wallet): Observable<Wallet> {
     return this.http.put<Wallet>(environment.apiHost + 'tourist/wallet/' + wallet.id, wallet);
   }
+
+  // dont have a proper dto for this
+  activateMarker(markerId: number): Observable<object> {
+    return this.http.post<object>(`${environment.apiHost}tourist/mapMarkers/activate?mapMarkerId=${markerId}`, {});
+  }
 }

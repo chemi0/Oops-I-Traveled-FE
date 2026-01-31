@@ -4,6 +4,7 @@
       class="marker-item" 
       *ngFor="let marker of row"
       [class.active]="marker.id === activeMarker?.id"
+      (click)="activateMarker(marker)"
     >
       <img [src]="marker.imageUrl" [alt]="marker.id" />
 

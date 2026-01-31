@@ -1,5 +1,6 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MapMarker } from '../../tour-authoring/model/map-marker.model';
+import { StakeholdersService } from '../stakeholders.service';
 
 @Component({
   selector: 'xp-map-marker-menu',
@@ -9,6 +10,26 @@ import { MapMarker } from '../../tour-authoring/model/map-marker.model';
 export class MapMarkerMenuComponent {
   @Input() markerCollection: MapMarker[] | undefined;
   @Input() activeMarker: MapMarker | undefined;
+  @Output() activeMarkerChanged = new EventEmitter<MapMarker>();
+
+  constructor(
+    private stakeholdersService: StakeholdersService
+  ) {}
+
+  activateMarker(marker: MapMarker): void{
+    if (!marker?.id) return;
+
+    this.stakeholdersService.activateMarker(marker.id).subscribe({
+      next: (updatedMarker) => {
+        this.activeMarker = marker;
+        this.activeMarkerChanged.emit(this.activeMarker);
+      },
+      error: (err) => {
+        console.error('Failed to activate marker', err);
+        alert('Could not activate this marker. Please try again.');
+      }
+    });
+  }
 
   // Pagination
   page = 0;

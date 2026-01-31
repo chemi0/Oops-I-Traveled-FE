@@ -26,6 +26,7 @@
             [ngStyle]="{'top': menuPosition.top, 'left': menuPosition.left, 'position': 'absolute'}"
             [markerCollection]="profile.mapMarkers"
             [activeMarker]="profile.activeMapMarker"
+            (activeMarkerChanged)="onActiveMarkerChanged($event)"
             (click)="$event.stopPropagation()"
             ></xp-map-marker-menu>
 

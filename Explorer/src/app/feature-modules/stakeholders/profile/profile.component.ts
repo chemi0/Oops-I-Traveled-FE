@@ -6,6 +6,7 @@ import { Wallet } from '../model/wallet.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { MapMarkerMenuComponent } from '../map-marker-menu/map-marker-menu.component';
 import { MatDialog } from '@angular/material/dialog';
+import { MapMarker } from '../../tour-authoring/model/map-marker.model';
 
 export interface PopupPosition {
   top: string;
@@ -100,6 +101,13 @@ export class ProfileComponent implements OnInit {
             left: rect.right - offset + window.scrollX + 'px',  
         };
         this.showMapMarkerMenu = true;
+    }
+
+    onActiveMarkerChanged(newActiveMarker: MapMarker): void{
+        this.profile = {
+        ...this.profile,
+        activeMapMarker: newActiveMarker,
+        };
     }
 
     @HostListener('document:click', ['$event'])
