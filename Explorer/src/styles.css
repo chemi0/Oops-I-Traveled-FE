@@ -209,3 +209,14 @@ a:hover {
   object-position: center;
   display: block;
 }
+
+/* used for marker award component ig */
+.global-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

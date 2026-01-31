@@ -1,4 +1,10 @@
 <div class="tour-execution-container">
+  <!-- Collected marker -->
+  <xp-marker-award
+  *ngIf="tourMarker"
+  [awardedMarker]="tourMarker"
+  ></xp-marker-award>
+  
   <div class="content-section" *ngIf="tourExecution && !loading">
     <!-- Left Column: Tour Info -->
     <div class="info-column">
@@ -174,7 +180,7 @@
           [routeWaypoints]="routeWaypoints"
           [width]="mapWidth"
           [height]="mapHeight"
-          [currentMarkerUrl]="currentTourist.activeMapMarker?.imageUrl"
+          [currentMarkerUrl]="touristMarker?.imageUrl"
           (newWaypoint)="onMapClicked($event)">
         </xp-map>
         </div>

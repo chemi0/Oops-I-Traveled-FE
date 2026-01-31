@@ -6,6 +6,7 @@ import * as L from 'leaflet';
 import { timeout } from 'rxjs';
 import { Profile } from '../../stakeholders/model/profile.model';
 import { StakeholdersService } from '../../stakeholders/stakeholders.service';
+import { MapMarker } from '../../tour-authoring/model/map-marker.model';
 
 @Component({
     selector: 'xp-tourist-location',
@@ -21,7 +22,8 @@ export class TouristLocationComponent implements OnInit {
 
     selectedLocation: L.LatLng | null = null;
 
-    currentTourist: Profile;
+    // For showing tourist's active marker
+    touristMarker: MapMarker;
 
     constructor(
         private service: TourExecutionService, 
@@ -31,11 +33,12 @@ export class TouristLocationComponent implements OnInit {
         const touristId = this.authService.currentUser.id;
         this.stakeholdersService.getProfile(touristId).subscribe({
             next: (profile) => {
-                this.currentTourist = profile;
+                if(profile.activeMapMarker)
+                    this.touristMarker = profile.activeMapMarker;
             },
             error: (err) =>{
-                const errorMessage = err.error?.message || err.message || 'Failed to load tourist';
-                console.error('Error loading tourist: ' + errorMessage, 'error');
+                const errorMessage = err.error?.message || err.message || 'Failed to load tourist marker';
+                console.error('Error loading tourist marker: ' + errorMessage, 'error');
             }
         })
     }

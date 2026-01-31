@@ -13,6 +13,8 @@ import { EncountersService } from '../../encounters/encounters.service';
 import { Encounter, ActiveEncounter } from '../../encounters/model/encounter';
 import { StakeholdersService } from '../../stakeholders/stakeholders.service';
 import { Profile } from '../../stakeholders/model/profile.model';
+import { Tour } from '../../tour-authoring/model/tour.model';
+import { MapMarker } from '../../tour-authoring/model/map-marker.model';
 
 enum KeypointState {
   NOT_REACHED,
@@ -63,7 +65,11 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   // Button print logic
   isLastKeypoint: boolean = false;
 
-  currentTourist: Profile;
+  // For tourist's active marker
+  touristMarker: MapMarker;
+
+  // For showing awarded marker
+  tourMarker: MapMarker;
 
   // Subscriptions
   private statusCheckSubscription?: Subscription;
@@ -92,20 +98,33 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
     private authService: AuthService,
     private encountersService: EncountersService
   ) {
-    const touristId = this.authService.currentUser.id;
-    this.stakeholdersService.getProfile(touristId).subscribe({
-        next: (profile) => {
-            this.currentTourist = profile;
-        },
-        error: (err) =>{
-            const errorMessage = err.error?.message || err.message || 'Failed to load tourist';
-            console.error('Error loading tourist: ' + errorMessage, 'error');
-        }
-    })
   }
 
   ngOnInit(): void {
     this.initializeTour();
+
+    // Load tourist active marker
+    const touristId = this.authService.currentUser.id;
+    this.stakeholdersService.getProfile(touristId).subscribe({
+        next: (profile) => {
+          if(profile.activeMapMarker)
+            this.touristMarker = profile.activeMapMarker;
+        },
+        error: (err) =>{
+            const errorMessage = err.error?.message || err.message || 'Failed to load tourist marker';
+            console.error('Error loading tourist marker: ' + errorMessage, 'error');
+        }
+    });
+
+    // Load tour marker
+    if(this.tourExecution?.tourId){
+      this.tourService.getTourById(this.tourExecution?.tourId).subscribe({
+        next: (tour) => {
+          if(tour.mapMarker)
+            this.tourMarker = tour.mapMarker; 
+        }
+      });
+    }
   }
 
   ngAfterViewInit(): void {
@@ -178,6 +197,10 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
       next: (execution) => {
         if (execution) {
           this.tourExecution = execution;
+          
+          // Load tour marker
+          this.loadTourMarker(execution.tourId);
+
           this.loadTourKeypoints(execution.tourId);
           this.loadCurrentLocation();
           this.loadNextKeypoint();
@@ -609,6 +632,18 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
         const errorMsg = err.error?.message || 'Failed to activate challenge';
         this.snackBar.open(errorMsg, 'Close', { duration: 3000 });
       }
+    });
+  }
+
+  private loadTourMarker(tourId: number): void {
+    this.tourService.getTourById(tourId).subscribe({
+      next: (tour) => {
+        if (tour?.mapMarker) {
+          this.tourMarker = tour.mapMarker;
+          console.log('Tour marker loaded:', this.tourMarker);
+        }
+      },
+      error: (err) => console.error('Failed to load tour marker', err)
     });
   }
 }

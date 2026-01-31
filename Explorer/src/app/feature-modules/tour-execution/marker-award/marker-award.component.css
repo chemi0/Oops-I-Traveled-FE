@@ -1,0 +1,67 @@
+.marker-award-container{
+  position: fixed;
+  z-index: 10000;
+  height: 500px;
+  width: 800px;
+  margin: auto;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 20px;
+
+  display: flex;              /* makes container a flex container */
+  align-items: center;        /* vertical centering */
+  justify-content: space-between;    /* horizontal centering */
+  flex-direction: column;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.img-container {
+  width: 400px;   /* set the size explicitly */
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0; /* remove big padding */
+}
+
+
+.award-text{
+  font-size: 50px;
+}
+
+.highlighted-background {
+  position: absolute;        /* overlay behind the content */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* center it */
+  width: 800px;              /* same as your container or a bit bigger for glow */
+  height: 800px;
+  border-radius: 50%;        /* makes it circular */
+  /* background: radial-gradient(circle, rgba(255, 223, 0, 0.8) 0%, rgba(255, 223, 0, 0.2) 70%, rgba(255, 223, 0, 0) 100%); */
+  /* background: radial-gradient(circle at center,rgba(255, 223, 0, 1) 0,rgba(255, 223, 0, 0) 70%) no-repeat; */
+   background: radial-gradient(
+    circle at center,
+    rgba(255, 223, 0, 1) 0%,       /* fully bright yellow at center */
+    rgba(255, 223, 0, 0.8) 20%,    /* still strong yellow a bit outward */
+    rgba(255, 223, 0, 0.3) 50%,    /* softening toward edges */
+    rgba(255, 223, 0, 0) 70%      /* fully transparent at edge */
+  ) no-repeat;
+  z-index: -1;               /* behind the content */
+}
+
+.starburst-bg{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* center it */
+  width: 800px;              /* same as your container or a bit bigger for glow */
+  height: 800px;
+  z-index: -1; 
+}
