@@ -21,6 +21,14 @@ export class MapComponent implements AfterViewInit, OnChanges {
   @Output() newWaypoint = new EventEmitter<L.LatLng>();
   @Output() markerClicked = new EventEmitter<number>();
 
+  // =============== LEAF ICON SECTION ===============
+  private defaultMarkerUrl: string = "https://localhost:44333/images/defaultMarker.png";
+  private markerWidth: number = 70;
+  private markerHeight: number = 70;
+  // Set to default marker
+  @Input() currentMarkerUrl: string = this.defaultMarkerUrl;
+  
+
   // Separate waypoints for routing (e.g., current location -> next keypoint)
   @Input() routeWaypoints?: L.LatLng[];
 
@@ -216,7 +224,12 @@ export class MapComponent implements AfterViewInit, OnChanges {
       if (this.currentMarker !== null) {
         this.map.removeLayer(this.currentMarker);
       }
-      const mp = new L.Marker([lat, lng]).addTo(this.map);
+      const mp = new L.Marker(
+        [lat, lng],
+        {
+          icon: this.createLeafletIcon(this.currentMarkerUrl) // set marker icon
+        }
+      ).addTo(this.map);
       this.currentMarker = mp;
 
       // when new waypoint is created, emit event to parent component
@@ -312,8 +325,13 @@ export class MapComponent implements AfterViewInit, OnChanges {
       this.initClickableMap();
       this.map.setView([this.waypointToUpdate!.lat, this.waypointToUpdate!.lng], 14);
       this.updateMarkers();
-      const mp = new L.Marker([this.waypointToUpdate!.lat, this.waypointToUpdate!.lng], 
-        { riseOnHover: true}).addTo(this.map);
+      const mp = new L.Marker(
+        [this.waypointToUpdate!.lat, this.waypointToUpdate!.lng], 
+        { 
+          riseOnHover: true,
+          icon: this.createLeafletIcon(this.currentMarkerUrl), // set marker icon
+        }
+      ).addTo(this.map); 
       this.currentMarker = mp;
       this.invalidateMapSize();
       return;
@@ -378,12 +396,15 @@ export class MapComponent implements AfterViewInit, OnChanges {
   }
 
   ngAfterViewInit(): void {
+    const ratio = 1.64;
+    const height = 50;
+    const width = 50 / ratio;
+
     let DefaultIcon = L.icon({
       iconUrl: 'https://unpkg.com/leaflet@1.6.0/dist/images/marker-icon.png',
-      iconSize: [25, 41],
-      iconAnchor: [12, 41],
+      iconSize: [width, height],
+      iconAnchor: [width / 2, height],
       popupAnchor: [1, -34],
-      shadowSize: [41, 41]
     });
 
     L.Marker.prototype.options.icon = DefaultIcon;
@@ -396,5 +417,14 @@ export class MapComponent implements AfterViewInit, OnChanges {
         this.map.invalidateSize();
       }
     }, 200);
+  }
+
+  createLeafletIcon(iconUrl?: string): L.Icon {
+    return L.icon({
+      iconUrl: iconUrl ?? this.defaultMarkerUrl,
+      iconSize: [this.markerWidth, this.markerHeight],
+      iconAnchor: [this.markerWidth/2, this.markerHeight],
+      popupAnchor: [1, -34],
+    });
   }
 }
