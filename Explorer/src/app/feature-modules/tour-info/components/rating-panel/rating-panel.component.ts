@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit,} from '@angular/core';
 import { Rating } from '../../models/rating.model';
 import { RatingService } from '../../services/rating.service';
 import { catchError, finalize, of } from 'rxjs';
@@ -10,6 +10,9 @@ import { AuthService } from 'src/app/infrastructure/auth/auth.service';
   styleUrls: ['./rating-panel.component.css']
 })
 export class RatingPanelComponent implements OnInit {
+
+
+  
   @Input() tourId!: number;
   currentUserId!: number;
 
@@ -30,6 +33,7 @@ export class RatingPanelComponent implements OnInit {
     });
   }
 
+
   fetchRatings(): void {
     this.loading = true;
     this.ratingService.getByTour(this.tourId, 0, 1000)
@@ -40,7 +44,9 @@ export class RatingPanelComponent implements OnInit {
         }),
         finalize(() => this.loading = false)
       )
-      .subscribe((ratings: Rating[]) => this.ratings = ratings);
+      .subscribe((ratings: Rating[]) => {
+        this.ratings = ratings;
+      });
   }
 
   // ---------------------
