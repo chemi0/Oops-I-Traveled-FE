@@ -79,11 +79,52 @@
   font-weight: 700;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 50px;
+  margin: 30px;
+}
+
+.grow {
   transform: scale(0);
-  animation: textGrow 0.7s ease-out 2s forwards; /* delayed until starburst is done */
+  animation: textGrow 0.7s ease-out 2s forwards;
+}
+
+.collect-button {
+  font-size: 30px;
+  width: 200px;
+  min-height: 60px;
 }
 
 @keyframes textGrow {
   0% { transform: scale(0); }
   100% { transform: scale(1); }
+}
+
+.marker-award-container.collecting .marker-img {
+  animation: markerCollect 0.6s ease-in forwards;
+}
+
+@keyframes markerCollect {
+  0%   { transform: scale(1) rotate(360deg); }
+  60%  { transform: scale(1.15) rotate(360deg); }
+  100% { transform: scale(0) rotate(360deg); }
+}
+
+.marker-award-container.collecting .award-text,
+.marker-award-container.collecting button {
+  display: none;
+}
+
+.marker-award-container.collecting .starburst-bg {
+  animation:
+    starburstRotate 4s linear infinite,
+    starburstShrink 0.5s ease-in 0.8s forwards;
+}
+
+@keyframes starburstShrink {
+  from {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(0) rotate(180deg);
+  }
 }

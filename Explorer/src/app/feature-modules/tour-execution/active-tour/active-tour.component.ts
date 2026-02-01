@@ -272,14 +272,6 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
       next: (execution) => {
         this.tourExecution = execution;
         this.showMessage('All keypoints completed! You can now complete the tour.', 5000);
-
-        // Show marker animation
-        if(this.tourMarker){
-        setTimeout(() => {
-            this.showAwardAnimation = true;
-          }, 1000); 
-         }
-
         }
         
     });
@@ -659,7 +651,9 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
         if (tour?.mapMarker) {
           this.tourMarker = tour.mapMarker;
           console.log('Tour marker loaded:', this.tourMarker);
-          this.showAwardAnimation = true;
+          setTimeout(() => {
+            this.showAwardAnimation = true;
+          }, 1000); 
         }
       },
       error: (err) => console.error('Failed to load tour marker', err)
