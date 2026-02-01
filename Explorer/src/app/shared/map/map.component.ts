@@ -26,8 +26,8 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   private shadowUrl: string = "https://localhost:44333/images/shadow.png";
   private markerWidth: number = 60;
   private markerHeight: number = 60;
-  private shadowWidth: number = 50;
-  private shadowHeight: number = 20;
+  private shadowWidth: number = 60;
+  private shadowHeight: number = 25;
   // Set to default marker
   @Input() currentMarkerUrl: string | undefined;
   
@@ -434,7 +434,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
       iconUrl: iconUrl ?? this.defaultMarkerUrl,
       shadowUrl: this.shadowUrl,
       shadowSize: [this.shadowWidth, this.shadowHeight],
-      shadowAnchor: [this.shadowWidth/2, this.shadowHeight/2],
+      shadowAnchor: [this.shadowWidth/2, this.shadowHeight/2 + 5],
       iconSize: [this.markerWidth, this.markerHeight],
       iconAnchor: [this.markerWidth/2, this.markerHeight],
       popupAnchor: [1, -34],
