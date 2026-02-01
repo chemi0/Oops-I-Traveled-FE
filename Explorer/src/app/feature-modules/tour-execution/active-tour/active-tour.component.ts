@@ -70,6 +70,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
 
   // For showing awarded marker
   tourMarker: MapMarker;
+  showAwardAnimation: boolean = false;
 
   // Subscriptions
   private statusCheckSubscription?: Subscription;
@@ -256,6 +257,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   private handleTourCompletion(): void {
+    console.log("COMPLETEEEEEE");
     this.nextKeypoint = null;
     this.nextKeypointLatLng = undefined;
     this.distanceToNextKeypoint = 0;
@@ -266,7 +268,16 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
       next: (execution) => {
         this.tourExecution = execution;
         this.showMessage('All keypoints completed! You can now complete the tour.', 5000);
-      }
+
+        // Show marker animation
+        if(this.tourMarker){
+        setTimeout(() => {
+            this.showAwardAnimation = true;
+          }, 1000); 
+         }
+
+        }
+        
     });
   }
 
