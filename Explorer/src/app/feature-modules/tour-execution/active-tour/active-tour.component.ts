@@ -67,6 +67,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
 
   // For tourist's active marker
   touristMarker: MapMarker;
+  currentTourId: number;
 
   // For showing awarded marker
   tourMarker: MapMarker;
@@ -179,6 +180,9 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
     this.service.startTour(tourId, this.currentLatitude, this.currentLongitude).subscribe({
       next: (execution) => {
         this.tourExecution = execution;
+        // load tour id for marker
+        this.loadCurrentTourId();
+
         this.loading = false;
         this.loadTourKeypoints(tourId);
         this.loadNextKeypoint();
@@ -198,9 +202,9 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
       next: (execution) => {
         if (execution) {
           this.tourExecution = execution;
-          
-          // Load tour marker
-          this.loadTourMarker(execution.tourId);
+
+          // load id for marker
+          this.loadCurrentTourId();
 
           this.loadTourKeypoints(execution.tourId);
           this.loadCurrentLocation();
@@ -371,6 +375,9 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
     this.resetKeypointState();
     this.loadNextKeypoint();
     this.refreshExecutionStatus();
+    if(this.isLastKeypoint){
+      this.loadAwardMarker(this.currentTourId);
+    }
   }
 
   private resetKeypointState(): void {
@@ -646,15 +653,22 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
     });
   }
 
-  private loadTourMarker(tourId: number): void {
+  private loadAwardMarker(tourId: number): void {
     this.tourService.getTourById(tourId).subscribe({
       next: (tour) => {
         if (tour?.mapMarker) {
           this.tourMarker = tour.mapMarker;
           console.log('Tour marker loaded:', this.tourMarker);
+          this.showAwardAnimation = true;
         }
       },
       error: (err) => console.error('Failed to load tour marker', err)
     });
+  }
+
+  private loadCurrentTourId(): void{
+    if(this.tourExecution){
+      this.currentTourId = this.tourExecution.tourId; 
+    }
   }
 }

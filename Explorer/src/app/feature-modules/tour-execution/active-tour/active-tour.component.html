@@ -1,7 +1,7 @@
 <div class="tour-execution-container">
   <!-- Collected marker -->
   <xp-marker-award
-  *ngIf="tourMarker && !nextKeypoint && tourExecution"
+  *ngIf="this.showAwardAnimation"
   [awardedMarker]="tourMarker"
   ></xp-marker-award>
   
