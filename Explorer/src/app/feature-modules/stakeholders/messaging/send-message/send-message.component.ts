@@ -42,42 +42,29 @@ export class SendMessageComponent implements OnInit {
     });
   }
 
-  sendMessage() {
-    const currentUser = this.authService.currentUser;
-    
-    // Check if token exists
-    const token = localStorage.getItem('access-token');
-    console.log("Token exists:", !!token);
-    console.log("Token value (first 20 chars):", token ? token.substring(0, 20) + '...' : 'null');
-    
-    if (!currentUser || !currentUser.id) {
-      alert("You must be logged in to send a message.");
-      return;
-    }
-    
-    console.log("SendMessage Debug:");
-    console.log("- Current user:", currentUser);
-    console.log("- SenderId:", currentUser.id);
-    console.log("- ReceiverId:", this.receiverId);
-    console.log("- Content:", this.content);
+sendMessage() {
+  const trimmed = this.content.trim();
 
-    this.messagingService.sendMessage({
-      senderId: currentUser.id,
-      receiverId: this.receiverId,
-      content: this.content
-    }).subscribe({
-      next: () => {
-        alert("Message sent!");
-        this.content = '';
-      },
-      error: (e) => {
-        console.error("Backend error:", e);
-        console.error("Error status:", e.status);
-        console.error("Error message:", e.message);
-        console.error("Error details:", e.error);
-        alert("Error: " + (e.error?.message || e.message || "Unknown error"));
-      }
-
-    });
+  if (!trimmed) {
+    return; 
   }
+
+  const currentUser = this.authService.currentUser;
+  if (!currentUser?.id) {
+    alert("You must be logged in to send a message.");
+    return;
+  }
+
+  this.messagingService.sendMessage({
+    senderId: currentUser.id,
+    receiverId: this.receiverId,
+    content: trimmed
+  }).subscribe({
+    next: () => {
+      this.content = '';
+    },
+    error: (e) => console.error(e)
+  });
+}
+
 }

@@ -12,6 +12,8 @@ export interface Encounter {
     requirements?: string[];
     hints?: string[];
     imagePath?: string;
+    keypointId?: number;
+    isInstantComplete?: boolean;
 }
 
 export interface ActiveEncounter {
@@ -31,6 +33,8 @@ export interface ActiveEncounter {
     currentPeopleInRange?: number;
     range?: number;
     requirements?: Requirement[];
+    isInstantComplete?: boolean;
+    xpAwarded?: number;
 }
 
 export interface LocationDto {

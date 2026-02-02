@@ -83,5 +83,15 @@ export class EncountersService {
   getTouristStats(): Observable<TouristStats> {
     return this.http.get<TouristStats>(environment.apiHost + 'Encounter/stats/my');
   }
+
+  // Get encounter for specific keypoint
+  getKeypointEncounter(keypointId: number): Observable<Encounter> {
+    return this.http.get<Encounter>(environment.apiHost + 'Encounter/keypoint/' + keypointId);
+  }
+
+  // Check if keypoint has a challenge
+  hasKeypointEncounter(keypointId: number): Observable<boolean> {
+    return this.http.get<boolean>(environment.apiHost + 'Encounter/keypoint/' + keypointId + '/exists');
+  }
 }
 

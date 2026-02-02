@@ -1,16 +1,43 @@
 .tokens-page {
-  padding: 24px;
+  padding: 0;
+  max-width: 100%;
+  margin: 0;
+  min-height: 100vh;
+  background-color: #e3e8ef;
 }
 
-.tokens-page h1 {
-  margin-bottom: 16px;
+.header-section {
+  margin-bottom: 0;
+  padding: 20px 20px 0 20px;
+}
+
+.header-section h1 {
+  color: #333;
+  margin: 0 0 5px 0;
+  font-size: 28px;
   font-weight: 600;
+  text-align: left;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+  padding-left: 0;
+  text-align: left;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 20px 0;
 }
 
 .toolbar {
   display: flex;
   justify-content: flex-end;
   margin-bottom: 16px;
+  padding: 0 20px;
 }
 
 .toolbar button mat-icon {

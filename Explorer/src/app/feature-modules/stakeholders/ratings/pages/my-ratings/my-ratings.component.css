@@ -1,29 +1,32 @@
 .ratings-container {
-  max-width: 1200px;
-  margin: 2rem auto;
-  padding: 0 1.5rem;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 /* Header */
-.ratings-header {
-  text-align: center;
-  margin-bottom: 2.5rem;
+.header-section {
+  margin-bottom: 0;
+  padding: 20px 20px 0 20px;
 }
 
-.ratings-header h1 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  color: var(--color-text-main);
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
+.header-section h1 {
+  color: #333;
+  margin: 0 0 5px 0;
+  font-size: 28px;
+  font-weight: 600;
 }
 
-.ratings-header .subtitle {
-  color: var(--color-text-main);
-  font-size: 1.1rem;
-  opacity: 0.8;
+.subtitle {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 20px 0;
 }
 
 /* Status poruke */
@@ -33,7 +36,7 @@
   border-left: 6px solid var(--color-error);
   border-radius: var(--radius-md);
   padding: 1rem 1.5rem;
-  margin: 1.5rem 0;
+  margin: 1.5rem 20px;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -50,7 +53,7 @@
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-  padding: 3rem;
+  padding: 3rem 20px;
   color: var(--color-text-secondary);
 }
 
@@ -77,29 +80,29 @@
   display: flex;
   justify-content: flex-end;
   margin-bottom: 2rem;
-  padding-bottom: 1rem;
+  padding: 0 20px 1rem 20px;
   border-bottom: 2px solid var(--color-border-light);
 }
 
 .btn-primary {
-  background: var(--color-primary-soft);
-  color: var(--color-text-main);
-  border: var(--color-accent);
+  background: #3f51b5;
+  color: white;
+  border: none;
   padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-md);
-  font-weight: 600;
+  border-radius: 4px;
+  font-weight: 500;
   font-size: 1rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 0.5rem;
   transition: all 0.3s ease;
-  box-shadow: var(--color-accent);
+  box-shadow: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px 0 rgba(0,0,0,.14), 0 1px 10px 0 rgba(0,0,0,.12);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-medium);
+  background: #303f9f;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 /* Summary sekcija */
@@ -108,6 +111,7 @@
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1.5rem;
   margin-bottom: 2rem;
+  padding: 0 20px;
 }
 
 .summary-card {
@@ -137,13 +141,13 @@
 .summary-value {
   font-size: 2.5rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: #3f51b5;
   line-height: 1;
 }
 
 .summary-stars {
   font-size: 1.5rem;
-  color: var(--color-accent);
+  color: #3f51b5;
   margin-top: 0.5rem;
 }
 
@@ -154,6 +158,7 @@
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-soft);
+  margin: 0 20px 20px 20px;
 }
 
 .ratings-table {
@@ -239,13 +244,13 @@
 .score-number {
   font-size: 2rem;
   font-weight: 700;
-  color: var(--color-accent);
+  color: #3f51b5;
   line-height: 1;
 }
 
 .score-stars {
   font-size: 1.25rem;
-  color: var(--color-accent);
+  color: #3f51b5;
   letter-spacing: 2px;
 }
 
@@ -285,27 +290,26 @@
 }
 
 .btn-edit {
-  background: var(--color-info-light);
-  color: var(--color-info);
-  border: 1px solid var(--color-info);
+  background: #3f51b5;
+  color: white;
+  border: none;
+  box-shadow: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px 0 rgba(0,0,0,.14), 0 1px 10px 0 rgba(0,0,0,.12);
 }
 
 .btn-edit:hover {
-  background: var(--color-info);
-  color: white;
-  transform: translateY(-1px);
+  background: #303f9f;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 .btn-delete {
-  background: var(--color-error-light);
-  color: var(--color-error);
-  border: 1px solid var(--color-error);
+  background: transparent;
+  color: #e74c3c;
+  border: none;
 }
 
 .btn-delete:hover {
-  background: var(--color-error);
+  background: #e74c3c;
   color: white;
-  transform: translateY(-1px);
 }
 
 .btn-text {

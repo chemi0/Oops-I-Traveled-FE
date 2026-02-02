@@ -1,28 +1,40 @@
 #equipment-management {
-    margin: 20px;
-    max-width: 1200px;
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    min-height: 100vh;
+    background-color: #e3e8ef;
 }
 
 .equipment-section {
     margin-bottom: 40px;
 }
 
-.equipment-section h2 {
-    color: #3f51b5;
-    font-size: 24px;
-    margin-bottom: 5px;
+.header-section {
+    margin-bottom: 0;
+    padding: 20px 20px 0 20px;
 }
 
-.equipment-section p {
+.header-section h1 {
+    color: #333;
+    margin: 0 0 5px 0;
+    font-size: 28px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.subtitle {
     color: #666;
     font-size: 14px;
-    margin-bottom: 15px;
+    margin: 0;
+    padding-left: 0;
+    text-align: left;
 }
 
-.equipment-section hr {
+hr {
     border: none;
-    border-top: 2px solid #3f51b5;
-    margin-bottom: 20px;
+    border-top: 1px solid #e0e0e0;
+    margin: 20px 0;
 }
 
 /* Equipment Grid Styles */

@@ -1,4 +1,9 @@
-<h1 id="title">Encounter Management</h1>
+<div class="encounter-controls-container">
+<div class="header-section">
+    <h1>Encounter Management</h1>
+    <p class="subtitle">View and manage all encounters on the map</p>
+</div>
+<hr>
 <div id="encounter-map">
 	<xp-map [mapId]="'encounters'"
 					[mapType]="'showWaypoints'"
@@ -74,4 +79,5 @@
                         [encounter]="selectedEncounter"
                         [shouldEdit]="shouldEdit"
                         (encounterUpdated)="loadEncounters()"></xp-encounter-form>
+</div>
 </div>
