@@ -20,7 +20,7 @@
         <mat-form-field>
             <mat-label>Category</mat-label>
             <mat-select formControlName="category">
-                <mat-option *ngFor="let cat of categories" [value]="cat.value">
+                <mat-option *ngFor="let cat of availableCategories" [value]="cat.value">
                     {{cat.label}}
                 </mat-option>
             </mat-select>
@@ -37,5 +37,6 @@
         
         <button *ngIf="!shouldEdit" color="primary" type="submit" (click)="addFacility()" mat-raised-button>Add</button>
         <button *ngIf="shouldEdit" color="primary" type="submit" (click)="updateFacility()" mat-raised-button>Update</button>
+        <button type="button" (click)="closeForm()" mat-button>Cancel</button>
     </div>
 </form>

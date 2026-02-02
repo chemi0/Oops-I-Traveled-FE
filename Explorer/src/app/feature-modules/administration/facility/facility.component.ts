@@ -69,7 +69,7 @@ export class FacilityComponent implements OnInit, AfterViewInit {
   }
 
   private getMarkerIcon(category: number): L.Icon {
-    const colors = ['blue', 'green', 'orange', 'red'];
+    const colors = ['blue', 'green', 'orange', 'violet', 'red'];
     const color = colors[category] || 'grey';
     
     return L.icon({
@@ -112,11 +112,12 @@ export class FacilityComponent implements OnInit, AfterViewInit {
   }
 
   getCategoryName(category: number): string {
-    const categories = ['WC', 'Store', 'Parking', 'Other'];
+    const categories = ['WC', 'Restaurant', 'Parking', 'Store', 'Other'];
     return categories[category] || 'Unknown';
   }
 
-  getPriceEstimateName(estimate: number): string {
+  getPriceEstimateName(estimate: number | undefined): string {
+    if (estimate === undefined) return 'N/A';
     const estimates = ['$', '$$', '$$$'];
     return estimates[estimate] || 'Unknown';
   }

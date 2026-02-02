@@ -4,5 +4,6 @@ export interface Facility {
     latitude: number;
     longitude: number;
     category: number;
-    estimatedPrice: number;
+    isLocalPlace?: boolean;
+    estimatedPrice?: number;
 }
