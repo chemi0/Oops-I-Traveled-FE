@@ -50,7 +50,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
     MatBadgeModule,
     ReactiveFormsModule,
     MatSnackBarModule,
-    MatRadioModule
+    MatRadioModule,
     MatExpansionModule
   ],
   exports: [

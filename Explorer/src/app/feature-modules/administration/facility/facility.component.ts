@@ -116,7 +116,8 @@ export class FacilityComponent implements OnInit, AfterViewInit {
     return categories[category] || 'Unknown';
   }
 
-  getPriceEstimateName(estimate: number): string {
+  getPriceEstimateName(estimate: number | undefined): string {
+    if (estimate === undefined) return 'N/A';
     const estimates = ['$', '$$', '$$$'];
     return estimates[estimate] || 'Unknown';
   }
