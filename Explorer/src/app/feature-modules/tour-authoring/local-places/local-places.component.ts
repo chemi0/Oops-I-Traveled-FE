@@ -58,10 +58,10 @@ export class LocalPlacesComponent implements OnInit, AfterViewInit {
 
     // Show all facilities, color-coded by type
     this.allFacilities.forEach(facility => {
-      let iconColor = 'grey'; // Default for non-local places
+      let iconColor = 'blue'; // Default for non-local facilities
       
       if (facility.isLocalPlace) {
-        // Green for author's own local places, blue for others
+        // Green for author's own local places
         iconColor = this.isMyFacility(facility) ? 'green' : 'blue';
       }
       
@@ -140,6 +140,16 @@ export class LocalPlacesComponent implements OnInit, AfterViewInit {
 
   selectFacility(facility: Facility): void {
     this.selectedFacility = facility;
+  }
+
+  selectAndEdit(facility: Facility): void {
+    this.selectedFacility = facility;
+    this.editFacility();
+  }
+
+  selectAndDelete(facility: Facility): void {
+    this.selectedFacility = facility;
+    this.deleteFacility();
   }
 
   isMyFacility(facility: Facility): boolean {

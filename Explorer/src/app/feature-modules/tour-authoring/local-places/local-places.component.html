@@ -1,30 +1,34 @@
 <div class="local-places-container">
-  <h1>Local Places</h1>
+  <h1>My Local Places</h1>
 
   <div class="content-wrapper">
-    <!-- Left side: List and Form -->
+    <!-- Left: List -->
     <div class="left-section">
-      <!-- List of local places -->
       <mat-card class="facilities-list">
-        <mat-card-header>
-          <mat-card-title>Local Places</mat-card-title>
-        </mat-card-header>
         <mat-card-content>
-          <button mat-raised-button color="primary" (click)="createNewFacility()" style="margin-bottom: 15px;">
+          <button mat-raised-button color="primary" (click)="createNewFacility()" style="margin-bottom: 15px; width: 100%;">
             <mat-icon>add</mat-icon>
             Add New Local Place
           </button>
 
-          <div *ngIf="facilities.length === 0" style="text-align: center; color: #999; padding: 20px;">
+          <div *ngIf="facilities.length === 0" style="text-align: center; color: var(--color-text-secondary); padding: 20px;">
             <p>No local places created yet</p>
           </div>
 
           <div *ngFor="let facility of facilities" 
                class="facility-item"
-               [class.selected]="selectedFacility?.id === facility.id"
-               (click)="selectFacility(facility)">
+               [class.selected]="selectedFacility?.id === facility.id">
             <div class="facility-name">{{ facility.name }}</div>
             <div class="facility-coords">{{ facility.latitude.toFixed(4) }}, {{ facility.longitude.toFixed(4) }}</div>
+            
+            <div class="facility-actions">
+              <button mat-mini-fab color="primary" (click)="selectAndEdit(facility)" matTooltip="Edit">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-mini-fab color="warn" (click)="selectAndDelete(facility)" matTooltip="Delete">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
           </div>
 
           <!-- Pagination -->
@@ -32,59 +36,32 @@
             <button mat-icon-button (click)="prevPage()" [disabled]="currentPage === 0">
               <mat-icon>navigate_before</mat-icon>
             </button>
-            <span>Page {{ currentPage + 1 }}</span>
+            <span style="color: var(--color-text-secondary);">Page {{ currentPage + 1 }}</span>
             <button mat-icon-button (click)="nextPage()" [disabled]="!hasNextPage()">
               <mat-icon>navigate_next</mat-icon>
             </button>
           </div>
         </mat-card-content>
       </mat-card>
-
-      <!-- Form for creating/editing -->
-      <xp-facility-form 
-        *ngIf="shouldRenderFacilityForm"
-        [facility]="selectedFacility"
-        [shouldEdit]="shouldEdit"
-        [isLocalPlace]="true"
-        (facilityCreated)="onFacilityCreated($event)"
-        (facilityUpdated)="onFacilityUpdated($event)"
-        (formClosed)="onFormClosed()">
-      </xp-facility-form>
-
-      <!-- Selected facility details -->
-      <mat-card *ngIf="selectedFacility && !shouldRenderFacilityForm" style="margin-top: 15px;">
-        <mat-card-header>
-          <mat-card-title>{{ selectedFacility.name }}</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
-          <p><strong>Latitude:</strong> {{ selectedFacility.latitude }}</p>
-          <p><strong>Longitude:</strong> {{ selectedFacility.longitude }}</p>
-          <p><strong>Category:</strong> {{ getCategoryName(selectedFacility.category) }}</p>
-        </mat-card-content>
-        <mat-card-actions>
-          <button mat-raised-button color="primary" (click)="editFacility()">
-            <mat-icon>edit</mat-icon>
-            Edit
-          </button>
-          <button mat-raised-button color="warn" (click)="deleteFacility()">
-            <mat-icon>delete</mat-icon>
-            Delete
-          </button>
-        </mat-card-actions>
-      </mat-card>
     </div>
 
-    <!-- Right side: Map -->
+    <!-- Center: Map -->
+    <div class="map-card">
+      <div id="localPlacesMap" class="map"></div>
+    </div>
+
+    <!-- Right: Form -->
     <div class="right-section">
-      <mat-card class="map-card">
-        <mat-card-header>
-          <mat-card-title>Local Places Map</mat-card-title>
-          <mat-card-subtitle>Green markers = Local Places</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-content>
-          <div id="localPlacesMap" class="map"></div>
-        </mat-card-content>
-      </mat-card>
+      <div *ngIf="shouldRenderFacilityForm" class="form-container">
+        <xp-facility-form 
+          [facility]="selectedFacility"
+          [shouldEdit]="shouldEdit"
+          [isLocalPlace]="true"
+          (facilityCreated)="onFacilityCreated($event)"
+          (facilityUpdated)="onFacilityUpdated($event)"
+          (formClosed)="onFormClosed()">
+        </xp-facility-form>
+      </div>
     </div>
   </div>
 </div>

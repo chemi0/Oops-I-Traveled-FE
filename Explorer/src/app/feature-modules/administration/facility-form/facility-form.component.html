@@ -26,15 +26,6 @@
             </mat-select>
         </mat-form-field>
 
-        <div style="margin: 15px 0;">
-            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Is Local Place:</label>
-            <mat-chip-set disabled>
-                <mat-chip [highlighted]="isLocalPlace" selected>
-                    {{ isLocalPlace ? 'Yes' : 'No' }}
-                </mat-chip>
-            </mat-chip-set>
-        </div>
-
         <mat-form-field>
             <mat-label>Price Estimate</mat-label>
             <mat-select formControlName="estimatedPrice">
