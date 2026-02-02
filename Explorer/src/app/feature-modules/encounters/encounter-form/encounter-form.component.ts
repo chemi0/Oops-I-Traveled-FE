@@ -54,7 +54,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
     type: new FormControl('', [Validators.required]),
     hiddenLatitude: new FormControl(0),
     hiddenLongitude: new FormControl(0),
-    range: new FormControl(0, [Validators.required, Validators.min(0)]),
+    range: new FormControl(0, [Validators.required, Validators.min(1)]),
     // pplToSolve: new FormControl(0, [Validators.required, Validators.min(0)]),
     pplToSolve: new FormControl(0),
     hints: new FormControl(''),
@@ -344,6 +344,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
   }
 
   validateForm(): boolean {
+    console.log(this.encounterForm.value);
     return this.encounterForm.valid && 
           (this.waypointSelected || this.shouldEdit) && 
           this.encounterForm.value.xp !== null &&

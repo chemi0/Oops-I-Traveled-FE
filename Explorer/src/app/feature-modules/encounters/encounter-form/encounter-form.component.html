@@ -42,17 +42,6 @@
 						XP must be greater than 0
 					</mat-error>
 				</mat-form-field>
-
-				<mat-form-field appearance="outline" *ngIf="encounterForm.get('type')?.value !== 'Location'">
-					<mat-label>Range</mat-label>
-					<input matInput formControlName="range" type="number" min="1" />
-					<mat-error *ngIf="encounterForm.get('range')?.hasError('required')">
-						Range is required
-					</mat-error>
-					<mat-error *ngIf="encounterForm.get('range')?.hasError('min')">
-						Range must be greater than 0
-					</mat-error>
-				</mat-form-field>
 			</div>
 		</section>
 		
@@ -87,6 +76,18 @@
 						<mat-error *ngIf="waypointSelected === false && !shouldEdit" class="map-error">
 							Location is required
 						</mat-error>
+					</div>
+					<div>
+						<mat-form-field appearance="outline">
+							<mat-label>Range</mat-label>
+							<input matInput formControlName="range" type="number" min="1" />
+							<mat-error *ngIf="encounterForm.get('range')?.hasError('required')">
+								Range is required
+							</mat-error>
+							<mat-error *ngIf="encounterForm.get('range')?.hasError('min')">
+								Range must be greater than 0
+							</mat-error>
+						</mat-form-field>
 					</div>
 				</div>
 
