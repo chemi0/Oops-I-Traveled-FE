@@ -31,6 +31,7 @@ import { BundleFormComponent } from './bundle-form/bundle-form.component';
 import { NgChartsModule } from 'ng2-charts';
 import { AllToursBrowserComponent } from './all-tours-browser/all-tours-browser.component';
 import { TourDetailsComponent } from './tour-details/tour-details.component';
+import { TourInfoModule } from '../tour-info/tour-info.module';
 
 @NgModule({
   declarations: [
@@ -57,7 +58,8 @@ import { TourDetailsComponent } from './tour-details/tour-details.component';
     FormsModule,
     MaterialModule,
     SharedModule,
-    NgChartsModule
+    NgChartsModule,
+    TourInfoModule
   ],
   exports: [
     MyToursComponent,
