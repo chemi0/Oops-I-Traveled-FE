@@ -34,6 +34,15 @@
                 </mat-chip>
             </mat-chip-set>
         </div>
+
+        <mat-form-field>
+            <mat-label>Price Estimate</mat-label>
+            <mat-select formControlName="estimatedPrice">
+                <mat-option *ngFor="let est of priceEstimates" [value]="est.value">
+                    {{est.label}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
         
         <button *ngIf="!shouldEdit" color="primary" type="submit" (click)="addFacility()" mat-raised-button>Add</button>
         <button *ngIf="shouldEdit" color="primary" type="submit" (click)="updateFacility()" mat-raised-button>Update</button>

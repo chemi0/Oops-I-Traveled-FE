@@ -36,6 +36,12 @@ export class FacilityFormComponent implements OnChanges, AfterViewInit {
     { value: 3, label: 'Store' }
   ];
 
+  priceEstimates = [
+    { value: 0, label: '$' },
+    { value: 1, label: '$$' },
+    { value: 2, label: '$$$' }
+  ];
+
   get availableCategories() {
     return this.isLocalPlace ? this.authorCategories : this.categories;
   }
@@ -122,7 +128,8 @@ export class FacilityFormComponent implements OnChanges, AfterViewInit {
     name: new FormControl('', [Validators.required]),
     latitude: new FormControl(0, [Validators.required]),
     longitude: new FormControl(0, [Validators.required]),
-    category: new FormControl(1, [Validators.required])
+    category: new FormControl(1, [Validators.required]),
+    estimatedPrice: new FormControl()
   });
 
   addFacility(): void {
@@ -131,7 +138,8 @@ export class FacilityFormComponent implements OnChanges, AfterViewInit {
       latitude: this.facilityForm.value.latitude || 0,
       longitude: this.facilityForm.value.longitude || 0,
       category: this.facilityForm.value.category || 1,
-      isLocalPlace: this.isLocalPlace
+      isLocalPlace: this.isLocalPlace,
+      estimatedPrice: this.facilityForm.value.estimatedPrice
     };
     
     if (this.isLocalPlace) {
@@ -155,7 +163,8 @@ export class FacilityFormComponent implements OnChanges, AfterViewInit {
       latitude: this.facilityForm.value.latitude || 0,
       longitude: this.facilityForm.value.longitude || 0,
       category: this.facilityForm.value.category || 1,
-      isLocalPlace: this.isLocalPlace
+      isLocalPlace: this.isLocalPlace,
+      estimatedPrice: this.facilityForm.value.estimatedPrice
     };
     facility.id = this.facility.id;
     
