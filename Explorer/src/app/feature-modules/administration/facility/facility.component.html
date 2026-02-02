@@ -42,6 +42,7 @@
                         <th>Latitude</th>
                         <th>Longitude</th>
                         <th>Category</th>
+                        <th>Price Estimate</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -51,6 +52,7 @@
                         <td>{{facility.latitude}}</td>
                         <td>{{facility.longitude}}</td>
                         <td>{{getCategoryName(facility.category)}}</td>
+                        <td>{{getPriceEstimateName(facility.estimatedPrice)}}</td>
                         <td>
                             <button color="accent" (click)="deleteFacility(facility.id || 0)" mat-icon-button>
                                 <mat-icon>delete</mat-icon>

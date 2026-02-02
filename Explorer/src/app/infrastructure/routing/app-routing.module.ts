@@ -59,7 +59,7 @@ import { EncounterMapComponent } from 'src/app/feature-modules/encounters/encoun
 import { ActiveEncountersComponent } from 'src/app/feature-modules/encounters/active-encounters/active-encounters.component';
 // Local Foods  
 import { LocalFoodsComponent } from '../../feature-modules/local-foods/local-foods.component';
-
+import { UnifiedMapComponent } from 'src/app/shared/unified-map/unified-map.component';
 const routes: Routes = [
   // Default
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -68,6 +68,7 @@ const routes: Routes = [
   { path: 'home', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegistrationComponent },
+  { path: 'unified-map', component: UnifiedMapComponent },
 
   // Shopping cart
   { path: 'browse', component: AllToursBrowserComponent },

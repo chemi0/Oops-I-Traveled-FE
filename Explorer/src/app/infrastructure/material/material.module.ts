@@ -22,6 +22,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatRadioModule } from '@angular/material/radio';
+import { MatExpansionModule } from '@angular/material/expansion';
 
 
 @NgModule({
@@ -50,6 +51,7 @@ import { MatRadioModule } from '@angular/material/radio';
     ReactiveFormsModule,
     MatSnackBarModule,
     MatRadioModule
+    MatExpansionModule
   ],
   exports: [
     MatToolbar,
@@ -83,6 +85,7 @@ import { MatRadioModule } from '@angular/material/radio';
     ReactiveFormsModule,
     MatSnackBarModule,
     MatRadioModule,
+    MatExpansionModule
   ]
 })
-export class MaterialModule {}
+export class MaterialModule { }

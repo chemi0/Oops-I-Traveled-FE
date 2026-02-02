@@ -116,6 +116,11 @@ export class FacilityComponent implements OnInit, AfterViewInit {
     return categories[category] || 'Unknown';
   }
 
+  getPriceEstimateName(estimate: number): string {
+    const estimates = ['$', '$$', '$$$'];
+    return estimates[estimate] || 'Unknown';
+  }
+
   showRouteBetweenFacilities(facilityA: Facility, facilityB: Facility): void {
     if (this.routingControl) {
       this.map.removeControl(this.routingControl);

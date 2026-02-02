@@ -10,13 +10,14 @@ import { MapService } from './map.service';
 export class MapComponent implements AfterViewInit, OnChanges {
   private map: any;
 
-  @Input() mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'default';
+  @Input() mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' | 'unified' | 'unified-static' = 'default';
   @Input() waypoints: L.LatLng[] = [];
   @Input() waypointNames : string[] = [];
   @Input() waypointToUpdate?: L.LatLng;
   @Input() width: string = '100%';
   @Input() height: string = '500px';
   @Input() mapId: string = 'map';
+  @Input() waypointMarkers: L.Marker[] = [];
   @Output() newWaypoint = new EventEmitter<L.LatLng>();
   @Output() markerClicked = new EventEmitter<number>();
 
@@ -55,7 +56,7 @@ export class MapComponent implements AfterViewInit, OnChanges {
     if (!this.map) return;
 
     // If waypoints change, update depending on map type
-    if (changes['waypoints'] || changes['waypointNames']) {
+    if (changes['waypoints'] || changes['waypointNames'] || changes['waypointMarkers']) {
       this.updateMarkers();
 
       if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint') {
@@ -125,6 +126,24 @@ export class MapComponent implements AfterViewInit, OnChanges {
       waypointsToRender = this.waypoints.filter(
         wp => !wp.equals(this.waypointToUpdate!)
       );
+    }
+
+    if (this.mapType === 'unified' || this.mapType === 'unified-static') {
+      this.waypointMarkers.forEach((marker, i) => {
+        marker.on('click', () => {
+        console.log('Marker clicked in map component, index:', i);
+        this.markerClicked.emit(i);
+      });
+      
+      marker.on('popupopen', () => {
+        console.log('Popup opened for marker, index:', i);
+        this.markerClicked.emit(i);
+      });
+
+        marker.addTo(this.map);
+        this.markers.push(marker);
+      });
+      return;
     }
 
     // Add markers
@@ -270,7 +289,7 @@ export class MapComponent implements AfterViewInit, OnChanges {
 
   createMapType(): void {
     // create empty map, click to add waypoint
-    if (this.mapType === 'createWaypoint') {
+    if (this.mapType === 'createWaypoint' || this.mapType === 'unified') {
       this.initClickableMap();
       this.updateMarkers(); // Make previous markers visible while clicking
       
@@ -308,27 +327,46 @@ export class MapComponent implements AfterViewInit, OnChanges {
     }
 
     // map showing waypoints, non-clickable
-    if (this.mapType === 'showWaypoints') {
+    if (this.mapType === 'showWaypoints' || this.mapType === 'unified-static') {
       this.initMap();
-      for (let wp of this.waypoints) {
-        const index = this.waypoints.indexOf(wp);
-        const mp = new L.Marker([wp.lat, wp.lng], 
-          { riseOnHover: true }).bindPopup(
-          this.waypointNames[index]
-        );
-        
-        // Add click event to emit marker index
-        mp.on('click', () => {
-          console.log('Marker clicked in showWaypoints, index:', index);
-          this.markerClicked.emit(index);
+
+      if (this.mapType === 'unified-static') {
+        this.waypointMarkers.forEach((marker, i) => {
+          marker.on('click', () => {
+          console.log('Marker clicked in map component, index:', i);
+          this.markerClicked.emit(i);
         });
         
-        mp.on('popupopen', () => {
-          console.log('Popup opened in showWaypoints, index:', index);
-          this.markerClicked.emit(index);
+        marker.on('popupopen', () => {
+          console.log('Popup opened for marker, index:', i);
+          this.markerClicked.emit(i);
         });
-        
-        mp.addTo(this.map);
+
+          marker.addTo(this.map);
+          this.markers.push(marker);
+        });
+
+      } else {
+        for (let wp of this.waypoints) {
+          const index = this.waypoints.indexOf(wp);
+          const mp = new L.Marker([wp.lat, wp.lng], 
+            { riseOnHover: true }).bindPopup(
+            this.waypointNames[index]
+          );
+          
+          // Add click event to emit marker index
+          mp.on('click', () => {
+            console.log('Marker clicked in showWaypoints, index:', index);
+            this.markerClicked.emit(index);
+          });
+          
+          mp.on('popupopen', () => {
+            console.log('Popup opened in showWaypoints, index:', index);
+            this.markerClicked.emit(index);
+          });
+          
+          mp.addTo(this.map);
+        }
       }
       this.invalidateMapSize();
       return;
