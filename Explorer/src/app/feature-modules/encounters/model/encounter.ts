@@ -12,6 +12,8 @@ export interface Encounter {
     requirements?: string[];
     hints?: string[];
     imagePath?: string;
+    hiddenLongitude?: number;
+    hiddenLatitude?: number;
     keypointId?: number;
     isInstantComplete?: boolean;
 }
@@ -29,12 +31,16 @@ export interface ActiveEncounter {
     encounterXp: number;
     encounterLatitude: number;
     encounterLongitude: number;
+    imagePath?: string;
+    encounterHints?: string[];
+    shownHints?: string[];
     requiredPeopleCount?: number;
     currentPeopleInRange?: number;
     range?: number;
     requirements?: Requirement[];
     isInstantComplete?: boolean;
     xpAwarded?: number;
+    treasureFound?: boolean;
 }
 
 export interface LocationDto {
