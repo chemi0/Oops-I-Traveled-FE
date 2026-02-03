@@ -38,6 +38,8 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   // To be used, for example, when a waypoint is selected form a list to focus on it on the map
   @Input() focusWaypoint?: L.LatLng;
 
+  @Input() mapCenter?: L.LatLng;
+
   private routeControl: any;
   private markers: L.Marker[] = [];
 
@@ -77,14 +79,14 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     if (changes['waypoints'] || changes['waypointNames'] || changes['waypointMarkers']) {
       this.updateMarkers();
 
-      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint') {
+      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint' || this.mapType === 'unified') {
         this.updateRoute();
       }
     }
 
     // Handle routeWaypoints changes
     if (changes['routeWaypoints']) {
-      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint') {
+      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint' || this.mapType === 'unified') {
         this.updateRoute();
       }
     }
@@ -112,20 +114,23 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     if (!waypointsForRoute || waypointsForRoute.length < 2) return;
 
     // Don't create markers in the route if we're in createWaypoint mode (markers already shown)
-    const createMarkerFn = this.mapType === 'createWaypoint' 
+    const createMarkerFn = this.mapType === 'createWaypoint' || this.mapType === 'unified'
       ? () => false  // Return false to prevent route from creating markers
       : (i: number, wp: any) => L.marker(wp.latLng).bindPopup(this.waypointNames[i] || `Waypoint ${i + 1}`);
 
     this.routeControl = L.Routing.control({
       waypoints: waypointsForRoute,
+      fitSelectedRoutes: false,
       plan: L.Routing.plan(waypointsForRoute, {
         draggableWaypoints: false,
-        createMarker: createMarkerFn
+        createMarker: createMarkerFn,
+        routeWhileDragging: false
       }),
       lineOptions: {
         styles: [{ weight: 4, opacity: 0.7, color: '#2196F3' }],
         extendToWaypoints: false,
         missingRouteTolerance: 0,
+        addWaypoints: false
       },
        // do NOT touch
       router: L.routing.mapbox('pk.eyJ1IjoidmlkZHJhIiwiYSI6ImNtaWJ2MTN0YjE4NzYybnNlbnIwMXo1dWQifQ.vDOQ2OjfIdbcvfTwohQugA', {profile: 'mapbox/walking'})
@@ -267,10 +272,14 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   }
 
   private initClickableMap(): void {
-    this.map = L.map(this.mapId, {
-      center: this.waypointToUpdate
+    let mapCenter: L.LatLngExpression = this.waypointToUpdate
         ? [this.waypointToUpdate.lat, this.waypointToUpdate.lng]
-        : this.DEFAULT_CENTER,
+        : this.DEFAULT_CENTER
+
+    mapCenter = this.mapCenter ? [this.mapCenter.lat, this.mapCenter.lng] : this.DEFAULT_CENTER
+
+    this.map = L.map(this.mapId, {
+      center: mapCenter,
       zoom: 14,
     });
 
