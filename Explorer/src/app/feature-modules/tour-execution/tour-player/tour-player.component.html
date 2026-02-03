@@ -1,0 +1,15 @@
+<div class="tour-player-panel">
+  <button mat-icon-button (click)="prev()">
+    <mat-icon>skip_previous</mat-icon>
+  </button>
+
+  <button mat-icon-button color="primary" (click)="playPause()">
+    <mat-icon>{{ isPlaying ? 'pause' : 'play_arrow' }}</mat-icon>
+  </button>
+
+  <button mat-icon-button (click)="next()">
+    <mat-icon>skip_next</mat-icon>
+  </button>
+</div>
+
+<div id="yt-player"></div> <!-- skriveni YouTube player -->

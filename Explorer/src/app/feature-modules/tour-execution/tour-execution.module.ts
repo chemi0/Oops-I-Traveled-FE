@@ -10,6 +10,7 @@ import { ActiveTourComponent } from './active-tour/active-tour.component';
 import { AvailableToursComponent } from './available-tours/available-tours.component';
 import { RouterModule } from '@angular/router';
 import { MarkerAwardComponent } from './marker-award/marker-award.component';
+import { TourPlayerComponent } from './tour-player/tour-player.component';
 
 
 @NgModule({
@@ -19,7 +20,8 @@ import { MarkerAwardComponent } from './marker-award/marker-award.component';
     TouristLocationComponent,
     ActiveTourComponent,
     AvailableToursComponent,
-    MarkerAwardComponent
+    MarkerAwardComponent,
+    TourPlayerComponent,
   ],
   imports: [
     CommonModule,
