@@ -1,0 +1,19 @@
+<div class="map-marker-form-container">
+  <input type="file"
+    #fileInput
+    style="display:none"
+    accept="image/*"
+    (change)="onImageSelected($event)">
+  <div class="image-preview">
+    <img *ngIf="mapMarker?.imageUrl || imagePreview" [src]="imagePreview || ''" alt="Preview">
+    <span *ngIf="!(mapMarker?.imageUrl || imagePreview)">No image selected</span>
+  </div>
+  <div class="button-row">
+    <button mat-raised-button color="primary" (click)="fileInput.click()" type="button" [disabled]="formMode === 'view'">
+    Browse...
+  </button>
+  <button mat-raised-button color="warn" (click)="onImageRemoved()" type="button" [disabled]="formMode === 'view'">
+    Remove
+  </button>
+  </div>
+</div>

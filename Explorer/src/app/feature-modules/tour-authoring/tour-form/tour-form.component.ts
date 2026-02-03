@@ -15,6 +15,9 @@ import { TourEquipmentSelectorComponent } from '../tour-equipment-selector/tour-
 import { TransportTimeComponent } from '../transport-time-form/transport-time.component';
 import { forkJoin } from 'rxjs';
 import { TransportTime } from '../model/transport-time.model';
+import { TourMapMarkerFormComponent } from '../tour-map-marker-form/tour-map-marker-form.component';
+import { UploadService } from 'src/app/shared/upload.service';
+import { MapMarker } from '../model/map-marker.model';
 
 // Enum for progress bar 
 export enum Progress {
@@ -31,6 +34,7 @@ export enum Progress {
 export class ToursFormComponent implements OnInit {
   @ViewChild(TransportTimeComponent) transportTimeComponent!: TransportTimeComponent;
   @ViewChild('equipmentSelector') equipmentSelector!: TourEquipmentSelectorComponent;
+  @ViewChild(TourMapMarkerFormComponent) mapMarkerForm!: TourMapMarkerFormComponent;
 
   // Make Progress enum accessible in template
   Progress = Progress;
@@ -69,6 +73,7 @@ export class ToursFormComponent implements OnInit {
     private route: ActivatedRoute,
     private authService: AuthService,
     private router: Router,
+    private uploadService: UploadService,
   ) {
     this.tourForm = this.fb.group({
       title: ['', [Validators.required, Validators.minLength(3)]],
@@ -189,6 +194,7 @@ export class ToursFormComponent implements OnInit {
       if (this.isEditMode && this.editingTourId) {
         this.updateTour(tourData);
         this.applyEquipmentChanges();
+        this.applyMapMarkerChanges();
       } else {
         this.createTour(tourData);
       }
@@ -469,5 +475,57 @@ export class ToursFormComponent implements OnInit {
     this.equipmentSelector.removedEquipmentIds.forEach(id =>
       this.tourService.removeEquipment(tourId, id).subscribe()
     );
+  }
+
+  applyMapMarkerChanges(): void {
+    if(!this.mapMarkerForm || !this.editingTourId) return;
+
+    const tourId = this.editingTourId;
+
+    const uploadedFile = this.mapMarkerForm.uploadedFile;
+
+    const addMarker$ = (imageUrl?: string | null) => {
+      const mapMarker: MapMarker = {
+        imageUrl: imageUrl ?? ''
+      };
+
+      this.tourService.addMapMarker(tourId, mapMarker).subscribe();
+    }
+
+    const updateMarker$ = (imageUrl?: string | null) => {
+      const markerId: number | undefined = this.mapMarkerForm.currentMarkerId;
+      
+      if (markerId == null) return;
+      
+      const mapMarker: MapMarker = {
+        id: markerId,
+        imageUrl: imageUrl ?? ''
+      };
+
+      this.tourService.updateMapMarker(tourId, mapMarker).subscribe();
+    }
+
+    if(this.mapMarkerForm.wasNewImageUploaded){
+      //Delete
+      if(this.currentTour.mapMarker && uploadedFile == null){
+        this.tourService.deleteMapMarker(tourId).subscribe()
+      }
+
+      // Update
+      if(this.currentTour.mapMarker && uploadedFile){
+        this.uploadService.uploadImage(uploadedFile).subscribe({
+            next: (res) => updateMarker$(res.imageUrl),
+            error: (err) => this.showMessage('Adding marker failed: ' + err.message, 'error')
+          });
+      }
+
+      // Add
+      if(!this.currentTour.mapMarker && uploadedFile){
+        this.uploadService.uploadImage(uploadedFile).subscribe({
+            next: (res) => addMarker$(res.imageUrl),
+            error: (err) => this.showMessage('Adding marker failed: ' + err.message, 'error')
+          });
+      }
+    }
   }
 }

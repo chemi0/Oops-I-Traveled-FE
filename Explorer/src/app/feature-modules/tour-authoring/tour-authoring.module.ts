@@ -33,6 +33,7 @@ import { AllToursBrowserComponent } from './all-tours-browser/all-tours-browser.
 import { TourDetailsComponent } from './tour-details/tour-details.component';
 import { LocalPlacesComponent } from './local-places/local-places.component';
 import { AdministrationModule } from '../administration/administration.module';
+import { TourMapMarkerFormComponent } from './tour-map-marker-form/tour-map-marker-form.component';
 
 @NgModule({
   declarations: [
@@ -52,7 +53,8 @@ import { AdministrationModule } from '../administration/administration.module';
     BundleFormComponent,
     AllToursBrowserComponent,
     TourDetailsComponent,
-    LocalPlacesComponent
+    LocalPlacesComponent,
+    TourMapMarkerFormComponent,
   ],
   imports: [
     CommonModule,

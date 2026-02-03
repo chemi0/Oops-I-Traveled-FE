@@ -10,6 +10,7 @@ import { TransportTime } from './model/transport-time.model';
 import { TourSale } from './model/tour-sale.model';
 import { Bundle, BundleCreation } from './model/bundle.model';
 import { Facility } from '../administration/model/facility.model';
+import { MapMarker } from './model/map-marker.model';
 
 @Injectable({
   providedIn: 'root'
@@ -169,5 +170,17 @@ export class TourService {
 
   deleteLocalPlace(id: number): Observable<void> {
     return this.http.delete<void>(environment.apiHost + 'author/local-place/' + id);
+  }
+
+  addMapMarker(tourId: number, mapMarker: MapMarker): Observable<MapMarker>{
+    return this.http.post<MapMarker>(environment.apiHost + `author/tours/${tourId}/mapMarker`, mapMarker);
+  }
+
+  updateMapMarker(tourId: number, mapMarker: MapMarker): Observable<MapMarker>{
+    return this.http.put<MapMarker>(environment.apiHost + `author/tours/${tourId}/mapMarker`, mapMarker);
+  }
+
+  deleteMapMarker(tourId: number): Observable<void>{
+    return this.http.delete<void>(environment.apiHost + `author/tours/${tourId}/mapMarker`);
   }
 }
