@@ -58,14 +58,14 @@
                                 (click)="publishEncounter(encounter.id)" 
                                 mat-icon-button 
                                 matTooltip="Publish!"
-                                [disabled]="encounter.status !== 'Draft'">
+                                [disabled]="encounter.status !== 'Draft' || encounter.approved !== true">
 							<mat-icon>done_outline</mat-icon>
 						</button>
                         <button color="primary" 
                                 (click)="archiveEncounter(encounter.id)" 
                                 mat-icon-button 
                                 matTooltip="Archive!"
-                                [disabled]="encounter.status !== 'Active'">
+                                [disabled]="encounter.status !== 'Active' || encounter.approved !== true">
 							<mat-icon>book</mat-icon>
 						</button>
 						<button color="primary" 

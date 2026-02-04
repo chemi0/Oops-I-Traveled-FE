@@ -63,6 +63,11 @@ export class EncounterControlsComponent implements OnInit {
       return;
     }
 
+    if (!this.encounters.find(e => e.id === id)?.approved) {
+      console.warn('Can only publish encounters that are approved.');
+      return;
+    }
+
     this.encountersService.publish(id).subscribe({
       next: () => this.loadEncounters(),
       error: err => console.error('Error publishing encounter:', err)
@@ -72,6 +77,11 @@ export class EncounterControlsComponent implements OnInit {
   archiveEncounter(id: number): void {
     if (this.encounters.find(e => e.id === id)?.status !== 'Published') {
       console.warn('Can only archive encounters in Published status.');
+      return;
+    }
+
+    if (!this.encounters.find(e => e.id === id)?.approved) {
+      console.warn('Can only archive encounters that are approved.');
       return;
     }
 
