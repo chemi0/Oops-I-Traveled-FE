@@ -14,6 +14,7 @@ import { TouristStats } from '../model/touristStats';
 export class ActiveEncountersComponent implements OnInit, OnDestroy {
   activeEncounters: ActiveEncounter[] = [];
   isTracking = false;
+  showForm = false;
   private updateSubscription?: Subscription;
   private completionSubscription?: Subscription;
   private locationUpdateSubscription?: Subscription;
@@ -295,5 +296,13 @@ export class ActiveEncountersComponent implements OnInit, OnDestroy {
         alert('Error requesting hint. Please try again.');
       }
     }
+  }
+
+  close(): void {
+    this.showForm = false;
+  }
+
+  makeEncounter(): void {
+    this.showForm = true;
   }
 }

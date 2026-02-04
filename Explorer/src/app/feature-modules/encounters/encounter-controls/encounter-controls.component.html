@@ -25,6 +25,7 @@
 					<th>Status</th>
 					<th>Latitude</th>
 					<th>Longitude</th>
+					<th>Approved</th>
 					<th></th>
 				</tr>
 			</thead>
@@ -37,6 +38,8 @@
 					<td>{{ encounter.status }}</td>
 					<td>{{ encounter.latitude }}</td>
 					<td>{{ encounter.longitude }}</td>
+					<td *ngIf="encounter.approved" id="approved">APPROVED</td>
+					<td *ngIf="!encounter.approved" id="notApproved">NOT APPROVED</td>
 					<td>
 						<button color="accent" 
                                 (click)="deleteEncounter(encounter.id)" 
@@ -65,6 +68,13 @@
                                 [disabled]="encounter.status !== 'Active'">
 							<mat-icon>book</mat-icon>
 						</button>
+						<button color="primary" 
+                                (click)="approveEncounter(encounter.id)" 
+                                mat-icon-button 
+                                matTooltip="Approve!"
+                                [disabled]="encounter.approved">
+							<mat-icon>check_circle</mat-icon>
+						</button>
 					</td>
 				</tr>
 				<tr>
@@ -78,6 +88,7 @@
 	<xp-encounter-form *ngIf="showForm"
                         [encounter]="selectedEncounter"
                         [shouldEdit]="shouldEdit"
+						[shouldApprove]="true"
                         (encounterUpdated)="loadEncounters()"></xp-encounter-form>
 </div>
 </div>

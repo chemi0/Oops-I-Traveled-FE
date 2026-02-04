@@ -81,4 +81,16 @@ export class EncounterControlsComponent implements OnInit {
     });
   }
 
+  approveEncounter(id: number): void {
+    if (this.encounters.find(e => e.id === id)?.approved) {
+      console.warn("Can only approve encounters that aren't already approved!")
+      return;
+    }
+
+    this.encountersService.approve(id).subscribe({
+      next: () => this.loadEncounters(),
+      error: err => console.error('Error approving encounter:', err)
+    });
+  }
+
 }

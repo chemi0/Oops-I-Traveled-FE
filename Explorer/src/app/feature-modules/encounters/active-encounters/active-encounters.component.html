@@ -1,7 +1,26 @@
+<div class="form-overlay" *ngIf="showForm">
+  <div class="form-card">
+    <xp-encounter-form class="encounterForm"
+                       (encounterUpdated)="close()"
+                       [shouldApprove]="false"></xp-encounter-form>
+  </div>
+</div>
 <div class="active-encounters-container">
   <div class="header-section">
-    <h1>My Active Encounters</h1>
-    <p class="subtitle">Track and complete your ongoing encounters</p>
+    <div>
+      <h1>My Active Encounters</h1>
+      <p class="subtitle">Track and complete your ongoing encounters</p>
+    </div>
+
+    <div class="button-container" 
+        [matTooltip]="stats?.level !== 10 ? 'You need to be level 10 to unlock this!' : ''">
+      <button mat-raised-button 
+              class="makeButton" 
+              [disabled]="stats?.level !== 10"
+              (click)="makeEncounter()">
+        Make your own encounter!
+      </button>
+    </div>
   </div>
   <hr>
 

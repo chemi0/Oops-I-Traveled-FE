@@ -46,6 +46,25 @@
         </ul>
       </div>
 
+      <div *ngIf="selectedEncounter.type === 'Location'" style="margin-top: 10px; padding: 10px; background-color: #f5f5f5; border-radius: 4px;">
+        <div *ngIf="selectedEncounter.imagePath" class="encounter-image">
+              <img [src]="'https://localhost:44333/' + selectedEncounter.imagePath" 
+                  [alt]="selectedEncounter.title" 
+                  class="encounter-img"
+                  onerror="this.style.display='none'">
+            </div>
+            <div class="location-encounter-details">
+              <p><mat-icon class="challenge-icon">emoji_events</mat-icon>
+                Hidden Location Challenge
+              </p>
+              
+              <div class="treasure-status searching">
+                <mat-icon>search</mat-icon>
+                <span>Search the area to find the hidden location...</span>
+              </div>
+            </div>
+      </div>
+
       <div *ngIf="isAlreadyActivated" style="margin-top: 15px; padding: 10px; background-color: #d1ecf1; border-radius: 4px;">
         <mat-icon style="color: #0c5460; vertical-align: middle;">info</mat-icon>
         <span style="color: #0c5460;"> You activated this encounter</span>
