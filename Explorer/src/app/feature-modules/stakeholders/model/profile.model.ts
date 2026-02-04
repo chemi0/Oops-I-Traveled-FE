@@ -13,7 +13,7 @@ export interface PersonInfo {
     quote?: string;
 }
 export interface TouristProfile {
-    id?: number;
+    userId?: number;
     username: string,
     name: string,
     email: string,
@@ -34,7 +34,7 @@ export interface TouristProfile {
 }
 
 export interface AuthorProfile {
-    id?: number;
+    userId?: number;
     username: string,
     name: string,
     email: string,

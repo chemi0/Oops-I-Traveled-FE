@@ -8,7 +8,9 @@
                     class="img-rounded profile-avatar-img">
                 <!-- Active map marker overlay -->
                 <div
-                    class="active-marker hover-lift"
+                    [ngClass]="{'hover-lift': isViewingOwnProfile()}"
+                    [ngStyle]="{'cursor': isViewingOwnProfile() ? 'pointer' : 'default'}"
+                    class="active-marker"
                     *ngIf="isTourist(profile) && profile?.activeMapMarker"
                     (click)="openMarkerCollection($event, markerDiv)"
                     #markerDiv
@@ -24,14 +26,14 @@
             <!-- Marker menu - Tourist only -->
             <xp-map-marker-menu 
             #mapMarkerMenu
-            *ngIf="isTourist(profile) && showMapMarkerMenu"
+            *ngIf="isTourist(profile) && showMapMarkerMenu && isViewingOwnProfile()"
             [ngStyle]="{'top': menuPosition.top, 'left': menuPosition.left, 'position': 'absolute'}"
             [markerCollection]="profile.mapMarkers"
             [activeMarker]="profile.activeMapMarker"
             (activeMarkerChanged)="onActiveMarkerChanged($event)"
             (click)="$event.stopPropagation()"
             ></xp-map-marker-menu>
-            <div class="profile-actions">
+            <div class="profile-actions" *ngIf="isViewingOwnProfile()">
                 <button mat-flat-button color="primary" (click)="onEditClicked(profile)" class="btn-primary">
                     Edit Profile
                 </button>

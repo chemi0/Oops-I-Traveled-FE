@@ -165,6 +165,13 @@ export class ProfileComponent implements OnInit {
         return plain.length > 100 ? plain.slice(0, 100) + '...' : plain;
     }
 
+    // Other utils
+    isViewingOwnProfile(): boolean {
+        const currentUser = this.authService.user$.value;
+        if (!currentUser || !this.profile) return false;
+        return currentUser.id === this.profile.userId;
+    }
+
     viewBlog(blog: Blog): void{
         this.router.navigate(['/blogs', blog.id]);
     }

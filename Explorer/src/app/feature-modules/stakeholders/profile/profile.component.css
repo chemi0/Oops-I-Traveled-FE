@@ -73,12 +73,6 @@
   object-fit: contain;
 }
 
-.active-marker:hover {
-  transform: scale(1.08);
-  box-shadow: var(--shadow-medium);
-}
-
-
 .wallet-info-minimal {
     background: var(--color-bg-card);
     padding: var(--space-xs) var(--space-md);
@@ -226,7 +220,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
     margin: 0 10px;
     user-select: none;
     box-shadow: var(--shadow-soft);
