@@ -1,4 +1,68 @@
-*{
-  margin-top: 10px;
-  margin-bottom: 10px;
+:host {
+  display: block;
+  color: var(--color-text-main);
+}
+
+* {
+  margin-top: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.tours-list-card {
+  background: var(--color-bg-card);
+  color: var(--color-text-main);
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.no-data {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  justify-content: center;
+  padding: var(--space-lg);
+  color: var(--color-text-secondary);
+}
+
+.no-data mat-icon {
+  color: var(--color-primary);
+}
+
+.no-data p {
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.description-cell {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+
+/* Material table overrides */
+::ng-deep .tours-list-card .mat-mdc-card {
+  background: var(--color-bg-card);
+  color: var(--color-text-main);
+}
+
+::ng-deep .tours-list-card .mat-mdc-header-cell {
+  color: var(--color-text-main);
+  background: var(--color-bg-muted);
+}
+
+::ng-deep .tours-list-card .mat-mdc-cell {
+  color: var(--color-text-main);
+  border-bottom-color: var(--color-border-soft);
+}
+
+::ng-deep .tours-list-card .mat-mdc-card-title {
+  color: var(--color-text-main) !important;
+}
+
+::ng-deep .tours-list-card .mat-mdc-row:hover {
+  background: var(--color-bg-muted);
 }
