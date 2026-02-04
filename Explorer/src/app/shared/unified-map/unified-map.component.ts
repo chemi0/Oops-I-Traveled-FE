@@ -77,7 +77,7 @@ export class UnifiedMapComponent implements OnInit, OnChanges  {
     this.facilityService.getFacilities().subscribe((facilityPaged: PagedResults<Facility>) => {
       this.facilities = facilityPaged.results;
     });
-    this.restaurantService.getBestNearby(45.2671, 19.8335, 10, 20).subscribe((restaurants: Restaurant[]) => {
+    this.restaurantService.getBestNearby(45.2671, 19.8335, 10000000000000, 1000).subscribe((restaurants: Restaurant[]) => {
       this.restaurants = restaurants;
     });
     this.encounterService.getActive().subscribe((encounters: Encounter[]) => {
