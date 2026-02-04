@@ -39,12 +39,9 @@ import { TourMapMarkerFormComponent } from './tour-map-marker-form/tour-map-mark
 @NgModule({
   declarations: [
     MyToursComponent,
-    MyToursComponent,
     ToursListComponent,
     ToursFormComponent,
     TourKeypointsFormComponent,
-    ToursListComponent,
-    ToursFormComponent,
     FilterEquipmentPipe, // ovo je za filtriranje teksta unutar html-a
     TourEquipmentSelectorComponent,
     TransportTimeComponent,
@@ -66,6 +63,7 @@ import { TourMapMarkerFormComponent } from './tour-map-marker-form/tour-map-mark
     NgChartsModule,
     TourInfoModule,
     AdministrationModule,
+
   ],
   exports: [
     MyToursComponent,

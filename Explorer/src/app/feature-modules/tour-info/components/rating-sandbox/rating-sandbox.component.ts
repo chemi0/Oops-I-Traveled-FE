@@ -8,7 +8,7 @@ import { Rating } from '../../models/rating.model';
 })
 export class RatingSandboxComponent {
   usePanel = false; // <-- toggle switch state
-  tourId = 5;
+  tourId = 1;
 
   currentUserId = 123;
 

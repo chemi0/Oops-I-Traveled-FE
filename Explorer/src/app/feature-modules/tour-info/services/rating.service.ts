@@ -45,12 +45,10 @@ export class RatingService {
 
 
   /** CREATE rating */
-  create(rating: Rating): Observable<Rating> {
-    return this.http.post<Rating>(
-      environment.apiHost + this.apiUrl,
-      rating
-    );
+  create(rating: Partial<Rating>): Observable<Rating> {
+    return this.http.post<Rating>(environment.apiHost + this.apiUrl, rating);
   }
+
 
   /** UPDATE rating */
   update(rating: Rating): Observable<Rating> {

@@ -306,6 +306,15 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
         
     });
   }
+  goToRateTour(): void {
+    if (!this.tourExecution) return;
+
+    this.router.navigate([
+      '/tour-rating',
+      this.tourExecution.id
+    ]);
+  }
+
 
   private loadTourKeypoints(tourId: number): void {
     this.tourService.getTourById(tourId).subscribe({

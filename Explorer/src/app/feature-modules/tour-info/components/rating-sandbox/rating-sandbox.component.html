@@ -1,8 +1,10 @@
 <h2>Sandbox Toggle</h2>
+
 <label>
   <input type="checkbox" [(ngModel)]="usePanel" />
   Use Rating Panel
 </label>
+
 <label>
   <input type="number" [(ngModel)]="tourId" />
   Tour ID
@@ -10,21 +12,22 @@
 
 <hr />
 
-<!-- Use RatingPanel if toggled -->
+<!-- HIS FEATURE: Rating Panel -->
 <app-rating-panel
   *ngIf="usePanel"
-  [tourId]="tourId"
-></app-rating-panel>
+  [tourId]="tourId">
+</app-rating-panel>
 
-<!-- Manual testing components -->
+<!-- YOUR FEATURE: Manual Sandbox -->
 <div *ngIf="!usePanel">
+
   <h2>Other user rating</h2>
   <app-rating-card
     [rating]="otherUserRating"
     [currentUserId]="currentUserId"
     (thumbsUp)="handleThumbsUp($event)"
-    (removeThumbsUp)="handleRemoveThumbsUp($event)"
-  ></app-rating-card>
+    (removeThumbsUp)="handleRemoveThumbsUp($event)">
+  </app-rating-card>
 
   <hr />
 
@@ -34,15 +37,16 @@
     [currentUserId]="currentUserId"
     (edit)="startEdit($event)"
     (thumbsUp)="handleThumbsUp($event)"
-    (removeThumbsUp)="handleRemoveThumbsUp($event)"
-  ></app-rating-card>
+    (removeThumbsUp)="handleRemoveThumbsUp($event)">
+  </app-rating-card>
 
+  <!-- YOUR EDIT COMPONENT -->
   <app-rating-edit
-    *ngIf="editingRating"
-    [rating]="editingRating"
-    (save)="saveEdit($event)"
-    (cancel)="cancelEdit()"
-  ></app-rating-edit>
+  *ngIf="editingRating as rating"
+  [rating]="rating"
+  (save)="saveEdit($event)"
+  (cancel)="cancelEdit()">
+</app-rating-edit>
 
   <hr />
 
@@ -52,6 +56,7 @@
     [currentUserId]="currentUserId"
     (edit)="startEdit($event)"
     (thumbsUp)="handleThumbsUp($event)"
-    (removeThumbsUp)="handleRemoveThumbsUp($event)"
-  ></app-rating-list>
+    (removeThumbsUp)="handleRemoveThumbsUp($event)">
+  </app-rating-list>
+
 </div>
