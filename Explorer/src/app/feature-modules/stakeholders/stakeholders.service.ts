@@ -5,7 +5,7 @@ import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Profile } from './model/profile.model';
-import { Journal } from './model/journal.model';
+import { AddCollaboratorRequestDto, Journal, JournalCreateDto } from './model/journal.model';
 import { TourPreference } from './tour-preference/model/tour-preference.model';
 import { Problem, ProblemMessage } from './model/problem.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -60,16 +60,16 @@ export class StakeholdersService {
     return this.http.put<MeetUp>(environment.apiHost + 'author/meetup/' + meetUp.id, meetUp);
   }
 
-  getMyJournals(): Observable<PagedResults<Journal>> {
-    return this.http.get<PagedResults<Journal>>(
-      environment.apiHost + 'tourist/journal/mine'
-    );
+  getMyJournals(): Observable<Journal[]> {
+    return this.http.get<Journal[]>(environment.apiHost + 'tourist/journal/mine');
   }
-  addJournal(journal: Journal): Observable<Journal> {
-    return this.http.post<Journal>(
-      environment.apiHost + 'tourist/journal',
-      journal
-    );
+ 
+  getJournalById(id: number) {
+    return this.http.get<Journal>(environment.apiHost + 'tourist/journal/' + id);
+  }
+
+  addJournal(dto: JournalCreateDto): Observable<Journal> {
+    return this.http.post<Journal>(environment.apiHost + 'tourist/journal', dto);
   }
   editJournal(
     id: number,
@@ -80,9 +80,30 @@ export class StakeholdersService {
       dto
     );
   }
-  deleteJournal(id: number): Observable<Journal> {
-    return this.http.delete<Journal>(
+  deleteJournal(id: number): Observable<void> {
+    return this.http.delete<void>(
       environment.apiHost + 'tourist/journal/' + id
+    );
+  }
+
+  publishJournal(id: number) {
+    return this.http.put(
+      environment.apiHost + 'tourist/journal/' + id + '/publish',
+      {}
+    );
+  }
+
+  addJournalCollaborator(journalId: number, collaboratorUsername: string) {
+    const body: AddCollaboratorRequestDto = { collaboratorUsername };
+    return this.http.post<Journal>(
+      environment.apiHost + `tourist/journal/${journalId}/collaborators`,
+      body
+    );
+  }
+
+  removeJournalCollaborator(journalId: number, collaboratorUserId: number) {
+    return this.http.delete<Journal>(
+      environment.apiHost + `tourist/journal/${journalId}/collaborators/${collaboratorUserId}`
     );
   }
 

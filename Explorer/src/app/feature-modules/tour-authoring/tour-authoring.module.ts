@@ -28,6 +28,10 @@ import { SalesListComponent } from './sales-list/sales-list.component';
 import { SaleFormComponent } from './sale-form/sale-form.component';
 import { BundlesComponent } from './bundles/bundles.component';
 import { BundleFormComponent } from './bundle-form/bundle-form.component';
+import { NgChartsModule } from 'ng2-charts';
+import { AllToursBrowserComponent } from './all-tours-browser/all-tours-browser.component';
+import { TourDetailsComponent } from './tour-details/tour-details.component';
+import { TourInfoModule } from '../tour-info/tour-info.module';
 
 @NgModule({
   declarations: [
@@ -44,14 +48,18 @@ import { BundleFormComponent } from './bundle-form/bundle-form.component';
     SalesListComponent,
     SaleFormComponent,
     BundlesComponent,
-    BundleFormComponent
+    BundleFormComponent,
+    AllToursBrowserComponent,
+    TourDetailsComponent
   ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     FormsModule,
     MaterialModule,
-    SharedModule
+    SharedModule,
+    NgChartsModule,
+    TourInfoModule
   ],
   exports: [
     MyToursComponent,

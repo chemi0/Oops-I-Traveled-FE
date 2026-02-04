@@ -2,15 +2,19 @@ import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { Rating } from '../../models/rating.model';
 
 @Component({
-  selector: 'xp-rating-edit',
+  selector: 'app-rating-edit',
   templateUrl: './rating-edit.component.html',
   styleUrls: ['./rating-edit.component.css']
 })
 export class RatingEditComponent implements OnInit {
 
+  /** Single rating to edit */
   @Input() rating!: Rating;
 
+  /** Emits the updated rating when saved */
   @Output() save = new EventEmitter<Rating>();
+
+  /** Emits when edit is cancelled */
   @Output() cancel = new EventEmitter<void>();
 
   editedStars = 0;

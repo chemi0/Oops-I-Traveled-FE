@@ -1,7 +1,7 @@
 <div class="blog-list-container">
   <div class="header-section">
     <h1>My Blogs</h1>
-    <button mat-raised-button color="primary" routerLink="/create-blog">
+    <button mat-raised-button color="primary" routerLink="/create-blog" class="create-blog-btn">
       <mat-icon>add</mat-icon>
       Create New Blog
     </button>
@@ -10,7 +10,7 @@
   
   <div *ngIf="blogs.length === 0" class="no-blogs">
     <p>You haven't created any blogs yet.</p>
-    <button mat-raised-button color="accent" routerLink="/create-blog">Create Your First Blog</button>
+    <button mat-raised-button color="accent" routerLink="/create-blog" class="create-blog-btn">Create Your First Blog</button>
   </div>
 
   <div class="blog-cards">

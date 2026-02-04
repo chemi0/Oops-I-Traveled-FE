@@ -25,6 +25,7 @@ import { MeetupComponent } from 'src/app/feature-modules/stakeholders/meetup/mee
 import { ProfileComponent } from 'src/app/feature-modules/stakeholders/profile/profile.component';
 import { JournalComponent } from 'src/app/feature-modules/stakeholders/journals/journals.component';
 import { JournalFormComponent } from 'src/app/feature-modules/stakeholders/journals/journal-form/journal-form.component';
+import { JournalDetailsComponent } from 'src/app/feature-modules/stakeholders/journals/journal-details/journal-details.component';
 import { TourPreferenceComponent } from 'src/app/feature-modules/stakeholders/tour-preference/tour-preference-form/tour-preference.component';
 import { NotificationsComponent } from 'src/app/feature-modules/stakeholders/notifications/notifications.component';
 import { AuthorProblemsComponent } from 'src/app/feature-modules/stakeholders/author-problems/author-problems.component';
@@ -35,6 +36,8 @@ import { MyToursComponent } from 'src/app/feature-modules/tour-authoring/my-tour
 import { SalesListComponent } from 'src/app/feature-modules/tour-authoring/sales-list/sales-list.component';
 import { SaleFormComponent } from 'src/app/feature-modules/tour-authoring/sale-form/sale-form.component';
 import { BundlesComponent } from 'src/app/feature-modules/tour-authoring/bundles/bundles.component';
+import { AllToursBrowserComponent } from 'src/app/feature-modules/tour-authoring/all-tours-browser/all-tours-browser.component';
+import { TourDetailsComponent } from 'src/app/feature-modules/tour-authoring/tour-details/tour-details.component';
 
 // Shopping cart
 import { ToursBrowserComponent } from 'src/app/feature-modules/shopping-cart/components/tours-browser/tours-browser.component';
@@ -61,8 +64,7 @@ import { TourRatingComponent } from 'src/app/feature-modules/tour-info/component
 
 // Local Foods  
 import { LocalFoodsComponent } from '../../feature-modules/local-foods/local-foods.component';
-
-
+import { UnifiedMapComponent } from 'src/app/shared/unified-map/unified-map.component';
 const routes: Routes = [
   // Default
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -71,9 +73,12 @@ const routes: Routes = [
   { path: 'home', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegistrationComponent },
+  { path: 'unified-map', component: UnifiedMapComponent },
 
   // Shopping cart
-  { path: 'browse', component: ToursBrowserComponent, canActivate: [AuthGuard] },
+  { path: 'browse', component: AllToursBrowserComponent },
+  { path: 'tour-details/:id', component: TourDetailsComponent },
+  { path: 'shopping-cart', component: ToursBrowserComponent, canActivate: [AuthGuard] },
   { path: 'tokens', component: TokensComponent, canActivate: [AuthGuard] },
   { path: 'bundle-browser', component: BundlesBrowserComponent, canActivate: [AuthGuard] },
 
@@ -127,6 +132,8 @@ const routes: Routes = [
   { path: 'journals', component: JournalComponent, canActivate: [AuthGuard] },
   { path: 'journals/new', component: JournalFormComponent, canActivate: [AuthGuard] },
   { path: 'journals/edit/:id', component: JournalFormComponent, canActivate: [AuthGuard] },
+  { path: 'journals/:id', component: JournalDetailsComponent, canActivate: [AuthGuard] },
+
 
   // Tour execution
   { path: 'tourist-map', component: TouristMapComponent, canActivate: [AuthGuard] },
