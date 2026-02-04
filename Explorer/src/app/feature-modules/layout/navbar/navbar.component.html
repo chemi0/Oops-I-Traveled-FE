@@ -25,11 +25,7 @@
         <span>View Map</span>
       </button>
 
-      <button
-        *ngIf="user?.role === 'tourist'"
-        mat-menu-item
-        routerLink="/encounter-map"
-      >
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/encounter-map">
         <mat-icon>star</mat-icon>
         <span>Encounters Map</span>
       </button>
@@ -74,20 +70,12 @@
         <span>Purchased Tours</span>
       </button>
 
-      <button
-        *ngIf="user?.role === 'tourist'"
-        mat-menu-item
-        routerLink="/active-encounters"
-      >
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/active-encounters">
         <mat-icon>star</mat-icon>
         <span>My Active Encounters</span>
       </button>
 
-      <button
-        *ngIf="user?.role === 'tourist'"
-        mat-menu-item
-        routerLink="/journals"
-      >
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/journals">
         <mat-icon>menu_book</mat-icon>
         <span>Tour Journals</span>
       </button>
@@ -269,6 +257,11 @@
 
     <!-- Desna strana: Notifikacije i Auth dugmad -->
     <div class="right-side-actions">
+      <!-- THEME TOGGLE -->
+      <button mat-icon-button (click)="toggleTheme()" matTooltip="Toggle Light/Dark Mode" class="theme-toggle">
+        <mat-icon>{{ themeService.isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+
       <!-- NOTIFICATIONS -->
       <button *ngIf="isLoggedIn && isAuthorOrTourist" mat-icon-button class="notification-bell"
         (click)="toggleNotificationPanel()" matTooltip="Notifications">
@@ -305,17 +298,15 @@
       <mat-icon>close</mat-icon>
     </button>
   </div>
-  
+
   <div class="notification-list">
     <div *ngIf="unreadNotifications.length === 0" class="no-notifications">
       <mat-icon>notifications_none</mat-icon>
       <p>No new notifications</p>
     </div>
-    
-    <div *ngFor="let notification of unreadNotifications" 
-         class="notification-item"
-         [ngClass]="getNotificationClass(notification.type)"
-         (click)="openNotification(notification)">
+
+    <div *ngFor="let notification of unreadNotifications" class="notification-item"
+      [ngClass]="getNotificationClass(notification.type)" (click)="openNotification(notification)">
       <mat-icon class="notification-icon">{{ getNotificationIcon(notification.type) }}</mat-icon>
       <div class="notification-content">
         <p class="notification-text">{{ notification.message }}</p>
@@ -323,7 +314,7 @@
       </div>
     </div>
   </div>
-  
+
   <div class="notification-footer">
     <button mat-button color="primary" (click)="viewAllNotifications()">
       View All Notifications

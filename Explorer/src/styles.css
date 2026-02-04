@@ -1,67 +1,83 @@
 /* 1. Root promenljive boja, spacing, radius */
 
 :root {
-  /* boje */
-  --color-bg-main: #121212;
-  --color-bg-secondary: #2a2a2a;
-  --color-bg-muted: #3a3a3a;
-  --color-bg-card: #333333;
-
+  /* Common variables */
   --color-primary: #6C63FF;
   --color-primary-dark: #5A52D5;
   --color-primary-soft: #8B85FF;
-  --color-accent: #A9A9B2;
+  --color-accent: #FF8BA7;
+  /* Soft pinkish accent */
+  --color-orange: #FF8C00;
+  /* Vibrant orange accent */
 
-  --color-text-main: #FFFFFF;
-  --color-text-secondary: #A9A9B2;
-  --color-text-disabled: #7C7582;
-  --color-text-muted: #A9A9B2;
-  --color-text-on-primary: #FFFFFF;
-
-  --color-border-soft: #3a3a3a;
-  --color-border-light: #4a4a4a;
-
-  /* navbar specific */
-  --color-navbar: #2D2A4E;
-
-  /* shadows */
-  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.06);
-  --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.12);
-
-  /* tipografija */
   --font-family-base: "Inter", "Roboto", "Segoe UI", system-ui, sans-serif;
   --font-size-base: 16px;
   --font-size-sm: 14px;
   --font-size-lg: 20px;
   --font-size-xl: 28px;
 
-  /* spacing */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 32px;
 
-  /* ostalo */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
+  --radius-sm: 40px;
+  /* More rounded as per modern trends */
+  --radius-md: 12px;
+  --radius-lg: 24px;
 
-  /* typography colors */
-  --typography-primary: #ffffff;
-  --typography-secondary: rgba(255, 255, 255, 0.7);
-  --typography-disabled: rgba(255, 255, 255, 0.5);
-  --typography-hint: rgba(255, 255, 255, 0.6);
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
 }
 
-/* 2. Globalni reset i osnovni stilovi */
+/* Light Theme Variables */
+.light-theme {
+  --color-bg-main: #F8F9FA;
+  --color-bg-secondary: #FFFFFF;
+  --color-bg-muted: #E9ECEF;
+  --color-bg-card: rgba(255, 255, 255, 0.8);
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+  --color-text-main: #1E1E2F;
+  --color-text-secondary: #4B3C6A;
+  --color-text-muted: #6C757D;
+  --color-text-on-primary: #FFFFFF;
+
+  --color-border-soft: rgba(0, 0, 0, 0.05);
+  --color-border-light: rgba(0, 0, 0, 0.1);
+
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.03);
+  --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.06);
+
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
 }
 
+/* Dark Theme Variables (Hyperflow inspired) */
+.dark-theme {
+  --color-bg-main: #1E1E2F;
+  /* Deep Navy from palette */
+  --color-bg-secondary: #12121D;
+  --color-bg-muted: #2D2A4E;
+  /* Deep Purple from palette */
+  --color-bg-card: rgba(45, 42, 78, 0.7);
+
+  --color-text-main: #FFFFFF;
+  --color-text-secondary: #A9A9B2;
+  --color-text-muted: #7C7582;
+  --color-text-on-primary: #FFFFFF;
+
+  --color-border-soft: rgba(255, 255, 255, 0.05);
+  --color-border-light: rgba(255, 255, 255, 0.1);
+
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+  --glass-bg: rgba(30, 30, 47, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Base Body Styles */
 body {
   margin: 0;
   font-family: var(--font-family-base);
@@ -69,6 +85,7 @@ body {
   line-height: 1.5;
   color: var(--color-text-main);
   background-color: var(--color-bg-main);
+  transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
 /* 3. Tipografija */
@@ -83,27 +100,47 @@ h5 {
   color: var(--color-text-main);
 }
 
+/* 3. Tipografija */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 var(--space-md);
+  font-weight: 700;
+  color: var(--color-text-main);
+  letter-spacing: -0.01em;
+}
+
 h1 {
   font-size: var(--font-size-xl);
+  line-height: 1.2;
 }
+
 h2 {
   font-size: 24px;
 }
+
 h3 {
   font-size: var(--font-size-lg);
 }
 
 p {
   margin: 0 0 var(--space-md);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 a {
   color: var(--color-primary);
   text-decoration: none;
+  transition: all var(--transition-fast);
 }
+
 a:hover {
-  text-decoration: underline;
+  color: var(--color-primary-soft);
+  text-decoration: none;
 }
 
 /* 4. Layout util klase, flex raspored */
@@ -128,38 +165,51 @@ a:hover {
 
 /* 5. Kartice, paneli */
 
+/* 5. Kartice, paneli */
+
 .card {
   background-color: var(--color-bg-card);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
   box-shadow: var(--shadow-soft);
   border: 1px solid var(--color-border-soft);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
 }
 
-/* 6. Dugmad, oslanja se na Angular Material mat-button klase */
+.card:hover {
+  box-shadow: var(--shadow-medium);
+}
+
+/* 6. Dugmad */
 
 .btn-primary {
-  background-color: var(--color-primary);
-  color: var(--color-text-on-primary);
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-on-primary) !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
 }
 
 .btn-primary:hover {
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-primary-dark) !important;
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
-  background-color: var(--color-primary);
-  color: var(--color-text-on-primary);
+  background-color: var(--color-orange) !important;
+  color: var(--color-text-on-primary) !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
 }
 
 .btn-secondary:hover {
-  background-color: var(--color-primary-dark);
+  filter: brightness(1.1);
+  transform: translateY(-1px);
 }
 
-/* koristiti uz mat-flat-button ili mat-stroked-button */
 .btn-success {
-  background-color: var(--color-primary);
-  color: var(--color-text-on-primary);
+  background-color: #10B981 !important;
+  color: var(--color-text-on-primary) !important;
+  border-radius: var(--radius-sm) !important;
 }
 
 /* 7. Margine i section spacing */
@@ -192,19 +242,28 @@ a:hover {
 .text-muted {
   color: var(--typography-secondary);
 }
+
 .text-center {
   text-align: center;
 }
+
 .text-bold {
   font-weight: 600;
 }
 
 /* Global text styling with typography variables */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   color: var(--typography-primary);
 }
 
-p, span, div {
+p,
+span,
+div {
   color: var(--typography-primary);
 }
 
@@ -233,7 +292,8 @@ a:hover {
 }
 
 /* Code and preformatted text */
-code, pre {
+code,
+pre {
   color: var(--typography-primary);
   background-color: var(--color-bg-muted);
   padding: 2px 4px;
@@ -250,7 +310,8 @@ blockquote {
 }
 
 /* Lists */
-ul, ol {
+ul,
+ol {
   color: var(--typography-primary);
 }
 
@@ -398,11 +459,11 @@ app-login ::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
   color: var(--color-text-main);
 }
 
-.mat-mdc-radio-button .mdc-radio__native-control:checked + .mdc-radio__background .mdc-radio__outer-circle {
+.mat-mdc-radio-button .mdc-radio__native-control:checked+.mdc-radio__background .mdc-radio__outer-circle {
   border-color: var(--color-primary) !important;
 }
 
-.mat-mdc-radio-button .mdc-radio__native-control:checked + .mdc-radio__background .mdc-radio__inner-circle {
+.mat-mdc-radio-button .mdc-radio__native-control:checked+.mdc-radio__background .mdc-radio__inner-circle {
   background-color: var(--color-primary) !important;
 }
 
@@ -481,12 +542,10 @@ app-login ::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    135deg,
-    rgba(18, 18, 18, 0.8) 0%,
-    rgba(42, 42, 42, 0.7) 50%,
-    rgba(108, 99, 255, 0.3) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(30, 30, 47, 0.9) 0%,
+      rgba(108, 99, 255, 0.4) 50%,
+      rgba(255, 140, 0, 0.2) 100%);
   z-index: 2;
 }
 
@@ -494,18 +553,16 @@ app-login ::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
 .hero-search-box {
   position: relative;
   z-index: 3;
-  background: rgba(75, 60, 106, 0.95);
+  background: var(--glass-bg);
   backdrop-filter: blur(20px);
-  border-radius: 24px;
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-lg);
   padding: 3rem;
   max-width: 600px;
   width: 100%;
   text-align: center;
-  box-shadow: 
-    0 20px 60px rgba(0, 0, 0, 0.3),
-    0 0 120px rgba(108, 99, 255, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-medium);
+  border: 1px solid var(--glass-border);
   animation: floatIn 1s ease-out;
 }
 
@@ -514,6 +571,7 @@ app-login ::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -536,10 +594,10 @@ app-login ::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
 }
 
 .explorer-title {
-  font-size: 2.5rem;
-  font-weight: 700;
+  font-size: 3rem;
+  font-weight: 800;
   margin: 0;
-  background: linear-gradient(135deg, var(--color-primary) 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-orange) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -584,7 +642,7 @@ app-login ::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
 .search-input:focus {
   border-color: var(--color-primary);
   background: rgba(255, 255, 255, 0.15);
-  box-shadow: 
+  box-shadow:
     0 0 20px rgba(108, 99, 255, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
@@ -840,11 +898,9 @@ app-login ::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
 /* CTA Section */
 .cta-section {
   padding: 5rem 0;
-  background: linear-gradient(
-    135deg,
-    var(--color-bg-secondary) 0%,
-    var(--color-bg-card) 100%
-  );
+  background: linear-gradient(135deg,
+      var(--color-bg-secondary) 0%,
+      var(--color-bg-card) 100%);
   color: var(--color-text-main);
   text-align: center;
 }

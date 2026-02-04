@@ -10,6 +10,8 @@ import {
 import { interval, Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 
+import { ThemeService } from 'src/app/infrastructure/theme/theme.service';
+
 @Component({
   selector: 'xp-navbar',
   templateUrl: './navbar.component.html',
@@ -27,8 +29,13 @@ export class NavbarComponent implements OnInit, OnDestroy {
   constructor(
     private authService: AuthService,
     private stakeholdersService: StakeholdersService,
-    private router: Router
-  ) {}
+    private router: Router,
+    public themeService: ThemeService
+  ) { }
+
+  toggleTheme(): void {
+    this.themeService.toggleTheme();
+  }
 
   ngOnInit(): void {
     this.authService.user$.subscribe((user) => {
