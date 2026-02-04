@@ -13,3 +13,27 @@ div {
 p {
     margin-top: 10px;
 }
+
+.passkey-divider {
+    display: flex;
+    align-items: center;
+    margin: 16px 0;
+    gap: 12px;
+}
+
+.passkey-divider mat-divider {
+    flex: 1;
+}
+
+.divider-text {
+    color: rgba(0, 0, 0, 0.54);
+    font-size: 14px;
+}
+
+.passkey-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}

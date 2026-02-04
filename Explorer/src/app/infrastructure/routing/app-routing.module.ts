@@ -60,6 +60,7 @@ import { ActiveEncountersComponent } from 'src/app/feature-modules/encounters/ac
 // Local Foods  
 import { LocalFoodsComponent } from '../../feature-modules/local-foods/local-foods.component';
 import { UnifiedMapComponent } from 'src/app/shared/unified-map/unified-map.component';
+import { PasskeyManagementComponent } from 'src/app/infrastructure/auth/passkey-management/passkey-management.component';
 const routes: Routes = [
   // Default
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -141,6 +142,9 @@ const routes: Routes = [
 
   // Preferences
   { path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
+
+  // Passkeys
+  { path: 'passkeys', component: PasskeyManagementComponent, canActivate: [AuthGuard] },
 
   // Local Foods
   { path: 'local-foods', component: LocalFoodsComponent }, // svi (autor + turist)
