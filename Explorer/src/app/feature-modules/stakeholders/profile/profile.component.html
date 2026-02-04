@@ -52,6 +52,11 @@
             *ngIf="isTourist(profile)">
                 <p>Level {{profile.level}}</p>
             </div>
+            <div
+            class="title"
+            *ngIf="isAuthor(profile)">
+                <p>Author</p>
+            </div>
         </div>
 
         <div class="profile-details-section" *ngIf="profile.biography || profile.quote">

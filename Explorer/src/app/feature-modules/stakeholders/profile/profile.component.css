@@ -347,6 +347,11 @@
     font-weight: bold;
 }
 
+.title p{
+    font-size:medium;
+    font-weight: bold;
+}
+
 .blog-item.placeholder {
     display: flex;
     align-items: center;   /* vertical centering */
