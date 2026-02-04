@@ -444,11 +444,54 @@ td {
 
 /* Select dropdown */
 .mat-mdc-select-value {
-  color: var(--typography-primary) !important;
+  color: var(--color-text-main) !important;
 }
 
 .mat-mdc-select-arrow {
-  color: var(--typography-secondary) !important;
+  color: var(--color-text-secondary) !important;
+}
+
+/* Material Select Overlay Panels */
+.mat-mdc-select-panel {
+  background-color: var(--color-bg-secondary) !important;
+}
+
+.mat-mdc-option {
+  background-color: var(--color-bg-secondary) !important;
+}
+
+.mat-mdc-option .mdc-list-item__primary-text {
+  color: var(--color-text-main) !important;
+}
+
+.mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+  background-color: var(--color-bg-muted) !important;
+}
+
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled) {
+  background-color: var(--color-primary-soft) !important;
+}
+
+.mat-mdc-option.mdc-list-item--selected .mdc-list-item__primary-text {
+  color: var(--color-text-on-primary) !important;
+}
+
+/* Material Menu Panels */
+.mat-mdc-menu-panel {
+  background-color: var(--color-bg-secondary) !important;
+  border: 1px solid var(--color-border-light) !important;
+}
+
+.mat-mdc-menu-item {
+  color: var(--color-text-main) !important;
+}
+
+.mat-mdc-menu-item .mat-icon {
+  color: var(--color-text-secondary) !important;
+}
+
+.mat-mdc-menu-item:hover:not([disabled]) {
+  background-color: var(--color-bg-muted) !important;
 }
 
 /* Checkbox */
