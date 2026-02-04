@@ -9,8 +9,23 @@
             <input matInput formControlName="password" type="password"/>
         </mat-form-field>
     <button color="primary" type="submit" (click)="login()" mat-raised-button>Login</button>
+
+    <div class="passkey-divider" *ngIf="passkeySupported">
+        <mat-divider></mat-divider>
+        <span class="divider-text">or</span>
+        <mat-divider></mat-divider>
+    </div>
+
+    <button *ngIf="passkeySupported"
+            type="button"
+            mat-stroked-button
+            (click)="loginWithPasskey()"
+            [disabled]="passkeyLoading"
+            class="passkey-btn">
+        <mat-icon>fingerprint</mat-icon>
+        {{ passkeyLoading ? 'Authenticating...' : 'Login with Passkey' }}
+    </button>
+
     <p>Don't have an account yet?<a href="/register">Sign Up</a></p>
     </div>
 </form>
-
-

@@ -1,0 +1,73 @@
+<div class="passkey-container">
+  <h2>Passkeys</h2>
+
+  <div *ngIf="!passkeySupported" class="not-supported">
+    <mat-icon>warning</mat-icon>
+    <span>Your browser does not support passkeys.</span>
+  </div>
+
+  <div *ngIf="passkeySupported">
+    <div class="register-section">
+      <mat-form-field>
+        <mat-label>Device name (optional)</mat-label>
+        <input matInput [(ngModel)]="newDeviceName" placeholder="e.g. My Laptop"/>
+      </mat-form-field>
+      <button mat-raised-button color="primary"
+              (click)="registerNewPasskey()"
+              [disabled]="registering">
+        <mat-icon>fingerprint</mat-icon>
+        {{ registering ? 'Registering...' : 'Register New Passkey' }}
+      </button>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <div *ngIf="loading" class="loading">
+      <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+    </div>
+
+    <div *ngIf="!loading && passkeys.length === 0" class="empty-state">
+      <p>No passkeys registered yet. Register one above to enable passwordless login.</p>
+    </div>
+
+    <mat-card *ngFor="let passkey of passkeys" class="passkey-card">
+      <mat-card-content>
+        <div class="passkey-row">
+          <div class="passkey-info">
+            <mat-icon class="passkey-icon">key</mat-icon>
+            <div class="passkey-details">
+              <div *ngIf="editingId !== passkey.id" class="passkey-name">
+                {{ passkey.deviceName || 'Unnamed Passkey' }}
+              </div>
+              <mat-form-field *ngIf="editingId === passkey.id" class="edit-field">
+                <input matInput [(ngModel)]="editName" (keyup.enter)="saveRename(passkey)" (keyup.escape)="cancelEditing()"/>
+              </mat-form-field>
+              <div class="passkey-meta">
+                Created: {{ passkey.createdAt | date:'medium' }}
+                <span *ngIf="passkey.lastUsedAt"> | Last used: {{ passkey.lastUsedAt | date:'medium' }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="passkey-actions">
+            <ng-container *ngIf="editingId !== passkey.id">
+              <button mat-icon-button (click)="startEditing(passkey)" matTooltip="Rename">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="deletePasskey(passkey)" matTooltip="Delete">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </ng-container>
+            <ng-container *ngIf="editingId === passkey.id">
+              <button mat-icon-button color="primary" (click)="saveRename(passkey)" matTooltip="Save">
+                <mat-icon>check</mat-icon>
+              </button>
+              <button mat-icon-button (click)="cancelEditing()" matTooltip="Cancel">
+                <mat-icon>close</mat-icon>
+              </button>
+            </ng-container>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
