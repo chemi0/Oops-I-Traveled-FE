@@ -31,6 +31,32 @@
 
   --transition-fast: 0.2s ease;
   --transition-normal: 0.3s ease;
+
+  /* Default/fallback theme colors (light theme as default) */
+  --color-bg-main: #F8F9FA;
+  --color-bg-secondary: #FFFFFF;
+  --color-bg-muted: #E9ECEF;
+  --color-bg-card: rgba(255, 255, 255, 0.8);
+
+  --color-text-main: #1E1E2F;
+  --color-text-secondary: #4B3C6A;
+  --color-text-muted: #6C757D;
+  --color-text-on-primary: #FFFFFF;
+
+  --color-border-soft: rgba(0, 0, 0, 0.05);
+  --color-border-light: rgba(0, 0, 0, 0.1);
+
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.03);
+  --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.06);
+
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+
+  /* Typography colors (fallback) */
+  --typography-primary: #1E1E2F;
+  --typography-secondary: #4B3C6A;
+  --typography-disabled: #9E9E9E;
+  --typography-hint: #6C757D;
 }
 
 /* Light Theme Variables */
@@ -53,6 +79,12 @@
 
   --glass-bg: rgba(255, 255, 255, 0.7);
   --glass-border: rgba(255, 255, 255, 0.3);
+
+  /* Typography colors */
+  --typography-primary: #1E1E2F;
+  --typography-secondary: #4B3C6A;
+  --typography-disabled: #9E9E9E;
+  --typography-hint: #6C757D;
 }
 
 /* Dark Theme Variables (Hyperflow inspired) */
@@ -77,6 +109,12 @@
 
   --glass-bg: rgba(30, 30, 47, 0.7);
   --glass-border: rgba(255, 255, 255, 0.1);
+
+  /* Typography colors */
+  --typography-primary: #FFFFFF;
+  --typography-secondary: #A9A9B2;
+  --typography-disabled: #5C5C5C;
+  --typography-hint: #7C7582;
 }
 
 /* Base Body Styles */
