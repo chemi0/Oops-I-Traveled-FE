@@ -60,13 +60,3 @@ mat-form-field {
 button {
   min-width: 120px;
 }
-
-/* Material card overrides */
-::ng-deep .sale-form-container .mat-mdc-card {
-  background: var(--color-bg-card);
-  color: var(--color-text-main);
-}
-
-::ng-deep .sale-form-container .mat-mdc-card-title {
-  color: var(--color-text-main) !important;
-}

@@ -565,9 +565,90 @@ app-login ::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
   border-color: var(--color-border-soft) !important;
 }
 
-/* Date picker */
+/* Date picker — toggle */
 .mat-mdc-datepicker-toggle {
   color: var(--color-primary) !important;
+}
+
+/* Date picker — popup panel (rendered in CDK overlay) */
+.mat-datepicker-popup {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-medium);
+  border: 1px solid var(--color-border-light);
+}
+
+.mat-datepicker-content {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-md);
+}
+
+/* Calendar header: month/year text and nav arrows */
+.mat-calendar-header {
+  padding-top: var(--space-sm);
+}
+
+.mat-calendar-period-button {
+  color: var(--color-text-main) !important;
+  font-weight: 600;
+}
+
+.mat-calendar-navigation-button {
+  color: var(--color-text-secondary) !important;
+}
+
+.mat-calendar-navigation-button:hover {
+  background-color: var(--color-bg-muted) !important;
+}
+
+/* Day-of-week header row (Mon Tue Wed …) */
+.mat-calendar-table-header th {
+  color: var(--color-text-muted) !important;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+/* Every day cell */
+.mat-calendar-body-cell-content {
+  color: var(--color-text-main) !important;
+  border-radius: 50%;
+}
+
+/* Hover */
+.mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover .mat-calendar-body-cell-content {
+  background-color: var(--color-bg-muted) !important;
+  color: var(--color-text-main) !important;
+}
+
+/* Today's date — subtle outline */
+.mat-calendar-body-today .mat-calendar-body-cell-content {
+  border: 2px solid var(--color-primary) !important;
+  font-weight: 700;
+}
+
+/* Selected date — filled primary */
+.mat-calendar-body-selected .mat-calendar-body-cell-content {
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-on-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* Today + selected combined */
+.mat-calendar-body-today.mat-calendar-body-selected .mat-calendar-body-cell-content {
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-on-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* Disabled dates */
+.mat-calendar-body-disabled .mat-calendar-body-cell-content {
+  color: var(--color-text-muted) !important;
+  opacity: 0.5;
+}
+
+/* Out-of-range dates (greyed siblings) */
+.mat-calendar-body-out-range .mat-calendar-body-cell-content {
+  color: var(--color-text-muted) !important;
+  opacity: 0.4;
 }
 
 /* Dialogs */
