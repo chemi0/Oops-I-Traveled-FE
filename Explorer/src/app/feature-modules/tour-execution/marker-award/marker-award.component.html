@@ -1,0 +1,8 @@
+<div class="marker-award-container" [class.collecting]="isCollecting">
+  <img [src]="starburstUrl" class="starburst-bg">
+  <div class="img-container">
+    <img *ngIf="awardedMarker" [src]="awardedMarker.imageUrl" alt="marker" class="marker-img">
+  </div>
+  <p class="award-text grow">New marker!</p>
+  <button mat-raised-button class="collect-button grow" (click)="collectMarker()">Collect</button>
+</div>

@@ -49,12 +49,34 @@
     color: var(--color-bg-muted);
 }
 
-.edit-avatar-fab {
-    position: absolute;
-    bottom: 5px;
-    right: 5px;
-    transform: scale(0.9);
+.active-marker {
+  position: absolute;
+  bottom: -15px;
+  right: -15px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--color-bg-card);
+  border: 2px solid var(--color-primary);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
+
+.active-marker img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.active-marker:hover {
+  transform: scale(1.08);
+  box-shadow: var(--shadow-medium);
+}
+
 
 .wallet-info-minimal {
     background: var(--color-bg-card);

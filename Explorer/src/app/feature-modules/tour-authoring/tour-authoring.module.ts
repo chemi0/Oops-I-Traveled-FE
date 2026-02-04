@@ -32,16 +32,16 @@ import { NgChartsModule } from 'ng2-charts';
 import { AllToursBrowserComponent } from './all-tours-browser/all-tours-browser.component';
 import { TourDetailsComponent } from './tour-details/tour-details.component';
 import { TourInfoModule } from '../tour-info/tour-info.module';
+import { LocalPlacesComponent } from './local-places/local-places.component';
+import { AdministrationModule } from '../administration/administration.module';
+import { TourMapMarkerFormComponent } from './tour-map-marker-form/tour-map-marker-form.component';
 
 @NgModule({
   declarations: [
     MyToursComponent,
-    MyToursComponent,
     ToursListComponent,
     ToursFormComponent,
     TourKeypointsFormComponent,
-    ToursListComponent,
-    ToursFormComponent,
     FilterEquipmentPipe, // ovo je za filtriranje teksta unutar html-a
     TourEquipmentSelectorComponent,
     TransportTimeComponent,
@@ -50,7 +50,9 @@ import { TourInfoModule } from '../tour-info/tour-info.module';
     BundlesComponent,
     BundleFormComponent,
     AllToursBrowserComponent,
-    TourDetailsComponent
+    TourDetailsComponent,
+    LocalPlacesComponent,
+    TourMapMarkerFormComponent,
   ],
   imports: [
     CommonModule,
@@ -59,7 +61,8 @@ import { TourInfoModule } from '../tour-info/tour-info.module';
     MaterialModule,
     SharedModule,
     NgChartsModule,
-    TourInfoModule
+    TourInfoModule,
+    AdministrationModule
   ],
   exports: [
     MyToursComponent,

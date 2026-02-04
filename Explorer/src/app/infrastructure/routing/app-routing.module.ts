@@ -33,6 +33,7 @@ import { AuthorProblemsComponent } from 'src/app/feature-modules/stakeholders/au
 // Tours
 import { ToursFormComponent } from 'src/app/feature-modules/tour-authoring/tour-form/tour-form.component';
 import { MyToursComponent } from 'src/app/feature-modules/tour-authoring/my-tours/my-tours.component';
+import { LocalPlacesComponent } from 'src/app/feature-modules/tour-authoring/local-places/local-places.component';
 import { SalesListComponent } from 'src/app/feature-modules/tour-authoring/sales-list/sales-list.component';
 import { SaleFormComponent } from 'src/app/feature-modules/tour-authoring/sale-form/sale-form.component';
 import { BundlesComponent } from 'src/app/feature-modules/tour-authoring/bundles/bundles.component';
@@ -123,6 +124,7 @@ const routes: Routes = [
   { path: 'sale-form', component: SaleFormComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
   { path: 'sale-form/:id', component: SaleFormComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
   { path: 'bundles', component: BundlesComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
+  { path: 'local-places', component: LocalPlacesComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
 
   // Problems
   { path: 'admin-problems', component: AdminProblemsComponent, canActivate: [AuthGuard] },
