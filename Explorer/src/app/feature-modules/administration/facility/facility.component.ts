@@ -91,11 +91,9 @@ export class FacilityComponent implements OnInit, AfterViewInit {
   }
 
   getFacilities(): void {
-    this.service.getFacilities().subscribe({
-      next: (result: PagedResults<Facility>) => {
-        this.facilities = result.results;
-        this.updateMapMarkers();
-      }
+    this.service.getFacilities().subscribe((facilities: Facility[]) => {
+      this.facilities = facilities;
+      this.updateMapMarkers();
     })
   }
 

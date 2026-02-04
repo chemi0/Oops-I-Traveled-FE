@@ -6,7 +6,6 @@ import { AdministrationService } from 'src/app/feature-modules/administration/ad
 import * as L from 'leaflet';
 import { Restaurant } from '../model/restaurant.model';
 import { Encounter } from 'src/app/feature-modules/encounters/model/encounter';
-import { PagedResults } from '../model/paged-results.model';
 
 export interface MapObjectInfo {
   id: number | undefined;
@@ -42,6 +41,7 @@ export class UnifiedMapComponent implements OnInit, OnChanges  {
 
   @Input() mapCenter?: L.LatLng;
   @Input() showFilters: boolean = true;
+  @Input() useAvailableFacilities: boolean = false; // Use /available endpoint instead of all facilities
 
   @Output() newWaypoint = new EventEmitter<L.LatLng>();
   @Output() markerClicked = new EventEmitter<any>();
@@ -71,12 +71,28 @@ export class UnifiedMapComponent implements OnInit, OnChanges  {
       console.log('Waypoints changed, updating markers');
       this.updateMarkers();
     }
+    
+    // Reload data when useAvailableFacilities changes
+    if (changes['useAvailableFacilities'] && !changes['useAvailableFacilities']?.firstChange) {
+      console.log('useAvailableFacilities changed, reloading data');
+      this.loadData();
+    }
   }
   
   loadData(): void {
-    this.facilityService.getFacilities().subscribe((facilityPaged: PagedResults<Facility>) => {
-      this.facilities = facilityPaged.results;
-    });
+    // Load available facilities if useAvailableFacilities is true, otherwise load all facilities
+    if (this.useAvailableFacilities) {
+      this.facilityService.getFacilitiesByAuthor().subscribe((facilities: Facility[]) => {
+        this.facilities = facilities;
+        console.log('Loaded available facilities:', this.facilities);
+      });
+    } else {
+      this.facilityService.getFacilities().subscribe((facilities: Facility[]) => {
+        this.facilities = facilities;
+        console.log('Loaded all facilities:', this.facilities);
+      });
+    }
+    
     this.restaurantService.getBestNearby(45.2671, 19.8335, 10000000000000, 1000).subscribe((restaurants: Restaurant[]) => {
       this.restaurants = restaurants;
     });
