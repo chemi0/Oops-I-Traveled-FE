@@ -66,6 +66,42 @@
 
         <div class="flex-center flex-column width-100">
 
+            <!--Tour section-->
+            <div class="display-section" *ngIf="isAuthor(profile)">
+                <h1>Tours</h1>
+                <div class="tour-list-wrapper">
+                    <div *ngIf="profile.tours?.length === 0" class="tour-item placeholder">
+                        <p style="color: var(--color-text-muted); font-style: italic;">No published tours.</p>
+                        </div>
+
+                        <div class="tour-item hover-shrink" *ngFor="let tour of profile.tours" (click)="viewTour(tour)">
+                        <!-- Placeholder image -->
+                        <div class="tour-image">
+                            <img [src]="tourPlaceholderImage" alt="Tour Image" />
+                        </div>
+
+                        <!-- Tour content -->
+                        <div class="tour-content">
+                            <div class="tour-main">
+                            <div class="tour-header">
+                                <h2>{{tour.title}}</h2>
+                            </div>
+                            <div class="tour-difficulty flex-row">
+                                <p>Difficulty: </p>
+                                <span *ngFor="let star of [].constructor(tour.difficulty); let i = index" class="star">&#9733;</span>
+                            </div>
+                            <p class="tour-description">
+                                {{tour.description}}
+                            </p>
+                            </div>
+                            <div class="tour-footer">
+                            <span class="tour-price">{{tour.price | currency:'USD':'symbol'}}</span>
+                            </div>
+                        </div>
+                        </div>
+                </div>
+            </div>
+
             <!-- Marker collection section -->
             <div class="display-section" *ngIf="isTourist(profile)">
                 <h1>Marker collection</h1>

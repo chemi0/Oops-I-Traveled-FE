@@ -9,6 +9,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MapMarker } from '../../tour-authoring/model/map-marker.model';
 import { marked } from 'marked';
 import { Blog } from '../../blog/model/blog.model';
+import { Tour } from '../../tour-authoring/model/tour.model';
 
 export interface PopupPosition {
   top: string;
@@ -29,6 +30,7 @@ export class ProfileComponent implements OnInit {
     menuPosition: PopupPosition;
     @ViewChild('mapMarkerMenu', {static: false}) mapMarkerMenu!: ElementRef;
     @ViewChild('markerCollection', { static: false }) markerCollection!: ElementRef<HTMLDivElement>;
+    tourPlaceholderImage: string = 'assets/images/tour-placeholder.jpg';
 
     constructor(
         private service: StakeholdersService,
@@ -167,4 +169,7 @@ export class ProfileComponent implements OnInit {
         this.router.navigate(['/blogs', blog.id]);
     }
 
+    viewTour(tour: Tour): void{
+        this.router.navigate(['/tour-details', tour.id]);
+    }
 }
