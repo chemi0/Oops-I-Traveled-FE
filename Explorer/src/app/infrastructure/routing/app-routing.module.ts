@@ -57,6 +57,10 @@ import { ProblemDetailsComponent } from 'src/app/feature-modules/stakeholders/pr
 import { EncounterControlsComponent } from 'src/app/feature-modules/encounters/encounter-controls/encounter-controls.component';
 import { EncounterMapComponent } from 'src/app/feature-modules/encounters/encounter-map/encounter-map.component';
 import { ActiveEncountersComponent } from 'src/app/feature-modules/encounters/active-encounters/active-encounters.component';
+
+// Tour info
+import { RatingSandboxComponent } from '../../feature-modules/tour-info/components/rating-sandbox/rating-sandbox.component';
+
 // Local Foods  
 import { LocalFoodsComponent } from '../../feature-modules/local-foods/local-foods.component';
 import { UnifiedMapComponent } from 'src/app/shared/unified-map/unified-map.component';
@@ -139,6 +143,8 @@ const routes: Routes = [
   { path: 'active-tour', component: ActiveTourComponent, canActivate: [AuthGuard] },
   { path: 'active-tour/:tourId', component: ActiveTourComponent, canActivate: [AuthGuard] },
 
+  // Tour info
+  { path: 'rating-sandbox', component: RatingSandboxComponent},
   // Preferences
   { path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
 

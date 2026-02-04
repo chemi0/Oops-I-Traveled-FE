@@ -1,0 +1,57 @@
+<h2>Sandbox Toggle</h2>
+<label>
+  <input type="checkbox" [(ngModel)]="usePanel" />
+  Use Rating Panel
+</label>
+<label>
+  <input type="number" [(ngModel)]="tourId" />
+  Tour ID
+</label>
+
+<hr />
+
+<!-- Use RatingPanel if toggled -->
+<app-rating-panel
+  *ngIf="usePanel"
+  [tourId]="tourId"
+></app-rating-panel>
+
+<!-- Manual testing components -->
+<div *ngIf="!usePanel">
+  <h2>Other user rating</h2>
+  <app-rating-card
+    [rating]="otherUserRating"
+    [currentUserId]="currentUserId"
+    (thumbsUp)="handleThumbsUp($event)"
+    (removeThumbsUp)="handleRemoveThumbsUp($event)"
+  ></app-rating-card>
+
+  <hr />
+
+  <h2>Current user rating (editable)</h2>
+  <app-rating-card
+    [rating]="currentUserRating"
+    [currentUserId]="currentUserId"
+    (edit)="startEdit($event)"
+    (thumbsUp)="handleThumbsUp($event)"
+    (removeThumbsUp)="handleRemoveThumbsUp($event)"
+  ></app-rating-card>
+
+  <app-rating-edit
+    *ngIf="editingRating"
+    [rating]="editingRating"
+    (save)="saveEdit($event)"
+    (cancel)="cancelEdit()"
+  ></app-rating-edit>
+
+  <hr />
+
+  <h2>All Ratings (list view)</h2>
+  <app-rating-list
+    [ratings]="ratings"
+    [currentUserId]="currentUserId"
+    (edit)="startEdit($event)"
+    (thumbsUp)="handleThumbsUp($event)"
+    (removeThumbsUp)="handleRemoveThumbsUp($event)"
+  ></app-rating-list>
+</div>
