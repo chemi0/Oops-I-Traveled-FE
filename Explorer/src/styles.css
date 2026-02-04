@@ -10,7 +10,9 @@
   --color-orange: #FF8C00;
   /* Vibrant orange accent */
 
-  --font-family-base: "Inter", "Roboto", "Segoe UI", system-ui, sans-serif;
+  --font-family-base: "Poppins", system-ui, sans-serif;
+  --font-family-headings: "Anton", sans-serif;
+  --font-family-title: "Bebas Neue", sans-serif;
   --font-size-base: 16px;
   --font-size-sm: 14px;
   --font-size-lg: 20px;
@@ -94,29 +96,28 @@ h1,
 h2,
 h3,
 h4,
-h5 {
+h5,
+h6 {
   margin: 0 0 var(--space-md);
-  font-weight: 600;
+  font-family: var(--font-family-headings);
+  font-weight: 400;
+  /* Anton looks best at 400 */
   color: var(--color-text-main);
+  text-transform: uppercase;
 }
 
 /* 3. Tipografija */
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin: 0 0 var(--space-md);
-  font-weight: 700;
-  color: var(--color-text-main);
-  letter-spacing: -0.01em;
-}
-
+/* Heading sizes and line-heights */
 h1 {
-  font-size: var(--font-size-xl);
-  line-height: 1.2;
+  font-family: var(--font-family-title);
+  font-weight: 400;
+  /* Bebas Neue looks best at 400 */
+  font-size: 3.5rem;
+  /* Bebas Neue needs more size visibility */
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 h2 {
