@@ -1,6 +1,6 @@
 import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { StakeholdersService } from '../stakeholders.service';
-import { PersonInfo, Profile } from '../model/profile.model';
+import { AuthorProfile, PersonInfo, Profile, TouristProfile } from '../model/profile.model';
 import { ActivatedRoute } from '@angular/router';
 import { Wallet } from '../model/wallet.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -113,5 +113,13 @@ export class ProfileComponent implements OnInit {
     @HostListener('document:click', ['$event'])
     onDocumentClick(event: MouseEvent) {
         this.showMapMarkerMenu = false;
+    }
+    
+    isTourist(profile: Profile): profile is TouristProfile {
+        return this.service.isTourist(profile);
+    }
+
+    isAuthor(profile: Profile): profile is AuthorProfile {
+        return this.service.isAuthor(profile);
     }
 }
