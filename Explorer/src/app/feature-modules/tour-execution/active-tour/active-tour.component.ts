@@ -22,6 +22,25 @@ enum KeypointState {
   UNLOCKED
 }
 
+export interface EmittedWaypoint {
+  object: any;
+  type: 'restaurant' | 'facility' | 'encounter';
+}
+
+export enum FacilityCategory {
+  WC = 0,
+  Store = 1,
+  Parking = 2,
+  Restaurant = 3,
+  Other = 4
+}
+
+export enum EstimatedPrice {
+  $ = 0,
+  $$ = 2,
+  $$$ = 3
+}
+
 @Component({
   selector: 'xp-active-tour',
   templateUrl: './active-tour.component.html',
@@ -73,9 +92,20 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   tourMarker: MapMarker;
   showAwardAnimation: boolean = false;
 
+  // Object seletion for info
+  selectedObjectType: 'restaurant' | 'facility' | 'encounter' | null = null;
+  selectedObjectData: any = null;
+
   // Subscriptions
   private statusCheckSubscription?: Subscription;
   private readonly CHECK_INTERVAL = 10000;
+
+  get currentKeyPointLocation(): L.LatLng {
+    if (this.nextKeypoint !== null)
+      return new L.LatLng(this.nextKeypoint?.latitude, this.nextKeypoint?.longitude)
+    else
+      return new L.LatLng(45.2671, 19.8335)
+  }
 
   // Computed properties
   get currentLocation(): L.LatLng {
@@ -673,5 +703,23 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
     if(this.tourExecution){
       this.currentTourId = this.tourExecution.tourId; 
     }
+  }
+
+  onMarkerClicked(waypoint: EmittedWaypoint): void {
+    this.selectedObjectType = waypoint.type;
+    this.selectedObjectData = waypoint.object;
+  }
+
+  getFacilityCategoryName(category: number): string {
+    return FacilityCategory[category] || 'Other Facility';
+  }
+
+  getEstimatedPrice(category: number): string {
+    return EstimatedPrice[category] || '$';
+  }
+
+  closeDetails(): void {
+    this.selectedObjectData = null;
+    this.selectedObjectType = null;
   }
 }

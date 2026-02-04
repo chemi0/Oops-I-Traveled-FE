@@ -62,7 +62,8 @@ import { TourMapMarkerFormComponent } from './tour-map-marker-form/tour-map-mark
     SharedModule,
     NgChartsModule,
     TourInfoModule,
-    AdministrationModule
+    AdministrationModule,
+
   ],
   exports: [
     MyToursComponent,
