@@ -125,16 +125,3 @@ mat-dialog-actions {
 .confirm-button mat-icon {
   margin-right: var(--space-xs);
 }
-
-/* Material overrides for dialog */
-::ng-deep .mat-mdc-dialog-container {
-  --mdc-dialog-supporting-text-color: var(--color-text-main);
-}
-
-::ng-deep .mat-mdc-list-item-title {
-  color: var(--color-text-main) !important;
-}
-
-::ng-deep .mat-mdc-list-item-line {
-  color: var(--color-text-secondary) !important;
-}
