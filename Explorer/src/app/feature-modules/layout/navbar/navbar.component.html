@@ -1,11 +1,11 @@
 <mat-toolbar color="primary" class="topbar">
   <mat-toolbar-row class="topbar-row">
     <!-- BRAND -->
-    <a class="brand" routerLink="/home">
+    <a class="brand" routerLink="/home">Explorer</a>
+     <a class="brand" routerLink="/home">
       <img src="assets/images/logo.png" alt="Logo" class="brand-logo">
       The world is too big to stay in one place.
     </a>
-
     <span class="spacer"></span>
 
     <!-- EXPLORE -->
@@ -46,7 +46,7 @@
       </button>
 
       <!-- Autor: može i njemu browse/map ako imate -->
-      <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/available-tours">
+      <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/browse">
         <mat-icon>travel_explore</mat-icon>
         <span>Browse Tours</span>
       </button>
@@ -108,6 +108,12 @@
       <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/bundles">
         <mat-icon>inventory_2</mat-icon>
         <span>Tour Bundles</span>
+      </button>
+
+      <!-- Autor: manage local places -->
+      <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/local-places">
+        <mat-icon>location_on</mat-icon>
+        <span>Local Places</span>
       </button>
     </mat-menu>
 
@@ -253,6 +259,7 @@
         <mat-icon>report</mat-icon>
         <span>All Problems</span>
       </button>
+
     </mat-menu>
 
     <!-- RATINGS -->
@@ -280,7 +287,7 @@
 
       <!-- AUTH BUTTONS -->
       <ng-container *ngIf="!isLoggedIn">
-        <button mat-button color="accent" routerLink="/login" class="auth-btn login-btn">
+        <button mat-button color="accent" routerLink="/login" class="auth-btn">
           Login
         </button>
         <button mat-raised-button color="accent" routerLink="/register" class="auth-btn register-btn">
@@ -297,6 +304,7 @@
     </div>
   </mat-toolbar-row>
 </mat-toolbar>
+
 <!-- Notification Panel -->
 <div class="notification-panel" *ngIf="showNotificationPanel" (click)="$event.stopPropagation()">
   <div class="notification-header">
@@ -305,13 +313,13 @@
       <mat-icon>close</mat-icon>
     </button>
   </div>
-  
+
   <div class="notification-list">
     <div *ngIf="unreadNotifications.length === 0" class="no-notifications">
       <mat-icon>notifications_none</mat-icon>
       <p>No new notifications</p>
     </div>
-    
+
     <div *ngFor="let notification of unreadNotifications" 
          class="notification-item"
          [ngClass]="getNotificationClass(notification.type)"
@@ -323,7 +331,7 @@
       </div>
     </div>
   </div>
-  
+
   <div class="notification-footer">
     <button mat-button color="primary" (click)="viewAllNotifications()">
       View All Notifications

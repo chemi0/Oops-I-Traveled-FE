@@ -4,7 +4,7 @@ import { MeetUp } from './model/meetup.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
-import { Profile } from './model/profile.model';
+import { PersonInfo, Profile } from './model/profile.model';
 import { AddCollaboratorRequestDto, Journal, JournalCreateDto } from './model/journal.model';
 import { TourPreference } from './tour-preference/model/tour-preference.model';
 import { Problem, ProblemMessage } from './model/problem.model';
@@ -24,6 +24,8 @@ export class StakeholdersService {
     if (role === 'administrator') return 'admin';
     return 'tourist';
   }
+
+
   
   getMeetUps(role: string): Observable<PagedResults<MeetUp>> {
     if (role === 'tourist') {
@@ -111,10 +113,10 @@ export class StakeholdersService {
     return this.http.get<Profile>(environment.apiHost + 'users/profile/' + id);
   }
 
-  updateProfile(profile: Profile): Observable<Profile> {
-    return this.http.put<Profile>(
+  updateProfile(personInfo: PersonInfo): Observable<PersonInfo> {
+    return this.http.put<PersonInfo>(
       environment.apiHost + 'users/profile/',
-      profile
+      personInfo
     );
   }
 
@@ -226,5 +228,10 @@ export class StakeholdersService {
 
   updateWallet(wallet: Wallet): Observable<Wallet> {
     return this.http.put<Wallet>(environment.apiHost + 'tourist/wallet/' + wallet.id, wallet);
+  }
+
+  // dont have a proper dto for this
+  activateMarker(markerId: number): Observable<object> {
+    return this.http.post<object>(`${environment.apiHost}tourist/mapMarkers/activate?mapMarkerId=${markerId}`, {});
   }
 }

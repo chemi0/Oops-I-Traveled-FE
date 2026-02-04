@@ -24,6 +24,7 @@ import { SetDeadlineDialogComponent } from './set-deadline-dialog/set-deadline-d
 import { SharedModule } from 'src/app/shared/shared.module';
 import { VisitedPlacePreviewDialog } from './journals/dialogs/visited-place-preview.dialog';
 import { CreateJournalConfirmDialog } from './journals/dialogs/create-journal-confirm.dialog';
+import { MapMarkerMenuComponent } from './map-marker-menu/map-marker-menu.component';
 
 @NgModule({
   declarations: [
@@ -43,7 +44,8 @@ import { CreateJournalConfirmDialog } from './journals/dialogs/create-journal-co
     AdminProblemsComponent,
     ProblemDetailsComponent,
     NotificationsComponent,
-    SetDeadlineDialogComponent
+    SetDeadlineDialogComponent,
+    MapMarkerMenuComponent,
   ],
   imports: [
     CommonModule,
@@ -76,8 +78,8 @@ import { CreateJournalConfirmDialog } from './journals/dialogs/create-journal-co
     AuthorProblemsComponent,
     AdminProblemsComponent,
     ProblemDetailsComponent,
-    NotificationsComponent
-  
+    NotificationsComponent,
+    MapMarkerMenuComponent,
   ],
 })
 export class StakeholdersModule { }

@@ -19,6 +19,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
 
   mapType: 'createWaypoint' | 'updateWaypoint' = 'createWaypoint';
   waypointToUpdate?: L.LatLng;
+  hiddenWaypointToUpdate?: L.LatLng;
   showMap = false;
   waypointSelected = false;
   requirements: string[] = [];
@@ -51,7 +52,9 @@ export class EncounterFormComponent implements OnChanges, OnInit {
     longitude: new FormControl(0, [Validators.required]),
     xp: new FormControl(0, [Validators.required, Validators.min(0)]),
     type: new FormControl('', [Validators.required]),
-    range: new FormControl(0, [Validators.required, Validators.min(0)]),
+    hiddenLatitude: new FormControl(0),
+    hiddenLongitude: new FormControl(0),
+    range: new FormControl(0, [Validators.required, Validators.min(1)]),
     // pplToSolve: new FormControl(0, [Validators.required, Validators.min(0)]),
     pplToSolve: new FormControl(0),
     hints: new FormControl(''),
@@ -59,8 +62,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
   });
 
   private resetFormState(): void {
-    this.encounterForm.reset();
-
+    // Don't reset the form if we're editing, as this will clear the values we just set
     if (this.shouldEdit && this.encounter) {
       this.encounterForm.patchValue({
         title: this.encounter.title,
@@ -69,26 +71,56 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounter.longitude,
         xp: this.encounter.xp,
         type: this.encounter.type,
+        hiddenLatitude: this.encounter.hiddenLatitude || 0,
+        hiddenLongitude: this.encounter.hiddenLongitude || 0,
         range: this.encounter.range,
         pplToSolve: this.encounter.requiredPeopleCount
       });
       this.mapType = 'updateWaypoint';
       this.waypointToUpdate = L.latLng(this.encounter.latitude, this.encounter.longitude);
-      if (this.encounter.requirements)
-        this.requirements = this.encounter.requirements;
-      if (this.encounter.hints)
-        this.hints = this.encounter.hints;
-      if (this.encounter.imagePath)
+      
+      // Set hidden waypoint if it exists
+      if (this.encounter.hiddenLatitude && this.encounter.hiddenLongitude) {
+        this.hiddenWaypointToUpdate = L.latLng(this.encounter.hiddenLatitude, this.encounter.hiddenLongitude);
+      } else {
+        this.hiddenWaypointToUpdate = undefined;
+      }
+      
+      // Initialize requirements
+      if (this.encounter.requirements) {
+        this.requirements = [...this.encounter.requirements];
+      } else {
+        this.requirements = [];
+      }
+      
+      // Initialize hints and hints text
+      if (this.encounter.hints && this.encounter.hints.length > 0) {
+        this.hints = [...this.encounter.hints];
+        this.newHintsText = this.hints.join(', ');
+      } else {
+        this.hints = [];
+        this.newHintsText = '';
+      }
+      
+      // Initialize image path
+      if (this.encounter.imagePath) {
         this.imagePath = this.encounter.imagePath;
-      this.newHintsText = this.hints.join(', ');
+      } else {
+        this.imagePath = '';
+      }
+      
+      this.waypointSelected = true; // Already have a waypoint when editing
     } else {
-      this.encounterForm.patchValue({
+      // Only reset when creating new encounter
+      this.encounterForm.reset({
         title: '',
         description: '',
         latitude: 0,
         longitude: 0,
         xp: 0,
         type: '',
+        hiddenLatitude: 0,
+        hiddenLongitude: 0,
         range: 0,
         pplToSolve: 0,
         hints: '',
@@ -96,13 +128,15 @@ export class EncounterFormComponent implements OnChanges, OnInit {
       });
       this.mapType = 'createWaypoint';
       this.waypointToUpdate = undefined;
+      this.hiddenWaypointToUpdate = undefined;
+      this.hints = [];
+      this.newHintsText = '';
+      this.imagePath = '';
+      this.requirements = [];
+      this.waypointSelected = false;
     }
 
-    // this.hints = [];
-    // this.newHintsText = '';
-    // this.imagePath = '';
-
-    this.waypointSelected = false;
+    // Always refresh the map display
     this.showMap = false;
     setTimeout(() => (this.showMap = true), 0);
   }
@@ -116,6 +150,16 @@ export class EncounterFormComponent implements OnChanges, OnInit {
     if (this.mapType === 'createWaypoint') {
       this.waypointSelected = true;
     }
+  }
+
+  onHiddenMapClick(latLng: L.LatLng): void {
+    this.encounterForm.patchValue({
+      hiddenLatitude: latLng.lat,
+      hiddenLongitude: latLng.lng
+    });
+    
+    // Update the waypoint to display on the map
+    this.hiddenWaypointToUpdate = latLng;
   }
 
   addEncounter(): void {
@@ -157,6 +201,8 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
+        hiddenLatitude: this.encounterForm.value.hiddenLatitude || 0,
+        hiddenLongitude: this.encounterForm.value.hiddenLongitude || 0,
         requirements: [],
         requiredPeopleCount: undefined,
         range: this.encounterForm.value.range || 0,
@@ -199,29 +245,27 @@ export class EncounterFormComponent implements OnChanges, OnInit {
   }
 
   onImageUpload(event: Event): void {
-  const input = event.target as HTMLInputElement;
-  if (input.files && input.files.length > 0) {
-    this.selectedImageFile = input.files[0];
-    
-    // Upload the image and get back the URL
-    this.uploadService.uploadImage(this.selectedImageFile).subscribe({
-      next: (res) => {
-        console.log('Upload response:', res);
-        console.log('Image URL:', res.imageUrl);
-        
-        // Extract just the relative path from the full URL
-        // If res.imageUrl is "https://localhost:44333/images/aa17a1a3-3c21-4800-b65a-36d9bbe5e12c.png"
-        // Extract "images/aa17a1a3-3c21-4800-b65a-36d9bbe5e12c.png"
-        const url = new URL(res.imageUrl);
-        this.imagePath = url.pathname.substring(1); // Remove leading '/'
-        
-        console.log('Component imagePath set to:', this.imagePath);
-      },
-      error: (err) => {
-        console.error('Image upload failed:', err);
-      }
-    });
-  }
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedImageFile = input.files[0];
+      
+      this.uploadService.uploadImage(this.selectedImageFile).subscribe({
+        next: (res) => {
+          console.log('Upload response:', res);
+          
+          // Extract filename without using URL constructor
+          const urlParts = res.imageUrl.split('/');
+          const filename = urlParts[urlParts.length - 1];
+          this.imagePath = `images/${filename}`;
+          
+          console.log('Component imagePath set to:', this.imagePath);
+        },
+        error: (err) => {
+          console.error('Image upload failed:', err);
+          alert('Image upload failed. Please try again.');
+        }
+      });
+    }
 }
 
   updateEncounter(): void {
@@ -265,6 +309,8 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
+        hiddenLatitude: this.encounterForm.value.hiddenLatitude || 0,
+        hiddenLongitude: this.encounterForm.value.hiddenLongitude || 0,
         requirements: [],
         requiredPeopleCount: undefined,
         range: this.encounterForm.value.range || 0,
@@ -298,6 +344,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
   }
 
   validateForm(): boolean {
+    console.log(this.encounterForm.value);
     return this.encounterForm.valid && 
           (this.waypointSelected || this.shouldEdit) && 
           this.encounterForm.value.xp !== null &&

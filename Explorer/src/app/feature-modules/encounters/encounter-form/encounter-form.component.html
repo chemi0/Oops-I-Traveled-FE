@@ -1,174 +1,281 @@
-<form [formGroup]="encounterForm">
-	<div>
-		<mat-form-field>
-			<mat-label>Title</mat-label>
-			<input matInput formControlName="title" type="text" autocomplete="off" />
-			<mat-error *ngIf="encounterForm.get('title')?.hasError('required')">
-				Title is required
-			</mat-error>
-		</mat-form-field>
+<form [formGroup]="encounterForm" class="encounter-form">
+	<div class="form-container">
+		<!-- Basic Information Section -->
+		<section class="form-section">
+			<h2 class="section-title">Basic Information</h2>
+			<div class="form-grid">
+				<mat-form-field appearance="outline">
+					<mat-label>Title</mat-label>
+					<input matInput formControlName="title" type="text" autocomplete="off" />
+					<mat-error *ngIf="encounterForm.get('title')?.hasError('required')">
+						Title is required
+					</mat-error>
+				</mat-form-field>
 
-		<mat-form-field>
-			<mat-label>Description</mat-label>
-			<textarea matInput formControlName="description" rows="4" autocomplete="off"></textarea>
-			<mat-error *ngIf="encounterForm.get('description')?.hasError('required')">
-				Description is required
-			</mat-error>
-		</mat-form-field>
+				<mat-form-field appearance="outline">
+					<mat-label>Type</mat-label>
+					<mat-select formControlName="type">
+						<mat-option *ngFor="let type of typeOptions" [value]="type.value">
+							{{type.label}}
+						</mat-option>
+					</mat-select>
+					<mat-error *ngIf="encounterForm.get('type')?.hasError('required')">
+						Type is required
+					</mat-error>
+				</mat-form-field>
 
-		<mat-form-field>
-			<mat-label>XP</mat-label>
-			<input matInput formControlName="xp" type="number" min="1" />
-			<mat-error *ngIf="encounterForm.get('xp')?.hasError('required')">
-				XP is required
-			</mat-error>
-            <mat-error *ngIf="encounterForm.get('xp')?.hasError('min')">
-                XP must be greater than 0
-            </mat-error>
-		</mat-form-field>
+				<mat-form-field appearance="outline" class="full-width">
+					<mat-label>Description</mat-label>
+					<textarea matInput formControlName="description" rows="4" autocomplete="off"></textarea>
+					<mat-error *ngIf="encounterForm.get('description')?.hasError('required')">
+						Description is required
+					</mat-error>
+				</mat-form-field>
 
-		<mat-form-field>
-			<mat-label>Type</mat-label>
-            <mat-select formControlName="type">
-                <mat-option *ngFor="let type of typeOptions" [value]="type.value">
-                    {{type.label}}
-                </mat-option>
-            </mat-select>
-            <mat-error *ngIf="encounterForm.get('type')?.hasError('required')">
-                Type is required
-            </mat-error>
-		</mat-form-field>
-
-		<div *ngIf="encounterForm.get('type')?.value === 'Misc'"
-			 id="misc-fields">
-			<h3>Requirements</h3>
-			<mat-form-field>
-				<mat-label>New Requirement</mat-label>
-				<input matInput 
-					   [(ngModel)]="newRequirementDescription" 
-					   [ngModelOptions]="{standalone: true}"
-					   style="width: 80%;"/>
-			</mat-form-field>
-			<button color="primary" 
-					type="button" 
-					(click)="addRequirement()" 
-					mat-raised-button>
-				Add Requirement
-			</button>
-			<table *ngIf="requirements.length > 0">
-				<thead>
-					<tr>
-						<th></th>
-						<th>Description</th>
-						<th></th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr *ngFor="let req of requirements ; let i = index">
-						<td>{{ i + 1 }}.</td>
-						<td>{{ req }}</td>
-						<td>
-							<button color="accent" 
-									mat-icon-button
-									(click)="deleteRequirement(i)"
-									matTooltip="Delete!">
-								<mat-icon>delete</mat-icon>
-							</button>
-						</td>
-					</tr>
-				</tbody>
-			</table>
-		</div>
-
-		<div *ngIf="encounterForm.get('type')?.value === 'Social'"
-			 id="social-fields">
-			<h3>Social Encounter Details</h3>
-
-			<mat-form-field>
-				<mat-label>People to Solve</mat-label>
-				<input matInput formControlName="pplToSolve" type="number" min="1" />
-				<mat-error *ngIf="encounterForm.get('pplToSolve')?.hasError('required')">
-					People to Solve is required
-				</mat-error>
-				<mat-error *ngIf="encounterForm.get('pplToSolve')?.hasError('min')">
-					People to Solve must be greater than 0
-				</mat-error>
-			</mat-form-field>
-		</div>
-
-		<div *ngIf="encounterForm.get('type')?.value === 'Location'"
-			 id="location-fields">
-			<h3>Location Encounter Details</h3>
-
-			<mat-form-field>
-				<mat-label>Hints (comma separated)</mat-label>
-				<textarea matInput 
-					   [(ngModel)]="newHintsText" 
-					   [ngModelOptions]="{standalone: true}"
-					   placeholder="Enter hints separated by commas..."
-					   rows="3">
-				</textarea>
-				<mat-hint>Separate multiple hints with commas</mat-hint>
-			</mat-form-field>
-
-			<mat-form-field>
-				<mat-label>Image</mat-label>
-				<input matInput 
-					   [(ngModel)]="imagePath" 
-					   [ngModelOptions]="{standalone: true}"
-					   placeholder="Image path will appear here..."
-					   readonly />
-			</mat-form-field>
-
-			<button color="primary" 
-					type="button" 
-					(click)="imageInput.click()" 
-					mat-raised-button>
-				Browse for Image
-			</button>
+				<mat-form-field appearance="outline">
+					<mat-label>XP</mat-label>
+					<input matInput formControlName="xp" type="number" min="1" />
+					<mat-error *ngIf="encounterForm.get('xp')?.hasError('required')">
+						XP is required
+					</mat-error>
+					<mat-error *ngIf="encounterForm.get('xp')?.hasError('min')">
+						XP must be greater than 0
+					</mat-error>
+				</mat-form-field>
+			</div>
+		</section>
+		
+		<!-- Main Location Section with Side-by-Side Layout -->
+		<section class="form-section">
+			<h2 class="section-title">Encounter Location</h2>
 			
-			<input #imageInput
-				   type="file" 
-				   accept="image/*" 
-				   (change)="onImageUpload($event)" 
-				   style="display: none;" />
+			<div class="location-map-layout">
+				<!-- Map Side -->
+				<div class="map-side">
+					<div class="coordinates-grid">
+						<mat-form-field appearance="outline">
+							<mat-label>Latitude</mat-label>
+							<input matInput formControlName="latitude" readonly />
+						</mat-form-field>
+
+						<mat-form-field appearance="outline">
+							<mat-label>Longitude</mat-label>
+							<input matInput formControlName="longitude" readonly />
+						</mat-form-field>
+					</div>
+
+					<div class="map-container">
+						<xp-map *ngIf="showMap"
+							mapId="mainMap"
+							[mapType]="mapType"
+							[waypointToUpdate]="waypointToUpdate"
+							[width]="'100%'"
+							[height]="'400px'"
+							(newWaypoint)="onMapClick($event)">
+						</xp-map>
+						<mat-error *ngIf="waypointSelected === false && !shouldEdit" class="map-error">
+							Location is required
+						</mat-error>
+					</div>
+					<div>
+						<mat-form-field appearance="outline">
+							<mat-label>Range</mat-label>
+							<input matInput formControlName="range" type="number" min="1" />
+							<mat-error *ngIf="encounterForm.get('range')?.hasError('required')">
+								Range is required
+							</mat-error>
+							<mat-error *ngIf="encounterForm.get('range')?.hasError('min')">
+								Range must be greater than 0
+							</mat-error>
+						</mat-form-field>
+					</div>
+				</div>
+
+				<!-- Table Side (Only for Misc type) -->
+				<div class="table-side" *ngIf="encounterForm.get('type')?.value === 'Misc' && requirements.length > 0">
+					<h3>Requirements List</h3>
+					<div class="requirements-list">
+						<table>
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>Description</th>
+									<th>Actions</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr *ngFor="let req of requirements; let i = index">
+									<td>{{ i + 1 }}</td>
+									<td class="description-cell">{{ req }}</td>
+									<td>
+										<button color="accent" 
+												mat-icon-button
+												(click)="deleteRequirement(i)"
+												matTooltip="Delete requirement">
+											<mat-icon>delete</mat-icon>
+										</button>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Type-Specific Sections -->
+		
+		<!-- Misc Type Fields -->
+		<section class="form-section" *ngIf="encounterForm.get('type')?.value === 'Misc'" id="misc-fields">
+			<h2 class="section-title">Requirements</h2>
+			<div class="requirements-container">
+				<div class="add-requirement">
+					<mat-form-field appearance="outline" class="requirement-input">
+						<mat-label>New Requirement</mat-label>
+						<input matInput 
+							   [(ngModel)]="newRequirementDescription" 
+							   [ngModelOptions]="{standalone: true}"
+							   (keyup.enter)="addRequirement()" />
+					</mat-form-field>
+					<button color="primary" 
+							type="button" 
+							(click)="addRequirement()" 
+							mat-raised-button
+							class="add-btn">
+						<mat-icon>add</mat-icon>
+						Add Requirement
+					</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- Social Type Fields -->
+		<section class="form-section" *ngIf="encounterForm.get('type')?.value === 'Social'" id="social-fields">
+			<h2 class="section-title">Social Encounter Details</h2>
+			<div class="form-grid">
+				<mat-form-field appearance="outline">
+					<mat-label>People to Solve</mat-label>
+					<input matInput formControlName="pplToSolve" type="number" min="1" />
+					<mat-error *ngIf="encounterForm.get('pplToSolve')?.hasError('required')">
+						People to Solve is required
+					</mat-error>
+					<mat-error *ngIf="encounterForm.get('pplToSolve')?.hasError('min')">
+						People to Solve must be greater than 0
+					</mat-error>
+				</mat-form-field>
+			</div>
+		</section>
+
+		<!-- Location Type Fields -->
+		<section class="form-section" *ngIf="encounterForm.get('type')?.value === 'Location'" id="location-fields">
+			<h2 class="section-title">Location Encounter Details</h2>
+			
+			<div class="location-details">
+				<div class="form-grid">
+					<mat-form-field appearance="outline" class="full-width">
+						<mat-label>Hints (comma separated)</mat-label>
+						<textarea matInput 
+							   [(ngModel)]="newHintsText" 
+							   [ngModelOptions]="{standalone: true}"
+							   placeholder="Enter hints separated by commas..."
+							   rows="3">
+						</textarea>
+						<mat-hint>Separate multiple hints with commas</mat-hint>
+					</mat-form-field>
+				</div>
+
+				<div class="image-upload-section">
+					<h3>Image Upload</h3>
+					<div class="image-controls">
+						<button color="primary" 
+								type="button" 
+								(click)="imageInput.click()" 
+								mat-raised-button
+								class="upload-btn">
+							<mat-icon>upload</mat-icon>
+							Browse for Image
+						</button>
+						<input #imageInput
+							   type="file" 
+							   accept="image/*" 
+							   (change)="onImageUpload($event)" 
+							   style="display: none;" />
+						
+						<mat-form-field appearance="outline" class="image-path-field">
+							<mat-label>Image Path</mat-label>
+							<input matInput 
+								   [(ngModel)]="imagePath" 
+								   [ngModelOptions]="{standalone: true}"
+								   placeholder="Image path will appear here..."
+								   readonly />
+						</mat-form-field>
+					</div>
+
+					<div class="image-preview" *ngIf="imagePath">
+						<h4>Image Preview</h4>
+						<img [src]="'https://localhost:44333/' + imagePath" 
+							 alt="Uploaded preview"
+							 class="preview-image" />
+					</div>
+				</div>
+
+				<div class="hidden-location-section">
+					<h3>Hidden Location</h3>
+					<div class="coordinates-grid">
+						<mat-form-field appearance="outline">
+							<mat-label>Hidden Latitude</mat-label>
+							<input matInput formControlName="hiddenLatitude" type="number" step="any" readonly />
+						</mat-form-field>
+
+						<mat-form-field appearance="outline">
+							<mat-label>Hidden Longitude</mat-label>
+							<input matInput formControlName="hiddenLongitude" type="number" step="any" readonly />
+						</mat-form-field>
+					</div>
+
+					<div class="map-container">
+						<xp-map *ngIf="showMap"
+							mapId="hiddenMap"
+							[mapType]="shouldEdit && hiddenWaypointToUpdate ? 'updateWaypoint' : 'createWaypoint'"
+							[waypointToUpdate]="hiddenWaypointToUpdate"
+							[waypoints]="hiddenWaypointToUpdate ? [hiddenWaypointToUpdate] : []"
+							[width]="'100%'"
+							[height]="'400px'"
+							(newWaypoint)="onHiddenMapClick($event)">
+						</xp-map>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Action Buttons -->
+		<div class="action-buttons">
+			<button *ngIf="!shouldEdit" 
+					color="primary" 
+					type="button" 
+					(click)="addEncounter()" 
+					mat-raised-button
+					class="submit-btn">
+				<mat-icon>add_circle</mat-icon>
+				Add Encounter
+			</button>
+			<button *ngIf="shouldEdit" 
+					color="primary" 
+					type="submit" 
+					(click)="updateEncounter()" 
+					mat-raised-button
+					class="submit-btn">
+				<mat-icon>save</mat-icon>
+				Update Encounter
+			</button>
+			<button color="warn" 
+					type="button" 
+					(click)="cancel()" 
+					mat-raised-button
+					class="cancel-btn">
+				<mat-icon>cancel</mat-icon>
+				Cancel
+			</button>
 		</div>
-
-
-		<xp-map *ngIf="showMap"
-						[mapType]="mapType"
-						[waypointToUpdate]="waypointToUpdate"
-						[width]="'100%'"
-						[height]="'400px'"
-						(newWaypoint)="onMapClick($event)">
-		</xp-map>
-		<mat-error *ngIf="waypointSelected === false && !shouldEdit">
-			Location is required
-		</mat-error>
-
-		<mat-form-field>
-			<mat-label>Range</mat-label>
-			<input matInput formControlName="range" type="number" min="1" />
-            <mat-error *ngIf="encounterForm.get('range')?.hasError('required')">
-                Range is required
-            </mat-error>
-			<mat-error *ngIf="encounterForm.get('range')?.hasError('min')">
-				Range must be greater than 0
-			</mat-error>
-		</mat-form-field>
-
-		<mat-form-field>
-			<mat-label>Latitude</mat-label>
-			<input matInput formControlName="latitude" readonly />
-		</mat-form-field>
-
-		<mat-form-field>
-			<mat-label>Longitude</mat-label>
-			<input matInput formControlName="longitude" readonly />
-		</mat-form-field>
-
-		<button *ngIf="!shouldEdit" color="primary" type="submit" (click)="addEncounter()" mat-raised-button>Add</button>
-		<button *ngIf="shouldEdit" color="primary" type="submit" (click)="updateEncounter()" mat-raised-button>Update</button>
-		<button color="warn" type="button" (click)="cancel()" mat-raised-button>Cancel</button>
 	</div>
 </form>
