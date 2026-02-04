@@ -1,6 +1,6 @@
 .profile-container-inner,
 .profile-edit-container {
-    max-width: 600px;
+    /* max-width: 1000px; */
     width: 100%;
     margin: var(--space-xl) auto;
     animation: fadeIn 0.3s ease;
@@ -24,6 +24,7 @@
     align-items: center;
     text-align: center;
     margin-bottom: var(--space-lg);
+    position: relative;
 }
 
 .avatar-container {
@@ -110,12 +111,270 @@
     color: var(--color-text-muted);
     margin: 0;
     font-size: var(--font-size-lg);
+    margin-bottom: 25px;
 }
 
 .profile-title-area h1 {
     margin-bottom: var(--space-xs);
+    margin-top: var(--space-md);
+    font-size: 40px;
 }
 
 .profile-title-area p {
     font-size: var(--font-size-sm);
+}
+
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+}
+
+.space-between {
+    justify-content: space-between;
+}
+
+.profile-actions {
+    position: absolute;
+    top: 20%;               
+    right: 0;               /* stick to the far right */
+    transform: translateY(-50%); /* vertical centering */
+    
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    align-items: flex-start;
+    width: 200px;
+}
+
+.profile-details-section{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: 80px;
+}
+
+.biography{
+    margin-top: 20px;
+    font-size: var(--font-size-lg);
+    width: 800px;
+}
+
+.display-section{
+    margin-bottom: 100px;
+    width: 100%;
+}
+
+.display-section h1{
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+/* Marker collection */
+.marker-collection-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+}
+
+.marker-collection {
+    display: flex;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 2px solid var(--color-border);
+    padding: 10px;
+    gap: 20px;
+    scroll-behavior: smooth;
+    width: 100%;
+}
+
+.marker-item {
+    flex: 0 0 auto;
+    width: 150px;
+    height: 150px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-card);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease;
+}
+
+.marker-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.arrow {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin: 0 10px;
+    user-select: none;
+    box-shadow: var(--shadow-soft);
+    transform: rotate(180deg);
+}
+
+.arrow.right {
+    transform: rotate(0deg);
+}
+
+.width-100{
+    width: 100%;
+}
+
+/* Blogs */
+.blog-list-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-height: 500px; /* adjust as needed */
+    overflow-y: auto;
+    padding-right: 10px;
+    max-width: 100%;
+}
+
+/* Styled vertical scrollbar */
+/* .blog-list-vertical::-webkit-scrollbar {
+    width: 12px;
+}
+.blog-list-vertical::-webkit-scrollbar-track {
+    background: var(--color-bg-card);
+    border-radius: 6px;
+}
+.blog-list-vertical::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 6px;
+}
+.blog-list-vertical::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary-dark);
+} */
+
+.blog-item {
+    display: flex;
+    min-height: 250px;
+    border-bottom: 1px solid var(--color-border);
+    padding: 30px;
+    background: var(--color-bg-card);
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+}
+
+.blog-image {
+    flex: 0 0 180px;
+    height: 180px;
+    margin-right: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--color-bg-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blog-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.blog-content {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.blog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.blog-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.blog-date {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.blog-description {
+    font-size: 1rem;
+    color: var(--color-text);
+    margin: 5px 0;
+    flex-grow: 1;
+}
+
+.blog-footer {
+    display: flex;
+    justify-content: flex-end;
+    font-weight: 600;
+    /* i gave up, hardcoding les go */
+    margin-top: 80px;
+}
+
+.blog-score {
+    color: var(--color-primary);
+}
+
+.level p{
+    font-size:medium;
+    font-weight: bold;
+}
+
+.blog-item.placeholder {
+    display: flex;
+    align-items: center;   /* vertical centering */
+    justify-content: center; /* horizontal centering */
+    min-height: 250px;      /* same as regular blog-item */
+    background: var(--color-bg-card);
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    border-bottom: 1px solid var(--color-border);
+    padding: 30px;
+}
+
+.hover-lift {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+}
+
+.hover-lift:hover {
+    transform: scale(1.08);
+    box-shadow: var(--shadow-medium);
+}
+
+.hover-shrink {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+}
+
+.hover-shrink:hover {
+    transform: scale(0.97); /* shrink slightly */
+    box-shadow: var(--shadow-soft); /* keep shadow soft */
 }
