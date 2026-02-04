@@ -50,7 +50,8 @@ import { RatingService } from '../../services/rating.service'; // kolegin servis
     this.ratingService.create(payload as any).subscribe({
       next: (res) => {
         console.log('Rating submitted successfully', res);
-        this.router.navigate(['/home']);
+        this.router.navigate(['/tour-details', this.tourExecutionId]);
+
       },
       error: (err) => {
         console.error('Full error:', err);
