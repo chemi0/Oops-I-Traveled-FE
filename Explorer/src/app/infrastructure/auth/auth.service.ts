@@ -65,7 +65,7 @@ export class AuthService {
     this.setUser();
   }
 
-  private setUser(): void {
+  setUser(): void {
     const jwtHelperService = new JwtHelperService();
     const accessToken = this.tokenStorage.getAccessToken() || "";
     const decodedToken = jwtHelperService.decodeToken(accessToken);

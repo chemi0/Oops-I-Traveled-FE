@@ -1,0 +1,23 @@
+<div class="rating-edit">
+  <div class="stars">
+    <span
+      *ngFor="let star of [1,2,3,4,5]"
+      (click)="setStars(star)"
+      [class.active]="star <= editedStars"
+    >
+      ★
+    </span>
+    <span class="star-label">{{ editedStars }}/5</span>
+  </div>
+
+  <textarea
+    [(ngModel)]="editedComment"
+    rows="4"
+    placeholder="Write your experience..."
+  ></textarea>
+
+  <div class="actions">
+    <button class="save" (click)="onSave()">Save</button>
+    <button class="cancel" (click)="onCancel()">Cancel</button>
+  </div>
+</div>

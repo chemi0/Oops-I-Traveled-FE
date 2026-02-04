@@ -13,6 +13,7 @@ import { StartTourDialogComponent } from './start-tour-dialog/start-tour-dialog.
 import { WeatherForecastDialogComponent } from './weather-forecast-dialog/weather-forecast-dialog.component';
 import { MatListModule } from '@angular/material/list';
 import { HttpClientModule } from '@angular/common/http';
+import { MarkerAwardComponent } from './marker-award/marker-award.component';
 
 
 @NgModule({
@@ -24,6 +25,7 @@ import { HttpClientModule } from '@angular/common/http';
     AvailableToursComponent,
     StartTourDialogComponent,
     WeatherForecastDialogComponent,
+    MarkerAwardComponent,
   ],
   imports: [
     CommonModule,

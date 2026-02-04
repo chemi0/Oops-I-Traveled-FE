@@ -33,6 +33,7 @@ import { AuthorProblemsComponent } from 'src/app/feature-modules/stakeholders/au
 // Tours
 import { ToursFormComponent } from 'src/app/feature-modules/tour-authoring/tour-form/tour-form.component';
 import { MyToursComponent } from 'src/app/feature-modules/tour-authoring/my-tours/my-tours.component';
+import { LocalPlacesComponent } from 'src/app/feature-modules/tour-authoring/local-places/local-places.component';
 import { SalesListComponent } from 'src/app/feature-modules/tour-authoring/sales-list/sales-list.component';
 import { SaleFormComponent } from 'src/app/feature-modules/tour-authoring/sale-form/sale-form.component';
 import { BundlesComponent } from 'src/app/feature-modules/tour-authoring/bundles/bundles.component';
@@ -57,9 +58,16 @@ import { ProblemDetailsComponent } from 'src/app/feature-modules/stakeholders/pr
 import { EncounterControlsComponent } from 'src/app/feature-modules/encounters/encounter-controls/encounter-controls.component';
 import { EncounterMapComponent } from 'src/app/feature-modules/encounters/encounter-map/encounter-map.component';
 import { ActiveEncountersComponent } from 'src/app/feature-modules/encounters/active-encounters/active-encounters.component';
+
+// Tour info
+import { RatingSandboxComponent } from '../../feature-modules/tour-info/components/rating-sandbox/rating-sandbox.component';
+import { TourRatingComponent } from 'src/app/feature-modules/tour-info/components/tour-rating/tour-rating.component';
+
+
 // Local Foods  
 import { LocalFoodsComponent } from '../../feature-modules/local-foods/local-foods.component';
 import { UnifiedMapComponent } from 'src/app/shared/unified-map/unified-map.component';
+import { PasskeyManagementComponent } from 'src/app/infrastructure/auth/passkey-management/passkey-management.component';
 const routes: Routes = [
   // Default
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -118,6 +126,7 @@ const routes: Routes = [
   { path: 'sale-form', component: SaleFormComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
   { path: 'sale-form/:id', component: SaleFormComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
   { path: 'bundles', component: BundlesComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
+  { path: 'local-places', component: LocalPlacesComponent, canActivate: [AuthGuard], data: { roles: ['author'] } },
 
   // Problems
   { path: 'admin-problems', component: AdminProblemsComponent, canActivate: [AuthGuard] },
@@ -144,8 +153,19 @@ const routes: Routes = [
   { path: 'active-tour', component: ActiveTourComponent, canActivate: [AuthGuard] },
   { path: 'active-tour/:tourId', component: ActiveTourComponent, canActivate: [AuthGuard] },
 
+  // Tour info
+  { path: 'rating-sandbox', component: RatingSandboxComponent},
+  { 
+  path: 'tour-rating/:id', 
+  component: TourRatingComponent, 
+  canActivate: [AuthGuard] 
+  },
+
   // Preferences
   { path: 'preferences', component: TourPreferenceComponent, canActivate: [AuthGuard] },
+
+  // Passkeys
+  { path: 'passkeys', component: PasskeyManagementComponent, canActivate: [AuthGuard] },
 
   // Local Foods
   { path: 'local-foods', component: LocalFoodsComponent }, // svi (autor + turist)

@@ -9,7 +9,7 @@
 
 .topbar{ display:flex; align-items:center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .actions{ display:flex; gap: 8px; }
-.btn{ padding: 8px 12px; border-radius: 10px; border:1px solid #ddd; background:#f8f8f8; cursor:pointer; font-weight:600; }
+.btn{ padding: 8px 12px; border-radius: 10px; border:1px solid #ddd; background:#b4e0ee; cursor:pointer; font-weight:600; }
 .btn.danger{ background:#ffe5e5; border-color:#ffb3b3; }
 .btn.warn{ background:#fff3cd; border-color:#ffe08a; }
 .header{ display:flex; align-items:center; justify-content: space-between; gap: 12px; }
@@ -67,4 +67,50 @@
 
 ::ng-deep .content iframe{
   max-width: 100% !important;
+}
+
+.collabs { margin: 10px 0; }
+.collab-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.collab-item {
+  display:flex; align-items:center; justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: #fafafa;
+}
+.collab-add { display:flex; gap: 8px; margin-top: 10px; }
+.input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+}
+.input:focus { border-color: #bbb; }
+.muted { color:#777; font-size: 13px; }
+
+/* === BUTTON COLORS (match blog vibe) === */
+.btn.btn-collab-add{
+  background: #3f51b5;
+  border-color: #848cbc;
+  color: #fff;
+}
+
+.btn.btn-collab-add:hover{ filter: brightness(0.95); }
+
+.btn.btn-collab-remove{
+  background: #fff;
+  border: 1px solid #af9794;
+  color: #e74c3c;
+}
+
+.btn.btn-collab-remove:hover{
+  background: #ffecec;
+}
+
+
+.btn:disabled{
+  opacity: 0.6;
+  cursor: not-allowed;
 }

@@ -1,6 +1,6 @@
 import { Component, OnInit, Sanitizer } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Blog, BlogStatus, VoteType } from '../model/blog.model';
+import { Blog, BlogStatus, VoteType, CollaboratorDto } from '../model/blog.model';
 import { BlogService } from '../blog.service';
 import { VoteRequest } from '../model/vote.model';
 import { BlogCommentCreate } from '../model/comment-create.model';
@@ -8,7 +8,7 @@ import { BlogCommentUpdate } from '../model/comment-update.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { SafeHtml } from '@angular/platform-browser';
-
+import { FormControl, Validators } from '@angular/forms';
 
 @Component({
   selector: 'xp-blog-view',
@@ -25,6 +25,12 @@ export class BlogViewComponent implements OnInit {
   editCommentId: number | null = null;
 
   user?: User;
+    
+  collaborators: CollaboratorDto[] = [];
+  canManageCollabs = false;
+
+  collabUsername = new FormControl('', [Validators.required, Validators.minLength(2)]);
+  collabLoading = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -46,6 +52,9 @@ export class BlogViewComponent implements OnInit {
     this.blogService.getBlog(id).subscribe({
       next: async (blog) => {
         this.blog = blog;
+
+        this.collaborators = blog.collaborators ?? [];
+        this.canManageCollabs = !!blog.canManageCollaborators;
 
         this.blog.htmlDescription = await this.blogService.getMarkedHtml(this.blog.description);
         this.blog.status = this.resolveStatus(this.blog.status);
@@ -250,4 +259,62 @@ public getStatusLabel(status: BlogStatus): string {
       error: (err) => console.error('Error deleting comment:', err)
     });
   }
+
+  addCollaborator(): void {
+  if (!this.blog) return;
+  if (this.collabUsername.invalid) return;
+
+  const username = String(this.collabUsername.value).trim();
+  if (!username) return;
+
+  this.collabLoading = true;
+
+  this.blogService.addBlogCollaborator(this.blog.id, username).subscribe({
+    next: (updated: any) => {
+      // ako BE vrati ceo blog:
+      if (updated?.collaborators) {
+        this.collaborators = updated.collaborators ?? [];
+        this.blog = { ...(this.blog as Blog), ...updated };
+      } else {
+        // fallback:
+        this.loadBlog(this.blog!.id);
+      }
+
+      this.collabUsername.setValue('');
+      this.collabLoading = false;
+    },
+    error: (err) => {
+      console.error('Add collaborator failed', err);
+      alert(err?.error?.message ?? 'Add collaborator failed.');
+      this.collabLoading = false;
+    }
+  });
+}
+
+removeCollaborator(userId: number): void {
+  if (!this.blog) return;
+
+  const ok = confirm('Remove collaborator?');
+  if (!ok) return;
+
+  this.collabLoading = true;
+
+  this.blogService.removeBlogCollaborator(this.blog.id, userId).subscribe({
+    next: (updated: any) => {
+      if (updated?.collaborators) {
+        this.collaborators = updated.collaborators ?? [];
+        this.blog = { ...(this.blog as Blog), ...updated };
+      } else {
+        this.loadBlog(this.blog!.id);
+      }
+      this.collabLoading = false;
+    },
+    error: (err) => {
+      console.error('Remove collaborator failed', err);
+      alert(err?.error?.message ?? 'Remove collaborator failed.');
+      this.collabLoading = false;
+    }
+  });
+}
+
 }

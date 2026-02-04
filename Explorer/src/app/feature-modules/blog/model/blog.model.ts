@@ -3,6 +3,11 @@ import { BlogComment } from './comment.model';
 import { SafeHtml } from '@angular/platform-browser';
 export { Vote, VoteType };
 
+export interface CollaboratorDto {
+  userId: number;
+  username?: string;
+}
+
 export interface Blog {
     id: number;
     userId: number;
@@ -20,7 +25,9 @@ export interface Blog {
     votes?: Vote[];
     voteScore?: number;
     currentUserVote?: VoteType | null;
-
+    
+    collaborators?: CollaboratorDto[];
+    canManageCollaborators?: boolean; // owner-only
 }
 
 export enum BlogStatus {

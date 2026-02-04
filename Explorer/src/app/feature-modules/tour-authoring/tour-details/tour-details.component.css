@@ -515,3 +515,14 @@
     padding: 0 var(--space-lg) !important;
   }
 }
+
+.map-marker-section{
+  display: flex;
+  justify-content: center;
+}
+
+.map-marker-section img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}

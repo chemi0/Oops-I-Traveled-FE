@@ -28,7 +28,8 @@ export class UnifiedMapComponent implements OnInit {
   mapObjects: MapObjectInfo[] = [];
 
   @Input() width: string = '100%';
-  @Input() height: string = '700px';
+  @Input() height: string = '90%';
+  @Input() unifiedHeight: string = '100%';
   @Input() mapId: string = 'map';
   @Input() mapType: 'unified' | 'unified-static' = 'unified';
 
@@ -36,6 +37,11 @@ export class UnifiedMapComponent implements OnInit {
   @Input() waypointNames: string[] = [];
   @Input() waypoints: L.LatLng[] = [];
   @Input() focusWaypoint?: L.LatLng;
+
+  @Input() currentMarkerUrl: string | undefined;
+
+  @Input() mapCenter?: L.LatLng;
+  @Input() showFilters: boolean = true;
 
   @Output() newWaypoint = new EventEmitter<L.LatLng>();
   @Output() markerClicked = new EventEmitter<any>();
@@ -185,8 +191,5 @@ export class UnifiedMapComponent implements OnInit {
     this.newWaypoint.emit(waypoint);
     console.log('New waypoint added at:', waypoint);
   }
-}
-function sleep(arg0: number) {
-  throw new Error('Function not implemented.');
 }
 
