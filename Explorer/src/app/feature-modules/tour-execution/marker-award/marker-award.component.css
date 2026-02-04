@@ -1,0 +1,130 @@
+.marker-award-container {
+  position: fixed;
+  z-index: 10000;
+  height: 500px;
+  width: 800px;
+  margin: auto;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
+}
+
+/* ======================== */
+/* Marker Image Animation   */
+/* ======================== */
+.marker-img {
+  width: 400px;
+  height: 400px;
+  object-fit: contain;
+  transform: scale(0) rotate(0deg); /* start tiny */
+  animation: markerGrowRotate 1s ease-out forwards; /* animate in 1s */
+}
+
+@keyframes markerGrowRotate {
+  0% {
+    transform: scale(0) rotate(0deg);
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+/* ======================== */
+/* Starburst Background     */
+/* ======================== */
+.starburst-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0) rotate(0deg);
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 223, 0, 1) 0%,
+    rgba(255, 223, 0, 0.8) 20%,
+    rgba(255, 223, 0, 0.3) 50%,
+    rgba(255, 223, 0, 0) 70%
+  ) no-repeat;
+  z-index: -1;
+  animation: starburstGrowRotate 1s ease-out 1s forwards, starburstRotate 4s linear 2s infinite;
+}
+
+@keyframes starburstGrowRotate {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(180deg);
+  }
+}
+
+@keyframes starburstRotate {
+  0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(360deg); }
+}
+
+/* ======================== */
+/* Award Text Animation     */
+/* ======================== */
+.award-text {
+  font-weight: 700;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 50px;
+  margin: 30px;
+}
+
+.grow {
+  transform: scale(0);
+  animation: textGrow 0.7s ease-out 2s forwards;
+}
+
+.collect-button {
+  font-size: 30px;
+  width: 200px;
+  min-height: 60px;
+}
+
+@keyframes textGrow {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+.marker-award-container.collecting .marker-img {
+  animation: markerCollect 0.6s ease-in forwards;
+}
+
+@keyframes markerCollect {
+  0%   { transform: scale(1) rotate(360deg); }
+  60%  { transform: scale(1.15) rotate(360deg); }
+  100% { transform: scale(0) rotate(360deg); }
+}
+
+.marker-award-container.collecting .award-text,
+.marker-award-container.collecting button {
+  display: none;
+}
+
+.marker-award-container.collecting .starburst-bg {
+  animation:
+    starburstRotate 4s linear infinite,
+    starburstShrink 0.5s ease-in 0.8s forwards;
+}
+
+@keyframes starburstShrink {
+  from {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(0) rotate(180deg);
+  }
+}

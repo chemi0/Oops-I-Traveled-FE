@@ -11,11 +11,34 @@ import { AuthService } from '../../../infrastructure/auth/auth.service';
 import { UserLocation } from '../model/userLocation.model';
 import { EncountersService } from '../../encounters/encounters.service';
 import { Encounter, ActiveEncounter } from '../../encounters/model/encounter';
+import { StakeholdersService } from '../../stakeholders/stakeholders.service';
+import { Profile } from '../../stakeholders/model/profile.model';
+import { Tour } from '../../tour-authoring/model/tour.model';
+import { MapMarker } from '../../tour-authoring/model/map-marker.model';
 
 enum KeypointState {
   NOT_REACHED,
   REACHED,
   UNLOCKED
+}
+
+export interface EmittedWaypoint {
+  object: any;
+  type: 'restaurant' | 'facility' | 'encounter';
+}
+
+export enum FacilityCategory {
+  WC = 0,
+  Store = 1,
+  Parking = 2,
+  Restaurant = 3,
+  Other = 4
+}
+
+export enum EstimatedPrice {
+  $ = 0,
+  $$ = 2,
+  $$$ = 3
 }
 
 @Component({
@@ -61,9 +84,28 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   // Button print logic
   isLastKeypoint: boolean = false;
 
+  // For tourist's active marker
+  touristMarker: MapMarker;
+  currentTourId: number;
+
+  // For showing awarded marker
+  tourMarker: MapMarker;
+  showAwardAnimation: boolean = false;
+
+  // Object seletion for info
+  selectedObjectType: 'restaurant' | 'facility' | 'encounter' | null = null;
+  selectedObjectData: any = null;
+
   // Subscriptions
   private statusCheckSubscription?: Subscription;
   private readonly CHECK_INTERVAL = 10000;
+
+  get currentKeyPointLocation(): L.LatLng {
+    if (this.nextKeypoint !== null)
+      return new L.LatLng(this.nextKeypoint?.latitude, this.nextKeypoint?.longitude)
+    else
+      return new L.LatLng(45.2671, 19.8335)
+  }
 
   // Computed properties
   get currentLocation(): L.LatLng {
@@ -81,15 +123,40 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   constructor(
     private service: TourExecutionService,
     private tourService: TourService,
+    private stakeholdersService: StakeholdersService, // for fetching active marker
     private route: ActivatedRoute,
     private router: Router,
     private snackBar: MatSnackBar,
     private authService: AuthService,
     private encountersService: EncountersService
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     this.initializeTour();
+
+    // Load tourist active marker
+    const touristId = this.authService.currentUser.id;
+    this.stakeholdersService.getProfile(touristId).subscribe({
+        next: (profile) => {
+          if(profile.activeMapMarker)
+            this.touristMarker = profile.activeMapMarker;
+        },
+        error: (err) =>{
+            const errorMessage = err.error?.message || err.message || 'Failed to load tourist marker';
+            console.error('Error loading tourist marker: ' + errorMessage, 'error');
+        }
+    });
+
+    // Load tour marker
+    if(this.tourExecution?.tourId){
+      this.tourService.getTourById(this.tourExecution?.tourId).subscribe({
+        next: (tour) => {
+          if(tour.mapMarker)
+            this.tourMarker = tour.mapMarker; 
+        }
+      });
+    }
   }
 
   ngAfterViewInit(): void {
@@ -143,6 +210,9 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
     this.service.startTour(tourId, this.currentLatitude, this.currentLongitude).subscribe({
       next: (execution) => {
         this.tourExecution = execution;
+        // load tour id for marker
+        this.loadCurrentTourId();
+
         this.loading = false;
         this.loadTourKeypoints(tourId);
         this.loadNextKeypoint();
@@ -162,6 +232,10 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
       next: (execution) => {
         if (execution) {
           this.tourExecution = execution;
+
+          // load id for marker
+          this.loadCurrentTourId();
+
           this.loadTourKeypoints(execution.tourId);
           this.loadCurrentLocation();
           this.loadNextKeypoint();
@@ -217,6 +291,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   private handleTourCompletion(): void {
+    console.log("COMPLETEEEEEE");
     this.nextKeypoint = null;
     this.nextKeypointLatLng = undefined;
     this.distanceToNextKeypoint = 0;
@@ -227,7 +302,8 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
       next: (execution) => {
         this.tourExecution = execution;
         this.showMessage('All keypoints completed! You can now complete the tour.', 5000);
-      }
+        }
+        
     });
   }
 
@@ -321,6 +397,9 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
     this.resetKeypointState();
     this.loadNextKeypoint();
     this.refreshExecutionStatus();
+    if(this.isLastKeypoint){
+      this.loadAwardMarker(this.currentTourId);
+    }
   }
 
   private resetKeypointState(): void {
@@ -594,5 +673,44 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
         this.snackBar.open(errorMsg, 'Close', { duration: 3000 });
       }
     });
+  }
+
+  private loadAwardMarker(tourId: number): void {
+    this.tourService.getTourById(tourId).subscribe({
+      next: (tour) => {
+        if (tour?.mapMarker) {
+          this.tourMarker = tour.mapMarker;
+          console.log('Tour marker loaded:', this.tourMarker);
+          setTimeout(() => {
+            this.showAwardAnimation = true;
+          }, 1000); 
+        }
+      },
+      error: (err) => console.error('Failed to load tour marker', err)
+    });
+  }
+
+  private loadCurrentTourId(): void{
+    if(this.tourExecution){
+      this.currentTourId = this.tourExecution.tourId; 
+    }
+  }
+
+  onMarkerClicked(waypoint: EmittedWaypoint): void {
+    this.selectedObjectType = waypoint.type;
+    this.selectedObjectData = waypoint.object;
+  }
+
+  getFacilityCategoryName(category: number): string {
+    return FacilityCategory[category] || 'Other Facility';
+  }
+
+  getEstimatedPrice(category: number): string {
+    return EstimatedPrice[category] || '$';
+  }
+
+  closeDetails(): void {
+    this.selectedObjectData = null;
+    this.selectedObjectType = null;
   }
 }

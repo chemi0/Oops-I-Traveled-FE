@@ -31,6 +31,9 @@ import { BundleFormComponent } from './bundle-form/bundle-form.component';
 import { NgChartsModule } from 'ng2-charts';
 import { AllToursBrowserComponent } from './all-tours-browser/all-tours-browser.component';
 import { TourDetailsComponent } from './tour-details/tour-details.component';
+import { LocalPlacesComponent } from './local-places/local-places.component';
+import { AdministrationModule } from '../administration/administration.module';
+import { TourMapMarkerFormComponent } from './tour-map-marker-form/tour-map-marker-form.component';
 
 @NgModule({
   declarations: [
@@ -49,7 +52,9 @@ import { TourDetailsComponent } from './tour-details/tour-details.component';
     BundlesComponent,
     BundleFormComponent,
     AllToursBrowserComponent,
-    TourDetailsComponent
+    TourDetailsComponent,
+    LocalPlacesComponent,
+    TourMapMarkerFormComponent,
   ],
   imports: [
     CommonModule,
@@ -57,7 +62,8 @@ import { TourDetailsComponent } from './tour-details/tour-details.component';
     FormsModule,
     MaterialModule,
     SharedModule,
-    NgChartsModule
+    NgChartsModule,
+    AdministrationModule
   ],
   exports: [
     MyToursComponent,

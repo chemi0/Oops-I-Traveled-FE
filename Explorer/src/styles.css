@@ -189,3 +189,34 @@ a:hover {
 .text-bold {
   font-weight: 600;
 }
+
+.image-preview {
+  width: 200px;          /* fixed width */
+  height: 150px;         /* fixed height */
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;      /* hide overflowing parts */
+  background-color: #f7f7f7; /* optional, for empty preview */
+}
+
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;   /* scales image to fit while keeping aspect ratio */
+  object-position: center;
+  display: block;
+}
+
+/* used for marker award component ig */
+.global-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

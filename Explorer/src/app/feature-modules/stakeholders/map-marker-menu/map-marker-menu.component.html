@@ -1,0 +1,38 @@
+<div class = "menu-container">
+  <div class="marker-grid">
+    <div class="marker-row" *ngFor="let row of pagedMarkerRows">
+      <div
+        class="marker-item"
+        *ngFor="let marker of row"
+        [class.placeholder]="!marker"
+        (click)="marker && activateMarker(marker)"
+      >
+        <ng-container *ngIf="marker">
+          <img [src]="marker.imageUrl" />
+
+          <div class="checkmark" *ngIf="marker?.id === activeMarker?.id">
+            <span>&#10003;</span>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagination-controls">
+    <button
+      class="arrow left"
+      (click)="prevPage()"
+      [disabled]="page === 0"
+      aria-label="Previous page">
+    </button>
+
+    <span>{{ page + 1 }} / {{ totalPages }}</span>
+
+    <button
+      class="arrow right"
+      (click)="nextPage()"
+      [disabled]="page >= totalPages - 1"
+      aria-label="Next page">
+    </button>
+  </div>
+</div>

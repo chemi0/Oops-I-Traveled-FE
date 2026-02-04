@@ -106,6 +106,17 @@
               (refreshMap)="onRefreshMap()">
             </xp-tour-keypoints-form>
 
+          <!-- Map markers component -->
+           <div class="map-marker-section">
+              <p>Add a custom map marker:</p>
+              <xp-tour-map-marker-form
+                *ngIf="isEditMode && currentProgress != Progress.Creation"
+                [mapMarker]="currentTour.mapMarker"
+                class="map-marker-form"
+              ></xp-tour-map-marker-form>
+            </div>
+
+          <!-- Action buttons -->
           <div class="button-row">
             <div class="left-buttons">
               <button mat-raised-button color="primary" type="submit" [disabled]="tourForm.invalid || isOverview">
