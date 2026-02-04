@@ -8,7 +8,7 @@
 
 /* Header Section */
 .browser-header {
-  background: #e9ecef;
+  background: var(--color-bg-muted);
   color: var(--color-text-main);
   padding: var(--space-xl) var(--space-lg);
   text-align: center;

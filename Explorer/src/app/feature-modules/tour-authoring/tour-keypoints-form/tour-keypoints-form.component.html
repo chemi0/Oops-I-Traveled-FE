@@ -81,25 +81,25 @@
         </div>
 
         <!-- Challenge Section -->
-        <div class="challenge-section" style="margin-top: 20px; padding: 15px; border: 2px solid #3f51b5; border-radius: 8px;">
-          <div style="display: flex; align-items: center; margin-bottom: 15px;">
-            <mat-icon style="margin-right: 10px; color: #3f51b5;">emoji_events</mat-icon>
-            <h3 style="margin: 0;">Challenge</h3>
+        <div class="challenge-section">
+          <div class="challenge-header">
+            <mat-icon>emoji_events</mat-icon>
+            <h3>Challenge</h3>
           </div>
 
           <!-- Show existing challenge info in view mode -->
-          <div *ngIf="formMode === 'view' && existingKeypointHasChallenge" style="background-color: #e8eaf6; padding: 10px; border-radius: 4px; margin-bottom: 10px;">
-            <p style="margin: 0; color: #3f51b5;"><strong>This keypoint has a challenge!</strong></p>
-            <p style="margin: 5px 0 0 0;"><strong>Title:</strong> {{keypointForm.value.challengeTitle}}</p>
-            <p style="margin: 5px 0 0 0;"><strong>XP:</strong> {{keypointForm.value.challengeXp}}</p>
+          <div *ngIf="formMode === 'view' && existingKeypointHasChallenge" class="challenge-info-box">
+            <p><strong>This keypoint has a challenge!</strong></p>
+            <p><strong>Title:</strong> {{keypointForm.value.challengeTitle}}</p>
+            <p><strong>XP:</strong> {{keypointForm.value.challengeXp}}</p>
           </div>
 
-          <mat-checkbox 
-            *ngIf="formMode === 'create'" 
-            [(ngModel)]="hasChallenge" 
+          <mat-checkbox
+            *ngIf="formMode === 'create'"
+            [(ngModel)]="hasChallenge"
             [ngModelOptions]="{standalone: true}"
             (change)="toggleChallenge($event.checked)"
-            style="margin-bottom: 15px;">
+            class="challenge-checkbox">
             Add Challenge to this keypoint
           </mat-checkbox>
 

@@ -2,7 +2,7 @@
 
 .tour-details-container {
   min-height: calc(100vh - 64px);
-  background-color: #e3e8ef;
+  background-color: var(--color-bg-main);
   padding-bottom: 80px;
   /* Space for sticky bar */
 }
@@ -26,8 +26,7 @@
 
 .error-icon {
   font-size: 4rem;
-  color: #ff6b6b;
-  /* Accent for error */
+  color: var(--color-accent);
 }
 
 /* Hero Section */
