@@ -11,10 +11,10 @@
   padding: var(--space-xl);
   background: linear-gradient(
     135deg,
-    var(--color-primary) 0%,
-    var(--color-primary-soft) 100%
+    var(--color-bg-main) 0%,
+    var(--color-bg-secondary) 100%
   );
-  color: var(--color-text-on-primary);
+  color: var(--color-text-main);
   min-height: calc(100vh - 64px);
   border-radius: 0;
   position: relative;
@@ -33,14 +33,14 @@
   font-weight: 600;
   margin-bottom: var(--space-lg);
   line-height: 1.2;
-  color: var(--color-text-on-primary);
+  color: var(--color-text-main);
 }
 
 .hero-subtitle {
   font-size: 1.2rem;
   margin-bottom: var(--space-xl);
   opacity: 0.9;
-  color: var(--color-text-on-primary);
+  color: var(--color-text-secondary);
 }
 
 .hero-actions {
@@ -50,8 +50,8 @@
 }
 
 .btn-primary {
-  background-color: var(--color-text-on-primary);
-  color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
   border: none;
   padding: var(--space-md) var(--space-xl);
   border-radius: var(--radius-md);
@@ -65,14 +65,15 @@
 }
 
 .btn-primary:hover {
+  background-color: var(--color-primary-dark);
   transform: translateY(-2px);
   box-shadow: var(--shadow-soft);
 }
 
 .btn-secondary {
   background-color: transparent;
-  color: var(--color-text-on-primary);
-  border: 2px solid var(--color-text-on-primary);
+  color: var(--color-text-main);
+  border: 2px solid var(--color-primary);
   padding: var(--space-md) var(--space-xl);
   border-radius: var(--radius-md);
   font-size: 1rem;
@@ -85,8 +86,8 @@
 }
 
 .btn-secondary:hover {
-  background-color: var(--color-text-on-primary);
-  color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
 }
 
 /* Slajder stilovi */
@@ -142,7 +143,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  border: 2px solid var(--color-text-on-primary);
+  border: 2px solid var(--color-text-main);
   background-color: transparent;
   cursor: pointer;
   padding: 0;
@@ -150,12 +151,12 @@
 }
 
 .dot:hover {
-  background-color: var(--color-text-on-primary);
+  background-color: var(--color-text-main);
   opacity: 0.7;
 }
 
 .dot.active {
-  background-color: var(--color-text-on-primary);
+  background-color: var(--color-text-main);
 }
 
 /* Strelice za navigaciju */
@@ -163,8 +164,8 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background-color: rgba(255, 255, 255, 0.2);
-  color: var(--color-text-on-primary);
+  background-color: rgba(108, 99, 255, 0.2);
+  color: var(--color-text-main);
   border: none;
   width: 40px;
   height: 40px;
@@ -178,7 +179,7 @@
 }
 
 .slide-nav:hover {
-  background-color: rgba(255, 255, 255, 0.4);
+  background-color: rgba(108, 99, 255, 0.4);
 }
 
 .slide-nav.prev {
@@ -451,10 +452,10 @@
   padding: 5rem 0;
   background: linear-gradient(
     135deg,
-    var(--color-primary) 0%,
-    var(--color-primary-dark) 100%
+    var(--color-bg-secondary) 0%,
+    var(--color-bg-card) 100%
   );
-  color: var(--color-text-on-primary);
+  color: var(--color-text-main);
   text-align: center;
 }
 
@@ -512,8 +513,8 @@
 
 /* Footer */
 .home-footer {
-  background: var(--color-bg-dark);
-  color: var(--color-text-on-dark);
+  background: var(--color-bg-card);
+  color: var(--color-text-main);
   padding: 3rem 0 1rem;
 }
 
@@ -530,7 +531,7 @@
 .footer-logo h3 {
   font-size: 1.5rem;
   margin-bottom: var(--space-sm);
-  color: var(--color-text-on-dark);
+  color: var(--color-text-main);
 }
 
 .footer-logo p {
@@ -540,7 +541,7 @@
 .footer-column h4 {
   margin-bottom: var(--space-md);
   font-size: 1.1rem;
-  color: var(--color-text-on-dark);
+  color: var(--color-text-main);
 }
 
 .footer-column a {
@@ -552,7 +553,7 @@
 }
 
 .footer-column a:hover {
-  color: var(--color-text-on-dark);
+  color: var(--color-primary);
 }
 
 .social-links {
@@ -616,7 +617,7 @@
 
 /* Admin Dashboard Styles */
 .admin-dashboard {
-  background: #f5f7fa;
+  background: var(--color-bg-main);
   padding: 3rem 0;
   min-height: calc(100vh - 64px);
 }
@@ -636,20 +637,20 @@
 .welcome-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--color-text-main);
   margin-bottom: 0.5rem;
 }
 
 .welcome-subtitle {
   font-size: 1.2rem;
-  color: #7f8c8d;
+  color: var(--color-text-secondary);
   font-weight: 400;
 }
 
 .dashboard-title {
   font-size: 1.8rem;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--color-text-main);
   margin-bottom: 2rem;
   text-align: center;
   position: relative;
@@ -657,11 +658,11 @@
 }
 
 .dashboard-main-container {
-  background: white;
-  border: 3px solid #80a1d4;
+  background: var(--color-bg-card);
+  border: 3px solid var(--color-primary);
   border-radius: 16px;
   padding: 2rem;
-  box-shadow: 0 4px 12px rgba(128, 161, 212, 0.15);
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.15);
 }
 
 .dashboard-grid {
@@ -672,9 +673,9 @@
 }
 
 .dashboard-card {
-  background: white;
+  background: var(--color-bg-card);
   border-radius: 12px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--color-border-soft);
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -684,32 +685,32 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
-/* Different pastel colors for each card */
+/* Different colors for each card */
 .card-problems {
-  border-color: #ffb3ba;
+  border-color: var(--color-primary);
 }
 
 .card-problems .card-header {
-  background: #ffe0e3;
-  color: #c41e3a;
+  background: var(--color-bg-secondary);
+  color: var(--color-primary);
 }
 
 .card-tours {
-  border-color: #bae1ff;
+  border-color: var(--color-accent);
 }
 
 .card-tours .card-header {
-  background: #e3f2fd;
-  color: #1976d2;
+  background: var(--color-bg-secondary);
+  color: var(--color-accent);
 }
 
 .card-users {
-  border-color: #baffc9;
+  border-color: var(--color-primary);
 }
 
 .card-users .card-header {
-  background: #e8f5e9;
-  color: #2e7d32;
+  background: var(--color-bg-secondary);
+  color: var(--color-primary);
 }
 
 .card-header {
@@ -912,6 +913,7 @@
   line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

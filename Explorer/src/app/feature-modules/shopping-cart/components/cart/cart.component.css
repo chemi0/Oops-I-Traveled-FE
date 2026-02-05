@@ -1,41 +1,65 @@
+:host {
+  display: block;
+  color: var(--color-text-main);
+}
+
+h2 {
+  color: var(--color-text-main);
+  font-family: var(--font-family-headings);
+}
+
+h3 {
+  color: var(--color-text-main);
+  font-family: var(--font-family-headings);
+}
+
 .cart-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 20px;
-  background: white;
+  margin-top: var(--space-lg);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
 
 .cart-table th,
 .cart-table td {
-  padding: 12px 15px;
+  padding: var(--space-sm) var(--space-md);
   text-align: left;
-  border: 1px solid #ddd;
+  border: 1px solid var(--color-border-soft);
+  color: var(--color-text-main);
 }
 
 .cart-table thead {
   height: 40px;
-  background: #b8c8da;
+  background: var(--color-bg-muted);
   text-align: center;
 }
 
 .cart-table th {
-  color: #000000;
+  color: var(--color-text-main);
   font-weight: 600;
+  font-family: var(--font-family-base);
 }
 
-/* Uža kolona za tour name */
+.cart-table td {
+  color: var(--color-text-main);
+  font-family: var(--font-family-base);
+}
+
+/* Tour name column */
 .cart-table th:nth-child(1),
 .cart-table td:nth-child(1) {
   width: 200px;
 }
 
-/* Uža kolona za cenu */
+/* Price column */
 .cart-table th:nth-child(2),
 .cart-table td:nth-child(2) {
   width: 80px;
 }
 
-/* Uža kolona za remove dugme */
+/* Remove button column */
 .cart-table th:nth-child(3),
 .cart-table td:nth-child(3) {
   width: 100px;
@@ -45,20 +69,24 @@
 .delete-btn {
   background-color: transparent;
   border: none;
-  color: #e74c3c;
-  padding: 6px 10px;
+  color: var(--color-accent);
+  padding: var(--space-xs) var(--space-sm);
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   font-weight: 600;
+  font-family: var(--font-family-base);
+  transition: all var(--transition-fast);
 }
 
 .delete-btn:hover {
-  background-color: rgba(231, 76, 60, 0.1);
-  color: #c0392b;
+  background-color: rgba(255, 139, 167, 0.1);
+  color: var(--color-accent);
 }
 
 .total {
-  margin-top: 20px;
+  margin-top: var(--space-lg);
+  color: var(--color-text-main);
+  font-family: var(--font-family-headings);
 }
 
 .coupon-row {

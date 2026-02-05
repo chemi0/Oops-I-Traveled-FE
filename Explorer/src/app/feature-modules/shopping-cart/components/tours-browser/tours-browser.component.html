@@ -32,9 +32,9 @@
           -{{ tour.saleDiscountPercentage }}% OFF
         </div>
         <div class="price-display">
-          <span *ngIf="tour.isOnSale" class="original-price">{{ getOriginalPrice(tour) }} €</span>
+          <span *ngIf="tour.isOnSale" class="original-price">{{ getOriginalPrice(tour) }} AC</span>
           <span class="current-price" [class.discounted]="tour.isOnSale">
-            {{ getDisplayPrice(tour) }} €
+            {{ getDisplayPrice(tour) }} AC
           </span>
         </div>
       </div>

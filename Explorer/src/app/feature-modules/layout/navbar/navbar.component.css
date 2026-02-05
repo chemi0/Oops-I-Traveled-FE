@@ -32,13 +32,14 @@
 }
 
 .login-btn {
-  color: white !important;
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-on-primary) !important;
   font-weight: 600;
 }
 
 .register-btn {
-  background-color: white !important;
-  color: #5678a8 !important;
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-on-primary) !important;
   font-weight: 600;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
@@ -50,8 +51,8 @@
   padding: 0 16px;
   min-width: 100px;
   justify-content: center;
-  background-color: white !important;
-  color: #5678a8 !important;
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-on-primary) !important;
   font-weight: 600;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
@@ -62,86 +63,70 @@
   margin-right: 0.5rem;
 }
 
-/* Brand/logo stil */
-.brand {
-  font-size: 1.5rem;
-  font-weight: 300;
-  font-style: italic;
-  color: white;
-  text-decoration: none;
-  margin-right: 2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.05rem;
-}
-
-.brand-logo {
-  height: 205px;
-  width: auto;
-  object-fit: contain;
-}
-
-.brand:hover {
-  opacity: 0.9;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .topbar-row {
-    flex-wrap: wrap;
-  }
-
-  .right-side-actions {
-    order: 3;
-    width: 100%;
-    justify-content: flex-end;
-    margin-top: 0.5rem;
-    padding-top: 0.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .auth-btn span {
-    display: none;
-  }
-
-  .auth-btn mat-icon {
-    margin: 0;
-  }
-
-  .logout-btn {
-    min-width: auto;
-    padding: 0 12px;
-  }
-
-  .brand {
-    margin-right: 1rem;
-    font-size: 1.3rem;
-  }
-}
-
-/* Animation za notifikacije */
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-.notification-bell.has-notifications mat-icon {
-  animation: pulse 2s infinite;
-}
-
 /* Toolbar background efekti */
 .mat-toolbar {
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-soft);
+  background-color: var(--glass-bg) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: all var(--transition-normal);
+}
+
+.theme-toggle {
+  color: var(--color-orange);
+  margin-right: 0.5rem;
+}
+
+.brand {
+  font-family: var(--font-family-title);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--color-text-main) !important;
+  text-decoration: none;
+  margin-right: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.brand-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand:hover {
+  color: var(--color-primary) !important;
+}
+
+/* Auth buttons with premium feel */
+.login-btn,
+.register-btn,
+.logout-btn {
+  border-radius: var(--radius-sm) !important;
+  text-transform: none;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+}
+
+.register-btn {
+  background-color: var(--color-orange) !important;
+}
+
+.logout-btn {
+  background-color: var(--color-bg-muted) !important;
+  color: var(--color-text-main) !important;
+  border: 1px solid var(--color-border-light) !important;
+}
+
+.logout-btn:hover {
+  background-color: var(--color-bg-main) !important;
 }
 
 /* Menu items */
@@ -160,17 +145,31 @@
 /* Notification Panel */
 .notification-panel {
   position: fixed;
-  top: 64px;
+  top: 70px;
   right: 20px;
   width: 400px;
   max-height: 600px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-medium);
+  border: 1px solid var(--color-border-light);
   z-index: 1001;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .notification-header {
@@ -178,14 +177,14 @@
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--color-border-soft);
 }
 
 .notification-header h3 {
   margin: 0;
   font-size: 18px;
   font-weight: 600;
-  color: #333;
+  color: var(--color-text-main);
 }
 
 .notification-list {
@@ -200,7 +199,7 @@
   align-items: center;
   justify-content: center;
   padding: 40px 20px;
-  color: #999;
+  color: var(--color-text-muted);
 }
 
 .no-notifications mat-icon {
@@ -214,18 +213,18 @@
   display: flex;
   gap: 12px;
   padding: 16px 20px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--color-border-soft);
   cursor: pointer;
   transition: background-color 0.2s;
 }
 
 .notification-item:hover {
-  background-color: #f5f5f5;
+  background-color: var(--color-bg-muted);
 }
 
 .notification-icon {
   flex-shrink: 0;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .notification-content {
@@ -236,18 +235,18 @@
 .notification-text {
   margin: 0 0 4px 0;
   font-size: 14px;
-  color: #333;
+  color: var(--color-text-main);
   line-height: 1.4;
 }
 
 .notification-time {
   font-size: 12px;
-  color: #999;
+  color: var(--color-text-muted);
 }
 
 .notification-footer {
   padding: 12px 20px;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--color-border-soft);
   text-align: center;
 }
 

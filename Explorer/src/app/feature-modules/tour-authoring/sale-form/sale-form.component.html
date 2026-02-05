@@ -45,8 +45,7 @@
         <div class="form-row date-row">
           <mat-form-field appearance="outline" class="date-field">
             <mat-label>Start Date</mat-label>
-            <input matInput [matDatepicker]="startPicker" formControlName="startDate" 
-                   [min]="minDate">
+            <input matInput [matDatepicker]="startPicker" formControlName="startDate" [min]="minDate">
             <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
             <mat-datepicker #startPicker></mat-datepicker>
             <mat-error *ngIf="saleForm.get('startDate')?.hasError('required')">
@@ -56,8 +55,8 @@
 
           <mat-form-field appearance="outline" class="date-field">
             <mat-label>End Date</mat-label>
-            <input matInput [matDatepicker]="endPicker" formControlName="endDate" 
-                   [min]="saleForm.get('startDate')?.value" [max]="maxDate">
+            <input matInput [matDatepicker]="endPicker" formControlName="endDate"
+              [min]="saleForm.get('startDate')?.value" [max]="maxDate">
             <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
             <mat-datepicker #endPicker></mat-datepicker>
             <mat-hint>Maximum 2 weeks from start date</mat-hint>
@@ -71,8 +70,8 @@
         <div class="form-row">
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>Discount Percentage</mat-label>
-            <input matInput type="number" formControlName="discountPercentage" 
-                   placeholder="Enter discount percentage (1-100)">
+            <input matInput type="number" formControlName="discountPercentage"
+              placeholder="Enter discount percentage (1-100)">
             <span matSuffix>%</span>
             <mat-error *ngIf="saleForm.get('discountPercentage')?.hasError('required')">
               Discount percentage is required
@@ -88,11 +87,10 @@
 
         <!-- Action Buttons -->
         <div class="form-actions">
-          <button mat-raised-button type="button" (click)="cancel()">
+          <button mat-raised-button type="button" (click)="cancel()" class="btn-primary">
             Cancel
           </button>
-          <button mat-raised-button color="primary" type="submit" 
-                  [disabled]="!saleForm.valid || isLoading">
+          <button mat-raised-button type="submit" [disabled]="!saleForm.valid || isLoading" class="btn-secondary">
             {{ isEditMode ? 'Update Sale' : 'Create Sale' }}
           </button>
         </div>

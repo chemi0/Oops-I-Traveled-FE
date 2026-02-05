@@ -25,11 +25,7 @@
         <span>View Map</span>
       </button>
 
-      <button
-        *ngIf="user?.role === 'tourist'"
-        mat-menu-item
-        routerLink="/encounter-map"
-      >
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/encounter-map">
         <mat-icon>star</mat-icon>
         <span>Encounters Map</span>
       </button>
@@ -74,20 +70,12 @@
         <span>Purchased Tours</span>
       </button>
 
-      <button
-        *ngIf="user?.role === 'tourist'"
-        mat-menu-item
-        routerLink="/active-encounters"
-      >
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/active-encounters">
         <mat-icon>star</mat-icon>
         <span>My Active Encounters</span>
       </button>
 
-      <button
-        *ngIf="user?.role === 'tourist'"
-        mat-menu-item
-        routerLink="/journals"
-      >
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/journals">
         <mat-icon>menu_book</mat-icon>
         <span>Tour Journals</span>
       </button>
@@ -276,6 +264,11 @@
 
     <!-- Desna strana: Notifikacije i Auth dugmad -->
     <div class="right-side-actions">
+      <!-- THEME TOGGLE -->
+      <button mat-icon-button (click)="toggleTheme()" matTooltip="Toggle Light/Dark Mode" class="theme-toggle">
+        <mat-icon>{{ themeService.isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+
       <!-- NOTIFICATIONS -->
       <button *ngIf="isLoggedIn && isAuthorOrTourist" mat-icon-button class="notification-bell"
         (click)="toggleNotificationPanel()" matTooltip="Notifications">
