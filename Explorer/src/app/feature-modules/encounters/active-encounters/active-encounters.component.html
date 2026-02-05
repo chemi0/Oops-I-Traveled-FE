@@ -13,10 +13,10 @@
     </div>
 
     <div class="button-container" 
-        [matTooltip]="stats?.level !== 10 ? 'You need to be level 10 to unlock this!' : ''">
+        [matTooltip]="stats && stats.level < 10 ? 'You need to be level 10 to unlock this!' : ''">
       <button mat-raised-button 
               class="makeButton" 
-              [disabled]="stats?.level !== 10"
+              [disabled]="stats && stats.level < 10"
               (click)="makeEncounter()">
         Make your own encounter!
       </button>
