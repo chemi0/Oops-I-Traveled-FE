@@ -1,0 +1,9 @@
+.tour-player-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  background-color: #f5f5f5;
+  border-top: 1px solid #ccc;
+  gap: 15px;
+}

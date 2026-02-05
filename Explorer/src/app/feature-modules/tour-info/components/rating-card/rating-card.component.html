@@ -1,0 +1,90 @@
+  <div class="rating-card">
+    <!-- Header -->
+    <div class="rating-header">
+      <span class="user">
+        {{ rating.username || rating.userId }}
+
+        <!-- Local Guide chip -->
+        <span *ngIf="rating.isLocalGuide" class="local-guide-badge">
+          <mat-icon>workspace_premium</mat-icon>
+          <span class="badge-text">Local Guide</span>
+        </span>
+
+      </span>
+
+      <span class="date">{{ getFormattedDate() }}</span>
+    </div>
+
+
+
+    <div class="rating-row">
+      <!-- Stars -->
+      <div class="rating-stars">
+        <mat-icon
+          *ngFor="let i of [1, 2, 3, 4, 5]"
+          class="star"
+          [class.filled]="i <= rating.stars"
+        >
+          star
+        </mat-icon>
+      </div>
+
+      <!-- Completion -->
+      <div class="rating-progress">
+        <div class="progress-header">
+          <span class="label">Completed</span>
+          <span class="value">{{ rating.completedPercentage }}%</span>
+        </div>
+
+        <mat-progress-bar
+          mode="determinate"
+          [value]="rating.completedPercentage"
+          color="primary"
+        ></mat-progress-bar>
+      </div>
+    </div>
+
+
+
+    <!-- Comment -->
+    <p class="rating-comment">{{ rating.comment }}</p>
+
+
+    <!-- Actions -->
+    <div class="rating-thumbs">
+      <!-- Thumbs-up button if not owner (toggleable!) -->
+      <button
+        *ngIf="!isOwner"
+        type="button"
+        class="thumb-btn"
+        (click)="onThumbsUp()"
+        [ngClass]="{
+          'reacted': rating.isThumbedUpByCurrentUser
+        }"
+      >
+        <mat-icon>
+          {{ rating.isThumbedUpByCurrentUser ? 'thumb_up' : 'thumb_up_off_alt' }}
+        </mat-icon>
+      </button>
+
+      <!-- Static thumb for owner (always colored) -->
+      <span *ngIf="isOwner" class="thumb reacted">
+        <mat-icon>thumb_up</mat-icon>
+      </span>
+
+      <span class="thumb-count">
+        {{ rating.thumbsUpCount }}
+      </span>
+
+      <!-- Edit only if owner -->
+      <button
+        *ngIf="isOwner"
+        type="button"
+        class="edit-btn"
+        (click)="onEdit()"
+      >
+        <mat-icon>edit</mat-icon>
+        Edit
+      </button>
+    </div>
+  </div>

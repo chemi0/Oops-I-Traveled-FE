@@ -22,6 +22,7 @@ export interface Tour {
     saleId?: number;
     saleName?: string;
     mapMarker?: MapMarker | null | undefined;
+    playlistId?: string;
 }
 
 export enum TourStatus {
