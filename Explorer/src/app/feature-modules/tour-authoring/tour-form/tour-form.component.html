@@ -98,9 +98,12 @@
               [tour]="currentTour" 
               (formModeOutput)="onKeypointFormActive($event)" 
               [newKeypointCoordinates]="selectedLatLng" 
+              [selectedMapObject]="selectedMapObject"
               (keypointSelected)="onKeypointSelected($event)"
               (keypointsChanged)="onKeypointsUpdated($event)"
-              (keypointToUpdate)="onKeypointUpdated($event)">
+              (keypointToUpdate)="onKeypointUpdated($event)"
+              (mapObjectCleared)="onMapObjectCleared()"
+              (refreshMap)="onRefreshMap()">
             </xp-tour-keypoints-form>
 
             <!-- Map markers component -->
@@ -192,14 +195,18 @@
     </div>
 
     <!-- Map -->
-    <xp-map [mapType]="mapType" 
-      [waypoints]="keypointCoordinates"
-      [waypointNames]="keypointNames"
-      (newWaypoint)="onMapClicked($event)"
-      [waypointToUpdate]="keypointToUpdate"
-      [focusWaypoint]="selectedLatLng"
+    <xp-unified-map 
       [width]="mapWidth"
-      [height]="mapHeight"></xp-map>
+      [height]="mapHeight"
+      [mapType]="mapType"
+      [routeWaypoints]="keypointCoordinates"
+      [waypointNames]="keypointNames"
+      [waypoints]="keypointCoordinates"
+      [focusWaypoint]="selectedLatLng"
+      [useAvailableFacilities]="true"
+      (newWaypoint)="onMapClicked($event)"
+      (markerClicked)="onMapMarkerClicked($event)">
+    </xp-unified-map>
     <div class="map-overlay">
       Total distance: {{ totalDistance | number:'1.0-1' }} m
     </div>

@@ -34,8 +34,16 @@ export class AdministrationService {
     return this.http.put<Equipment>(environment.apiHost + 'administration/equipment/' + equipment.id, equipment);
   }
 
-  getFacilities(): Observable<PagedResults<Facility>> {
-    return this.http.get<PagedResults<Facility>>(environment.apiHost + 'administration/facility')
+  getFacilities(): Observable<Facility[]> {
+    return this.http.get<Facility[]>(environment.apiHost + 'administration/facility/all')
+  }
+
+  getFacilitiesByAuthor(): Observable<Facility[]> {
+    return this.http.get<Facility[]>(environment.apiHost + 'administration/facility/available')
+  }
+
+  getFacilityById(id: number): Observable<Facility> {
+    return this.http.get<Facility>(environment.apiHost + 'administration/facility/${id}');
   }
 
   deleteFacility(id: number): Observable<Facility> {

@@ -9,7 +9,7 @@
       <div *ngFor="let keypoint of tour?.keypoints; let isLast = last" (click)="selectKeypoint(keypoint)" class="keypoint-item">
         <div class="keypoint-list-item">  
           <span class="keypoint-item__title">{{keypoint.title}}</span>
-          <button *ngIf="isLast" mat-icon-button color="warn" matTooltip="Delete" (click)="onDelete(keypoint.id)">
+          <button *ngIf="isLast" mat-icon-button color="warn" matTooltip="Delete" (click)="onDelete(keypoint.id); $event.stopPropagation()">
             <mat-icon>delete</mat-icon>
           </button>
         </div>
