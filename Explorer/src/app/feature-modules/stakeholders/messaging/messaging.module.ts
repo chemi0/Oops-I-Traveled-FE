@@ -8,12 +8,14 @@ import { SendMessageComponent } from './send-message/send-message.component';
 import { ConversationsComponent } from './conversations/conversations.component';
 import { ChatComponent } from './chat/chat.component';
 import { MessagingHomeComponent } from './messaging-home/messaging-home.component';
+import { MessageDatePipe } from './pipes/message-date.pipe';
 
 @NgModule({
   declarations: [
     SendMessageComponent,
     ConversationsComponent,
     ChatComponent,
+    MessageDatePipe,
     MessagingHomeComponent
   ],
   imports: [

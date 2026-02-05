@@ -1,9 +1,10 @@
 <div class="ratings-container">
   <!-- Header -->
-  <div class="ratings-header">
-    <h1><span class="icon">⭐</span> My Ratings</h1>
+  <div class="header-section">
+    <h1>My Ratings</h1>
     <p class="subtitle">View and manage your app ratings</p>
   </div>
+  <hr>
 
   <!-- Status messages -->
   <div *ngIf="error" class="error-alert">
@@ -19,7 +20,7 @@
   <!-- Actions -->
   <div class="ratings-actions">
     <button class="btn-primary" (click)="create()">
-      <span class="icon">➕</span> Rate the App
+      Rate the App
     </button>
   </div>
 
@@ -82,7 +83,6 @@
                   (click)="edit(r)"
                   matTooltip="Edit rating"
                 >
-                  <span class="icon">✏️</span>
                   <span class="btn-text">Edit</span>
                 </button>
                 <button
@@ -90,7 +90,6 @@
                   (click)="delete(r.id)"
                   matTooltip="Delete rating"
                 >
-                  <span class="icon">🗑️</span>
                   <span class="btn-text">Delete</span>
                 </button>
               </div>

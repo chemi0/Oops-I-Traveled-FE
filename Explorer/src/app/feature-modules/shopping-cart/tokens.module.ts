@@ -6,6 +6,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { AuthorCouponCreateComponent } from './components/coupons/author-coupon-create.component';
 
 const routes: Routes = [{ path: '', component: TokensComponent }];
 

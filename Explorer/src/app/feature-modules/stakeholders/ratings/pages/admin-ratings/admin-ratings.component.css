@@ -1,0 +1,102 @@
+.admin-ratings-container {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #e3e8ef;
+}
+
+.header-section {
+  margin-bottom: 0;
+  padding: 20px 20px 0 20px;
+}
+
+.header-section h1 {
+  color: #333;
+  margin: 0 0 5px 0;
+  font-size: 28px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+  text-align: left;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 20px 0;
+}
+
+.error {
+  color: #d32f2f;
+  padding: 10px;
+  background-color: #ffebee;
+  border-radius: 4px;
+  margin: 0 20px 16px 20px;
+}
+
+.no-data {
+  padding: 20px;
+  text-align: center;
+  color: #666;
+}
+
+table {
+  margin: 0 20px 20px 20px;
+  border-collapse: collapse;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+thead {
+  background-color: #f5f5f5;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+th {
+  font-weight: 600;
+  color: #333;
+}
+
+tr:hover {
+  background-color: #f9f9f9;
+}
+
+.pagination {
+  padding: 0 20px 20px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.page-info {
+  margin: 0 8px;
+  color: #333;
+}
+
+button {
+  padding: 8px 16px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  background-color: #1565c0;
+}

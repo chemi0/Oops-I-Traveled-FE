@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { BlogService } from '../blog.service';
 import { Blog, BlogStatus } from '../model/blog.model';
 import { BlogCreate } from '../model/blog-create.model';
 import { BlogUpdate } from '../model/blog-update.model';
+import { UploadService } from 'src/app/shared/upload.service';
 
 @Component({
   selector: 'xp-blog-form',
@@ -15,20 +16,25 @@ export class BlogFormComponent implements OnInit {
   blogForm: FormGroup;
   isEditMode: boolean = false;
   blogId: number | null = null;
-  imageUrl: string = '';
+  
+  images: string[] = [];
+  videos: string[] = [];
+  isUploading = false;
 
   blogStatus: BlogStatus = BlogStatus.Draft; // Initially always draft
   BlogStatus = BlogStatus; // Exposing the enum to the template
 
   constructor(
     private blogService: BlogService,
+  private uploadService: UploadService,
     private router: Router,
     private route: ActivatedRoute
   ) {
     this.blogForm = new FormGroup({
       title: new FormControl('', [Validators.required, Validators.minLength(3)]),
       description: new FormControl('', [Validators.required, Validators.minLength(10)]),
-      images: new FormControl([])
+      images: new FormControl([]),
+      videos: new FormControl([])
     });
   }
 
@@ -52,10 +58,14 @@ export class BlogFormComponent implements OnInit {
 
           this.blogStatus = this.resolveStatus(blog.status); // helper function to save the status of the blog
 
+          this.images = blog.images ?? [];
+          this.videos = (blog as any).videos ?? [];
+          
           this.blogForm.patchValue({
             title: blog.title,
             description: blog.description,
-            images: blog.images
+            images: blog.images,
+            videos: (blog as any).videos || []
           });
           this.applyStatusConstraints(); // based on which status the blog is in, the constraints are applied
         }
@@ -89,25 +99,53 @@ export class BlogFormComponent implements OnInit {
     }
   }
 
-  addImage(): void {
-    if (this.blogStatus !== BlogStatus.Draft) return; // if the blog is published or arhived, you can't add images
-    if (this.imageUrl.trim()) {
-      const currentImages = this.blogForm.value.images || [];
-      this.blogForm.patchValue({
-        images: [...currentImages, this.imageUrl.trim()]
-      });
-      this.imageUrl = '';
-    }
-  }
+  onImageSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
 
-  removeImage(index: number): void {
-    if (this.blogStatus !== BlogStatus.Draft) return; // same things as adding images when the blog isn't a draft
-    const currentImages = this.blogForm.value.images || [];
-    currentImages.splice(index, 1);
-    this.blogForm.patchValue({
-      images: currentImages
+    this.isUploading = true;
+    this.uploadService.uploadImage(file).subscribe({
+      next: (res) => {
+        this.images.push(res.imageUrl);
+        this.isUploading = false;
+        input.value = '';
+      },
+      error: () => {
+        this.isUploading = false;
+        alert('Image upload failed');
+      }
     });
   }
+
+  onVideoSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    this.isUploading = true;
+    this.uploadService.uploadVideo(file).subscribe({
+      next: (res) => {
+        this.videos.push(res.videoUrl);
+        this.isUploading = false;
+        input.value = '';
+      },
+      error: () => {
+        this.isUploading = false;
+        alert('Video upload failed');
+      }
+    });
+  }
+
+  removeImage(url: string) {
+    this.images = this.images.filter(x => x !== url);
+  }
+
+  removeVideo(url: string) {
+    this.videos = this.videos.filter(x => x !== url);
+  }
+
+
 
   onSubmit(): void {
     if (this.blogForm.valid) {
@@ -123,7 +161,8 @@ export class BlogFormComponent implements OnInit {
     const blogData: BlogCreate = {
       title: this.blogForm.value.title,
       description: this.blogForm.value.description,
-      images: this.blogForm.value.images || []
+      images: this.images || [],
+      videos: this.videos || []  
     };
 
     this.blogService.createBlog(blogData).subscribe({
@@ -145,7 +184,8 @@ export class BlogFormComponent implements OnInit {
     const blogData: BlogUpdate = {
       title: formValues.title,
       description: formValues.description,
-      images: formValues.images || []
+      images: this.images || [],
+      videos: this.videos || []
     };
 
     this.blogService.updateBlog(this.blogId, blogData).subscribe({

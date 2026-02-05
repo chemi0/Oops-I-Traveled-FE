@@ -1,0 +1,264 @@
+/* Purple theme scoped to local-places component */
+:host {
+  --color-bg-main: #121212;
+  --color-bg-secondary: #2a2a2a;
+  --color-bg-card: #333333;
+  --color-primary: #6C63FF;
+  --color-primary-dark: #5A52D5;
+  --color-text-main: #FFFFFF;
+  --color-text-secondary: #A9A9B2;
+  --color-border-soft: #3a3a3a;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+}
+
+.local-places-container {
+  padding: var(--space-lg);
+  background: linear-gradient(135deg, #4B3C6A 0%, #2D2A4E 50%, #1a1a2e 100%);
+  color: var(--color-text-main);
+  min-height: 100vh;
+}
+
+.local-places-container h1 {
+  margin-bottom: var(--space-lg);
+  background: linear-gradient(90deg, #ffffff 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  font-size: 2rem;
+  text-shadow: 0 0 30px rgba(167, 139, 250, 0.3);
+}
+
+.content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: var(--space-lg);
+}
+
+.left-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.right-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.facilities-list {
+  max-height: 600px;
+  overflow-y: auto;
+  background: rgba(75, 60, 106, 0.4) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: var(--space-md);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+.facility-item {
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(42, 42, 42, 0.4);
+  backdrop-filter: blur(5px);
+  position: relative;
+}
+
+.facility-item:hover {
+  background: rgba(108, 99, 255, 0.2);
+  border-color: var(--color-primary);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+}
+
+.facility-item.selected {
+  background: rgba(108, 99, 255, 0.3);
+  border-color: var(--color-primary);
+  border-width: 2px;
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.4);
+}
+
+.facility-item:hover .facility-actions {
+  opacity: 1;
+  visibility: visible;
+}
+
+.facility-name {
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: var(--color-text-main);
+}
+
+.facility-coords {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.facility-actions {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.map-card {
+  height: fit-content;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: block;
+}
+
+#localPlacesMap {
+  height: 600px;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 3px solid rgba(108, 99, 255, 0.6);
+  box-shadow: 0 8px 32px rgba(108, 99, 255, 0.3);
+  z-index: 1;
+}
+
+.form-container {
+  background: rgba(75, 60, 106, 0.4) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: var(--space-lg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Override mat-card styles for purple theme */
+::ng-deep .local-places-container .mat-mdc-card {
+  background: rgba(75, 60, 106, 0.4) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Style the Add New button */
+::ng-deep .local-places-container .mat-mdc-raised-button.mat-primary {
+  background-color: var(--color-primary) !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.4) !important;
+  transition: all 0.3s ease;
+}
+
+::ng-deep .local-places-container .mat-mdc-raised-button.mat-primary:hover {
+  background-color: var(--color-primary-dark) !important;
+  box-shadow: 0 6px 16px rgba(108, 99, 255, 0.6) !important;
+  transform: translateY(-2px);
+}
+
+/* Style mini-fab buttons */
+::ng-deep .local-places-container .mat-mdc-mini-fab {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Style form fields inside the form container */
+::ng-deep .form-container .mat-mdc-form-field {
+  width: 100%;
+}
+
+::ng-deep .form-container .mat-mdc-text-field-wrapper {
+  background-color: rgba(42, 42, 42, 0.6) !important;
+  border-radius: 8px !important;
+}
+
+::ng-deep .form-container .mat-mdc-form-field-focus-overlay {
+  background-color: rgba(108, 99, 255, 0.1) !important;
+}
+
+::ng-deep .form-container .mdc-text-field--filled {
+  background-color: rgba(42, 42, 42, 0.6) !important;
+  border-radius: 8px !important;
+}
+
+::ng-deep .form-container .mat-mdc-input-element {
+  color: white !important;
+  caret-color: var(--color-primary) !important;
+}
+
+::ng-deep .form-container .mat-mdc-select {
+  color: white !important;
+}
+
+::ng-deep .form-container .mat-mdc-select-value {
+  color: white !important;
+}
+
+::ng-deep .form-container .mat-mdc-form-field-label,
+::ng-deep .form-container .mdc-floating-label {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+::ng-deep .form-container .mat-mdc-form-field.mat-focused .mat-mdc-form-field-label,
+::ng-deep .form-container .mat-mdc-form-field.mat-focused .mdc-floating-label {
+  color: var(--color-primary) !important;
+}
+
+::ng-deep .form-container .mdc-line-ripple::after {
+  border-bottom-color: var(--color-primary) !important;
+}
+
+::ng-deep .form-container .mat-mdc-select-arrow {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Style buttons in form */
+::ng-deep .form-container .mat-mdc-raised-button,
+::ng-deep .form-container .mat-mdc-button {
+  border-radius: 8px !important;
+}
+
+::ng-deep .form-container .mat-mdc-raised-button.mat-primary {
+  background-color: var(--color-primary) !important;
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.4) !important;
+}
+
+::ng-deep .form-container .mat-mdc-raised-button.mat-primary:hover {
+  background-color: var(--color-primary-dark) !important;
+  box-shadow: 0 6px 16px rgba(108, 99, 255, 0.6) !important;
+}
+
+/* Style the small map in form */
+::ng-deep .form-container #map {
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(108, 99, 255, 0.5);
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.2);
+  margin: 10px 0;
+}
+
+@media (max-width: 1400px) {
+  .content-wrapper {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .right-section {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 1024px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;
+  }
+  
+  .right-section {
+    grid-column: 1;
+  }
+}

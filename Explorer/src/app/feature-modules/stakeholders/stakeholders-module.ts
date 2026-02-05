@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
 
 import { MeetupComponent } from './meetup/meetup.component';
 import { MeetupFormComponent } from './meetup-form/meetup-form.component';
@@ -10,6 +12,7 @@ import { ProfileFormComponent } from './profile-form/profile-form.component';
 import { ProfileComponent } from './profile/profile.component';
 import { JournalComponent } from './journals/journals.component';
 import { JournalFormComponent } from './journals/journal-form/journal-form.component';
+import { JournalDetailsComponent } from './journals/journal-details/journal-details.component';
 import { TourPreferenceComponent } from './tour-preference/tour-preference-form/tour-preference.component';
 import { ProblemComponent } from './problem/problem.component';
 import { ProblemFormComponent } from './problem-form/problem-form.component';
@@ -19,6 +22,9 @@ import { ProblemDetailsComponent } from './problem-details/problem-details.compo
 import { NotificationsComponent } from './notifications/notifications.component';
 import { SetDeadlineDialogComponent } from './set-deadline-dialog/set-deadline-dialog.component';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { VisitedPlacePreviewDialog } from './journals/dialogs/visited-place-preview.dialog';
+import { CreateJournalConfirmDialog } from './journals/dialogs/create-journal-confirm.dialog';
+import { MapMarkerMenuComponent } from './map-marker-menu/map-marker-menu.component';
 
 @NgModule({
   declarations: [
@@ -28,6 +34,9 @@ import { SharedModule } from 'src/app/shared/shared.module';
     ProfileFormComponent,
     JournalComponent,
     JournalFormComponent,
+    JournalDetailsComponent,
+    CreateJournalConfirmDialog,
+    VisitedPlacePreviewDialog,
     TourPreferenceComponent,
     ProblemComponent,
     ProblemFormComponent,
@@ -35,10 +44,13 @@ import { SharedModule } from 'src/app/shared/shared.module';
     AdminProblemsComponent,
     ProblemDetailsComponent,
     NotificationsComponent,
-    SetDeadlineDialogComponent
+    SetDeadlineDialogComponent,
+    MapMarkerMenuComponent,
   ],
   imports: [
     CommonModule,
+    MatDialogModule,
+    MatButtonModule,
     MaterialModule,
     ReactiveFormsModule,
     FormsModule,
@@ -66,8 +78,8 @@ import { SharedModule } from 'src/app/shared/shared.module';
     AuthorProblemsComponent,
     AdminProblemsComponent,
     ProblemDetailsComponent,
-    NotificationsComponent
-  
+    NotificationsComponent,
+    MapMarkerMenuComponent,
   ],
 })
 export class StakeholdersModule { }

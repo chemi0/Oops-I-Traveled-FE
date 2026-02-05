@@ -9,7 +9,7 @@
       <div *ngFor="let keypoint of tour?.keypoints; let isLast = last" (click)="selectKeypoint(keypoint)" class="keypoint-item">
         <div class="keypoint-list-item">  
           <span class="keypoint-item__title">{{keypoint.title}}</span>
-          <button *ngIf="isLast" mat-icon-button color="warn" matTooltip="Delete" (click)="onDelete(keypoint.id)">
+          <button *ngIf="isLast" mat-icon-button color="warn" matTooltip="Delete" (click)="onDelete(keypoint.id); $event.stopPropagation()">
             <mat-icon>delete</mat-icon>
           </button>
         </div>
@@ -78,6 +78,59 @@
               Latitude must be in range [-180, 180]
             </mat-error>
           </mat-form-field>
+        </div>
+
+        <!-- Challenge Section -->
+        <div class="challenge-section">
+          <div class="challenge-header">
+            <mat-icon>emoji_events</mat-icon>
+            <h3>Challenge</h3>
+          </div>
+
+          <!-- Show existing challenge info in view mode -->
+          <div *ngIf="formMode === 'view' && existingKeypointHasChallenge" class="challenge-info-box">
+            <p><strong>This keypoint has a challenge!</strong></p>
+            <p><strong>Title:</strong> {{keypointForm.value.challengeTitle}}</p>
+            <p><strong>XP:</strong> {{keypointForm.value.challengeXp}}</p>
+          </div>
+
+          <mat-checkbox
+            *ngIf="formMode === 'create'"
+            [(ngModel)]="hasChallenge"
+            [ngModelOptions]="{standalone: true}"
+            (change)="toggleChallenge($event.checked)"
+            class="challenge-checkbox">
+            Add Challenge to this keypoint
+          </mat-checkbox>
+
+          <div *ngIf="(formMode === 'create' && hasChallenge) || (formMode === 'view' && existingKeypointHasChallenge)">
+            <mat-form-field appearance="outline" class="keypoint-form-field">
+              <mat-label>Challenge Title</mat-label>
+              <input matInput formControlName="challengeTitle" placeholder="Enter challenge title">
+              <mat-error *ngIf="keypointForm.get('challengeTitle')?.hasError('required')">
+                Challenge title is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="keypoint-form-field">
+              <mat-label>Challenge Description</mat-label>
+              <textarea matInput formControlName="challengeDescription" placeholder="Enter challenge description" rows="3"></textarea>
+              <mat-error *ngIf="keypointForm.get('challengeDescription')?.hasError('required')">
+                Challenge description is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="keypoint-form-field">
+              <mat-label>XP Amount</mat-label>
+              <input matInput type="number" formControlName="challengeXp" placeholder="Enter XP reward">
+              <mat-error *ngIf="keypointForm.get('challengeXp')?.hasError('required')">
+                XP amount is required
+              </mat-error>
+              <mat-error *ngIf="keypointForm.get('challengeXp')?.hasError('min')">
+                XP must be at least 1
+              </mat-error>
+            </mat-form-field>
+          </div>
         </div>
 
         <div class="action-buttons">

@@ -1,0 +1,73 @@
+<div class="youtube-playlist-search">
+  <h3>YouTube Playlist (Optional)</h3>
+  
+  <!-- Selected Playlist Display -->
+  <mat-card *ngIf="selectedPlaylist" class="selected-playlist">
+    <mat-card-header>
+      <mat-card-title>{{ selectedPlaylist.title }}</mat-card-title>
+      <button 
+        mat-icon-button 
+        (click)="clearSelection()" 
+        [disabled]="!canEdit"
+        class="clear-button">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="playlist-details">
+        <img 
+          [src]="selectedPlaylist.thumbnailUrl" 
+          [alt]="selectedPlaylist.title"
+          class="playlist-thumbnail">
+        <div class="playlist-info">
+          <p class="description">{{ selectedPlaylist.description }}</p>
+          <p class="video-count">
+            <mat-icon>video_library</mat-icon>
+            {{ selectedPlaylist.videoCount }} videos
+          </p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Search Section -->
+  <div *ngIf="!selectedPlaylist && canEdit" class="search-section">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Search YouTube Playlists</mat-label>
+      <input 
+        matInput 
+        [formControl]="searchControl" 
+        placeholder="Enter playlist name or topic (min 3 characters)">
+      <mat-icon matPrefix>search</mat-icon>
+      <mat-spinner 
+        *ngIf="isSearching" 
+        matSuffix 
+        diameter="20">
+      </mat-spinner>
+      <mat-hint>Search for playlists to add audio content to your tour</mat-hint>
+    </mat-form-field>
+
+    <!-- Search Results -->
+    <div *ngIf="searchResults.length > 0" class="search-results">
+      <mat-list>
+        <mat-list-item 
+          *ngFor="let playlist of searchResults" 
+          (click)="selectPlaylist(playlist)"
+          class="playlist-result">
+          <img 
+            matListItemAvatar 
+            [src]="playlist.thumbnailUrl" 
+            [alt]="playlist.title">
+          <div matListItemTitle>{{ playlist.title }}</div>
+          <div matListItemLine>
+            {{ playlist.description.length > 100 ? (playlist.description | slice:0:100) + '...' : playlist.description }}
+          </div>
+          <div matListItemLine class="video-count-small">
+            <mat-icon class="small-icon">video_library</mat-icon>
+            {{ playlist.videoCount }} videos
+          </div>
+        </mat-list-item>
+      </mat-list>
+    </div>
+  </div>
+</div>

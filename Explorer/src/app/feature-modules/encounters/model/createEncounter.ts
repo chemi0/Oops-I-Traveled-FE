@@ -5,4 +5,13 @@ export interface EncounterCreate {
     latitude: number;
     xp: number;
     type: string;
+    approved: boolean;
+    hiddenLatitude?: number;
+    hiddenLongitude?: number;
+    requiredPeopleCount?: number;
+    range?: number;
+    requirements?: string[];
+    hints?: string[];
+    imagePath?: string;
+    keypointId?: number;
 }

@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, Output, AfterViewInit } from
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Facility } from '../model/facility.model';
 import { AdministrationService } from '../administration.service';
+import { TourService } from '../../tour-authoring/tour-authoring.service';
 import * as L from 'leaflet';
 
 @Component({
@@ -12,8 +13,11 @@ import * as L from 'leaflet';
 export class FacilityFormComponent implements OnChanges, AfterViewInit {
 
   @Output() facilityUpdated = new EventEmitter<null>();
+  @Output() facilityCreated = new EventEmitter<Facility>();
+  @Output() formClosed = new EventEmitter<void>();
   @Input() facility: Facility | undefined;
   @Input() shouldEdit: boolean = false;
+  @Input() isLocalPlace: boolean = false;
 
   private map: L.Map;
   private marker: L.Marker | null = null;
@@ -22,10 +26,30 @@ export class FacilityFormComponent implements OnChanges, AfterViewInit {
     { value: 0, label: 'WC' },
     { value: 1, label: 'Restaurant' },
     { value: 2, label: 'Parking' },
-    { value: 3, label: 'Other' }
+    { value: 3, label: 'Store' },
+    { value: 4, label: 'Other' }
   ];
 
-  constructor(private service: AdministrationService) {
+  // Author can only choose Restaurant or Store
+  authorCategories = [
+    { value: 1, label: 'Restaurant' },
+    { value: 3, label: 'Store' }
+  ];
+
+  priceEstimates = [
+    { value: 0, label: '$' },
+    { value: 1, label: '$$' },
+    { value: 2, label: '$$$' }
+  ];
+
+  get availableCategories() {
+    return this.isLocalPlace ? this.authorCategories : this.categories;
+  }
+
+  constructor(
+    private service: AdministrationService,
+    private tourService: TourService
+  ) {
   }
 
   ngAfterViewInit(): void {
@@ -104,7 +128,8 @@ export class FacilityFormComponent implements OnChanges, AfterViewInit {
     name: new FormControl('', [Validators.required]),
     latitude: new FormControl(0, [Validators.required]),
     longitude: new FormControl(0, [Validators.required]),
-    category: new FormControl(3, [Validators.required]),
+    category: new FormControl(1, [Validators.required]),
+    estimatedPrice: new FormControl()
   });
 
   addFacility(): void {
@@ -112,11 +137,22 @@ export class FacilityFormComponent implements OnChanges, AfterViewInit {
       name: this.facilityForm.value.name || "",
       latitude: this.facilityForm.value.latitude || 0,
       longitude: this.facilityForm.value.longitude || 0,
-      category: this.facilityForm.value.category || 3,
+      category: this.facilityForm.value.category || 1,
+      isLocalPlace: this.isLocalPlace,
+      estimatedPrice: this.facilityForm.value.estimatedPrice
     };
-    this.service.addFacility(facility).subscribe({
-      next: () => { this.facilityUpdated.emit() }
-    });
+    
+    if (this.isLocalPlace) {
+      this.tourService.createLocalPlace(facility).subscribe({
+        next: (created) => { 
+          this.facilityCreated.emit(created);
+        }
+      });
+    } else {
+      this.service.addFacility(facility).subscribe({
+        next: () => { this.facilityUpdated.emit() }
+      });
+    }
   }
 
   updateFacility(): void {
@@ -126,11 +162,26 @@ export class FacilityFormComponent implements OnChanges, AfterViewInit {
       name: this.facilityForm.value.name || "",
       latitude: this.facilityForm.value.latitude || 0,
       longitude: this.facilityForm.value.longitude || 0,
-      category: this.facilityForm.value.category || 3,
+      category: this.facilityForm.value.category || 1,
+      isLocalPlace: this.isLocalPlace,
+      estimatedPrice: this.facilityForm.value.estimatedPrice
     };
     facility.id = this.facility.id;
-    this.service.updateFacility(facility).subscribe({
-      next: () => { this.facilityUpdated.emit();}
-    });
+    
+    if (this.isLocalPlace) {
+      this.tourService.updateLocalPlace(facility.id!, facility).subscribe({
+        next: () => { 
+          this.facilityUpdated.emit();
+        }
+      });
+    } else {
+      this.service.updateFacility(facility).subscribe({
+        next: () => { this.facilityUpdated.emit();}
+      });
+    }
+  }
+
+  closeForm(): void {
+    this.formClosed.emit();
   }
 }

@@ -14,6 +14,8 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialogModule } from '@angular/material/dialog';
+import { MatListModule } from '@angular/material/list'; // Add this
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner'; // Add this for mat-spinner
 
 import { ToursFormComponent } from './tour-form/tour-form.component';
 import { ToursListComponent } from './tours-list/tours-list.component';
@@ -28,30 +30,46 @@ import { SalesListComponent } from './sales-list/sales-list.component';
 import { SaleFormComponent } from './sale-form/sale-form.component';
 import { BundlesComponent } from './bundles/bundles.component';
 import { BundleFormComponent } from './bundle-form/bundle-form.component';
+import { NgChartsModule } from 'ng2-charts';
+import { AllToursBrowserComponent } from './all-tours-browser/all-tours-browser.component';
+import { TourDetailsComponent } from './tour-details/tour-details.component';
+import { TourInfoModule } from '../tour-info/tour-info.module';
+import { LocalPlacesComponent } from './local-places/local-places.component';
+import { AdministrationModule } from '../administration/administration.module';
+import { TourMapMarkerFormComponent } from './tour-map-marker-form/tour-map-marker-form.component';
+import { YouTubePlaylistSearchComponent } from './youtube-playlist-search/youtube-playlist-search.component';
 
 @NgModule({
   declarations: [
     MyToursComponent,
-    MyToursComponent,
     ToursListComponent,
     ToursFormComponent,
     TourKeypointsFormComponent,
-    ToursListComponent,
-    ToursFormComponent,
-    FilterEquipmentPipe, // ovo je za filtriranje teksta unutar html-a
+    YouTubePlaylistSearchComponent,
+    FilterEquipmentPipe,
     TourEquipmentSelectorComponent,
     TransportTimeComponent,
     SalesListComponent,
     SaleFormComponent,
     BundlesComponent,
-    BundleFormComponent
+    BundleFormComponent,
+    AllToursBrowserComponent,
+    TourDetailsComponent,
+    LocalPlacesComponent,
+    TourMapMarkerFormComponent,
   ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     FormsModule,
     MaterialModule,
-    SharedModule
+    SharedModule,
+    NgChartsModule,
+    TourInfoModule,
+    AdministrationModule,
+    MatListModule, // Add this
+    MatProgressSpinnerModule, // Add this,
+
   ],
   exports: [
     MyToursComponent,

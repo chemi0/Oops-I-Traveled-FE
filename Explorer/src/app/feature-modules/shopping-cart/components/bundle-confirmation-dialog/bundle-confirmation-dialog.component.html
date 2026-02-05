@@ -1,0 +1,35 @@
+<div class="bundle-confirmation-dialog">
+  <h2 mat-dialog-title>
+    <mat-icon class="title-icon">inventory_2</mat-icon>
+    Add Bundle to Cart
+  </h2>
+
+  <mat-dialog-content>
+    <div class="dialog-section">
+      <h3 class="bundle-name">{{ data.bundleName }}</h3>
+      
+      <div class="tours-section">
+        <p class="section-label">Included Tours:</p>
+        <mat-list class="tours-list">
+          <mat-list-item *ngFor="let tourName of data.tourNames" class="tour-item">
+            <mat-icon matListItemIcon color="primary">tour</mat-icon>
+            <div matListItemTitle>{{ tourName }}</div>
+          </mat-list-item>
+        </mat-list>
+      </div>
+
+      <p class="confirmation-text">
+        Do you want to add this bundle to your cart?
+      </p>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-stroked-button (click)="cancel()" class="cancel-button">
+      Cancel
+    </button>
+    <button mat-raised-button (click)="confirm()" class="confirm-button">
+      Add to Cart
+    </button>
+  </mat-dialog-actions>
+</div>

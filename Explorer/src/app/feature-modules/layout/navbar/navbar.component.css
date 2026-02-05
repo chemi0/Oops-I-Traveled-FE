@@ -31,7 +31,16 @@
   transform: translateY(-1px);
 }
 
+.login-btn {
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-on-primary) !important;
+  font-weight: 600;
+}
+
 .register-btn {
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-on-primary) !important;
+  font-weight: 600;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
@@ -42,6 +51,10 @@
   padding: 0 16px;
   min-width: 100px;
   justify-content: center;
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-on-primary) !important;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 /* Notifikacije */
@@ -50,79 +63,70 @@
   margin-right: 0.5rem;
 }
 
-/* Brand/logo stil */
-.brand {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: white;
-  text-decoration: none;
-  margin-right: 2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.brand:hover {
-  opacity: 0.9;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .topbar-row {
-    flex-wrap: wrap;
-  }
-
-  .right-side-actions {
-    order: 3;
-    width: 100%;
-    justify-content: flex-end;
-    margin-top: 0.5rem;
-    padding-top: 0.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .auth-btn span {
-    display: none;
-  }
-
-  .auth-btn mat-icon {
-    margin: 0;
-  }
-
-  .logout-btn {
-    min-width: auto;
-    padding: 0 12px;
-  }
-
-  .brand {
-    margin-right: 1rem;
-    font-size: 1.3rem;
-  }
-}
-
-/* Animation za notifikacije */
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-.notification-bell.has-notifications mat-icon {
-  animation: pulse 2s infinite;
-}
-
 /* Toolbar background efekti */
 .mat-toolbar {
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-soft);
+  background-color: var(--glass-bg) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: all var(--transition-normal);
+}
+
+.theme-toggle {
+  color: var(--color-orange);
+  margin-right: 0.5rem;
+}
+
+.brand {
+  font-family: var(--font-family-title);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--color-text-main) !important;
+  text-decoration: none;
+  margin-right: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.brand-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand:hover {
+  color: var(--color-primary) !important;
+}
+
+/* Auth buttons with premium feel */
+.login-btn,
+.register-btn,
+.logout-btn {
+  border-radius: var(--radius-sm) !important;
+  text-transform: none;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+}
+
+.register-btn {
+  background-color: var(--color-orange) !important;
+}
+
+.logout-btn {
+  background-color: var(--color-bg-muted) !important;
+  color: var(--color-text-main) !important;
+  border: 1px solid var(--color-border-light) !important;
+}
+
+.logout-btn:hover {
+  background-color: var(--color-bg-main) !important;
 }
 
 /* Menu items */
@@ -136,4 +140,154 @@
   width: 20px;
   height: 20px;
   font-size: 20px;
+}
+
+/* Notification Panel */
+.notification-panel {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  width: 400px;
+  max-height: 600px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-medium);
+  border: 1px solid var(--color-border-light);
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.notification-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.notification-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 450px;
+}
+
+.no-notifications {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: var(--color-text-muted);
+}
+
+.no-notifications mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+}
+
+.notification-item {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border-soft);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.notification-item:hover {
+  background-color: var(--color-bg-muted);
+}
+
+.notification-icon {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-text {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  color: var(--color-text-main);
+  line-height: 1.4;
+}
+
+.notification-time {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.notification-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--color-border-soft);
+  text-align: center;
+}
+
+.notification-footer button {
+  width: 100%;
+}
+
+/* Notification type colors */
+.notification-message .notification-icon {
+  color: #2196F3;
+}
+
+.notification-deadline .notification-icon {
+  color: #FF9800;
+}
+
+.notification-deadline-expired .notification-icon {
+  color: #F44336;
+}
+
+.notification-closed .notification-icon {
+  color: #4CAF50;
+}
+
+.notification-penalization .notification-icon {
+  color: #9C27B0;
+}
+
+@media (max-width: 768px) {
+  .notification-panel {
+    right: 10px;
+    width: calc(100% - 20px);
+    max-width: 400px;
+  }
+}
+
+/* Navbar button links - tanja slova */
+mat-toolbar button[mat-button] {
+  font-weight: 400 !important;
+}
+
+mat-toolbar .mat-mdc-menu-item {
+  font-weight: 400 !important;
 }

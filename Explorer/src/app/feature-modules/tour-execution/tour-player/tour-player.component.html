@@ -1,0 +1,22 @@
+<div class="tour-player-panel" style="display: flex; align-items: center; gap: 10px;">
+  <!-- Tekst levo od dugmadi -->
+  <div class="track-info" style="flex-shrink: 0; text-align: right;">
+    <div style="font-weight: bold;">{{ currentTrackTitle || 'No track selected' }}</div>
+    <div style="font-size: 12px; color: gray;">{{ currentTrackArtist || '' }}</div>
+  </div>
+
+  <!-- Dugmad plejera -->
+  <button mat-icon-button (click)="prev()">
+    <mat-icon>skip_previous</mat-icon>
+  </button>
+
+  <button mat-icon-button color="primary" (click)="playPause()">
+    <mat-icon>{{ isPlaying ? 'pause' : 'play_arrow' }}</mat-icon>
+  </button>
+
+  <button mat-icon-button (click)="next()">
+    <mat-icon>skip_next</mat-icon>
+  </button>
+</div>
+
+<div id="yt-player"></div> <!-- skriveni YouTube player -->

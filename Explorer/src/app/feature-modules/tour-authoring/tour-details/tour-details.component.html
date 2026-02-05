@@ -1,0 +1,162 @@
+<div class="tour-details-container">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="60"></mat-spinner>
+    <p class="loading-text">Loading tour details...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="!loading && !tour" class="error-state">
+    <div class="error-icon">
+      <i class="fas fa-exclamation-circle"></i>
+    </div>
+    <h2>Tour Not Found</h2>
+    <p>Sorry, we couldn't find the tour you're looking for.</p>
+  </div>
+
+  <!-- Tour Details -->
+  <div *ngIf="!loading && tour" class="tour-details-content">
+
+    <!-- Hero Section -->
+    <div class="tour-hero">
+      <img [src]="getThumbnail(tour)" [alt]="tour.title" class="hero-image" />
+      <div class="sale-badge" *ngIf="tour.isOnSale">
+        <mat-icon>local_offer</mat-icon>
+        {{ tour.saleDiscountPercentage }}% OFF
+      </div>
+    </div>
+
+    <!-- Title and Creator -->
+    <div class="header-section">
+      <h1 class="tour-title">{{ tour.title }}</h1>
+      <div class="creator-badge" *ngIf="creatorName">
+        <mat-icon>person</mat-icon>
+        <span>By {{ creatorName }}</span>
+      </div>
+      <div class="creator-badge" *ngIf="!creatorName">
+        <mat-icon>person</mat-icon>
+        <span>By Creator #{{ tour.creatorId }}</span>
+      </div>
+    </div>
+
+    <!-- Description Section -->
+    <div class="description-section">
+      <p class="tour-description">{{ tour.description }}</p>
+    </div>
+
+    <!-- Sticky Add to Cart Button -->
+    <div class="sticky-action-bar" *ngIf="shouldShowAddToCart()">
+      <div class="price-wrapper">
+        <span *ngIf="tour.isOnSale" class="old-price">${{ tour.price }}</span>
+        <span class="current-price">${{ getDiscountedPrice(tour) | number:'1.2-2' }}</span>
+      </div>
+      <button mat-raised-button color="primary" class="buy-btn" (click)="addToCart()" [disabled]="addingToCart">
+        <mat-spinner *ngIf="addingToCart" diameter="20" class="btn-spinner"></mat-spinner>
+        <mat-icon *ngIf="!addingToCart">shopping_cart</mat-icon>
+        {{ addingToCart ? 'Adding...' : 'Add to Cart' }}
+      </button>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="label">Total keypoints</span>
+        <span class="value">{{ tour.keypoints.length }}</span>
+      </div>
+      <div class="stat">
+        <span class="label">Difficulty</span>
+        <span class="value" [style.color]="getDifficultyColor(tour.difficulty)">
+          {{ getDifficultyLabel(tour.difficulty) }}
+        </span>
+      </div>
+      <div class="stat">
+        <span class="label">Tags</span>
+        <div class="tags-mini">
+          <span *ngFor="let tag of tour.tags" class="mini-tag">#{{ tag }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transport Durations -->
+    <div class="transport-section" *ngIf="tour.transportTimes && tour.transportTimes.length > 0">
+      <div class="transport-grid">
+        <div class="transport-item" *ngFor="let t of tour.transportTimes" [matTooltip]="getTransportLabel(t.type)">
+          <mat-icon>{{ getTransportIcon(t.type) }}</mat-icon>
+          <span class="duration">{{ t.duration }} min</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-divider"></div>
+
+    <!-- Map marker -->
+    <div class="category-section" *ngIf="tour.mapMarker">
+      <h2 class="category-title">Awarded Marker</h2>
+      <div class="map-marker-section">
+        <img [src]="tour.mapMarker.imageUrl || ''" alt="Marker image">
+      </div>
+    </div>
+
+    <!-- Bus Schedule -->
+    <div class="category-section">
+      <h2 class="category-title">Bus schedule</h2>
+      <div class="link-container">
+        <a [href]="busScheduleLink" target="_blank" class="schedule-link">
+          <mat-icon>link</mat-icon>
+          {{ busScheduleLink }}
+        </a>
+      </div>
+    </div>
+
+    <!-- Map Section -->
+    <div class="map-section-container">
+      <div class="map-header">
+        <h2 class="category-title">Tour Route & Keypoints</h2>
+        <div class="keypoints-list">
+          <div class="keypoint-item" *ngFor="let kp of tour.keypoints | slice:0:2; let i = index">
+            <span class="kp-number">{{ i + 1 }}</span>
+            <div class="kp-info">
+              <h3>{{ kp.title }}</h3>
+              <p>{{ kp.description }}</p>
+            </div>
+          </div>
+          <div class="hidden-keypoints" *ngIf="tour.keypoints.length > 2">
+            <span class="kp-number">+</span>
+            <div class="kp-info">
+              <h3>{{ tour.keypoints.length - 2 }} hidden</h3>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="map-wrapper">
+        <xp-map [mapType]="'showWaypoints'" [waypoints]="mapWaypoints" [waypointNames]="mapWaypointNames"
+          height="450px">
+        </xp-map>
+      </div>
+    </div>
+
+    <!-- Equipment -->
+    <div class="equipment-section" *ngIf="tour.equipment && tour.equipment.length > 0">
+      <h2 class="section-title">Needed equipment</h2>
+      <div class="equipment-grid">
+        <div *ngFor="let item of tour.equipment" class="equipment-card">
+          <div class="icon-circle">
+            <mat-icon>hiking</mat-icon>
+          </div>
+          <span class="item-name">{{ item.name }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews Space -->
+    <div class="reviews-container">
+      <h2 class="section-title">Reviews</h2>
+      <app-rating-panel
+        [tourId]="tour.id"
+      >
+      </app-rating-panel>
+    </div>
+
+  </div>
+</div>

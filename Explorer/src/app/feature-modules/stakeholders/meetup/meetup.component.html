@@ -3,14 +3,14 @@
         <h1 *ngIf="!viewingMyMeetups">Meet-Ups</h1>
         <h1 *ngIf="viewingMyMeetups">My Meet-Ups</h1>
         <div class="header-actions">
-            <button mat-raised-button color="primary" (click)="onAddClicked()">
+            <button mat-raised-button color="primary" (click)="onAddClicked()" class="meetup-action-btn">
                 <mat-icon>add</mat-icon>
                 Add Meet-Up
             </button>
-            <button mat-raised-button [color]="viewingMyMeetups ? 'accent' : 'primary'" (click)="getMyMeetUps()">
+            <button mat-raised-button [color]="viewingMyMeetups ? 'accent' : 'primary'" (click)="getMyMeetUps()" class="meetup-action-btn">
                 View My Meet-Ups
             </button>
-            <button mat-raised-button [color]="!viewingMyMeetups ? 'accent' : 'primary'" (click)="getMeetUps()">
+            <button mat-raised-button [color]="!viewingMyMeetups ? 'accent' : 'primary'" (click)="getMeetUps()" class="meetup-action-btn">
                 View All Meet-Ups
             </button>
         </div>

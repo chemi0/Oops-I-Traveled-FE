@@ -32,8 +32,7 @@ loadConversations() {
       this.conversations = data;
       this.conversations.forEach(c => {
         c.otherUserName = this.getOtherUser(c);
-        c.lastMessage = c.lastMessage || "No messages";
-      });
+        c.lastMessage = c.lastMessage?.trim()? c.lastMessage: "No messages";});
     },
     error: (err) => console.error(err)
   });

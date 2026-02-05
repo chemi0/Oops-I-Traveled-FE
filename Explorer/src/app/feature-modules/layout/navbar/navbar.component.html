@@ -2,7 +2,10 @@
   <mat-toolbar-row class="topbar-row">
     <!-- BRAND -->
     <a class="brand" routerLink="/home">Explorer</a>
-
+     <a class="brand" routerLink="/home">
+      <img src="assets/images/logo.png" alt="Logo" class="brand-logo">
+      The world is too big to stay in one place.
+    </a>
     <span class="spacer"></span>
 
     <!-- EXPLORE -->
@@ -22,6 +25,11 @@
         <span>View Map</span>
       </button>
 
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/encounter-map">
+        <mat-icon>star</mat-icon>
+        <span>Encounters Map</span>
+      </button>
+
       <!-- Local foods za i turista i autora -->
       <button *ngIf="user?.role === 'tourist' || user?.role === 'author'" mat-menu-item routerLink="/local-foods">
         <mat-icon>restaurant</mat-icon>
@@ -34,15 +42,9 @@
       </button>
 
       <!-- Autor: može i njemu browse/map ako imate -->
-      <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/available-tours">
+      <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/browse">
         <mat-icon>travel_explore</mat-icon>
         <span>Browse Tours</span>
-      </button>
-
-      <!-- Svi mogu da vide blogove -->
-      <button mat-menu-item routerLink="/blogs">
-        <mat-icon>rss_feed</mat-icon>
-        <span>Blog Feed</span>
       </button>
     </mat-menu>
 
@@ -68,6 +70,11 @@
         <span>Purchased Tours</span>
       </button>
 
+      <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/active-encounters">
+        <mat-icon>star</mat-icon>
+        <span>My Active Encounters</span>
+      </button>
+
       <button *ngIf="user?.role === 'tourist'" mat-menu-item routerLink="/journals">
         <mat-icon>menu_book</mat-icon>
         <span>Tour Journals</span>
@@ -89,6 +96,12 @@
       <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/bundles">
         <mat-icon>inventory_2</mat-icon>
         <span>Tour Bundles</span>
+      </button>
+
+      <!-- Autor: manage local places -->
+      <button *ngIf="user?.role === 'author'" mat-menu-item routerLink="/local-places">
+        <mat-icon>location_on</mat-icon>
+        <span>Local Places</span>
       </button>
     </mat-menu>
 
@@ -217,6 +230,11 @@
         <mat-icon>domain</mat-icon>
         <span>Manage Facilities</span>
       </button>
+
+      <button mat-menu-item routerLink="/encounter-controls">
+        <mat-icon>star</mat-icon>
+        <span>Encounter Controls</span>
+      </button>
     </mat-menu>
 
     <!-- PROBLEMS -->
@@ -230,10 +248,6 @@
         <span>All Problems</span>
       </button>
 
-      <button mat-menu-item [routerLink]="['/problem-details', 0]">
-        <mat-icon>info</mat-icon>
-        <span>Problem Details</span>
-      </button>
     </mat-menu>
 
     <!-- RATINGS -->
@@ -250,6 +264,11 @@
 
     <!-- Desna strana: Notifikacije i Auth dugmad -->
     <div class="right-side-actions">
+      <!-- THEME TOGGLE -->
+      <button mat-icon-button (click)="toggleTheme()" matTooltip="Toggle Light/Dark Mode" class="theme-toggle">
+        <mat-icon>{{ themeService.isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+
       <!-- NOTIFICATIONS -->
       <button *ngIf="isLoggedIn && isAuthorOrTourist" mat-icon-button class="notification-bell"
         (click)="toggleNotificationPanel()" matTooltip="Notifications">
@@ -278,3 +297,37 @@
     </div>
   </mat-toolbar-row>
 </mat-toolbar>
+
+<!-- Notification Panel -->
+<div class="notification-panel" *ngIf="showNotificationPanel" (click)="$event.stopPropagation()">
+  <div class="notification-header">
+    <h3>Notifications</h3>
+    <button mat-icon-button (click)="toggleNotificationPanel()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="notification-list">
+    <div *ngIf="unreadNotifications.length === 0" class="no-notifications">
+      <mat-icon>notifications_none</mat-icon>
+      <p>No new notifications</p>
+    </div>
+
+    <div *ngFor="let notification of unreadNotifications" 
+         class="notification-item"
+         [ngClass]="getNotificationClass(notification.type)"
+         (click)="openNotification(notification)">
+      <mat-icon class="notification-icon">{{ getNotificationIcon(notification.type) }}</mat-icon>
+      <div class="notification-content">
+        <p class="notification-text">{{ notification.message }}</p>
+        <span class="notification-time">{{ formatTime(notification.timestamp) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="notification-footer">
+    <button mat-button color="primary" (click)="viewAllNotifications()">
+      View All Notifications
+    </button>
+  </div>
+</div>

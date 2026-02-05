@@ -9,6 +9,12 @@ import { TouristLocationComponent } from './tourist-location/tourist-location.co
 import { ActiveTourComponent } from './active-tour/active-tour.component';
 import { AvailableToursComponent } from './available-tours/available-tours.component';
 import { RouterModule } from '@angular/router';
+import { StartTourDialogComponent } from './start-tour-dialog/start-tour-dialog.component';
+import { WeatherForecastDialogComponent } from './weather-forecast-dialog/weather-forecast-dialog.component';
+import { MatListModule } from '@angular/material/list';
+import { HttpClientModule } from '@angular/common/http';
+import { MarkerAwardComponent } from './marker-award/marker-award.component';
+import { TourPlayerComponent } from './tour-player/tour-player.component';
 
 
 @NgModule({
@@ -17,14 +23,20 @@ import { RouterModule } from '@angular/router';
     PersonEquipmentComponent,
     TouristLocationComponent,
     ActiveTourComponent,
-    AvailableToursComponent
+    AvailableToursComponent,
+    StartTourDialogComponent,
+    WeatherForecastDialogComponent,
+    MarkerAwardComponent,
+    TourPlayerComponent,
   ],
   imports: [
     CommonModule,
     RouterModule,
     MaterialModule,
     ReactiveFormsModule,
-    SharedModule
+    SharedModule,
+    MatListModule,
+    HttpClientModule,
   ],
   exports: [
     PersonEquipmentComponent,

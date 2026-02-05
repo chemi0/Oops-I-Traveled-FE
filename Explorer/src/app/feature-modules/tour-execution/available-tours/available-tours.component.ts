@@ -4,6 +4,9 @@ import { TourExecutionService } from '../tour-execution.service';
 import { Tour, TourStatus } from '../../tour-authoring/model/tour.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { TourPurchaseTokenService } from '../../shopping-cart/services/tour-purchase-token.service';
+import { MatDialog } from '@angular/material/dialog';
+import { StartTourDialogComponent } from '../start-tour-dialog/start-tour-dialog.component';
+import { ShoppingCartService } from '../../shopping-cart/services/shopping-cart.service';
 
 @Component({
   selector: 'xp-available-tours',
@@ -21,7 +24,9 @@ export class AvailableToursComponent implements OnInit {
   constructor(
     private service: TourExecutionService,
     private router: Router,
-    private tokenService: TourPurchaseTokenService
+    private tokenService: TourPurchaseTokenService,
+    private shoppingCartService: ShoppingCartService,
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -95,17 +100,34 @@ export class AvailableToursComponent implements OnInit {
     return this.hasValidTokenByTourId[tourId] === true;
   }
 
-  startTour(tourId: number): void {
-    if (confirm('Do you want to start this tour?')) {
-      this.router.navigate(['/active-tour', tourId]);
-    }
-  }
+  private openStartTourDialog(tour: Tour): void {
+  const ref = this.dialog.open(StartTourDialogComponent, {
+    width: '520px',
+    data: { tour }
+  });
 
-  handleTourAction(tourId: number): void {
-    if (this.hasValidToken(tourId)) {
-      this.startTour(tourId);
+  ref.afterClosed().subscribe(result => {
+    if (result === 'start') {
+      this.router.navigate(['/active-tour', tour.id]);
+    }
+  });
+}
+
+
+  handleTourAction(tour : Tour): void {
+    if (this.hasValidToken(tour.id)) {
+      this.openStartTourDialog(tour);
     } else {
-      this.router.navigate(['/browse']);
+      this.shoppingCartService.addToCart(tour.id).subscribe({
+        next: (cart) => {
+          console.log('Tour added to cart:', cart);
+          this.router.navigate(['/shopping-cart']);
+        },
+        error: (err) => {
+          console.error('Error adding tour to cart:', err);
+          this.router.navigate(['/shopping-cart']);
+        }
+      });
     }
   }
 
