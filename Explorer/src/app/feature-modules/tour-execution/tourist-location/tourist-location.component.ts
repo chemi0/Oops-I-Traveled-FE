@@ -32,8 +32,8 @@ export class TouristLocationComponent implements OnInit {
     {
         const touristId = this.authService.currentUser.id;
         this.stakeholdersService.getProfile(touristId).subscribe({
-            next: (profile) => {
-                if(profile.activeMapMarker)
+            next: (profile) => {             
+                if(this.stakeholdersService.isTourist(profile) && profile.activeMapMarker)
                     this.touristMarker = profile.activeMapMarker;
             },
             error: (err) =>{
@@ -44,6 +44,8 @@ export class TouristLocationComponent implements OnInit {
     }
 
     ngOnInit(): void {
+        
+
         this.service.getLocation().subscribe({
             next: (location) => {
                 setTimeout(() => {

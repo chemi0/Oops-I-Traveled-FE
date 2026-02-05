@@ -140,7 +140,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
     const touristId = this.authService.currentUser.id;
     this.stakeholdersService.getProfile(touristId).subscribe({
         next: (profile) => {
-          if(profile.activeMapMarker)
+          if(this.stakeholdersService.isTourist(profile) && profile.activeMapMarker)
             this.touristMarker = profile.activeMapMarker;
         },
         error: (err) =>{

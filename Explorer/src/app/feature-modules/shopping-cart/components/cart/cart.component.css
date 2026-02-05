@@ -88,3 +88,25 @@ h3 {
   color: var(--color-text-main);
   font-family: var(--font-family-headings);
 }
+
+.coupon-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.coupon-field {
+  flex: 1;
+}
+
+.coupon-msg {
+  margin: 6px 0;
+  color: #2e7d32;
+}
+
+.coupon-err {
+  margin: 6px 0;
+  color: #c62828;
+}
+

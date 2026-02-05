@@ -68,3 +68,11 @@ th {
     padding: 30px;
     justify-content: center;
 }
+
+#approved {
+    color: green;
+}
+
+#notApproved {
+    color: red;
+}

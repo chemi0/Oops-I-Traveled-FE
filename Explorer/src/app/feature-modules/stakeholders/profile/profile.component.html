@@ -1,63 +1,170 @@
 <div class="section flex-center">
     <div class="profile-container-inner" *ngIf="!shouldRenderProfileForm">
         <div class="profile-header-minimal">
+            <!-- Avatar -->
             <div class="avatar-container">
                 <mat-icon *ngIf="!profile.profileImageUrl" class="default-avatar">account_circle</mat-icon>
                 <img *ngIf="profile.profileImageUrl" [src]="profile.profileImageUrl" [alt]="profile.name"
                     class="img-rounded profile-avatar-img">
                 <!-- Active map marker overlay -->
                 <div
+                    [ngClass]="{'hover-lift': isViewingOwnProfile()}"
+                    [ngStyle]="{'cursor': isViewingOwnProfile() ? 'pointer' : 'default'}"
                     class="active-marker"
-                    *ngIf="profile.activeMapMarker"
+                    *ngIf="isTourist(profile) && profile?.activeMapMarker"
                     (click)="openMarkerCollection($event, markerDiv)"
                     #markerDiv
                     title="View active map marker"
                 >
                     <img
-                    [src]="profile.activeMapMarker.imageUrl"
+                    [src]="profile.activeMapMarker?.imageUrl"
                     alt="Active map marker"
                     />
                 </div>
             </div>
-
+            
+            <!-- Marker menu - Tourist only -->
             <xp-map-marker-menu 
             #mapMarkerMenu
-            *ngIf="showMapMarkerMenu"
+            *ngIf="isTourist(profile) && showMapMarkerMenu && isViewingOwnProfile()"
             [ngStyle]="{'top': menuPosition.top, 'left': menuPosition.left, 'position': 'absolute'}"
             [markerCollection]="profile.mapMarkers"
             [activeMarker]="profile.activeMapMarker"
             (activeMarkerChanged)="onActiveMarkerChanged($event)"
             (click)="$event.stopPropagation()"
             ></xp-map-marker-menu>
+            <div class="profile-actions" *ngIf="isViewingOwnProfile()">
+                <button mat-flat-button color="primary" (click)="onEditClicked(profile)" class="btn-primary">
+                    Edit Profile
+                </button>
+
+                <div class="wallet-info-minimal flex-row flex-center" *ngIf="wallet">
+                    <mat-icon color="primary">account_balance_wallet</mat-icon>
+                    <span class="text-bold">{{wallet.balance}} AC</span>
+                </div>
+            </div>
+
 
             <div class="profile-title-area">
                 <h1 class="text-bold">{{profile.name}} {{profile.surname}}</h1>
-                <p class="text-muted">{{profile.email}}</p>
             </div>
-        </div>
-
-        <div class="flex-row flex-center" style="margin-top: var(--space-md); margin-bottom: var(--space-xl);">
-            <button mat-flat-button color="primary" (click)="onEditClicked(profile)" class="btn-primary">
-                Edit Profile
-            </button>
-
-            <div class="wallet-info-minimal flex-row flex-center" *ngIf="wallet">
-                <mat-icon color="primary">account_balance_wallet</mat-icon>
-                <span class="text-bold">{{wallet.balance}} AC</span>
+            <!-- Level -->
+            <div
+            class="level"
+            *ngIf="isTourist(profile)">
+                <p>Level {{profile.level}}</p>
+            </div>
+            <div
+            class="title"
+            *ngIf="isAuthor(profile)">
+                <p>Author</p>
             </div>
         </div>
 
         <div class="profile-details-section" *ngIf="profile.biography || profile.quote">
-            <div *ngIf="profile.biography" class="detail-block">
-                <span class="detail-label">Biography</span>
-                <p>{{profile.biography}}</p>
-            </div>
-
-            <div *ngIf="profile.quote" class="detail-block">
-                <span class="detail-label">Quote</span>
+            <div *ngIf="profile.quote">
                 <p class="italic-quote">"{{profile.quote}}"</p>
             </div>
+
+            <div *ngIf="profile.biography" class="biography">
+                <p>{{profile.biography}}</p>
+            </div>
         </div>
+
+        <div class="flex-center flex-column width-100">
+
+            <!--Tour section-->
+            <div class="display-section" *ngIf="isAuthor(profile)">
+                <h1>Tours</h1>
+                <div class="tour-list-wrapper">
+                    <div *ngIf="profile.tours?.length === 0" class="tour-item placeholder">
+                        <p style="color: var(--color-text-muted); font-style: italic;">No published tours.</p>
+                        </div>
+
+                        <div class="tour-item hover-shrink" *ngFor="let tour of profile.tours" (click)="viewTour(tour)">
+                        <!-- Placeholder image -->
+                        <div class="tour-image">
+                            <img [src]="tourPlaceholderImage" alt="Tour Image" />
+                        </div>
+
+                        <!-- Tour content -->
+                        <div class="tour-content">
+                            <div class="tour-main">
+                            <div class="tour-header">
+                                <h2>{{tour.title}}</h2>
+                            </div>
+                            <div class="tour-difficulty flex-row">
+                                <p>Difficulty: </p>
+                                <span *ngFor="let star of [].constructor(tour.difficulty); let i = index" class="star">&#9733;</span>
+                            </div>
+                            <p class="tour-description">
+                                {{tour.description}}
+                            </p>
+                            </div>
+                            <div class="tour-footer">
+                            <span class="tour-price">{{tour.price | currency:'USD':'symbol'}}</span>
+                            </div>
+                        </div>
+                        </div>
+                </div>
+            </div>
+
+            <!-- Marker collection section -->
+            <div class="display-section" *ngIf="isTourist(profile)">
+                <h1>Marker collection</h1>
+                <div class="marker-collection-wrapper">
+                    <button class="arrow left" (click)="scrollMarkers(-1)">
+                        &#9654;
+                    </button>
+    
+                    <div class="marker-collection" #markerCollection>
+                        <div class="marker-item" *ngFor="let marker of profile.mapMarkers">
+                            <img [src]="marker.imageUrl" alt="Marker" />
+                        </div>
+                    </div>
+    
+                    <button class="arrow right" (click)="scrollMarkers(1)">
+                        &#9654;
+                    </button>
+                </div>
+            </div>
+    
+            <!-- Blog section -->
+            <div class="display-section">
+                <h1>Blogs</h1>
+                <div class="blog-list-vertical">
+                <!-- Check if there are blogs -->
+                <div *ngIf="profile.blogs?.length === 0" class="blog-item placeholder">
+                    <p style="color: var(--color-text-muted); font-style: italic;">No published blogs.</p>
+                </div>
+    
+                <!-- Show blogs normally -->
+                <div class="blog-item hover-shrink" *ngFor="let blog of profile.blogs" (click)="viewBlog(blog)">
+                    <div class="blog-image" *ngIf="blog.images && blog.images.length > 0">
+                        <img [src]="blog.images[0]" alt="Blog Image" />
+                    </div>
+    
+                    <div class="blog-content">
+                        <div class="blog-main">
+                            <div class="blog-header">
+                                <h2>{{blog.title}}</h2>
+                                <span class="blog-date">{{blog.creationDate | date:'dd.MM.yyyy'}}</span>
+                            </div>
+                            <p class="blog-description">
+                                {{getBlogDescription(blog)}}
+                            </p>
+                        </div>
+                        <div class="blog-footer">
+                            <span class="blog-score">Score: {{blog.voteScore || 0}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
     </div>
 
     <!-- In-place Edit Form (removes one card layer) -->

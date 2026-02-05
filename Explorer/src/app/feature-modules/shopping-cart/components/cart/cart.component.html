@@ -23,7 +23,42 @@
     </tbody>
   </table>
 
-  <h3 class="total">Total: {{ cart.totalPrice }} AC</h3>
+  <!-- Coupon -->
+<div class="coupon-row" *ngIf="cart">
+  <mat-form-field appearance="outline" class="coupon-field">
+    <mat-label>Coupon code</mat-label>
+    <input
+      matInput
+      [(ngModel)]="couponCode"
+      placeholder="npr. NEWYEAR10"
+      (keyup.enter)="applyCoupon()"
+    />
+  </mat-form-field>
+
+  <button
+    mat-raised-button
+    color="accent"
+    (click)="applyCoupon()"
+    [disabled]="!couponCode?.trim()"
+  >
+    Apply
+  </button>
+
+  <button
+    mat-button
+    type="button"
+    (click)="removeCoupon()"
+    [disabled]="!cart?.couponCode"
+  >
+    Remove coupon
+  </button>
+</div>
+
+<div class="coupon-msg" *ngIf="couponMessage">{{ couponMessage }}</div>
+<div class="coupon-err" *ngIf="couponError">{{ couponError }}</div>
+
+
+  <h3 class="total">Total: {{ cart.totalPrice }} €</h3>
   <button mat-raised-button color="primary" (click)="openCheckout()" [disabled]="!cart || cart.items.length === 0">
     <mat-icon>shopping_cart_checkout</mat-icon>
     Checkout

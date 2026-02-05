@@ -1,0 +1,190 @@
+.w-title{
+  padding-bottom: 8px;
+  margin-bottom: 6px;
+}
+
+.w-title-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+}
+
+.w-left{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+}
+
+.w-icon{
+  font-size:22px;
+  width:22px;
+  height:22px;
+  margin-top:2px;
+  opacity:0.9;
+}
+
+.w-texts{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+.w-main{
+  font-weight:700;
+  letter-spacing:.2px;
+  line-height:1.1;
+}
+
+.w-sub{
+  font-size:.9rem;
+  opacity:.85;
+  line-height:1.2;
+}
+
+.w-content{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding-top: 6px;
+}
+
+.w-loading{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding: 14px 12px;
+  border-radius: 12px;
+  border: 1px solid #e6eefc;
+  background: #f3f7ff;
+}
+
+.w-loading-text{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+.w-loading-title{
+  font-weight:700;
+}
+
+.w-loading-sub{
+  font-size:.85rem;
+  opacity:.85;
+}
+
+.w-error{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding: 12px;
+  border-radius: 12px;
+  background:#ffebee;
+  color:#b71c1c;
+}
+
+.w-error mat-icon{
+  margin-top:2px;
+}
+
+.w-error-title{
+  font-weight:700;
+}
+
+.w-error-sub{
+  font-size:.88rem;
+  opacity:.95;
+}
+
+.w-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.chip{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:999px;
+  background:#f6f6f6;
+  font-size: .85rem;
+}
+
+.chip mat-icon{
+  font-size:18px;
+  width:18px;
+  height:18px;
+  opacity:.85;
+}
+
+.chip.subtle{
+  opacity:.85;
+}
+
+.w-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.hour-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  background:#fff;
+}
+
+.hour-left{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+
+.hour-time{
+  font-size:.85rem;
+  opacity:.75;
+}
+
+.hour-temp{
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+.deg{
+  font-size: .95rem;
+  font-weight: 700;
+  opacity:.85;
+  margin-left: 1px;
+}
+
+.hour-right{
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+
+.metric{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size: .9rem;
+  opacity:.9;
+}
+
+.metric mat-icon{
+  font-size:18px;
+  width:18px;
+  height:18px;
+  opacity:.85;
+}
+
+.w-actions{
+  padding-top: 6px;
+}
