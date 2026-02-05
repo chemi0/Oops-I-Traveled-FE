@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { marked } from 'marked';
 
 @Injectable({
   providedIn: 'root'
@@ -16,5 +17,12 @@ export class UtilsService {
       reader.onerror = (err) => reject(err);
       reader.readAsDataURL(file);
     });
+  }
+
+  markdownToPlain(md: string): string {
+    const html = marked.parse(md || '');
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || '';
   }
 }
