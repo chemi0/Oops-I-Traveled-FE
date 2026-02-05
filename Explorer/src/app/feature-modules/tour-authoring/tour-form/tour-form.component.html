@@ -106,15 +106,22 @@
               (refreshMap)="onRefreshMap()">
             </xp-tour-keypoints-form>
 
-          <!-- Map markers component -->
-           <div class="map-marker-section">
+            <!-- Map markers component -->
+            <div class="map-marker-section" *ngIf="isEditMode && currentProgress != Progress.Creation">
               <p>Add a custom map marker:</p>
               <xp-tour-map-marker-form
-                *ngIf="isEditMode && currentProgress != Progress.Creation"
                 [mapMarker]="currentTour.mapMarker"
                 class="map-marker-form"
               ></xp-tour-map-marker-form>
             </div>
+
+            <!-- YouTube Playlist Selector - DODATO OVDE -->
+            <xp-youtube-playlist-search
+              *ngIf="isEditMode && currentProgress != Progress.Creation"
+              [selectedPlaylistId]="selectedPlaylistId"
+              [canEdit]="!isOverview"
+              (playlistSelected)="onPlaylistSelected($event)">
+            </xp-youtube-playlist-search>
 
           <!-- Action buttons -->
           <div class="button-row">
@@ -150,6 +157,7 @@
       </mat-card>
     </div>
   </div>
+  
   <div class="map">
     <!-- Progress Bar -->
     <div class="progress-bar-container">

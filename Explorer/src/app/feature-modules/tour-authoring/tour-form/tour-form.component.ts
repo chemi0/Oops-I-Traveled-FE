@@ -48,6 +48,8 @@ export class ToursFormComponent implements OnInit {
   currentTour: Tour;
   totalDistance: number = 0;
 
+  selectedPlaylistId?: string;
+
   mapType: 'unified' | 'unified-static' = 'unified';
   keypointCoordinates: L.LatLng[] = [];
   keypointNames: string[] = [];
@@ -275,8 +277,14 @@ export class ToursFormComponent implements OnInit {
       price: formValue.price,
       keypoints: [],
       equipment: [],
-      transportTimes: this.transportTimeComponent?.getTransportTimes() || []
+      transportTimes: this.transportTimeComponent?.getTransportTimes() || [],
+      playlistId: this.selectedPlaylistId
+  
     };
+  }
+
+    onPlaylistSelected(playlistId: string): void {
+    this.selectedPlaylistId = playlistId;
   }
 
   createTour(tour: Tour): void {
@@ -385,6 +393,7 @@ export class ToursFormComponent implements OnInit {
     });
 
     this.tourEquipment = tour.equipment;
+    this.selectedPlaylistId = tour.playlistId;
     
     // Load existing keypoints into the map
     if (tour.keypoints && tour.keypoints.length > 0) {

@@ -143,17 +143,28 @@
       </mat-card>
 </div>
 
-      <!-- Show a message if there's no next keypoint -->
       <div class="next-keypoint-section" *ngIf="!nextKeypoint && tourExecution">
-        <h3>Next Destination</h3>
-        <mat-card>
-          <mat-card-content class="completion-card">
-            <mat-icon class="completion-icon">emoji_events</mat-icon>
-            <h4>Congratulations!</h4>
-            <p>You have reached all keypoints on this tour!</p>
-          </mat-card-content>
-        </mat-card>
-      </div>
+  <h3>Next Destination</h3>
+  <mat-card>
+    <mat-card-content class="completion-card">
+      <mat-icon class="completion-icon">emoji_events</mat-icon>
+      <h4>Congratulations!</h4>
+      <p>You have reached all keypoints on this tour!</p>
+
+      <!-- RATE TOUR BUTTON -->
+      <button
+        mat-raised-button
+        color="primary"
+        class="rate-tour-button"
+        (click)="goToRateTour()">
+        <mat-icon>star_rate</mat-icon>
+        Rate this tour
+      </button>
+
+    </mat-card-content>
+  </mat-card>
+</div>
+
 
       <!-- Action Buttons -->
       <div class="action-buttons">
@@ -305,6 +316,7 @@
 
   </div>
 
+<tour-player *ngIf="tourExecution && tourPlaylistId" [playlistId]="tourPlaylistId"></tour-player>
   <div class="loading-container" *ngIf="loading">
     <mat-spinner></mat-spinner>
     <p>Loading tour data...</p>
