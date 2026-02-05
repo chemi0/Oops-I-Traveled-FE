@@ -25,6 +25,7 @@
 					<th>Status</th>
 					<th>Latitude</th>
 					<th>Longitude</th>
+					<th>Approved</th>
 					<th></th>
 				</tr>
 			</thead>
@@ -37,6 +38,8 @@
 					<td>{{ encounter.status }}</td>
 					<td>{{ encounter.latitude }}</td>
 					<td>{{ encounter.longitude }}</td>
+					<td *ngIf="encounter.approved" id="approved">APPROVED</td>
+					<td *ngIf="!encounter.approved" id="notApproved">NOT APPROVED</td>
 					<td>
 						<button color="accent" 
                                 (click)="deleteEncounter(encounter.id)" 
@@ -55,15 +58,22 @@
                                 (click)="publishEncounter(encounter.id)" 
                                 mat-icon-button 
                                 matTooltip="Publish!"
-                                [disabled]="encounter.status !== 'Draft'">
+                                [disabled]="encounter.status !== 'Draft' || encounter.approved !== true">
 							<mat-icon>done_outline</mat-icon>
 						</button>
                         <button color="primary" 
                                 (click)="archiveEncounter(encounter.id)" 
                                 mat-icon-button 
                                 matTooltip="Archive!"
-                                [disabled]="encounter.status !== 'Active'">
+                                [disabled]="encounter.status !== 'Active' || encounter.approved !== true">
 							<mat-icon>book</mat-icon>
+						</button>
+						<button color="primary" 
+                                (click)="approveEncounter(encounter.id)" 
+                                mat-icon-button 
+                                matTooltip="Approve!"
+                                [disabled]="encounter.approved">
+							<mat-icon>check_circle</mat-icon>
 						</button>
 					</td>
 				</tr>
@@ -78,6 +88,7 @@
 	<xp-encounter-form *ngIf="showForm"
                         [encounter]="selectedEncounter"
                         [shouldEdit]="shouldEdit"
+						[shouldApprove]="true"
                         (encounterUpdated)="loadEncounters()"></xp-encounter-form>
 </div>
 </div>

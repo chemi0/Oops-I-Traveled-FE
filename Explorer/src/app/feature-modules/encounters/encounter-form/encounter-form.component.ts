@@ -16,6 +16,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
   @Output() encounterUpdated = new EventEmitter<void>();
   @Input() encounter: Encounter | null = null;
   @Input() shouldEdit = false;
+  @Input() shouldApprove = false;
 
   mapType: 'createWaypoint' | 'updateWaypoint' = 'createWaypoint';
   waypointToUpdate?: L.LatLng;
@@ -177,6 +178,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
+        approved: this.shouldApprove,
         requirements: this.requirements.length > 0 ? this.requirements : undefined,
         requiredPeopleCount: undefined,
         range: this.encounterForm.value.range || 0
@@ -189,6 +191,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
+        approved: this.shouldApprove,
         requirements: undefined,
         requiredPeopleCount: this.encounterForm.value.pplToSolve || 0,
         range: this.encounterForm.value.range || 0
@@ -201,6 +204,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
+        approved: this.shouldApprove,
         hiddenLatitude: this.encounterForm.value.hiddenLatitude || 0,
         hiddenLongitude: this.encounterForm.value.hiddenLongitude || 0,
         requirements: [],
@@ -216,6 +220,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         latitude: this.encounterForm.value.latitude || 0,
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
+        approved: this.shouldApprove,
         type: this.encounterForm.value.type || '',
         requirements: undefined,
         requiredPeopleCount: undefined,
@@ -285,10 +290,13 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
+        approved: this.encounter.approved,
         requirements: this.requirements || [],
         requiredPeopleCount: undefined,
         range: this.encounterForm.value.range || 0
       };
+      console.log(payload);
+      console.log(this.shouldApprove);
     } else if (this.encounterForm.value.type === 'Social') {
       payload = {
         title: this.encounterForm.value.title || '',
@@ -297,6 +305,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
+        approved: this.encounter.approved,
         requirements: [],
         requiredPeopleCount: this.encounterForm.value.pplToSolve || 0,
         range: this.encounterForm.value.range || 0
@@ -309,6 +318,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
+        approved: this.encounter.approved,
         hiddenLatitude: this.encounterForm.value.hiddenLatitude || 0,
         hiddenLongitude: this.encounterForm.value.hiddenLongitude || 0,
         requirements: [],
@@ -325,6 +335,7 @@ export class EncounterFormComponent implements OnChanges, OnInit {
         longitude: this.encounterForm.value.longitude || 0,
         xp: this.encounterForm.value.xp || 0,
         type: this.encounterForm.value.type || '',
+        approved: this.shouldApprove,
         requirements: [],
         requiredPeopleCount: undefined,
         range: this.encounterForm.value.range || 0

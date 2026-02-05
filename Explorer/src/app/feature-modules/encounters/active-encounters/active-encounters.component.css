@@ -11,6 +11,9 @@
 .header-section {
   margin-bottom: 0;
   padding: 20px 20px 0 20px;
+  align-items:center;
+  justify-content: space-between;
+  display: flex;
 }
 
 .header-section h1 {
@@ -452,4 +455,61 @@ hr {
   border-bottom: 2px solid; 
   padding-bottom: 5px !important;
   margin-bottom: 8px !important;
+}
+
+/* Moves the container to the right */
+.button-container {
+  margin-left: auto;
+  display: inline-block; /* Essential for the tooltip to wrap the button correctly */
+}
+
+.makeButton {
+  /* Use min-width instead of a hard % to prevent the text from squishing */
+  width: 195px; 
+  padding: 30px 24px !important; /* Material buttons sometimes need !important for padding */
+  background-color: #ffd700 !important;
+  border-radius: 24px;
+  height: 15%;
+  font-size: medium;
+  line-height: normal; /* Helps center text with large padding */
+}
+
+/* Fix: Ensures the tooltip works even if the button is disabled */
+.makeButton:disabled {
+  pointer-events: none;
+}
+
+/* The semi-transparent background */
+.form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6); /* Darkens the background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* High number to stay on top */
+  backdrop-filter: blur(4px); /* Optional: blurs the background content */
+}
+
+/* The container for the form itself */
+.form-card {
+  position: relative;
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  width: 90%;
+  max-width: 60%;
+  max-height: 90vh;
+  overflow-y: auto; /* Scrollable if form is long */
+}
+
+/* Close button positioning */
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
 }
