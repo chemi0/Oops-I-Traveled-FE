@@ -1,0 +1,17 @@
+.rating-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  border-radius: 8px;
+
+}
+
+
+.rating-panel > app-rating-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+

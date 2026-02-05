@@ -29,6 +29,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  transition: flex 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .map-container {
@@ -37,7 +38,6 @@
   flex-direction: column;
   background: var(--color-bg);
   border-radius: var(--radius-md);
-  overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
 
@@ -222,8 +222,8 @@ mat-card-content {
 .map {
   flex: 1;             
   height: 100%;        
-  border: 2px solid black;
   position: relative;
+  margin-top: 10px;
 }
 
 /* Ensure the map fills its container */
@@ -443,4 +443,251 @@ mat-card-content {
 .active-tour-container {
     background-color: #e3e8ef;
     min-height: 100vh;
+}
+
+/* The New Details Column */
+.details-column {
+  flex: 1; /* Takes up 1 part of the 3-column total */
+  max-width: 400px;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.3s ease-out;
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+  background: var(--color-primary);
+  color: white;
+}
+
+.details-header h3 {
+  margin: 0;
+  padding: var(--space-md);
+  background: var(--color-primary);
+  color: white;
+  font-size: var(--font-size-lg);
+}
+
+
+.type-icon-circle {
+  background: #f0f4f8;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.description-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555;
+  margin: 15px 0;
+}
+
+.divider {
+  height: 1px;
+  background: #eee;
+  margin: 15px 0;
+}
+
+.spec-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.spec-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.spec-item mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--color-primary);
+}
+
+.recommendation-pill {
+  background: #fff9c4;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  border-left: 4px solid #fbc02d;
+}
+
+.local-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.challenge-box {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.social-box {
+  background-color: #e3f2fd; /* Light blue */
+  border-left: 4px solid #2196f3;
+  color: #0d47a1;
+}
+
+.misc-box {
+  background-color: #f5f5f5; /* Light grey */
+  border-left: 4px solid #757575;
+  color: #424242;
+}
+
+.challenge-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.challenge-header mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.req-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.req-list li {
+  margin-bottom: 4px;
+}
+
+.encounter-footer {
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px dashed #ccc;
+  text-align: center;
+}
+
+.encounter-footer p {
+  font-size: 11px; /* Small text */
+  font-style: italic; /* Italics */
+  color: #777;
+  margin: 0;
+}
+
+.map-link {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-link:hover {
+  text-decoration: underline;
+  color: var(--color-accent);
+}
+
+.treasure-status {
+  padding: 8px;
+  border-radius: 4px;
+  text-align: center;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.treasure-status.searching {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.treasure-status.found {
+  background-color: #4caf50;
+  color: white;
+}
+
+.treasure-status mat-icon {
+  vertical-align: middle;
+}
+
+.location-challenge {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+}
+
+.location-challenge p {
+  margin: 0 0 8px 0;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.location-challenge .challenge-icon {
+  vertical-align: middle;
+  font-size: 18px;
+}
+
+.encounter-image {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.encounter-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.encounter-image img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.location-encounter-details {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+}
+
+.location-encounter-details p {
+  margin: 0 0 8px 0;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.location-encounter-details .challenge-icon {
+  vertical-align: middle;
+  font-size: 18px;
+}
+
+.map-info {
+  height: 6%;
+  padding: 10px;
 }

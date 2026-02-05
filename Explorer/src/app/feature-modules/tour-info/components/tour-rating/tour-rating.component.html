@@ -1,0 +1,37 @@
+<div class="rating-container">
+  <h2>Rate your tour</h2>
+
+  <form [formGroup]="ratingForm" (ngSubmit)="submit()">
+    
+    <label>Rating (1–5)</label>
+    <div class="stars">
+      <span
+        *ngFor="let star of [1,2,3,4,5]"
+        (click)="setStars(star)"
+        [class.active]="star <= ratingForm.get('rating')?.value"
+      >
+        ★
+      </span>
+      <span class="star-label">{{ ratingForm.get('rating')?.value || 0 }}/5</span>
+    </div>
+
+    <div class="error" *ngIf="ratingForm.get('rating')?.touched && ratingForm.get('rating')?.invalid">
+      Rating is required (1–5)
+    </div>
+
+    <label>Comment</label>
+    <textarea
+      formControlName="comment"
+      rows="4"
+      placeholder="Optional comment"
+    ></textarea>
+
+<div class="actions">
+  <button type="submit" class="save" [disabled]="ratingForm.invalid">
+    Submit rating
+  </button>
+</div>
+
+
+  </form>
+</div>

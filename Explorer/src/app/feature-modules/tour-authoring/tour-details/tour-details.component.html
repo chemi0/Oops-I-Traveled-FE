@@ -152,11 +152,10 @@
     <!-- Reviews Space -->
     <div class="reviews-container">
       <h2 class="section-title">Reviews</h2>
-      <div class="reviews-placeholder">
-        <mat-icon>rate_review</mat-icon>
-        <p>No reviews yet. Be the first to share your experience!</p>
-        <button mat-stroked-button color="primary">Write a Review</button>
-      </div>
+      <app-rating-panel
+        [tourId]="tour.id"
+      >
+      </app-rating-panel>
     </div>
 
   </div>
