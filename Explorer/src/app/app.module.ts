@@ -23,6 +23,7 @@ import { JwtInterceptor } from './infrastructure/auth/jwt/jwt.interceptor';
 import { ConversationsComponent } from './feature-modules/feature-modules/stakeholders/messaging/conversations/conversations.component';
 import { Token } from '@angular/compiler';
 import { TokensModule } from './feature-modules/shopping-cart/tokens.module';
+import { TourPlayerComponent } from './feature-modules/tour-execution/tour-player/tour-player.component';
 
 @NgModule({
   declarations: [AppComponent],

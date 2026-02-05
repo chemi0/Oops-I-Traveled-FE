@@ -46,6 +46,8 @@ export class ToursFormComponent implements OnInit {
   currentTour: Tour;
   totalDistance: number = 0;
 
+  selectedPlaylistId?: string;
+
   mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'showRoute';
   keypointCoordinates: L.LatLng[] = [];
   keypointNames: string[] = [];
@@ -225,8 +227,14 @@ export class ToursFormComponent implements OnInit {
       price: formValue.price,
       keypoints: [],
       equipment: [],
-      transportTimes: this.transportTimeComponent?.getTransportTimes() || []
+      transportTimes: this.transportTimeComponent?.getTransportTimes() || [],
+      playlistId: this.selectedPlaylistId
+  
     };
+  }
+
+    onPlaylistSelected(playlistId: string): void {
+    this.selectedPlaylistId = playlistId;
   }
 
   createTour(tour: Tour): void {
@@ -334,6 +342,7 @@ export class ToursFormComponent implements OnInit {
     });
 
     this.tourEquipment = tour.equipment;
+    this.selectedPlaylistId = tour.playlistId;
   }
 
   deleteTour(id: number): void {
