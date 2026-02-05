@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, OnChanges, SimpleChanges } from '@angular/core';
 import { EncountersService } from 'src/app/feature-modules/encounters/encounters.service';
 import { RestaurantService } from '../restaurant.service';
 import { Facility } from 'src/app/feature-modules/tour-execution/model/facility.model';
@@ -6,7 +6,6 @@ import { AdministrationService } from 'src/app/feature-modules/administration/ad
 import * as L from 'leaflet';
 import { Restaurant } from '../model/restaurant.model';
 import { Encounter } from 'src/app/feature-modules/encounters/model/encounter';
-import { PagedResults } from '../model/paged-results.model';
 
 export interface MapObjectInfo {
   id: number | undefined;
@@ -24,11 +23,12 @@ export interface EmittedWaypoint {
   templateUrl: './unified-map.component.html',
   styleUrls: ['./unified-map.component.css']
 })
-export class UnifiedMapComponent implements OnInit {
+export class UnifiedMapComponent implements OnInit, OnChanges  {
   mapObjects: MapObjectInfo[] = [];
 
   @Input() width: string = '100%';
-  @Input() height: string = '700px';
+  @Input() height: string = '90%';
+  @Input() unifiedHeight: string = '100%';
   @Input() mapId: string = 'map';
   @Input() mapType: 'unified' | 'unified-static' = 'unified';
 
@@ -36,6 +36,12 @@ export class UnifiedMapComponent implements OnInit {
   @Input() waypointNames: string[] = [];
   @Input() waypoints: L.LatLng[] = [];
   @Input() focusWaypoint?: L.LatLng;
+
+  @Input() currentMarkerUrl: string | undefined;
+
+  @Input() mapCenter?: L.LatLng;
+  @Input() showFilters: boolean = true;
+  @Input() useAvailableFacilities: boolean = false; // Use /available endpoint instead of all facilities
 
   @Output() newWaypoint = new EventEmitter<L.LatLng>();
   @Output() markerClicked = new EventEmitter<any>();
@@ -53,16 +59,41 @@ export class UnifiedMapComponent implements OnInit {
               private restaurantService: RestaurantService,
               private facilityService: AdministrationService
   ) { }
+  
 
   ngOnInit(): void {
     this.loadData();
   }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    // Watch for changes to waypoints and update markers accordingly
+    if ((changes['waypoints'] || changes['waypointNames']) && !changes['waypoints']?.firstChange) {
+      console.log('Waypoints changed, updating markers');
+      this.updateMarkers();
+    }
+    
+    // Reload data when useAvailableFacilities changes
+    if (changes['useAvailableFacilities'] && !changes['useAvailableFacilities']?.firstChange) {
+      console.log('useAvailableFacilities changed, reloading data');
+      this.loadData();
+    }
+  }
   
   loadData(): void {
-    this.facilityService.getFacilities().subscribe((facilityPaged: PagedResults<Facility>) => {
-      this.facilities = facilityPaged.results;
-    });
-    this.restaurantService.getBestNearby(45.2671, 19.8335, 10, 20).subscribe((restaurants: Restaurant[]) => {
+    // Load available facilities if useAvailableFacilities is true, otherwise load all facilities
+    if (this.useAvailableFacilities) {
+      this.facilityService.getFacilitiesByAuthor().subscribe((facilities: Facility[]) => {
+        this.facilities = facilities;
+        console.log('Loaded available facilities:', this.facilities);
+      });
+    } else {
+      this.facilityService.getFacilities().subscribe((facilities: Facility[]) => {
+        this.facilities = facilities;
+        console.log('Loaded all facilities:', this.facilities);
+      });
+    }
+    
+    this.restaurantService.getBestNearby(45.2671, 19.8335, 10000000000000, 1000).subscribe((restaurants: Restaurant[]) => {
       this.restaurants = restaurants;
     });
     this.encounterService.getActive().subscribe((encounters: Encounter[]) => {
@@ -185,8 +216,5 @@ export class UnifiedMapComponent implements OnInit {
     this.newWaypoint.emit(waypoint);
     console.log('New waypoint added at:', waypoint);
   }
-}
-function sleep(arg0: number) {
-  throw new Error('Function not implemented.');
 }
 

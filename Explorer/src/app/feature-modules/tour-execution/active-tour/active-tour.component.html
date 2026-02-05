@@ -1,4 +1,10 @@
 <div class="tour-execution-container">
+  <!-- Collected marker -->
+  <xp-marker-award
+  *ngIf="showAwardAnimation"
+  [awardedMarker]="tourMarker"
+  ></xp-marker-award>
+  
   <div class="content-section" *ngIf="tourExecution && !loading">
     <!-- Left Column: Tour Info -->
     <div class="info-column">
@@ -137,17 +143,28 @@
       </mat-card>
 </div>
 
-      <!-- Show a message if there's no next keypoint -->
       <div class="next-keypoint-section" *ngIf="!nextKeypoint && tourExecution">
-        <h3>Next Destination</h3>
-        <mat-card>
-          <mat-card-content class="completion-card">
-            <mat-icon class="completion-icon">emoji_events</mat-icon>
-            <h4>Congratulations!</h4>
-            <p>You have reached all keypoints on this tour!</p>
-          </mat-card-content>
-        </mat-card>
-      </div>
+  <h3>Next Destination</h3>
+  <mat-card>
+    <mat-card-content class="completion-card">
+      <mat-icon class="completion-icon">emoji_events</mat-icon>
+      <h4>Congratulations!</h4>
+      <p>You have reached all keypoints on this tour!</p>
+
+      <!-- RATE TOUR BUTTON -->
+      <button
+        mat-raised-button
+        color="primary"
+        class="rate-tour-button"
+        (click)="goToRateTour()">
+        <mat-icon>star_rate</mat-icon>
+        Rate this tour
+      </button>
+
+    </mat-card-content>
+  </mat-card>
+</div>
+
 
       <!-- Action Buttons -->
       <div class="action-buttons">
@@ -158,29 +175,148 @@
       </div>
     </div>
 
-    <!-- Right Column: Map -->
+    <!-- Middle Column: Map -->
     <div class="map-column">
       <div class="map-container">
         <h3>Tour Map</h3>
-        <div class="map-info">
-          <mat-icon>touch_app</mat-icon>
-          <span>Click on the map to update your location</span>
-        </div>
         <div class="map">
-          <xp-map 
-          [mapType]="mapType" 
+          <xp-unified-map
           [waypoints]="keypointCoordinates"
           [waypointNames]="keypointNames"
           [routeWaypoints]="routeWaypoints"
           [width]="mapWidth"
           [height]="mapHeight"
-          (newWaypoint)="onMapClicked($event)">
-        </xp-map>
+          [showFilters]="false"
+          [mapCenter]="currentKeyPointLocation"
+          [currentMarkerUrl]="touristMarker?.imageUrl"
+          (newWaypoint)="onMapClicked($event)"
+          (markerClicked)="onMarkerClicked($event)">
+        </xp-unified-map>
+        </div>
+        
+        <div class="map-info">
+          <mat-icon>touch_app</mat-icon>
+          <span>Click on the map to update your location</span>
         </div>
       </div>
     </div>
+
+
+    <div class="details-column" *ngIf="selectedObjectData">
+      <div class="details-container">
+        <div class="details-header">
+          <h3>{{ selectedObjectType | titlecase }} Info</h3>
+          <button mat-icon-button (click)="closeDetails()" class="close-btn">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
+    <mat-card class="details-card">
+      <mat-card-header>
+        <div mat-card-avatar class="type-icon-circle">
+          <mat-icon>{{ 
+            selectedObjectType === 'restaurant' ? 'restaurant' : 
+            selectedObjectType === 'encounter' ? 'explore' : 'business' 
+          }}</mat-icon>
+        </div>
+        <mat-card-title>{{ selectedObjectData.name || selectedObjectData.title }}</mat-card-title>
+        <mat-card-subtitle>{{ selectedObjectType | titlecase }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p class="description-text">{{ selectedObjectData.description }}</p>
+        
+        <div class="divider"></div>
+
+        <div *ngIf="selectedObjectType === 'restaurant'" class="spec-grid">
+          <div class="spec-item"><mat-icon>place</mat-icon> {{selectedObjectData.city}}</div>
+          <div class="spec-item"><mat-icon>ramen_dining</mat-icon> {{selectedObjectData.cuisineType}}</div>
+          <div class="spec-item">
+            <mat-icon>star</mat-icon> {{selectedObjectData.averageRating}} ({{selectedObjectData.reviewCount}} reviews)
+          </div>
+          <div class="recommendation-pill">
+            <strong>Chef's Choice:</strong> {{selectedObjectData.recommendedDishes}}
+          </div>
+        </div>
+
+        <div *ngIf="selectedObjectType === 'encounter'" class="specific-details">
+          <div class="spec-list">
+            <div class="spec-item">
+              <mat-icon>military_tech</mat-icon> 
+              <span><strong>XP Reward:</strong> {{ selectedObjectData.xp }} XP</span>
+            </div>
+            <div class="spec-item">
+              <mat-icon>category</mat-icon> 
+              <span><strong>Challenge Type:</strong> {{ selectedObjectData.type }}</span>
+            </div>
+          </div>
+
+          <div *ngIf="selectedObjectData.type === 'Social'" class="challenge-box social-box">
+            <div class="challenge-header">
+              <mat-icon>groups</mat-icon>
+              <strong>Social Challenge</strong>
+            </div>
+            <p>Required People: {{ selectedObjectData.requiredPeopleCount }}</p>
+            <p>Required Range: {{ selectedObjectData.range }}m</p>
+          </div>
+
+          <div *ngIf="selectedObjectData.type === 'Misc'" class="challenge-box misc-box">
+            <div class="challenge-header">
+              <mat-icon>assignment</mat-icon>
+              <strong>Requirements:</strong>
+            </div>
+            <ul class="req-list">
+              <li *ngFor="let req of selectedObjectData.requirements">{{ req }}</li>
+            </ul>
+          </div>
+
+          <div *ngIf="selectedObjectData.type === 'Location'">
+            <div *ngIf="selectedObjectData.imagePath" class="encounter-image">
+              <img [src]="'https://localhost:44333/' + selectedObjectData.imagePath" 
+                  [alt]="selectedObjectData.encounterTitle" 
+                  class="encounter-img"
+                  onerror="this.style.display='none'">
+            </div>
+            <div class="location-encounter-details">
+              <p><mat-icon class="challenge-icon">emoji_events</mat-icon>
+                Hidden Location Challenge
+              </p>
+              
+              <div class="treasure-status searching">
+                <mat-icon>search</mat-icon>
+                <span>Search the area to find the hidden location...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="encounter-footer">
+            <p>
+              If you want to activate this encounter, check out the 
+              <a routerLink="/encounter-map" class="map-link">Encounters Map</a>!
+            </p>
+          </div>
+        </div>
+
+        <div *ngIf="selectedObjectType === 'facility'" class="spec-grid">
+          <div class="spec-item">
+            <mat-icon>category</mat-icon> 
+            Category: {{ getFacilityCategoryName(selectedObjectData.category) }}
+          </div>
+          <div class="spec-item" *ngIf="selectedObjectData.estimatedPrice">
+            <mat-icon>payments</mat-icon> Est. Price: ${{ getEstimatedPrice(selectedObjectData.estimatedPrice) }}
+          </div>
+          <div class="local-badge" *ngIf="selectedObjectData.isLocalPlace">
+            <mat-icon>verified</mat-icon> Local Business
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
   </div>
 
+<tour-player *ngIf="tourExecution && tourPlaylistId" [playlistId]="tourPlaylistId"></tour-player>
   <div class="loading-container" *ngIf="loading">
     <mat-spinner></mat-spinner>
     <p>Loading tour data...</p>

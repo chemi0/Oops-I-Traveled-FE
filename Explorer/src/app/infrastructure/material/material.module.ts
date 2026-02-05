@@ -21,6 +21,7 @@ import { MatDivider, MatDividerModule } from '@angular/material/divider';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatRadioModule } from '@angular/material/radio';
 import { MatExpansionModule } from '@angular/material/expansion';
 
 
@@ -49,6 +50,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
     MatBadgeModule,
     ReactiveFormsModule,
     MatSnackBarModule,
+    MatRadioModule,
     MatExpansionModule
   ],
   exports: [
@@ -82,6 +84,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
     MatBadgeModule,
     ReactiveFormsModule,
     MatSnackBarModule,
+    MatRadioModule,
     MatExpansionModule
   ]
 })

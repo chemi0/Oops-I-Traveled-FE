@@ -6,8 +6,14 @@
     <hr>
     <div class="location-content">
         <div class="map-container">
-            <xp-map *ngIf="showMap" [mapType]="mapType" [waypointToUpdate]="waypointToUpdate" [width]="'100%'"
-                [height]="'100%'" (newWaypoint)="onMapClick($event)">
+            <xp-map 
+                *ngIf="showMap" 
+                [mapType]="mapType" 
+                [waypointToUpdate]="waypointToUpdate" 
+                [width]="'100%'"
+                [height]="'100%'" 
+                [currentMarkerUrl]="touristMarker.imageUrl"
+                (newWaypoint)="onMapClick($event)">
             </xp-map>
         </div>
         <div class="actions">

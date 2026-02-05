@@ -50,7 +50,7 @@ export class JournalComponent implements OnInit, AfterViewInit {
 
     this.stakeholdersService.getMyJournals().subscribe({
       next: (result) => {
-        this.journals = (result as any).results || (result as any);
+        this.journals = result;
         this.isLoading = false;
 
         this.groupedByLocation = this.groupJournals(this.journals);

@@ -184,6 +184,27 @@ button mat-icon {
   margin-right: var(--space-xs);
 }
 
+.map-marker-form {
+  display: flex;
+  justify-content: center; /* horizontal centering */
+  align-items: center;     /* vertical centering */
+  margin: 16px 0;          /* optional spacing */
+  width: 250px;             /* take full width of parent */
+}
+
+.map-marker-section {
+  display: flex;
+  align-items: center;       /* vertically center text and component */
+  justify-content: center;
+  padding-top: 20px;         /* space above section */
+  gap: 2px;                 /* space between text and component */
+}
+
+.map-marker-section p {
+  margin: 0;                 /* remove default margin */
+  flex-shrink: 0;            /* prevent shrinking */
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .two-columns {
@@ -233,3 +254,4 @@ button mat-icon {
     margin-left: auto;
   }
 }
+

@@ -1,6 +1,7 @@
 import { Keypoint } from "./keypoint.model";
 import { Equipment } from "./equipment.model";
 import { TransportTime } from "./transport-time.model";
+import { MapMarker } from "./map-marker.model";
 
 export interface Tour {
     id: number;
@@ -20,6 +21,8 @@ export interface Tour {
     originalPrice?: number;
     saleId?: number;
     saleName?: string;
+    mapMarker?: MapMarker | null | undefined;
+    playlistId?: string;
 }
 
 export enum TourStatus {

@@ -14,6 +14,10 @@ import { Equipment } from '../model/equipment.model';
 import { TourEquipmentSelectorComponent } from '../tour-equipment-selector/tour-equipment-selector.component';
 import { TransportTimeComponent } from '../transport-time-form/transport-time.component';
 import { forkJoin } from 'rxjs';
+import { UnifiedMapComponent, EmittedWaypoint } from 'src/app/shared/unified-map/unified-map.component';
+import { TourMapMarkerFormComponent } from '../tour-map-marker-form/tour-map-marker-form.component';
+import { UploadService } from 'src/app/shared/upload.service';
+import { MapMarker } from '../model/map-marker.model';
 import { TransportTime } from '../model/transport-time.model';
 
 // Enum for progress bar 
@@ -31,6 +35,8 @@ export enum Progress {
 export class ToursFormComponent implements OnInit {
   @ViewChild(TransportTimeComponent) transportTimeComponent!: TransportTimeComponent;
   @ViewChild('equipmentSelector') equipmentSelector!: TourEquipmentSelectorComponent;
+  @ViewChild(UnifiedMapComponent) unifiedMapComponent!: UnifiedMapComponent;
+  @ViewChild(TourMapMarkerFormComponent) mapMarkerForm!: TourMapMarkerFormComponent;
 
   // Make Progress enum accessible in template
   Progress = Progress;
@@ -42,16 +48,20 @@ export class ToursFormComponent implements OnInit {
   currentTour: Tour;
   totalDistance: number = 0;
 
-  mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' = 'showRoute';
+  selectedPlaylistId?: string;
+
+  mapType: 'unified' | 'unified-static' = 'unified';
   keypointCoordinates: L.LatLng[] = [];
   keypointNames: string[] = [];
   keypoints: MapKeypoint[] = [];
   keypointToUpdate: L.LatLng;
   mapWidth: string = '100%';
-  mapHeight: string = '100%';
+  mapHeight: string = '500px';
   selectedLatLng: L.LatLng;
   tourStatusAction: 'Publish' | 'Archive' | 'Activate';
   isOverview = false;
+  selectedMapType: 'all' | 'restaurant' | 'facility' | 'encounter' = 'all';
+  selectedMapObject: EmittedWaypoint | null = null;
 
   difficultyLevels = [1, 2, 3, 4, 5];
   displayColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'tags', 'actions'];
@@ -69,6 +79,7 @@ export class ToursFormComponent implements OnInit {
     private route: ActivatedRoute,
     private authService: AuthService,
     private router: Router,
+    private uploadService: UploadService,
   ) {
     this.tourForm = this.fb.group({
       title: ['', [Validators.required, Validators.minLength(3)]],
@@ -126,19 +137,65 @@ export class ToursFormComponent implements OnInit {
     this.selectedLatLng = latLng;
   }
 
+  onMapMarkerClicked(emittedWaypoint: EmittedWaypoint): void {
+    // Handle clicks on restaurants, facilities, or encounters
+    console.log('Map marker clicked:', emittedWaypoint);
+    this.selectedMapObject = emittedWaypoint;
+    
+    // Set the selected location for the keypoint
+    const object = emittedWaypoint.object;
+    this.selectedLatLng = L.latLng(object.latitude, object.longitude);
+  }
+
+  onMapTypeChanged(type: 'all' | 'restaurant' | 'facility' | 'encounter'): void {
+    this.selectedMapType = type;
+  }
+
+  onMapObjectCleared(): void {
+    this.selectedMapObject = null;
+  }
+
+  onRefreshMap(): void {
+    // Force complete map refresh by changing map type temporarily
+    if (this.unifiedMapComponent) {
+      const currentMapType = this.mapType;
+      
+      // Temporarily change map type to force recreation
+      this.mapType = this.mapType === 'unified' ? 'unified-static' : 'unified';
+      
+      // Restore original map type after a short delay
+      setTimeout(() => {
+        this.mapType = currentMapType;
+      }, 100);
+    }
+  }
+
+  onWaypointUpdate(waypointIndex: number, newLatLng: L.LatLng): void {
+    // Handle waypoint updates if needed in the future
+    if (waypointIndex >= 0 && waypointIndex < this.keypointCoordinates.length) {
+      this.keypointCoordinates[waypointIndex] = newLatLng;
+      // Update the corresponding keypoint if it exists
+      if (waypointIndex < this.keypoints.length) {
+        this.keypoints[waypointIndex].latLng = newLatLng;
+      }
+      // Recalculate total distance
+      this.totalDistance = this.mapService.getTotalDistance(this.keypointCoordinates);
+    }
+  }
+
   onKeypointSelected(selectedKeypointLatLng: L.LatLng): void {
     this.selectedLatLng = selectedKeypointLatLng;
   }
 
   onKeypointFormActive(formModeOutput: KeypointFormMode): void {
     if (formModeOutput === 'create') {
-      this.mapType = 'createWaypoint';
+      this.mapType = 'unified';
     }
     if (formModeOutput === 'view') {
-      this.mapType = 'showRoute';
+      this.mapType = 'unified-static';
     }
     if (formModeOutput === 'edit') {
-      this.mapType = 'updateWaypoint';
+      this.mapType = 'unified';
     }
   }
 
@@ -189,6 +246,7 @@ export class ToursFormComponent implements OnInit {
       if (this.isEditMode && this.editingTourId) {
         this.updateTour(tourData);
         this.applyEquipmentChanges();
+        this.applyMapMarkerChanges();
       } else {
         this.createTour(tourData);
       }
@@ -219,8 +277,14 @@ export class ToursFormComponent implements OnInit {
       price: formValue.price,
       keypoints: [],
       equipment: [],
-      transportTimes: this.transportTimeComponent?.getTransportTimes() || []
+      transportTimes: this.transportTimeComponent?.getTransportTimes() || [],
+      playlistId: this.selectedPlaylistId
+  
     };
+  }
+
+    onPlaylistSelected(playlistId: string): void {
+    this.selectedPlaylistId = playlistId;
   }
 
   createTour(tour: Tour): void {
@@ -317,6 +381,7 @@ export class ToursFormComponent implements OnInit {
     this.isEditMode = true;
     this.editingTourId = tour.id;
     this.currentProgress = Progress.Details;
+    this.mapType = 'unified-static';
 
     this.tourForm.patchValue({
       title: tour.title,
@@ -328,6 +393,18 @@ export class ToursFormComponent implements OnInit {
     });
 
     this.tourEquipment = tour.equipment;
+    this.selectedPlaylistId = tour.playlistId;
+    
+    // Load existing keypoints into the map
+    if (tour.keypoints && tour.keypoints.length > 0) {
+      this.keypoints = tour.keypoints.map(kp => ({
+        latLng: L.latLng(kp.latitude, kp.longitude),
+        name: kp.title
+      }));
+      this.keypointCoordinates = [...this.keypoints.map(k => k.latLng)];
+      this.keypointNames = [...this.keypoints.map(k => k.name)];
+      this.totalDistance = this.mapService.getTotalDistance(this.keypointCoordinates);
+    }
   }
 
   deleteTour(id: number): void {
@@ -454,7 +531,7 @@ export class ToursFormComponent implements OnInit {
     this.tourEquipment = [];
     this.transportTimes = [];
     this.currentProgress = Progress.Creation;
-    this.mapType = 'default';
+    this.mapType = 'unified';
   }
 
   applyEquipmentChanges(): void {
@@ -469,5 +546,57 @@ export class ToursFormComponent implements OnInit {
     this.equipmentSelector.removedEquipmentIds.forEach(id =>
       this.tourService.removeEquipment(tourId, id).subscribe()
     );
+  }
+
+  applyMapMarkerChanges(): void {
+    if(!this.mapMarkerForm || !this.editingTourId) return;
+
+    const tourId = this.editingTourId;
+
+    const uploadedFile = this.mapMarkerForm.uploadedFile;
+
+    const addMarker$ = (imageUrl?: string | null) => {
+      const mapMarker: MapMarker = {
+        imageUrl: imageUrl ?? ''
+      };
+
+      this.tourService.addMapMarker(tourId, mapMarker).subscribe();
+    }
+
+    const updateMarker$ = (imageUrl?: string | null) => {
+      const markerId: number | undefined = this.mapMarkerForm.currentMarkerId;
+      
+      if (markerId == null) return;
+      
+      const mapMarker: MapMarker = {
+        id: markerId,
+        imageUrl: imageUrl ?? ''
+      };
+
+      this.tourService.updateMapMarker(tourId, mapMarker).subscribe();
+    }
+
+    if(this.mapMarkerForm.wasNewImageUploaded){
+      //Delete
+      if(this.currentTour.mapMarker && uploadedFile == null){
+        this.tourService.deleteMapMarker(tourId).subscribe()
+      }
+
+      // Update
+      if(this.currentTour.mapMarker && uploadedFile){
+        this.uploadService.uploadImage(uploadedFile).subscribe({
+            next: (res) => updateMarker$(res.imageUrl),
+            error: (err) => this.showMessage('Adding marker failed: ' + err.message, 'error')
+          });
+      }
+
+      // Add
+      if(!this.currentTour.mapMarker && uploadedFile){
+        this.uploadService.uploadImage(uploadedFile).subscribe({
+            next: (res) => addMarker$(res.imageUrl),
+            error: (err) => this.showMessage('Adding marker failed: ' + err.message, 'error')
+          });
+      }
+    }
   }
 }

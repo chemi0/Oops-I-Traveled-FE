@@ -9,7 +9,7 @@ import { EncountersService } from '../../encounters/encounters.service';
 import { EncounterCreate } from '../../encounters/model/createEncounter';
 import * as L from 'leaflet';
 import { MapKeypoint } from '../model/map-keypoint.model';
-
+import { EmittedWaypoint } from 'src/app/shared/unified-map/unified-map.component';
 export type KeypointFormMode = 'none' | 'view' | 'edit' | 'create';
 
 @Component({
@@ -20,32 +20,32 @@ export type KeypointFormMode = 'none' | 'view' | 'edit' | 'create';
 export class TourKeypointsFormComponent implements OnInit, OnChanges {
   @Input() tour: Tour;
   @Input() newKeypointCoordinates: L.LatLng;
+  @Input() selectedMapObject: EmittedWaypoint | null = null;
   @Output() keypointsChanged = new EventEmitter<MapKeypoint[]>();
   // For parent tour-form to know which mode to render the map in
   @Output() formModeOutput = new EventEmitter<KeypointFormMode>();
   @Output() keypointToUpdate = new EventEmitter<MapKeypoint>();
   @Output() keypointSelected = new EventEmitter<L.LatLng>();
+  @Output() mapObjectSelected = new EventEmitter<EmittedWaypoint>();
+  @Output() mapObjectCleared = new EventEmitter<void>();
+  @Output() refreshMap = new EventEmitter<void>();
 
-  currentKeypoint: Keypoint;
+  currentKeypoint: Keypoint | undefined;
   keypointForm: FormGroup;
-
   selectedImageFile: File | null = null;
   imagePreview: string | ArrayBuffer | null;
-
   // For form rendering
   formMode: KeypointFormMode = 'none';
-  
   // Challenge toggle
   hasChallenge: boolean = false;
   existingKeypointHasChallenge: boolean = false;
-
   constructor(
     private fb: FormBuilder,
     private tourService: TourService,
     private snackBar: MatSnackBar,
     private uploadService: UploadService,
     private encountersService: EncountersService
-  ){
+  ) {
     this.keypointForm = this.fb.group({
       title: ['', [Validators.required]],
       description: [''],
@@ -61,9 +61,9 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
     });
   }
 
-  ngOnInit(): void{
+  ngOnInit(): void {
     this.formModeOutput.emit('view');
-    if(this.tour.keypoints.length > 0){
+    if (this.tour.keypoints.length > 0) {
       this.emitKeypoints();
     }
   }
@@ -79,6 +79,60 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
         longitude: this.newKeypointCoordinates.lng
       });
     }
+
+    if (changes['selectedMapObject'] && this.selectedMapObject) {
+      this.populateFormFromMapObject(this.selectedMapObject);
+    }
+  }
+
+  populateFormFromMapObject(mapObject: EmittedWaypoint): void {
+    const object = mapObject.object;
+    
+    // Clear current keypoint to ensure we create a new one
+    this.currentKeypoint = undefined;
+    
+    switch (mapObject.type) {
+      case 'restaurant':
+        this.populateFormFromRestaurant(object);
+        break;
+      case 'facility':
+        this.populateFormFromFacility(object);
+        break;
+      case 'encounter':
+        this.populateFormFromEncounter(object);
+        break;
+    }
+    
+    // Switch to create mode when a map object is selected
+    this.formMode = 'create';
+    this.formModeOutput.emit('create');
+  }
+
+  populateFormFromRestaurant(restaurant: any): void {
+    this.keypointForm.patchValue({
+      title: restaurant.name || '',
+      description: `Restaurant: ${restaurant.name || ''}`,
+      latitude: restaurant.latitude || 45.246362,
+      longitude: restaurant.longitude || 19.852179
+    });
+  }
+
+  populateFormFromFacility(facility: any): void {
+    this.keypointForm.patchValue({
+      title: facility.name || '',
+      description: `Facility: ${facility.name || ''} (Category: ${facility.category || ''})`,
+      latitude: facility.latitude || 45.246362,
+      longitude: facility.longitude || 19.852179
+    });
+  }
+
+  populateFormFromEncounter(encounter: any): void {
+    this.keypointForm.patchValue({
+      title: encounter.title || '',
+      description: encounter.description || '',
+      latitude: encounter.latitude || 45.246362,
+      longitude: encounter.longitude || 19.852179
+    });
   }
 
   emitKeypoints(): void {
@@ -90,22 +144,20 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
     this.keypointsChanged.emit(keypoints);
   }
 
-  onSubmit(): void{
-    if(this.keypointForm.valid){
+  onSubmit(): void {
+    if (this.keypointForm.valid) {
       var keypointData = this.prepareKeypointData();
 
-      if(this.formMode === 'edit'){
+      if (this.formMode === 'edit') {
         this.updateKeypoint(keypointData);
-      }
-      else{
+      } else {
         this.addKeypoint(keypointData);
       }
 
       this.formMode = 'view';
       this.setFormEnabled(false);
       this.formModeOutput.emit('view');
-    }
-    else {
+    } else {
       this.showMessage('Please fill in all required fields correctly', 'error');
     }
   }
@@ -146,8 +198,10 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
     });
   }
 
-  enableEditing(): void{
-    this.formMode='edit';
+  enableEditing(): void {
+    if (!this.currentKeypoint) return;
+    
+    this.formMode = 'edit';
     this.formModeOutput.emit('edit');
     this.setFormEnabled(true);
     const keypoint: MapKeypoint = {
@@ -158,13 +212,15 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
   }
 
   updateKeypoint(keypoint: Keypoint): void {
+    if (!this.currentKeypoint) return;
+    
     // Check if the user selected a new image
     const upload$ = this.selectedImageFile
       ? this.uploadService.uploadImage(this.selectedImageFile)
       : null;
 
     const update$ = (imageUrl?: string) => {
-      keypoint.imageUrl = imageUrl ?? this.currentKeypoint.imageUrl;
+      keypoint.imageUrl = imageUrl ?? this.currentKeypoint!.imageUrl;
 
       this.tourService.updateKeypoint(this.tour.id, keypoint).subscribe({
         next: (updatedKeypoint) => {
@@ -174,7 +230,6 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
           }
           this.emitKeypoints();
           this.currentKeypoint = updatedKeypoint;
-
 
           this.showMessage('Keypoint updated successfully!', 'success');
           this.formMode = 'view';
@@ -200,77 +255,64 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
 
   addKeypoint(keypoint: Keypoint): void {
     const add$ = (imageUrl?: string) => {
-        keypoint.imageUrl = imageUrl ?? '';
-        
-        // If challenge is enabled, include encounter data in keypoint
-        if (this.hasChallenge) {
-          keypoint.encounter = {
-            title: this.keypointForm.value.challengeTitle,
-            description: this.keypointForm.value.challengeDescription,
-            xp: this.keypointForm.value.challengeXp,
-            type: 'KeypointChallenge'
-            // No requirements for keypoint challenges - they're instant-complete
-          };
-        }
-
-        this.tourService.addKeypoint(this.tour.id, keypoint).subscribe({
-          next: (addedKeypoint) => {
-            this.tour.keypoints.push(addedKeypoint);
-            this.emitKeypoints();
-            
-            const message = this.hasChallenge 
-              ? 'Keypoint and challenge added successfully!' 
-              : 'Keypoint added successfully!';
-            this.showMessage(message, 'success');
-            
-            this.formMode = 'view';
-            this.currentKeypoint = addedKeypoint;
-            this.setFormEnabled(false);
-            this.hasChallenge = false;
-            this.challengeRequirements.clear();
-          },
-          error: (err) => {
-            this.showMessage('Error adding keypoint: ' + err.message, 'error');
-          }
-        });
-      };
-
-      if (this.selectedImageFile) {
-        this.uploadService.uploadImage(this.selectedImageFile).subscribe({
-          next: (res) => add$(res.imageUrl),
-          error: (err) => this.showMessage('Image upload failed: ' + err.message, 'error')
-        });
-      } else {
-        add$();
+      keypoint.imageUrl = imageUrl ?? '';
+      
+      // If challenge is enabled, include encounter data in keypoint
+      if (this.hasChallenge) {
+        keypoint.encounter = {
+          title: this.keypointForm.value.challengeTitle,
+          description: this.keypointForm.value.challengeDescription,
+          xp: this.keypointForm.value.challengeXp,
+          type: 'KeypointChallenge'
+          // No requirements for keypoint challenges - they're instant-complete
+        };
       }
-  }
 
-  resetForm(): void {
-    if (this.formMode === 'edit' && this.currentKeypoint) {
-      // Restore the form with the selected keypoint's original data
-      this.keypointForm.patchValue({
-        title: this.currentKeypoint.title,
-        description: this.currentKeypoint.description,
-        imageUrl: this.currentKeypoint.imageUrl,
-        secret: this.currentKeypoint.secret,
-        latitude: this.currentKeypoint.latitude,
-        longitude: this.currentKeypoint.longitude
+      this.tourService.addKeypoint(this.tour.id, keypoint).subscribe({
+        next: (addedKeypoint) => {
+          this.tour.keypoints.push(addedKeypoint);
+          console.log(this.tour.keypoints);
+          this.emitKeypoints();
+          
+          const message = this.hasChallenge 
+            ? 'Keypoint and challenge added successfully!' 
+            : 'Keypoint added successfully!';
+          this.showMessage(message, 'success');
+          
+          // Clear the form and reset for next keypoint
+          this.currentKeypoint = addedKeypoint;
+          this.setFormEnabled(false);
+          this.hasChallenge = false;
+          this.challengeRequirements.clear();
+          this.keypointForm.reset({
+            latitude: 45.246362,
+            longitude: 19.852179,
+            title: '',
+            description: '',
+            secret: '',
+            imageUrl: ''
+          });
+          
+          // Clear the selected map object
+          this.mapObjectCleared.emit();
+          
+          // Refresh map immediately after keypoint is successfully added
+          this.refreshMap.emit();
+        },
+        error: (err) => {
+          this.showMessage('Error adding keypoint: ' + err.message, 'error');
+        }
       });
-      this.imagePreview = this.currentKeypoint.imageUrl || null;
+    };
+
+    if (this.selectedImageFile) {
+      this.uploadService.uploadImage(this.selectedImageFile).subscribe({
+        next: (res) => add$(res.imageUrl),
+        error: (err) => this.showMessage('Image upload failed: ' + err.message, 'error')
+      });
     } else {
-      // Reset for a new keypoint
-      this.keypointForm.reset({
-        title: '',
-        description: '',
-        imageUrl: '',
-        secret: '',
-        latitude: 44.787197,
-        longitude: 20.457273 
-      });
-      this.imagePreview = null;
+      add$();
     }
-    this.selectedImageFile = null;
-    this.setFormEnabled(true);
   }
 
   prepareKeypointData(): Keypoint {
@@ -304,71 +346,94 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
     }
   }
 
-  newKeypoint(){
+  newKeypoint() {
     this.formMode = 'create';
     this.formModeOutput.emit('create');
     this.resetForm();
   }
+  resetForm(): void {
+    if (this.formMode === 'edit' && this.currentKeypoint) {
+      this.keypointForm.patchValue({
+        title: this.currentKeypoint.title,
+        description: this.currentKeypoint.description,
+        imageUrl: this.currentKeypoint.imageUrl,
+        secret: this.currentKeypoint.secret,
+        latitude: this.currentKeypoint.latitude,
+        longitude: this.currentKeypoint.longitude
+      });
+      this.imagePreview = this.currentKeypoint.imageUrl || null;
+    } else {
+      this.keypointForm.reset({
+        title: '',
+        description: '',
+        imageUrl: '',
+        secret: '',
+        latitude: 44.787197,
+        longitude: 20.457273 
+      });
+      this.imagePreview = null;
+    }
+    this.selectedImageFile = null;
+    this.setFormEnabled(true);
+  }
 
   selectKeypoint(keypoint: Keypoint): void {
-      this.currentKeypoint = keypoint;
-      this.formMode = 'view';
+    this.currentKeypoint = keypoint;
+    this.formMode = 'view';
 
-      this.keypointForm.patchValue({
-        title: keypoint.title,
-        description: keypoint.description,
-        imageUrl: keypoint.imageUrl,
-        secret: keypoint.secret,
-        latitude: keypoint.latitude,
-        longitude: keypoint.longitude
-      });
+    this.keypointForm.patchValue({
+      title: keypoint.title,
+      description: keypoint.description,
+      imageUrl: keypoint.imageUrl,
+      secret: keypoint.secret,
+      latitude: keypoint.latitude,
+      longitude: keypoint.longitude
+    });
 
-      this.imagePreview = keypoint.imageUrl || null;
-      this.selectedImageFile = null;
-      this.setFormEnabled(false);
-      
-      // Check if keypoint has a challenge
-      if (keypoint.id) {
-        this.encountersService.hasKeypointEncounter(keypoint.id).subscribe({
-          next: (hasChallenge) => {
-            this.existingKeypointHasChallenge = hasChallenge;
-            if (hasChallenge) {
-              // Load challenge details
-              this.encountersService.getKeypointEncounter(keypoint.id!).subscribe({
-                next: (encounter) => {
-                  this.keypointForm.patchValue({
-                    challengeTitle: encounter.title,
-                    challengeDescription: encounter.description,
-                    challengeXp: encounter.xp
+    this.imagePreview = keypoint.imageUrl || null;
+    this.selectedImageFile = null;
+    this.setFormEnabled(false);
+
+    this.formModeOutput.emit('view');
+
+    if (keypoint.id) {
+      this.encountersService.hasKeypointEncounter(keypoint.id).subscribe({
+        next: (hasChallenge) => {
+          this.existingKeypointHasChallenge = hasChallenge;
+          if (hasChallenge) {
+            this.encountersService.getKeypointEncounter(keypoint.id!).subscribe({
+              next: (encounter) => {
+                this.keypointForm.patchValue({
+                  challengeTitle: encounter.title,
+                  challengeDescription: encounter.description,
+                  challengeXp: encounter.xp
+                });
+                this.challengeRequirements.clear();
+                if (encounter.requirements) {
+                  encounter.requirements.forEach(req => {
+                    this.challengeRequirements.push(this.fb.control(req));
                   });
-                  // Load requirements
-                  this.challengeRequirements.clear();
-                  if (encounter.requirements) {
-                    encounter.requirements.forEach(req => {
-                      this.challengeRequirements.push(this.fb.control(req));
-                    });
-                  }
-                },
-                error: (err) => console.error('Error loading challenge details:', err)
-              });
-            }
-          },
-          error: (err) => {
-            this.existingKeypointHasChallenge = false;
-            console.error('Error checking for challenge:', err);
+                }
+              },
+              error: (err) => console.error('Error loading challenge details:', err)
+            });
           }
-        });
-      }
+        },
+        error: (err) => {
+          this.existingKeypointHasChallenge = false;
+          console.error('Error checking for challenge:', err);
+        }
+      });
+    }
 
-      this.keypointSelected.emit(L.latLng(this.currentKeypoint.latitude, this.currentKeypoint.longitude));
+    this.keypointSelected.emit(L.latLng(keypoint.latitude, keypoint.longitude));
   }
 
   onCancel(): void {
     this.resetForm();
-    if(this.tour.keypoints.length === 0){
+    if (this.tour.keypoints.length === 0) {
       this.formMode = 'none';
-    }
-    else {
+    } else {
       this.emitKeypoints();
       this.formMode = 'view';
       this.setFormEnabled(false);
@@ -384,11 +449,26 @@ export class TourKeypointsFormComponent implements OnInit, OnChanges {
 
     this.tourService.deleteKeypoint(this.tour.id, keypointId).subscribe({
       next: () => {
-        // Remove from local array so UI updates
         this.tour.keypoints = this.tour.keypoints.filter(k => k.id !== keypointId);
         this.emitKeypoints();
-        this.formMode='none';
+
+        this.currentKeypoint = undefined;
+        this.formMode = 'none';
+        this.setFormEnabled(false);
+        this.keypointForm.reset({
+          latitude: 45.246362,
+          longitude: 19.852179,
+          title: '',
+          description: '',
+          secret: '',
+          imageUrl: ''
+        });
+
         this.showMessage('Keypoint deleted successfully!', 'success');
+
+        setTimeout(() => {
+          this.emitKeypoints();
+        }, 100);
       },
       error: (err) => {
         console.error('Failed to delete keypoint', err);

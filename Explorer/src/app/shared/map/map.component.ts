@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, OnInit } from '@angular/core';
 import * as L from 'leaflet';
 import { MapService } from './map.service';
 
@@ -7,7 +7,7 @@ import { MapService } from './map.service';
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.css'],
 })
-export class MapComponent implements AfterViewInit, OnChanges {
+export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   private map: any;
 
   @Input() mapType: 'default' | 'createWaypoint' | 'updateWaypoint' | 'showRoute' | 'showWaypoints' | 'unified' | 'unified-static' = 'default';
@@ -21,11 +21,24 @@ export class MapComponent implements AfterViewInit, OnChanges {
   @Output() newWaypoint = new EventEmitter<L.LatLng>();
   @Output() markerClicked = new EventEmitter<number>();
 
+  // =============== LEAF ICON SECTION ===============
+  private defaultMarkerUrl: string = "https://localhost:44333/images/defaultMarker.png";
+  private shadowUrl: string = "https://localhost:44333/images/shadow.png";
+  private markerWidth: number = 60;
+  private markerHeight: number = 60;
+  private shadowWidth: number = 60;
+  private shadowHeight: number = 25;
+  // Set to default marker
+  @Input() currentMarkerUrl: string | undefined;
+  
+
   // Separate waypoints for routing (e.g., current location -> next keypoint)
   @Input() routeWaypoints?: L.LatLng[];
 
   // To be used, for example, when a waypoint is selected form a list to focus on it on the map
   @Input() focusWaypoint?: L.LatLng;
+
+  @Input() mapCenter?: L.LatLng;
 
   private routeControl: any;
   private markers: L.Marker[] = [];
@@ -34,7 +47,14 @@ export class MapComponent implements AfterViewInit, OnChanges {
 
   private currentMarker: L.Marker | null = null;
 
-  constructor(private mapService: MapService) {}
+  constructor(private mapService: MapService) {
+
+  }
+  
+  ngOnInit(): void {
+    // if parent didn't provide a URL, use the default
+    this.currentMarkerUrl = this.currentMarkerUrl ?? this.defaultMarkerUrl;
+  }
 
   // Making map react to changes in waypoints so new waypoints get rendered
   ngOnChanges(changes: SimpleChanges): void {
@@ -46,7 +66,8 @@ export class MapComponent implements AfterViewInit, OnChanges {
 
       this.updateMarkers();
 
-      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint') {
+      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint' || 
+          this.mapType === 'unified' || this.mapType === 'unified-static') {
         this.updateRoute();
       }
 
@@ -59,14 +80,16 @@ export class MapComponent implements AfterViewInit, OnChanges {
     if (changes['waypoints'] || changes['waypointNames'] || changes['waypointMarkers']) {
       this.updateMarkers();
 
-      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint') {
+      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint' || 
+          this.mapType === 'unified' || this.mapType === 'unified-static') {
         this.updateRoute();
       }
     }
 
     // Handle routeWaypoints changes
     if (changes['routeWaypoints']) {
-      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint') {
+      if (this.mapType === 'showRoute' || this.mapType === 'createWaypoint' || 
+          this.mapType === 'unified' || this.mapType === 'unified-static') {
         this.updateRoute();
       }
     }
@@ -94,20 +117,23 @@ export class MapComponent implements AfterViewInit, OnChanges {
     if (!waypointsForRoute || waypointsForRoute.length < 2) return;
 
     // Don't create markers in the route if we're in createWaypoint mode (markers already shown)
-    const createMarkerFn = this.mapType === 'createWaypoint' 
+    const createMarkerFn = this.mapType === 'createWaypoint' || this.mapType === 'unified'
       ? () => false  // Return false to prevent route from creating markers
       : (i: number, wp: any) => L.marker(wp.latLng).bindPopup(this.waypointNames[i] || `Waypoint ${i + 1}`);
 
     this.routeControl = L.Routing.control({
       waypoints: waypointsForRoute,
+      fitSelectedRoutes: false,
       plan: L.Routing.plan(waypointsForRoute, {
         draggableWaypoints: false,
-        createMarker: createMarkerFn
+        createMarker: createMarkerFn,
+        routeWhileDragging: false
       }),
       lineOptions: {
         styles: [{ weight: 4, opacity: 0.7, color: '#2196F3' }],
         extendToWaypoints: false,
         missingRouteTolerance: 0,
+        addWaypoints: false
       },
        // do NOT touch
       router: L.routing.mapbox('pk.eyJ1IjoidmlkZHJhIiwiYSI6ImNtaWJ2MTN0YjE4NzYybnNlbnIwMXo1dWQifQ.vDOQ2OjfIdbcvfTwohQugA', {profile: 'mapbox/walking'})
@@ -216,7 +242,12 @@ export class MapComponent implements AfterViewInit, OnChanges {
       if (this.currentMarker !== null) {
         this.map.removeLayer(this.currentMarker);
       }
-      const mp = new L.Marker([lat, lng]).addTo(this.map);
+      const mp = new L.Marker(
+        [lat, lng],
+        {
+          icon: this.createLeafletIcon(this.currentMarkerUrl) // set marker icon
+        }
+      ).addTo(this.map);
       this.currentMarker = mp;
 
       // when new waypoint is created, emit event to parent component
@@ -244,10 +275,14 @@ export class MapComponent implements AfterViewInit, OnChanges {
   }
 
   private initClickableMap(): void {
-    this.map = L.map(this.mapId, {
-      center: this.waypointToUpdate
+    let mapCenter: L.LatLngExpression = this.waypointToUpdate
         ? [this.waypointToUpdate.lat, this.waypointToUpdate.lng]
-        : this.DEFAULT_CENTER,
+        : this.DEFAULT_CENTER
+
+    mapCenter = this.mapCenter ? [this.mapCenter.lat, this.mapCenter.lng] : this.DEFAULT_CENTER
+
+    this.map = L.map(this.mapId, {
+      center: mapCenter,
       zoom: 14,
     });
 
@@ -312,8 +347,13 @@ export class MapComponent implements AfterViewInit, OnChanges {
       this.initClickableMap();
       this.map.setView([this.waypointToUpdate!.lat, this.waypointToUpdate!.lng], 14);
       this.updateMarkers();
-      const mp = new L.Marker([this.waypointToUpdate!.lat, this.waypointToUpdate!.lng], 
-        { riseOnHover: true}).addTo(this.map);
+      const mp = new L.Marker(
+        [this.waypointToUpdate!.lat, this.waypointToUpdate!.lng], 
+        { 
+          riseOnHover: true,
+          icon: this.createLeafletIcon(this.currentMarkerUrl), // set marker icon
+        }
+      ).addTo(this.map); 
       this.currentMarker = mp;
       this.invalidateMapSize();
       return;
@@ -368,22 +408,45 @@ export class MapComponent implements AfterViewInit, OnChanges {
           mp.addTo(this.map);
         }
       }
-      this.invalidateMapSize();
+
+      // Always show route for unified-static and showWaypoints
+      if ((this.routeWaypoints && this.routeWaypoints.length >= 2) || 
+          (this.waypoints && this.waypoints.length >= 2)) {
+        setTimeout(() => {
+          this.updateRoute();
+          this.invalidateMapSize();
+        }, 100);
+      } else {
+        this.invalidateMapSize();
+      }
       return;
     }
 
     // default
     this.initMap();
-    this.invalidateMapSize();
+    
+    // Show route if waypoints exist
+    if ((this.routeWaypoints && this.routeWaypoints.length >= 2) || 
+        (this.waypoints && this.waypoints.length >= 2)) {
+      setTimeout(() => {
+        this.updateRoute();
+        this.invalidateMapSize();
+      }, 100);
+    } else {
+      this.invalidateMapSize();
+    }
   }
 
   ngAfterViewInit(): void {
+    const ratio = 1.64;
+    const height = 50;
+    const width = 50 / ratio;
+
     let DefaultIcon = L.icon({
       iconUrl: 'https://unpkg.com/leaflet@1.6.0/dist/images/marker-icon.png',
-      iconSize: [25, 41],
-      iconAnchor: [12, 41],
+      iconSize: [width, height],
+      iconAnchor: [width / 2, height],
       popupAnchor: [1, -34],
-      shadowSize: [41, 41]
     });
 
     L.Marker.prototype.options.icon = DefaultIcon;
@@ -396,5 +459,17 @@ export class MapComponent implements AfterViewInit, OnChanges {
         this.map.invalidateSize();
       }
     }, 200);
+  }
+
+  createLeafletIcon(iconUrl?: string): L.Icon {
+    return L.icon({
+      iconUrl: iconUrl ?? this.defaultMarkerUrl,
+      shadowUrl: this.shadowUrl,
+      shadowSize: [this.shadowWidth, this.shadowHeight],
+      shadowAnchor: [this.shadowWidth/2, this.shadowHeight/2 + 5],
+      iconSize: [this.markerWidth, this.markerHeight],
+      iconAnchor: [this.markerWidth/2, this.markerHeight],
+      popupAnchor: [1, -34],
+    });
   }
 }

@@ -4,8 +4,8 @@ import { MeetUp } from './model/meetup.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
-import { Profile } from './model/profile.model';
-import { Journal, JournalCreateDto } from './model/journal.model';
+import { PersonInfo, Profile } from './model/profile.model';
+import { AddCollaboratorRequestDto, Journal, JournalCreateDto } from './model/journal.model';
 import { TourPreference } from './tour-preference/model/tour-preference.model';
 import { Problem, ProblemMessage } from './model/problem.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -24,6 +24,8 @@ export class StakeholdersService {
     if (role === 'administrator') return 'admin';
     return 'tourist';
   }
+
+
   
   getMeetUps(role: string): Observable<PagedResults<MeetUp>> {
     if (role === 'tourist') {
@@ -60,11 +62,14 @@ export class StakeholdersService {
     return this.http.put<MeetUp>(environment.apiHost + 'author/meetup/' + meetUp.id, meetUp);
   }
 
-  getMyJournals(): Observable<PagedResults<Journal>> {
-    return this.http.get<PagedResults<Journal>>(
-      environment.apiHost + 'tourist/journal/mine'
-    );
+  getMyJournals(): Observable<Journal[]> {
+    return this.http.get<Journal[]>(environment.apiHost + 'tourist/journal/mine');
   }
+ 
+  getJournalById(id: number) {
+    return this.http.get<Journal>(environment.apiHost + 'tourist/journal/' + id);
+  }
+
   addJournal(dto: JournalCreateDto): Observable<Journal> {
     return this.http.post<Journal>(environment.apiHost + 'tourist/journal', dto);
   }
@@ -90,14 +95,28 @@ export class StakeholdersService {
     );
   }
 
+  addJournalCollaborator(journalId: number, collaboratorUsername: string) {
+    const body: AddCollaboratorRequestDto = { collaboratorUsername };
+    return this.http.post<Journal>(
+      environment.apiHost + `tourist/journal/${journalId}/collaborators`,
+      body
+    );
+  }
+
+  removeJournalCollaborator(journalId: number, collaboratorUserId: number) {
+    return this.http.delete<Journal>(
+      environment.apiHost + `tourist/journal/${journalId}/collaborators/${collaboratorUserId}`
+    );
+  }
+
   getProfile(id: number): Observable<Profile> {
     return this.http.get<Profile>(environment.apiHost + 'users/profile/' + id);
   }
 
-  updateProfile(profile: Profile): Observable<Profile> {
-    return this.http.put<Profile>(
+  updateProfile(personInfo: PersonInfo): Observable<PersonInfo> {
+    return this.http.put<PersonInfo>(
       environment.apiHost + 'users/profile/',
-      profile
+      personInfo
     );
   }
 
@@ -209,5 +228,10 @@ export class StakeholdersService {
 
   updateWallet(wallet: Wallet): Observable<Wallet> {
     return this.http.put<Wallet>(environment.apiHost + 'tourist/wallet/' + wallet.id, wallet);
+  }
+
+  // dont have a proper dto for this
+  activateMarker(markerId: number): Observable<object> {
+    return this.http.post<object>(`${environment.apiHost}tourist/mapMarkers/activate?mapMarkerId=${markerId}`, {});
   }
 }
