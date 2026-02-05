@@ -98,20 +98,30 @@
               [tour]="currentTour" 
               (formModeOutput)="onKeypointFormActive($event)" 
               [newKeypointCoordinates]="selectedLatLng" 
+              [selectedMapObject]="selectedMapObject"
               (keypointSelected)="onKeypointSelected($event)"
               (keypointsChanged)="onKeypointsUpdated($event)"
-              (keypointToUpdate)="onKeypointUpdated($event)">
+              (keypointToUpdate)="onKeypointUpdated($event)"
+              (mapObjectCleared)="onMapObjectCleared()"
+              (refreshMap)="onRefreshMap()">
             </xp-tour-keypoints-form>
 
-          <!-- Map markers component -->
-           <div class="map-marker-section">
+            <!-- Map markers component -->
+            <div class="map-marker-section" *ngIf="isEditMode && currentProgress != Progress.Creation">
               <p>Add a custom map marker:</p>
               <xp-tour-map-marker-form
-                *ngIf="isEditMode && currentProgress != Progress.Creation"
                 [mapMarker]="currentTour.mapMarker"
                 class="map-marker-form"
               ></xp-tour-map-marker-form>
             </div>
+
+            <!-- YouTube Playlist Selector - DODATO OVDE -->
+            <xp-youtube-playlist-search
+              *ngIf="isEditMode && currentProgress != Progress.Creation"
+              [selectedPlaylistId]="selectedPlaylistId"
+              [canEdit]="!isOverview"
+              (playlistSelected)="onPlaylistSelected($event)">
+            </xp-youtube-playlist-search>
 
           <!-- Action buttons -->
           <div class="button-row">
@@ -147,6 +157,7 @@
       </mat-card>
     </div>
   </div>
+  
   <div class="map">
     <!-- Progress Bar -->
     <div class="progress-bar-container">
@@ -184,14 +195,18 @@
     </div>
 
     <!-- Map -->
-    <xp-map [mapType]="mapType" 
-      [waypoints]="keypointCoordinates"
-      [waypointNames]="keypointNames"
-      (newWaypoint)="onMapClicked($event)"
-      [waypointToUpdate]="keypointToUpdate"
-      [focusWaypoint]="selectedLatLng"
+    <xp-unified-map 
       [width]="mapWidth"
-      [height]="mapHeight"></xp-map>
+      [height]="mapHeight"
+      [mapType]="mapType"
+      [routeWaypoints]="keypointCoordinates"
+      [waypointNames]="keypointNames"
+      [waypoints]="keypointCoordinates"
+      [focusWaypoint]="selectedLatLng"
+      [useAvailableFacilities]="true"
+      (newWaypoint)="onMapClicked($event)"
+      (markerClicked)="onMapMarkerClicked($event)">
+    </xp-unified-map>
     <div class="map-overlay">
       Total distance: {{ totalDistance | number:'1.0-1' }} m
     </div>

@@ -88,6 +88,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   touristMarker: MapMarker;
   currentTourId: number;
 
+  tourPlaylistId?: string;
   // For showing awarded marker
   tourMarker: MapMarker;
   showAwardAnimation: boolean = false;
@@ -328,6 +329,8 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
           this.checkIfLastKeypoint();
           console.log('Keypoints loaded:', this.keypointCoordinates);
           this.initializeMap();
+
+          this.tourPlaylistId = tour.playlistId;
         }
       },
       error: (error) => {

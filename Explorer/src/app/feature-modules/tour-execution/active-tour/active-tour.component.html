@@ -316,6 +316,7 @@
 
   </div>
 
+<tour-player *ngIf="tourExecution && tourPlaylistId" [playlistId]="tourPlaylistId"></tour-player>
   <div class="loading-container" *ngIf="loading">
     <mat-spinner></mat-spinner>
     <p>Loading tour data...</p>
