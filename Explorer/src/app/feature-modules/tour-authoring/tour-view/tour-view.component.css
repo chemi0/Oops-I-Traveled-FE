@@ -13,10 +13,11 @@
   margin: 0;
   font-size: 24px;
   font-weight: 500;
+  color: var(--color-text-main);
 }
 
 .content {
   padding: 20px;
-  background-color: #f5f5f5;
-  border-radius: 4px;
+  background-color: var(--color-bg-muted);
+  border-radius: var(--radius-sm);
 }

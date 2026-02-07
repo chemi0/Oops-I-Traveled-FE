@@ -191,11 +191,11 @@
       <div class="card-footer">
         <div class="price-section">
           <div *ngIf="tour.isOnSale" class="price-with-sale">
-            <span class="original-price">${{ tour.price }}</span>
-            <span class="sale-price">${{ getDiscountedPrice(tour) | number:'1.2-2' }}</span>
+            <span class="original-price">{{ tour.price }} AC</span>
+            <span class="sale-price">{{ getDiscountedPrice(tour) | number:'1.2-2' }} AC</span>
           </div>
           <div *ngIf="!tour.isOnSale" class="regular-price">
-            <span class="price">${{ tour.price }}</span>
+            <span class="price">{{ tour.price }} AC</span>
           </div>
         </div>
 

@@ -1,10 +1,16 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
 /* tour-details.component.css */
 
 .tour-details-container {
   min-height: calc(100vh - 64px);
-  background-color: #e3e8ef;
-  padding-bottom: 80px;
-  /* Space for sticky bar */
+  background-color: var(--color-bg-main);
+  padding: 120px 0 80px;
+  /* Space for sticky bar + floating navbar */
 }
 
 /* Loading & Error States */
@@ -52,16 +58,15 @@
   position: absolute;
   top: var(--space-xl);
   right: var(--space-xl);
-  background: #ff4757;
-  /* Keep accent red for sale */
-  color: white;
+  background: rgba(244, 67, 54, 0.12);
+  color: #c62828;
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-lg);
   font-weight: 700;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  box-shadow: 0 4px 12px rgba(255, 71, 87, 0.4);
+  box-shadow: var(--shadow-soft);
 }
 
 .back-btn-overlay {
@@ -122,10 +127,10 @@
   background: var(--color-bg-card);
   padding: 12px 24px;
   border-radius: 50px;
-  box-shadow: var(--shadow-medium);
+  box-shadow: var(--shadow-large);
   width: 90%;
   max-width: 500px;
-  border: 1px solid var(--color-border-light);
+  border: 1px solid var(--color-border-soft);
 }
 
 .price-wrapper {
@@ -135,14 +140,14 @@
 
 .old-price {
   text-decoration: line-through;
-  color: var(--color-text-disabled);
+  color: var(--color-text-muted);
   font-size: 0.9rem;
 }
 
 .current-price {
   font-size: 1.6rem;
   font-weight: 800;
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 .buy-btn {
@@ -162,8 +167,8 @@
   gap: var(--space-xxl, 64px);
   padding: var(--space-lg);
   background: var(--color-bg-card);
-  border-top: 1px solid var(--color-border-light);
-  border-bottom: 1px solid var(--color-border-light);
+  border-top: 1px solid var(--color-border-soft);
+  border-bottom: 1px solid var(--color-border-soft);
   margin-bottom: var(--space-xl);
 }
 
@@ -195,7 +200,7 @@
 
 .mini-tag {
   font-size: 0.85rem;
-  color: var(--color-primary);
+  color: var(--color-accent);
   font-weight: 600;
 }
 
@@ -230,7 +235,7 @@
   font-size: 48px;
   width: 48px;
   height: 48px;
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 .transport-item .duration {
@@ -266,14 +271,14 @@
   background: var(--color-bg-muted);
   padding: var(--space-md) var(--space-lg);
   border-radius: var(--radius-md);
-  border-left: 5px solid var(--color-primary);
+  border-left: 5px solid var(--color-accent);
 }
 
 .schedule-link {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  color: var(--color-primary-dark);
+  color: var(--color-accent-hover);
   text-decoration: none;
   font-weight: 600;
   word-break: break-all;
@@ -303,9 +308,9 @@
   padding: var(--space-md);
   background: var(--color-bg-card);
   border-radius: var(--radius-md);
-  border-left: 4px solid var(--color-primary);
+  border-left: 4px solid var(--color-accent);
   box-shadow: var(--shadow-soft);
-  transition: transform 0.2s;
+  transition: transform var(--transition-fast) ease;
 }
 
 .keypoint-item:hover {
@@ -318,14 +323,14 @@
   padding: var(--space-md);
   background: var(--color-bg-muted);
   border-radius: var(--radius-md);
-  border-left: 4px solid var(--color-text-disabled);
+  border-left: 4px solid var(--color-text-muted);
   box-shadow: var(--shadow-soft);
   opacity: 0.9;
   align-items: center;
 }
 
 .hidden-keypoints .kp-number {
-  background: var(--color-text-disabled);
+  background: var(--color-text-muted);
 }
 
 .hidden-keypoints .kp-info h3 {
@@ -339,7 +344,7 @@
   flex-shrink: 0;
   width: 32px;
   height: 32px;
-  background: var(--color-primary);
+  background: var(--color-accent);
   color: white;
   border-radius: 50%;
   display: flex;
@@ -373,7 +378,7 @@
 /* Equipment Section */
 .equipment-section {
   padding: var(--space-xl) var(--space-lg);
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-muted);
   text-align: center;
 }
 
@@ -409,13 +414,13 @@
   align-items: center;
   justify-content: center;
   box-shadow: var(--shadow-soft);
-  color: var(--color-primary);
-  transition: transform 0.3s;
+  color: var(--color-accent);
+  transition: transform var(--transition-base) ease;
 }
 
 .icon-circle:hover {
   transform: scale(1.1);
-  background: var(--color-primary-soft);
+  background: var(--color-accent-soft);
   color: white;
 }
 
@@ -475,7 +480,7 @@
   width: 56px;
   height: 56px;
   opacity: 0.4;
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 /* Responsive */

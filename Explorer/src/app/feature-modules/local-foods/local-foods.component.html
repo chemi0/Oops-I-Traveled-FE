@@ -1,64 +1,66 @@
-<div class="local-foods-page">
-  <div class="left-panel">
-    <div class="header-section">
-      <h1>Best local foods around you</h1>
-    </div>
+<div class="local-foods-container">
+  <div class="header-section">
+    <h1>Best local foods around you</h1>
     <p class="subtitle">Browse and discover the best restaurants nearby</p>
-    <hr>
+  </div>
+  <hr>
 
-    <div class="controls">
-      <button mat-raised-button color="primary" (click)="loadAppLocation()">
-        Use app location
-      </button>
+  <div class="local-foods-page">
+    <div class="left-panel">
+      <div class="controls">
+        <button mat-raised-button color="primary" (click)="loadAppLocation()">
+          Use app location
+        </button>
 
-      <label>
-        Radius (km):
-        <input
-          type="number"
-          [(ngModel)]="radiusKm"
-          min="1"
-          max="50"
-        />
-      </label>
+        <label>
+          Radius (km):
+          <input
+            type="number"
+            [(ngModel)]="radiusKm"
+            min="1"
+            max="50"
+          />
+        </label>
 
-      <button mat-raised-button color="accent" (click)="findBestFood()" class="find-food-btn">
-        Find best food
-      </button>
-    </div>
+        <button mat-raised-button color="accent" (click)="findBestFood()" class="find-food-btn">
+          Find best food
+        </button>
+      </div>
 
-    <div *ngIf="isLoading" class="info-text">
-      Loading restaurants...
-    </div>
-    <div *ngIf="error" class="error-text">
-      {{ error }}
-    </div>
+      <div *ngIf="isLoading" class="info-text">
+        Loading restaurants...
+      </div>
+      <div *ngIf="error" class="error-text">
+        {{ error }}
+      </div>
 
-    <div *ngIf="!isLoading && !error && restaurants.length === 0" class="info-text">
-      There are no restaurants found within the specified radius.
-    </div>
+      <div *ngIf="!isLoading && !error && restaurants.length === 0" class="info-text">
+        There are no restaurants found within the specified radius.
+      </div>
 
-    <div class="restaurant-list" *ngIf="restaurants.length > 0">
-      <div class="restaurant-card" *ngFor="let r of restaurants">
-        <div class="name">{{ r.name }}</div>
-        <div class="city">{{ r.city }} · {{ r.cuisineType }}</div>
+      <div class="restaurant-list" *ngIf="restaurants.length > 0">
+        <div class="restaurant-card" *ngFor="let r of restaurants">
+          <div class="name">{{ r.name }}</div>
+          <div class="city">{{ r.city }} · {{ r.cuisineType }}</div>
 
-        <div class="rating">
-          Rating: {{ r.averageRating | number: '1.1-1' }}
-          ({{ r.reviewCount }} recenzija)
-        </div>
+          <div class="rating">
+            Rating: {{ r.averageRating | number: '1.1-1' }}
+            ({{ r.reviewCount }} reviews)
+          </div>
 
-        <div class="distance">
-          Distance: {{ r.distanceKm | number: '1.1-1' }} km
-        </div>
+          <div class="distance">
+            Distance: {{ r.distanceKm | number: '1.1-1' }} km
+          </div>
 
-        <div class="dishes">
-          Recommended dishes: {{ r.recommendedDishes }}
+          <div class="dishes">
+            Recommended dishes: {{ r.recommendedDishes }}
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="right-panel">
-    <div id="local-foods-map"></div>
+    <div class="right-panel">
+      <div id="local-foods-map"></div>
+    </div>
   </div>
 </div>

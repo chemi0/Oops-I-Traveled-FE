@@ -1,4 +1,4 @@
-<div class="section flex-center">
+<div class="profile-container">
     <div class="profile-container-inner" *ngIf="!shouldRenderProfileForm">
         <div class="profile-header-minimal">
             <div class="avatar-container">
@@ -36,7 +36,7 @@
             </div>
         </div>
 
-        <div class="flex-row flex-center" style="margin-top: var(--space-md); margin-bottom: var(--space-xl);">
+        <div class="profile-actions-row flex-row flex-center">
             <button mat-flat-button color="primary" (click)="onEditClicked(profile)" class="btn-primary">
                 Edit Profile
             </button>
@@ -62,9 +62,8 @@
 
     <!-- In-place Edit Form (removes one card layer) -->
     <div class="profile-edit-container" *ngIf="shouldRenderProfileForm">
-        <div class="flex-row"
-            style="justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
-            <h2 style="margin: 0;">Update Profile</h2>
+        <div class="profile-edit-header flex-row">
+            <h2 class="profile-edit-title">Update Profile</h2>
             <button mat-icon-button (click)="shouldRenderProfileForm = false">
                 <mat-icon>close</mat-icon>
             </button>

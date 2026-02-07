@@ -1,7 +1,13 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
 .passkey-container {
   max-width: 600px;
-  margin: 40px auto;
-  padding: 0 16px;
+  margin: 0 auto;
+  padding: 120px 24px 48px;
 }
 
 .not-supported {
@@ -33,7 +39,7 @@
 
 .empty-state {
   text-align: center;
-  color: rgba(0, 0, 0, 0.54);
+  color: var(--color-text-secondary);
   margin: 32px 0;
 }
 
@@ -55,7 +61,7 @@
 }
 
 .passkey-icon {
-  color: rgba(0, 0, 0, 0.54);
+  color: var(--color-text-secondary);
 }
 
 .passkey-details {
@@ -69,7 +75,7 @@
 
 .passkey-meta {
   font-size: 12px;
-  color: rgba(0, 0, 0, 0.54);
+  color: var(--color-text-secondary);
   margin-top: 4px;
 }
 

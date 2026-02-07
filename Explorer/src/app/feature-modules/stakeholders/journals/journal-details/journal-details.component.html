@@ -1,100 +1,81 @@
-<div class="details" *ngIf="!isLoading && journal as j">
-  <div class="topbar">
-    <button class="btn" (click)="back()">← Back</button>
+<div class="journal-page" *ngIf="!isLoading && journal as j">
+  <div class="journal-topbar">
+    <button class="back-btn" (click)="back()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back
+    </button>
 
-    <div class="actions">
-        <!-- NOTE + PUBLISH (samo ako je draft) -->
-        <div class="publish-note" *ngIf="isDraft()">
-        <strong>NOTE:</strong> Publishing will make this journal public and create a blog post.
-        </div>
-      <button class="btn warn" *ngIf="isDraft()" (click)="publish()">PUBLISH</button>
-      <button class="btn" (click)="edit()">Edit</button>
-      <button class="btn danger" (click)="delete()">Delete</button>
+    <div class="topbar-actions">
+      <button class="action-btn edit" (click)="edit()">Edit</button>
+      <button class="action-btn publish" *ngIf="isDraft()" (click)="publish()">Publish</button>
+      <button class="action-btn delete" (click)="delete()">Delete</button>
     </div>
   </div>
 
-  <div class="header">
-    <h2>{{ j.title }}</h2>
-
-    <span class="badge" [ngClass]="getStatusText(j.status).toLowerCase()">
-      {{ getStatusText(j.status) }}
-    </span>
+  <!-- Publish notice -->
+  <div class="publish-banner" *ngIf="isDraft()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+    <span>Publishing will make this journal public and create a blog post.</span>
   </div>
 
-  <div class="meta">
-    <div><strong>Location:</strong> {{ getLocationText() }}</div>
-    <div><strong>Date:</strong> {{ journal.createdAt | date:'dd.MM.yyyy. HH:mm' }}</div>
+  <!-- Journal header -->
+  <header class="journal-header">
+    <div class="header-meta">
+      <span class="status-badge" [ngClass]="getStatusText(j.status).toLowerCase()">
+        {{ getStatusText(j.status) }}
+      </span>
+      <span class="journal-date">{{ journal.createdAt | date:'MMMM d, y' }}</span>
+    </div>
+    <h1 class="journal-title">{{ j.title }}</h1>
+    <p class="journal-location" *ngIf="getLocationText()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      {{ getLocationText() }}
+    </p>
+  </header>
+
+  <!-- Media gallery -->
+  <div class="media-section" *ngIf="getImages().length > 0 || getVideos().length > 0">
+    <div class="media-gallery" *ngIf="getImages().length > 0">
+      <a *ngFor="let img of getImages()" [href]="img" target="_blank" rel="noopener noreferrer" class="gallery-item">
+        <img [src]="img" alt="journal image" />
+      </a>
+    </div>
+    <div class="video-gallery" *ngIf="getVideos().length > 0">
+      <video *ngFor="let v of getVideos()" [src]="v" controls></video>
+    </div>
   </div>
 
-  <hr />
+  <!-- Journal content -->
+  <div class="journal-body" *ngIf="(journal?.content ?? '').length > 0" [innerHTML]="htmlContent"></div>
+  <div class="journal-body empty" *ngIf="(journal?.content ?? '').length === 0">
+    <p>No content yet.</p>
+  </div>
 
-  <!-- COLLABORATORS -->
-  <div class="collabs">
-    <h3>Collaborators</h3>
-    <div><strong>Owner:</strong> User #{{ j.userId }}</div>
-
-    <div *ngIf="collaborators.length === 0" class="muted">No collaborators.</div>
-
-    <div class="collab-list" *ngIf="collaborators.length > 0">
+  <!-- Collaborators -->
+  <details class="collabs-section">
+    <summary class="collabs-toggle">
+      <span>Collaborators</span>
+      <span class="collab-count">{{ collaborators.length + 1 }}</span>
+    </summary>
+    <div class="collabs-content">
+      <div class="collab-item owner-item">
+        <strong>User #{{ j.userId }}</strong>
+        <span class="owner-tag">Owner</span>
+      </div>
+      <div *ngIf="collaborators.length === 0" class="no-collabs">No additional collaborators.</div>
       <div class="collab-item" *ngFor="let c of collaborators">
-        <div>
-          <strong>{{ c.username || ('User #' + c.userId) }}</strong>
-          <span class="muted"> (id: {{ c.userId }})</span>
-        </div>
-
-        <button
-          *ngIf="canManageCollabs"
-          class="btn btn-collab-remove"
-          [disabled]="collabLoading"
-          (click)="removeCollaborator(c.userId)"
-        >
-          Remove
-        </button>
+        <strong>{{ c.username || ('User #' + c.userId) }}</strong>
+        <button *ngIf="canManageCollabs" class="collab-remove-btn" [disabled]="collabLoading" (click)="removeCollaborator(c.userId)">Remove</button>
+      </div>
+      <div *ngIf="canManageCollabs" class="collab-add">
+        <input class="collab-input" [formControl]="collabUsername" placeholder="Enter username" />
+        <button class="collab-add-btn" [disabled]="collabLoading || collabUsername.invalid" (click)="addCollaborator()">Add</button>
       </div>
     </div>
-
-    <!-- ADD COLLAB (owner only) -->
-    <div *ngIf="canManageCollabs" class="collab-add">
-      <input
-        class="input"
-        [formControl]="collabUsername"
-        placeholder="Enter username (e.g. pera123)"
-      />
-      <button class="btn btn-collab-add" [disabled]="collabLoading || collabUsername.invalid" (click)="addCollaborator()">
-        + Add
-      </button>
-    </div>
-
-    <div class="muted" *ngIf="canManageCollabs">
-      Only the owner can add/remove collaborators.
-    </div>
-  </div>
-
-  <hr />
-
-
-  <h3>Content</h3>
-    <div class="content" *ngIf="(journal?.content ?? '').length > 0" [innerHTML]="htmlContent"></div>
-    <div class="content empty" *ngIf="(journal?.content ?? '').length === 0">(no content)</div>
-
-  <h3>All media</h3>
-
-  <div *ngIf="getImages().length === 0 && getVideos().length === 0" style="color:#777">
-    No images/videos.
-  </div>
-
-  <!-- IMAGES -->
-  <div class="media-grid" *ngIf="getImages().length > 0">
-    <a *ngFor="let img of getImages()" [href]="img" target="_blank" rel="noopener noreferrer">
-        <img [src]="img" class="media-img" alt="journal image" />
-    </a>
-  </div>
-
-    <!-- VIDEOS -->
-  <div class="media-grid" *ngIf="getVideos().length > 0" style="margin-top:12px">
-    <video *ngFor="let v of getVideos()" [src]="v" class="media-video" controls></video>
-  </div>
-
+  </details>
 </div>
 
-<div *ngIf="isLoading" class="loading">Loading...</div>
+<div *ngIf="isLoading" class="loading-page">
+  <div class="loading-spinner"></div>
+  <p>Loading journal...</p>
+</div>

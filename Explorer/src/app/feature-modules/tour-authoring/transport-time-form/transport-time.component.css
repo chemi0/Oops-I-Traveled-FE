@@ -1,9 +1,9 @@
 .transport-time-container {
     margin: 20px 0;
     padding: 20px;
-    border: 1px solid #e0e0e0;
-    border-radius: 4px;
-    background-color: #fafafa;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-muted);
 }
 
 .transport-time-container h3 {
@@ -11,7 +11,7 @@
     margin-bottom: 15px;
     font-size: 18px;
     font-weight: 500;
-    color: #333;
+    color: var(--color-text-main);
 }
 
 .transport-time-container h4 {
@@ -19,7 +19,7 @@
     margin-bottom: 10px;
     font-size: 16px;
     font-weight: 500;
-    color: #555;
+    color: var(--color-text-muted);
 }
 
 .add-form {
@@ -55,14 +55,14 @@
     align-items: center;
     padding: 12px 15px;
     margin-bottom: 10px;
-    background-color: white;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    transition: box-shadow 0.2s;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-sm);
+    transition: box-shadow var(--transition-fast);
 }
 
 .transport-item:hover {
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-soft);
 }
 
 .transport-info {
@@ -73,12 +73,12 @@
 
 .transport-type {
     font-weight: 500;
-    color: #333;
+    color: var(--color-text-main);
     min-width: 100px;
 }
 
 .transport-duration {
-    color: #666;
+    color: var(--color-text-secondary);
 }
 
 .delete-button {
@@ -88,7 +88,7 @@
 .no-items {
     text-align: center;
     padding: 20px;
-    color: #999;
+    color: var(--color-text-secondary);
     font-style: italic;
 }
 

@@ -1,11 +1,11 @@
-form {
-    margin-top:150px;
-    display: flex;
-    justify-content: center;
+/* Registration styles - uses shared .auth-* classes from styles.css */
+
+:host {
+  display: block;
 }
 
-div {
-    width: 400px;
-    display:flex;
-    flex-direction: column;
+/* Prefix icon styling in form fields */
+mat-icon[matPrefix] {
+  color: var(--color-text-secondary);
+  margin-right: 8px;
 }

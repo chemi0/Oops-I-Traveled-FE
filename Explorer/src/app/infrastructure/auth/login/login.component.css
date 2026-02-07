@@ -1,39 +1,11 @@
-form {
-    margin-top:150px;
-    display: flex;
-    justify-content: center;
+/* Login styles - uses shared .auth-* classes from styles.css */
+
+:host {
+  display: block;
 }
 
-div {
-    width: 400px;
-    display:flex;
-    flex-direction: column;
-}
-
-p {
-    margin-top: 10px;
-}
-
-.passkey-divider {
-    display: flex;
-    align-items: center;
-    margin: 16px 0;
-    gap: 12px;
-}
-
-.passkey-divider mat-divider {
-    flex: 1;
-}
-
-.divider-text {
-    color: rgba(0, 0, 0, 0.54);
-    font-size: 14px;
-}
-
-.passkey-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
+/* Prefix icon styling in form fields */
+mat-icon[matPrefix] {
+  color: var(--color-text-secondary);
+  margin-right: 8px;
 }

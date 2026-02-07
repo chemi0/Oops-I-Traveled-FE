@@ -35,7 +35,7 @@
           <mat-card-content>
             <p class="coordinates">
               <mat-icon>location_on</mat-icon>
-              Latitude: {{ currentLatitude.toFixed(6) }}, Longitude: {{ currentLongitude.toFixed(6) }}
+              Your position is tracked on the map
             </p>
             <p class="info-text">Click on the map to update your location manually, or it updates automatically every 10 seconds</p>
           </mat-card-content>
@@ -70,9 +70,9 @@
             
             <div class="detail-item">
               <mat-icon>my_location</mat-icon>
-              <span class="detail-label">Coordinates:</span>
+              <span class="detail-label">Location:</span>
               <span class="detail-value">
-                {{ nextKeypoint.latitude.toFixed(6) }}, {{ nextKeypoint.longitude.toFixed(6) }}
+                Shown on map
               </span>
             </div>
           </div>
@@ -84,26 +84,26 @@
           </div>
 
           <!-- Challenge Section -->
-          <div *ngIf="hasChallenge && challenge" class="challenge-section" style="margin-top: 15px; padding: 15px; border: 2px solid #ff9800; border-radius: 8px; background-color: #fff3e0;">
-            <div style="display: flex; align-items: center; margin-bottom: 10px;">
-              <mat-icon style="color: #ff9800; margin-right: 10px;">emoji_events</mat-icon>
-              <h4 style="margin: 0; color: #e65100;">Challenge: {{challenge.title}}</h4>
-            </div>
-            
-            <p style="margin: 5px 0; font-size: 14px;">{{challenge.description}}</p>
-            <p style="margin: 5px 0; font-size: 14px;"><strong>Reward:</strong> {{challenge.xp}} XP</p>
-            
-            <div *ngIf="!canActivateChallenge && distanceToNextKeypoint > 500" style="margin-top: 10px; padding: 8px; background-color: #fff3cd; border-radius: 4px;">
-              <mat-icon style="color: #856404; vertical-align: middle; font-size: 18px;">info</mat-icon>
-              <span style="color: #856404; font-size: 14px;"> Get within 500m to complete</span>
+          <div *ngIf="hasChallenge && challenge" class="challenge-section">
+            <div class="challenge-header">
+              <mat-icon class="challenge-icon">emoji_events</mat-icon>
+              <h4 class="challenge-title">Challenge: {{challenge.title}}</h4>
             </div>
 
-            <button 
-              mat-raised-button 
+            <p class="challenge-info">{{challenge.description}}</p>
+            <p class="challenge-info"><strong>Reward:</strong> {{challenge.xp}} XP</p>
+
+            <div *ngIf="!canActivateChallenge && distanceToNextKeypoint > 500" class="challenge-hint">
+              <mat-icon>info</mat-icon>
+              <span>Get within 500m to complete</span>
+            </div>
+
+            <button
+              mat-raised-button
               color="accent"
-              (click)="activateChallenge()" 
+              (click)="activateChallenge()"
               [disabled]="!canActivateChallenge"
-              style="margin-top: 10px; width: 100%;">
+              class="challenge-complete-btn">
               <mat-icon>done_all</mat-icon>
               Complete Challenge
             </button>
@@ -303,7 +303,7 @@
             Category: {{ getFacilityCategoryName(selectedObjectData.category) }}
           </div>
           <div class="spec-item" *ngIf="selectedObjectData.estimatedPrice">
-            <mat-icon>payments</mat-icon> Est. Price: ${{ getEstimatedPrice(selectedObjectData.estimatedPrice) }}
+            <mat-icon>payments</mat-icon> Est. Price: {{ getEstimatedPrice(selectedObjectData.estimatedPrice) }}
           </div>
           <div class="local-badge" *ngIf="selectedObjectData.isLocalPlace">
             <mat-icon>verified</mat-icon> Local Business

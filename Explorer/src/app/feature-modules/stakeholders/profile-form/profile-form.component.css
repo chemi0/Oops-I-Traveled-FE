@@ -10,6 +10,35 @@ form {
     margin-bottom: var(--space-xs);
 }
 
+.avatar-upload-minimal {
+    text-align: center;
+    margin-bottom: var(--space-md);
+}
+
+.form-row-minimal {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.form-row-minimal mat-form-field {
+    flex: 1;
+}
+
+.form-actions-minimal {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.form-actions-minimal button {
+    flex: 1;
+}
+
+.form-error-message {
+    text-align: center;
+    margin-top: var(--space-sm);
+}
+
 textarea {
     resize: vertical;
 }

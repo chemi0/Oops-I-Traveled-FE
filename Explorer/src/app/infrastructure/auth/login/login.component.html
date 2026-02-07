@@ -1,31 +1,65 @@
-<form [formGroup]="loginForm" (ngSubmit)="login()">
-    <div>
-        <mat-form-field>
-            <mat-label>Username</mat-label>
-            <input matInput formControlName="username" type="text"/>
-        </mat-form-field>
-        <mat-form-field>
-            <mat-label>Password</mat-label>
-            <input matInput formControlName="password" type="password"/>
-        </mat-form-field>
-    <button color="primary" type="submit" (click)="login()" mat-raised-button>Login</button>
-
-    <div class="passkey-divider" *ngIf="passkeySupported">
-        <mat-divider></mat-divider>
-        <span class="divider-text">or</span>
-        <mat-divider></mat-divider>
+<div class="auth-page">
+  <!-- Left: Brand Panel -->
+  <div class="auth-brand-panel">
+    <div class="auth-brand-content">
+      <img src="assets/images/oops-logo.png" alt="Oops! I traveled" class="auth-brand-logo-img" />
+      <h1 class="auth-brand-headline">Welcome back</h1>
+      <p class="auth-brand-subtitle">
+        Continue your journey. Discover new tours, meet fellow travelers, and explore the world.
+      </p>
+      <div class="auth-brand-badges">
+        <div class="auth-badge">
+          <mat-icon>travel_explore</mat-icon>
+          <span><span class="auth-badge-value">500+</span> Tours</span>
+        </div>
+        <div class="auth-badge">
+          <mat-icon>groups</mat-icon>
+          <span><span class="auth-badge-value">10k+</span> Travelers</span>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <button *ngIf="passkeySupported"
-            type="button"
-            mat-stroked-button
-            (click)="loginWithPasskey()"
-            [disabled]="passkeyLoading"
-            class="passkey-btn">
+  <!-- Right: Form Panel -->
+  <div class="auth-form-panel">
+    <div class="auth-form-wrapper">
+      <h1>Welcome back</h1>
+      <p class="auth-subtitle">Sign in to your account</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+        <mat-form-field appearance="outline">
+          <mat-label>Username</mat-label>
+          <mat-icon matPrefix>person_outline</mat-icon>
+          <input matInput formControlName="username" type="text" placeholder="Enter your username"/>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock_outline</mat-icon>
+          <input matInput formControlName="password" type="password" placeholder="Enter your password"/>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" class="auth-submit-btn">
+          Sign In
+        </button>
+      </form>
+
+      <div class="auth-divider" *ngIf="passkeySupported">
+        <span>or</span>
+      </div>
+
+      <button *ngIf="passkeySupported"
+              type="button"
+              class="passkey-button"
+              (click)="loginWithPasskey()"
+              [disabled]="passkeyLoading">
         <mat-icon>fingerprint</mat-icon>
-        {{ passkeyLoading ? 'Authenticating...' : 'Login with Passkey' }}
-    </button>
+        {{ passkeyLoading ? 'Authenticating...' : 'Sign in with Passkey' }}
+      </button>
 
-    <p>Don't have an account yet?<a href="/register">Sign Up</a></p>
+      <p class="auth-footer">
+        Don't have an account?<a routerLink="/register">Sign Up</a>
+      </p>
     </div>
-</form>
+  </div>
+</div>

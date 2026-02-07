@@ -11,6 +11,7 @@ import { BlogService } from '../blog.service';
 export class BlogFeedComponent implements OnInit {
   blogs: Blog[] = [];
   BlogStatus = BlogStatus;
+  selectedFilter = 'All';
 
   constructor(
     private blogService: BlogService,
@@ -43,17 +44,13 @@ export class BlogFeedComponent implements OnInit {
   }
 
   changeFilter(status: string): void {
-    if (status === 'All') {
-      this.loadBlogs(status);
-      return;
-    }
-    if (status === 'Active') {
-      this.loadBlogs(status);
-      return;
-    }
-    if (status === 'Famous') {
-      this.loadBlogs(status);
-      return;
-    }
+    this.selectedFilter = status;
+    this.loadBlogs(status);
+  }
+
+  getReadingTime(blog: Blog): number {
+    const text = blog.description || '';
+    const words = text.split(/\s+/).filter(w => w.length > 0).length;
+    return Math.max(1, Math.ceil(words / 200));
   }
 }

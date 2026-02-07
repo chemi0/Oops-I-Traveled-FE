@@ -1,200 +1,214 @@
-<div *ngIf="blog; else loading" class="blog-view-container">
-  <div class="blog-header">
-    <h1>{{ blog.title }}</h1>
-    <span class="blog-date">
-      {{ blog.creationDate | date: 'medium' }}
-    </span>
+<div *ngIf="blog; else loading" class="article-page">
+  <!-- Hero image (first image) -->
+  <div class="article-hero" *ngIf="blog.images && blog.images.length > 0">
+    <img [src]="blog.images[0]" [alt]="blog.title" />
   </div>
 
-  <div class="blog-meta">
-    <span class="status-badge"
-          [ngClass]="{
-            'status-draft': blog.status === BlogStatus.Draft,
-            'status-published': blog.status === BlogStatus.Published,
-            'status-archived': blog.status === BlogStatus.Archived,
-            'status-closed': blog.status === BlogStatus.Closed,
-            'status-active': blog.status === BlogStatus.Active,
-            'status-famous': blog.status === BlogStatus.Famous
-          }">
-      {{ getStatusLabel(blog.status) }}
-    </span>
+  <article class="article-container">
+    <!-- Article header -->
+    <header class="article-header">
+      <div class="article-meta-top">
+        <span class="status-badge"
+              [ngClass]="{
+                'status-draft': blog.status === BlogStatus.Draft,
+                'status-published': blog.status === BlogStatus.Published,
+                'status-archived': blog.status === BlogStatus.Archived,
+                'status-closed': blog.status === BlogStatus.Closed,
+                'status-active': blog.status === BlogStatus.Active,
+                'status-famous': blog.status === BlogStatus.Famous
+              }">
+          {{ getStatusLabel(blog.status) }}
+        </span>
+        <span class="article-date">{{ blog.creationDate | date:'MMMM d, y' }}</span>
+        <span class="separator-dot"></span>
+        <span class="article-date" *ngIf="blog.lastModifiedDate">
+          Updated {{ blog.lastModifiedDate | date:'MMM d, y' }}
+        </span>
+      </div>
 
-    <span class="last-modified" *ngIf="blog.lastModifiedDate">
-      Last edited: {{ blog.lastModifiedDate | date: 'medium' }}
-    </span>
-  </div>
+      <h1 class="article-title">{{ blog.title }}</h1>
 
-  <!-- COLLABORATORS -->
-  <section class="collabs">
-    <h2>Collaborators</h2>
-    
-    <span class="owner">
-      Owner: User #{{ blog.userId }}
-    </span>
-    
-    <div *ngIf="(collaborators?.length ?? 0) === 0" class="muted">
-      No collaborators.
+      <div class="author-bar">
+        <div class="author-avatar">
+          <span>{{ blog.userId }}</span>
+        </div>
+        <div class="author-info">
+          <span class="author-name">User #{{ blog.userId }}</span>
+          <span class="author-role">Author</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Gallery (remaining images, skip first since it's the hero) -->
+    <div class="article-gallery" *ngIf="blog.images && blog.images.length > 1">
+      <img *ngFor="let img of blog.images | slice:1"
+           [src]="img"
+           [alt]="blog.title"
+           class="gallery-image" />
     </div>
 
-    <div class="collab-list" *ngIf="(collaborators?.length ?? 0) > 0">
-      <div class="collab-item" *ngFor="let c of collaborators">
-        <div>
-          <strong>{{ c.username || ('User #' + c.userId) }}</strong>
-          <span class="muted"> (id: {{ c.userId }})</span>
-        </div>
+    <!-- Videos -->
+    <div class="article-videos" *ngIf="blog.videos && blog.videos.length > 0">
+      <video *ngFor="let v of blog.videos" [src]="v" controls></video>
+    </div>
 
-        <button
-          *ngIf="canManageCollabs"
-          mat-stroked-button
-          color="warn"
-          [disabled]="collabLoading"
-          (click)="removeCollaborator(c.userId)"
-        >
-          Remove
+    <!-- Article body -->
+    <div class="article-body" [innerHTML]="blog.htmlDescription"></div>
+
+    <!-- Voting section -->
+    <div class="vote-panel" *ngIf="isInteractiveStatus()">
+      <p class="vote-prompt">Did you enjoy this article?</p>
+      <div class="vote-actions">
+        <button class="vote-btn upvote"
+                [class.active]="blog.currentUserVote === VoteType.Upvote"
+                (click)="onUpvote()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z"/>
+            <path d="M7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/>
+          </svg>
+        </button>
+        <span class="vote-count">{{ blog.voteScore || 0 }}</span>
+        <button class="vote-btn downvote"
+                [class.active]="blog.currentUserVote === VoteType.Downvote"
+                (click)="onDownvote()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3H10z"/>
+            <path d="M17 2h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"/>
+          </svg>
         </button>
       </div>
     </div>
 
-    <!-- ADD (owner only) -->
-    <div *ngIf="canManageCollabs" class="collab-add">
-      <input
-        class="collab-input"
-        [formControl]="collabUsername"
-        placeholder="Enter username (e.g. pera123)"
-      />
-      <button
-        mat-raised-button
-        color="primary"
-        [disabled]="collabLoading || collabUsername.invalid"
-        (click)="addCollaborator()"
-      >
-        + Add
-      </button>
-    </div>
-
-    <div class="muted" *ngIf="canManageCollabs">
-      Only the owner can add/remove collaborators.
-    </div>
-  </section>
-
-
-  <div class="blog-images"
-       *ngIf="blog.images && blog.images.length > 0">
-    <img *ngFor="let img of blog.images"
-         [src]="img"
-         [alt]="blog.title">
-  </div>
-  <div class="blog-videos" *ngIf="blog.videos && blog.videos.length > 0">
-    <video *ngFor="let v of blog.videos" [src]="v" controls></video>
-  </div>
-
-  <div class="blog-description" [innerHTML]="blog.htmlDescription">
-  </div>
-
-  <!-- VOTING SECTION -->
-  <div class="voting-section" *ngIf="isInteractiveStatus()">
-    <button 
-      mat-icon-button 
-      class="vote-button upvote"
-      [ngStyle]="{
-        'background-color': blog.currentUserVote === VoteType.Upvote ? '#3f51b5' : 'transparent',
-        'color': blog.currentUserVote === VoteType.Upvote ? 'white' : '#888'
-      }"
-      (click)="onUpvote()">
-      <mat-icon>arrow_upward</mat-icon>
-    </button>
-    
-    <span class="vote-score">{{ blog.voteScore || 0 }}</span>
-    
-    <button 
-      mat-icon-button 
-      class="vote-button downvote"
-      [ngStyle]="{
-        'background-color': blog.currentUserVote === VoteType.Downvote ? '#3f51b5' : 'transparent',
-        'color': blog.currentUserVote === VoteType.Downvote ? 'white' : '#888'
-      }"
-      (click)="onDownvote()">
-      <mat-icon>arrow_downward</mat-icon>
-    </button>
-  </div>
-
-  <p *ngIf="isClosed()" class="closed-hint">
-    This blog is closed because of low rating and can only be viewed.
-  </p>
-
-  <!-- KOMENTARI -->
-  <section class="comments-section">
-    <h2>Comments</h2>
-
-    <div class="add-comment-form">
-      <textarea class="comment-textarea"
-        matInput 
-        placeholder="Leave a comment..."
-        [(ngModel)]="newCommentText"
-        [ngModelOptions]="{standalone: true}"
-        autocomplete="off"
-        [disabled]="blog.status === BlogStatus.Closed || blog.status === BlogStatus.Archived">
-
-      </textarea>
-      <button mat-raised-button color="primary" 
-              [disabled]="!newCommentText.trim() || blog.status === BlogStatus.Closed || blog.status === BlogStatus.Archived"
-              class="post-comment-button"
-              (click)="addComment()">Post Comment</button>
-    </div>
-
-    <p *ngIf="!blog.comments || blog.comments.length === 0"
-       class="no-comments">
-      No comments yet.
+    <p *ngIf="isClosed()" class="closed-notice">
+      This blog is closed due to low rating and can only be viewed.
     </p>
 
-    <div *ngFor="let c of blog.comments"
-         class="comment-card">
-      <div class="comment-header">
-        <strong class="comment-author">{{ c.authorName }}</strong>
-        <div class="comment-dates">
-          <span class="comment-last-modified" *ngIf="c.lastModifiedDate !== null">Edited: {{ c.lastModifiedDate | date:'short' }}</span>
-          <span>Added: {{ c.creationDate| date:'short' }}</span>
+    <!-- Collaborators (collapsible, secondary) -->
+    <details class="collabs-section">
+      <summary class="collabs-toggle">
+        <span>Collaborators</span>
+        <span class="collab-count">{{ (collaborators?.length ?? 0) + 1 }}</span>
+      </summary>
+
+      <div class="collabs-content">
+        <div class="collab-item owner-item">
+          <div class="collab-avatar">
+            <span>{{ blog.userId }}</span>
+          </div>
+          <div class="collab-info">
+            <strong>User #{{ blog.userId }}</strong>
+            <span class="owner-tag">Owner</span>
+          </div>
+        </div>
+
+        <div *ngIf="(collaborators?.length ?? 0) === 0" class="no-collabs">
+          No additional collaborators.
+        </div>
+
+        <div class="collab-item" *ngFor="let c of collaborators">
+          <div class="collab-avatar">
+            <span>{{ c.userId }}</span>
+          </div>
+          <div class="collab-info">
+            <strong>{{ c.username || ('User #' + c.userId) }}</strong>
+          </div>
+          <button
+            *ngIf="canManageCollabs"
+            class="collab-remove-btn"
+            [disabled]="collabLoading"
+            (click)="removeCollaborator(c.userId)">
+            Remove
+          </button>
+        </div>
+
+        <div *ngIf="canManageCollabs" class="collab-add">
+          <input
+            class="collab-input"
+            [formControl]="collabUsername"
+            placeholder="Enter username (e.g. pera123)"
+          />
+          <button
+            class="collab-add-btn"
+            [disabled]="collabLoading || collabUsername.invalid"
+            (click)="addCollaborator()">
+            Add
+          </button>
         </div>
       </div>
-      <p *ngIf="c.id !== editCommentId" class="comment-text">
-        {{ c.content }}
+    </details>
+
+    <!-- Comments Section -->
+    <section class="comments-section">
+      <h2 class="comments-heading">
+        Discussion
+        <span class="comment-count" *ngIf="blog.comments?.length">{{ blog.comments?.length }}</span>
+      </h2>
+
+      <div class="comment-form">
+        <textarea class="comment-input"
+          placeholder="Share your thoughts..."
+          [(ngModel)]="newCommentText"
+          [ngModelOptions]="{standalone: true}"
+          autocomplete="off"
+          [disabled]="blog.status === BlogStatus.Closed || blog.status === BlogStatus.Archived"
+          rows="3">
+        </textarea>
+        <button class="comment-submit-btn"
+                [disabled]="!newCommentText.trim() || blog.status === BlogStatus.Closed || blog.status === BlogStatus.Archived"
+                (click)="addComment()">
+          Post Comment
+        </button>
+      </div>
+
+      <p *ngIf="!blog.comments || blog.comments.length === 0" class="no-comments">
+        Be the first to share your thoughts.
       </p>
 
-      <div *ngIf="editCommentId === c.id" class="edit-comment-section">
-        <textarea class="comment-textarea"
-                  matInput 
-                  [(ngModel)]="editCommentText"
-                  [ngModelOptions]="{standalone: true}"
-                  autocomplete="off">
-        </textarea>
+      <div *ngFor="let c of blog.comments" class="comment-card">
+        <div class="comment-avatar">
+          <span>{{ c.authorName?.charAt(0)?.toUpperCase() || '?' }}</span>
+        </div>
+        <div class="comment-body">
+          <div class="comment-header">
+            <strong class="comment-author">{{ c.authorName }}</strong>
+            <div class="comment-dates">
+              <span>{{ c.creationDate | date:'MMM d, y' }}</span>
+              <span *ngIf="c.lastModifiedDate" class="edited-label">(edited)</span>
+            </div>
+          </div>
 
-        <div class="edit-comment-actions">
-          <button mat-raised-button 
-                  color="primary"
-                  (click)="saveEditedComment(c.id, c.userId)">Save</button>
+          <p *ngIf="c.id !== editCommentId" class="comment-text">{{ c.content }}</p>
 
-          <button mat-raised-button 
-                  color="warn"
-                  (click)="editCommentId = null; editCommentText = ''">Cancel</button>
+          <div *ngIf="editCommentId === c.id" class="edit-area">
+            <textarea class="comment-input"
+                      [(ngModel)]="editCommentText"
+                      [ngModelOptions]="{standalone: true}"
+                      autocomplete="off"
+                      rows="3">
+            </textarea>
+            <div class="edit-actions">
+              <button class="save-btn" (click)="saveEditedComment(c.id, c.userId)">Save</button>
+              <button class="cancel-btn" (click)="editCommentId = null; editCommentText = ''">Cancel</button>
+            </div>
+          </div>
+
+          <div class="comment-actions" *ngIf="user?.id === c.userId && c.id !== editCommentId">
+            <button class="text-btn"
+                    [disabled]="!canManipulateComment(c.creationDate) || blog.status === BlogStatus.Closed || blog.status === BlogStatus.Archived"
+                    (click)="onEditComment(c.id, c.content)">Edit</button>
+            <button class="text-btn danger"
+                    [disabled]="!canManipulateComment(c.creationDate) || blog.status === BlogStatus.Closed || blog.status === BlogStatus.Archived"
+                    (click)="deleteComment(c.id)">Delete</button>
+          </div>
         </div>
       </div>
-
-      <div class="comment-footer">
-        <button mat-stroked-button 
-                color="primary"
-                [disabled]="!canManipulateComment(c.creationDate) || blog.status === BlogStatus.Closed || blog.status === BlogStatus.Archived"
-                *ngIf="user?.id === c.userId && c.id !== editCommentId"
-                (click)="onEditComment(c.id, c.content)">Edit</button>
-        <button mat-stroked-button
-                color="primary"
-                [disabled]="!canManipulateComment(c.creationDate) || blog.status === BlogStatus.Closed || blog.status === BlogStatus.Archived"
-                *ngIf="user?.id === c.userId && c.id !== editCommentId"
-                (click)="deleteComment(c.id)">Delete</button>
-      </div>
-    </div>
-  </section>
+    </section>
+  </article>
 </div>
 
 <ng-template #loading>
-  <p style="padding: 20px;">Loading blog...</p>
+  <div class="loading-page">
+    <div class="loading-spinner"></div>
+    <p>Loading article...</p>
+  </div>
 </ng-template>

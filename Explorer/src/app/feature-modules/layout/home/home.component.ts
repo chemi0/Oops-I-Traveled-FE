@@ -22,15 +22,6 @@ interface TourWithRating extends Tour {
   styleUrls: ['./home.component.css'],
 })
 export class HomeComponent implements OnInit, OnDestroy {
-  currentSlide = 0;
-  slides: string[] = [
-    'assets/images/HomeHeroPic1.jpeg',
-    'assets/images/HomeHeroPic2.png',
-    'assets/images/HomeHeroPic3.jpeg',
-    'assets/images/HomeHeroPic4.jpeg',
-  ];
-
-  private slideInterval: any;
 
   // Admin dashboard data
   latestProblems: Problem[] = [];
@@ -124,45 +115,12 @@ export class HomeComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    if (!this.isAdmin()) {
-      this.startSlideShow();
-    }
-    
     if (this.isAdmin()) {
       this.loadAdminDashboard();
     }
   }
 
-  ngOnDestroy(): void {
-    this.stopSlideShow();
-  }
-
-  startSlideShow(): void {
-    this.slideInterval = setInterval(() => {
-      this.nextSlide();
-    }, 10000); // 10 sekundi
-  }
-
-  stopSlideShow(): void {
-    if (this.slideInterval) {
-      clearInterval(this.slideInterval);
-    }
-  }
-
-  nextSlide(): void {
-    this.currentSlide = (this.currentSlide + 1) % this.slides.length;
-  }
-
-  prevSlide(): void {
-    this.currentSlide =
-      this.currentSlide === 0 ? this.slides.length - 1 : this.currentSlide - 1;
-  }
-
-  goToSlide(index: number): void {
-    this.currentSlide = index;
-    this.stopSlideShow();
-    this.startSlideShow(); // resetuj timer
-  }
+  ngOnDestroy(): void {}
 
   isAdmin(): boolean {
     const user = this.authService.user$.value;

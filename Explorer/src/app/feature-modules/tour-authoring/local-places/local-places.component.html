@@ -6,12 +6,12 @@
     <div class="left-section">
       <mat-card class="facilities-list">
         <mat-card-content>
-          <button mat-raised-button color="primary" (click)="createNewFacility()" style="margin-bottom: 15px; width: 100%;">
+          <button mat-raised-button color="primary" (click)="createNewFacility()" class="add-place-btn">
             <mat-icon>add</mat-icon>
             Add New Local Place
           </button>
 
-          <div *ngIf="facilities.length === 0" style="text-align: center; color: var(--color-text-secondary); padding: 20px;">
+          <div *ngIf="facilities.length === 0" class="empty-places-message">
             <p>No local places created yet</p>
           </div>
 
@@ -32,11 +32,11 @@
           </div>
 
           <!-- Pagination -->
-          <div style="display: flex; justify-content: space-between; margin-top: 15px; align-items: center;">
+          <div class="pagination-controls">
             <button mat-icon-button (click)="prevPage()" [disabled]="currentPage === 0">
               <mat-icon>navigate_before</mat-icon>
             </button>
-            <span style="color: var(--color-text-secondary);">Page {{ currentPage + 1 }}</span>
+            <span class="pagination-label">Page {{ currentPage + 1 }}</span>
             <button mat-icon-button (click)="nextPage()" [disabled]="!hasNextPage()">
               <mat-icon>navigate_next</mat-icon>
             </button>

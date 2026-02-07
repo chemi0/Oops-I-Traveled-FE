@@ -5,6 +5,7 @@ import { Tour, TourStatus } from '../../tour-authoring/model/tour.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { TourPurchaseTokenService } from '../../shopping-cart/services/tour-purchase-token.service';
 import { ShoppingCartService } from '../../shopping-cart/services/shopping-cart.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'xp-available-tours',
@@ -15,6 +16,19 @@ export class AvailableToursComponent implements OnInit {
   tours: Tour[] = [];
   loading: boolean = false;
   displayedColumns: string[] = ['title', 'description', 'difficulty', 'status', 'price', 'actions'];
+
+  private gradients = [
+    'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+    'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+    'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+    'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+    'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+    'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)',
+    'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)',
+    'linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%)',
+    'linear-gradient(135deg, #fddb92 0%, #d1fdff 100%)',
+    'linear-gradient(135deg, #c3cfe2 0%, #f5f7fa 100%)',
+  ];
   
   hasValidTokenByTourId: Record<number, boolean> = {};
   checkingTokenByTourId: Record<number, boolean> = {};
@@ -23,7 +37,8 @@ export class AvailableToursComponent implements OnInit {
     private service: TourExecutionService,
     private router: Router,
     private tokenService: TourPurchaseTokenService,
-    private shoppingCartService: ShoppingCartService
+    private shoppingCartService: ShoppingCartService,
+    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
@@ -108,13 +123,12 @@ export class AvailableToursComponent implements OnInit {
       this.startTour(tourId);
     } else {
       this.shoppingCartService.addToCart(tourId).subscribe({
-        next: (cart) => {
-          console.log('Tour added to cart:', cart);
-          this.router.navigate(['/shopping-cart']);
+        next: () => {
+          this.snackBar.open('Tour added to cart!', 'Close', { duration: 3000 });
         },
         error: (err) => {
           console.error('Error adding tour to cart:', err);
-          this.router.navigate(['/shopping-cart']);
+          this.snackBar.open('Failed to add tour to cart.', 'Close', { duration: 3000 });
         }
       });
     }
@@ -145,5 +159,10 @@ export class AvailableToursComponent implements OnInit {
       default:
         return '';
     }
+  }
+
+  getCardGradient(tour: Tour): string {
+    const index = tour.id % this.gradients.length;
+    return this.gradients[index];
   }
 }

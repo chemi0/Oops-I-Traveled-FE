@@ -1,10 +1,9 @@
 <mat-toolbar color="primary" class="topbar">
   <mat-toolbar-row class="topbar-row">
     <!-- BRAND -->
-    <a class="brand" routerLink="/home">Explorer</a>
-     <a class="brand" routerLink="/home">
-      <img src="assets/images/logo.png" alt="Logo" class="brand-logo">
-      The world is too big to stay in one place.
+    <a class="brand" routerLink="/home">
+      <img src="assets/images/oops-logo.png" alt="Oops! I traveled" class="brand-logo">
+      <span class="brand-tagline">The world is too big to stay in one place.</span>
     </a>
     <span class="spacer"></span>
 
@@ -276,6 +275,23 @@
 
     <!-- Desna strana: Notifikacije i Auth dugmad -->
     <div class="right-side-actions">
+      <!-- THEME TOGGLE PILL -->
+      <div class="theme-toggle-pill" [class.dark]="isDark" (click)="toggleTheme()"
+        [matTooltip]="isDark ? 'Switch to light mode' : 'Switch to dark mode'">
+        <mat-icon class="toggle-icon sun-icon">light_mode</mat-icon>
+        <mat-icon class="toggle-icon moon-icon">dark_mode</mat-icon>
+        <span class="toggle-knob"></span>
+      </div>
+
+      <!-- CART -->
+      <button *ngIf="isLoggedIn && (user?.role === 'tourist')" mat-icon-button class="cart-btn"
+        (click)="toggleCartPanel(); $event.stopPropagation()" matTooltip="Shopping Cart">
+        <mat-icon [matBadge]="cartItemCount" [matBadgeHidden]="cartItemCount === 0" matBadgeColor="accent"
+          matBadgeSize="small" aria-hidden="false">
+          shopping_cart
+        </mat-icon>
+      </button>
+
       <!-- NOTIFICATIONS -->
       <button *ngIf="isLoggedIn && isAuthorOrTourist" mat-icon-button class="notification-bell"
         (click)="toggleNotificationPanel()" matTooltip="Notifications">
@@ -287,7 +303,7 @@
 
       <!-- AUTH BUTTONS -->
       <ng-container *ngIf="!isLoggedIn">
-        <button mat-button color="accent" routerLink="/login" class="auth-btn">
+        <button mat-button routerLink="/login" class="auth-btn login-btn">
           Login
         </button>
         <button mat-raised-button color="accent" routerLink="/register" class="auth-btn register-btn">
@@ -335,6 +351,50 @@
   <div class="notification-footer">
     <button mat-button color="primary" (click)="viewAllNotifications()">
       View All Notifications
+    </button>
+  </div>
+</div>
+
+<!-- Cart Panel -->
+<div class="cart-panel" *ngIf="showCartPanel" (click)="$event.stopPropagation()">
+  <div class="cart-panel-header">
+    <h3>Shopping Cart</h3>
+    <button mat-icon-button (click)="showCartPanel = false">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="cart-panel-list">
+    <div *ngIf="!cart || cart.items.length === 0" class="cart-empty">
+      <mat-icon>shopping_cart</mat-icon>
+      <p>Your cart is empty</p>
+      <button mat-stroked-button color="primary" routerLink="/browse" (click)="showCartPanel = false">
+        Browse Tours
+      </button>
+    </div>
+
+    <div *ngFor="let item of cart?.items" class="cart-panel-item">
+      <div class="cart-item-info">
+        <mat-icon class="cart-item-icon">{{ item.bundleId ? 'inventory_2' : 'tour' }}</mat-icon>
+        <div class="cart-item-details">
+          <span class="cart-item-name">{{ item.tourName }}</span>
+          <span class="cart-item-price">{{ item.price | number:'1.2-2' }} AC</span>
+        </div>
+      </div>
+      <button mat-icon-button class="cart-remove-btn" (click)="removeCartItem(item)" matTooltip="Remove">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="cart-panel-footer" *ngIf="cart && cart.items.length > 0">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong>{{ cart.totalPrice | number:'1.2-2' }} AC</strong>
+    </div>
+    <button mat-raised-button class="cart-checkout-btn" (click)="openCheckout()">
+      <mat-icon>shopping_cart_checkout</mat-icon>
+      Checkout
     </button>
   </div>
 </div>

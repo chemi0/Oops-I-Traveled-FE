@@ -1,18 +1,28 @@
 <div class="home-container">
-  
+
   <!-- Admin Dashboard Section -->
   <section class="admin-dashboard" *ngIf="isAdmin()">
+    <!-- Dashboard Hero with Video -->
+    <div class="dashboard-hero">
+      <video autoplay muted loop playsinline poster="assets/images/HomeHeroPic1.jpeg" class="dashboard-hero-video">
+        <source src="https://videos.pexels.com/video-files/3121327/3121327-hd_1920_1080_24fps.mp4" type="video/mp4">
+      </video>
+      <div class="dashboard-hero-overlay"></div>
+      <div class="dashboard-hero-content">
+        <h2 class="dashboard-title">Admin Dashboard</h2>
+        <p class="dashboard-subtitle">Manage and monitor your platform</p>
+      </div>
+    </div>
+
     <div class="dashboard-container">
-      
-      <h2 class="dashboard-title">Admin Dashboard</h2>
-      
+
       <div class="dashboard-main-container">
-        
+
         <!-- Charts Section -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+        <div class="charts-grid">
           <!-- Price Chart -->
-          <div class="chart-section" style="background: white; border-radius: 8px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-            <div style="height: 350px;">
+          <div class="chart-section">
+            <div class="chart-wrapper">
               <canvas baseChart
                 [data]="barChartData"
                 [options]="barChartOptions"
@@ -22,8 +32,8 @@
           </div>
 
           <!-- Tour Execution Status Chart -->
-          <div class="chart-section" style="background: white; border-radius: 8px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-            <div style="height: 350px;">
+          <div class="chart-section">
+            <div class="chart-wrapper">
               <canvas baseChart
                 [data]="pieChartData"
                 [options]="pieChartOptions"
@@ -32,11 +42,11 @@
             </div>
           </div>
         </div>
-        
+
       <div class="dashboard-grid">
-        <div class="dashboard-card card-problems">
+        <div class="dashboard-card">
           <div class="card-header">
-            <h3><i class="fas fa-exclamation-triangle"></i> Latest Tour Problems</h3>
+            <h3><mat-icon>warning</mat-icon> Latest Tour Problems</h3>
             <a [routerLink]="['/admin-problems']" class="view-all-link">View All</a>
           </div>
           <div class="card-content">
@@ -45,7 +55,7 @@
               <p>Loading problems...</p>
             </div>
             <div *ngIf="!loadingDashboard && latestProblems.length === 0" class="empty-state">
-              <i class="fas fa-check-circle"></i>
+              <mat-icon>check_circle</mat-icon>
               <p>No problems reported</p>
             </div>
             <div *ngIf="!loadingDashboard && latestProblems.length > 0" class="problems-list">
@@ -58,25 +68,25 @@
                 </div>
                 <p class="problem-description">{{ problem.description }}</p>
                 <div class="problem-meta">
-                  <span><i class="fas fa-user"></i> {{ problem.creatorName || 'User #' + problem.creatorId }}</span>
-                  <span><i class="fas fa-clock"></i> {{ problem.creationTime | date:'short' }}</span>
+                  <span><mat-icon>person</mat-icon> {{ problem.creatorName || 'User #' + problem.creatorId }}</span>
+                  <span><mat-icon>schedule</mat-icon> {{ problem.creationTime | date:'short' }}</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="dashboard-card card-tours">
+        <div class="dashboard-card">
           <div class="card-header">
-            <h3><i class="fas fa-signal"></i> Tours by Difficulty</h3>
+            <h3><mat-icon>bar_chart</mat-icon> Tours by Difficulty</h3>
             <mat-form-field appearance="outline" class="difficulty-select">
               <mat-label>Difficulty Level</mat-label>
               <mat-select [(value)]="selectedDifficulty" (selectionChange)="onDifficultyChange($event.value)">
-                <mat-option [value]="1">⭐</mat-option>
-                <mat-option [value]="2">⭐⭐</mat-option>
-                <mat-option [value]="3">⭐⭐⭐</mat-option>
-                <mat-option [value]="4">⭐⭐⭐⭐</mat-option>
-                <mat-option [value]="5">⭐⭐⭐⭐⭐</mat-option>
+                <mat-option [value]="1">1 Star</mat-option>
+                <mat-option [value]="2">2 Stars</mat-option>
+                <mat-option [value]="3">3 Stars</mat-option>
+                <mat-option [value]="4">4 Stars</mat-option>
+                <mat-option [value]="5">5 Stars</mat-option>
                 <mat-option [value]="6">All Tours</mat-option>
               </mat-select>
             </mat-form-field>
@@ -87,7 +97,7 @@
               <p>Loading tours...</p>
             </div>
             <div *ngIf="!loadingDashboard && lowRatedTours.length === 0" class="empty-state">
-              <i class="fas fa-trophy"></i>
+              <mat-icon>emoji_events</mat-icon>
               <p>No tours found with this difficulty level</p>
             </div>
             <div *ngIf="!loadingDashboard && lowRatedTours.length > 0" class="tours-list">
@@ -98,17 +108,17 @@
                 </div>
                 <p class="tour-description">{{ tour.description }}</p>
                 <div class="tour-meta">
-                  <span><i class="fas fa-dollar-sign"></i> ${{ tour.price }}</span>
-                  <span><i class="fas fa-signal"></i> Difficulty: {{ tour.difficulty }}</span>
+                  <span><mat-icon>toll</mat-icon> {{ tour.price }} AC</span>
+                  <span><mat-icon>fitness_center</mat-icon> Difficulty: {{ tour.difficulty }}</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="dashboard-card card-users">
+        <div class="dashboard-card">
           <div class="card-header">
-            <h3><i class="fas fa-users"></i> Newest Users</h3>
+            <h3><mat-icon>group</mat-icon> Newest Users</h3>
             <a [routerLink]="['/users']" class="view-all-link">Manage Users</a>
           </div>
           <div class="card-content">
@@ -117,13 +127,13 @@
               <p>Loading users...</p>
             </div>
             <div *ngIf="!loadingDashboard && newestUsers.length === 0" class="empty-state">
-              <i class="fas fa-user-slash"></i>
+              <mat-icon>person_off</mat-icon>
               <p>No users found</p>
             </div>
             <div *ngIf="!loadingDashboard && newestUsers.length > 0" class="users-list">
               <div *ngFor="let user of newestUsers" class="user-item">
                 <div class="user-avatar">
-                  <i class="fas fa-user-circle"></i>
+                  <mat-icon>account_circle</mat-icon>
                 </div>
                 <div class="user-info">
                   <div class="user-header">
@@ -131,8 +141,8 @@
                     <span class="role-badge" [ngClass]="'role-' + user.role">{{ getRoleLabel(user.role) }}</span>
                   </div>
                   <div class="user-details">
-                    <span><i class="fas fa-envelope"></i> {{ user.email }}</span>
-                    <span><i class="fas fa-user"></i> @{{ user.username }}</span>
+                    <span><mat-icon>email</mat-icon> {{ user.email }}</span>
+                    <span><mat-icon>person</mat-icon> @{{ user.username }}</span>
                   </div>
                   <div class="user-status">
                     <span class="status-indicator" [class.active]="user.isActive" [class.inactive]="!user.isActive">
@@ -145,7 +155,7 @@
           </div>
         </div>
       </div>
-      
+
       </div>
 
     </div>
@@ -153,284 +163,295 @@
 
   <!-- Regular Home Page -->
   <ng-container *ngIf="!isAdmin()">
-    
+
+    <!-- Hero Section -->
     <section class="hero-section">
-      <div class="hero-content">
-        <h1 class="hero-title">Travel. Experience. Remember.</h1>
-        <p class="hero-subtitle">Your personal guide to the best memories</p>
+      <!-- Floating gradient elements -->
+      <div class="hero-float-element hero-float-1"></div>
+      <div class="hero-float-element hero-float-2"></div>
 
-        <div class="hero-actions">
-          <button
-            class="btn-primary"
-            mat-raised-button
-            [routerLink]="['/browse']"
-          >
-            <i class="fas fa-plus"></i> {{ isAuthor() ? 'View all tours' : 'Find the best tour for you' }}
-          </button>
-        </div>
+      <!-- Background video -->
+      <div class="hero-background">
+        <video autoplay muted loop playsinline poster="assets/images/HomeHeroPic1.jpeg">
+          <source src="https://videos.pexels.com/video-files/3121327/3121327-hd_1920_1080_24fps.mp4" type="video/mp4">
+        </video>
       </div>
+      <div class="hero-gradient-overlay"></div>
 
-      <div class="hero-image">
-        <div class="slideshow-container">
-          <div
-            class="slides"
-            [style.transform]="'translateX(-' + currentSlide * 100 + '%)'"
-          >
-            <div *ngFor="let slide of slides; let i = index" class="slide">
-              <img
-                [src]="slide"
-                [alt]="'Travel image ' + (i + 1)"
-                class="hero-pic"
-              />
-            </div>
+      <div class="hero-content-wrapper">
+        <!-- Left side - Text content -->
+        <div class="hero-text">
+          <div class="hero-badge">
+            <mat-icon>explore</mat-icon>
+            <span>Discover the world</span>
           </div>
 
-          <div class="slide-dots">
-            <button
-              *ngFor="let slide of slides; let i = index"
-              class="dot"
-              [class.active]="i === currentSlide"
-              (click)="goToSlide(i)"
-              [attr.aria-label]="'Go to slide ' + (i + 1)"
-            ></button>
+          <h1 class="hero-title">
+            <span class="hero-title-line">Find your next</span>
+            <span class="hero-title-line">
+              <span class="rotating-words">
+                <span class="rotating-words-inner">
+                  <span class="rotating-word">adventure.</span>
+                  <span class="rotating-word">journey.</span>
+                  <span class="rotating-word">experience.</span>
+                  <span class="rotating-word">escape.</span>
+                  <span class="rotating-word">adventure.</span>
+                </span>
+              </span>
+            </span>
+          </h1>
+
+          <p class="hero-description">
+            Explore curated tours led by local experts. From city walks to mountain adventures,
+            find experiences that create lasting memories.
+          </p>
+
+          <div class="hero-actions">
+            <a class="hero-btn-primary" [routerLink]="['/browse']">
+              <span>{{ isAuthor() ? 'View all tours' : 'Start exploring' }}</span>
+              <mat-icon>arrow_forward</mat-icon>
+            </a>
+            <a class="hero-btn-secondary" [routerLink]="['/register']">
+              <span>Create account</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right side - Search card -->
+        <div class="hero-card">
+          <h2 class="hero-card-title">Where to next?</h2>
+          <p class="hero-card-subtitle">Search destinations, tours, or activities</p>
+
+          <div class="hero-search">
+            <input type="text" placeholder="Try 'Mountain hiking' or 'City tours'..." />
+            <button class="hero-search-btn" [routerLink]="['/browse']">
+              <mat-icon>search</mat-icon>
+            </button>
           </div>
 
-          <button
-            class="slide-nav prev"
-            (click)="prevSlide()"
-            aria-label="Previous slide"
-          >
-            <i class="fas fa-chevron-left"></i>
-          </button>
-          <button
-            class="slide-nav next"
-            (click)="nextSlide()"
-            aria-label="Next slide"
-          >
-            <i class="fas fa-chevron-right"></i>
-          </button>
+          <div class="hero-links">
+            <a [routerLink]="['/browse']">
+              <mat-icon>trending_up</mat-icon>
+              <span>Popular Tours</span>
+            </a>
+            <a [routerLink]="['/browse']">
+              <mat-icon>star</mat-icon>
+              <span>Best Rated</span>
+            </a>
+            <a [routerLink]="['/browse']">
+              <mat-icon>local_offer</mat-icon>
+              <span>On Sale</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-  <!-- About us section -->
-  <section class="about-section">
-    <div class="section-content">
-      <h2 class="section-title">Why choose us?</h2>
-      <p class="section-description">
-        Our platform is designed to turn your travel dreams into unforgettable
-        experiences. We connect you with local guides, authentic tours, and
-        unique destinations around the world.
-      </p>
+    <!-- About Section -->
+    <section class="about-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label">Why Oops! I traveled</span>
+          <h2 class="section-title">Everything you need for the perfect trip</h2>
+          <p class="section-description">
+            We connect travelers with authentic local experiences. Our platform makes discovering
+            and booking unforgettable tours simple and secure.
+          </p>
+        </div>
 
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">
-            <i class="fas fa-map-marked-alt"></i>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <mat-icon>explore</mat-icon>
+            </div>
+            <h3>Curated Experiences</h3>
+            <p>Every tour is handpicked and reviewed to ensure quality and authenticity.</p>
           </div>
-          <h3>The best experience</h3>
-          <p>
-            From adventure trips to cultural city walks — we have something for
-            every traveler.
-          </p>
-        </div>
 
-        <div class="feature-card">
-          <div class="feature-icon">
-            <i class="fas fa-shield-alt"></i>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <mat-icon>verified_user</mat-icon>
+            </div>
+            <h3>Secure Booking</h3>
+            <p>Your payments are protected with bank-level encryption and our guarantee.</p>
           </div>
-          <h3>Secure Checkout</h3>
-          <p>
-            A safe payment system and quality guarantee for every booked tour.
-          </p>
-        </div>
 
-        <div class="feature-card">
-          <div class="feature-icon">
-            <i class="fas fa-star"></i>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <mat-icon>groups</mat-icon>
+            </div>
+            <h3>Local Guides</h3>
+            <p>Connect with passionate locals who know the hidden gems others miss.</p>
           </div>
-          <h3>Local Guides</h3>
-          <p>
-            Experiences are led by local experts who know the best hidden gems.
-          </p>
-        </div>
 
-        <div class="feature-card">
-          <div class="feature-icon">
-            <i class="fas fa-comments"></i>
-          </div>
-          <h3>Traveler Reviews</h3>
-          <p>
-            Read experiences from other travelers before you make a decision.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works section -->
-  <section class="how-it-works-section">
-    <div class="section-content">
-      <h2 class="section-title">How does it work?</h2>
-      <p class="section-description">
-        Finding and buying your perfect tour has never been easier
-      </p>
-
-      <div class="steps-container">
-        <div class="step">
-          <div class="step-number">1</div>
-          <h3>Browse tours</h3>
-          <p>
-            Use our filters to find tours by destination, price, duration, and
-            interests.
-          </p>
-        </div>
-
-        <div class="step">
-          <div class="step-number">2</div>
-          <h3>Meet the guide</h3>
-          <p>
-            Check guide profiles, their qualifications, and reviews from
-            previous travelers.
-          </p>
-        </div>
-
-        <div class="step">
-          <div class="step-number">3</div>
-          <h3>Buy online</h3>
-          <p>
-            Once you find the best tour, pay securely through our system.
-          </p>
-        </div>
-
-        <div class="step">
-          <div class="step-number">4</div>
-          <h3>Explore and enjoy</h3>
-          <p>
-            Get all the information you need about the tour and you’re ready for
-            an unforgettable experience!
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Popular destinations -->
-  <section class="destinations-section">
-    <div class="section-content">
-      <h2 class="section-title">Popular Destinations</h2>
-      <p class="section-description">
-        Discover the most popular tours that our travelers love
-      </p>
-
-      <div class="destinations-grid">
-        <div class="destination-card">
-          <div class="destination-image city-image"></div>
-          <div class="destination-info">
-            <h3>City Tours</h3>
-            <p>Explore the rich history and culture of the world’s great cities.</p>
-            <button class="btn-secondary" [routerLink]="['/browse', 'city']">
-              Explore <i class="fas fa-arrow-right"></i>
-            </button>
-          </div>
-        </div>
-
-        <div class="destination-card">
-          <div class="destination-image nature-image"></div>
-          <div class="destination-info">
-            <h3>Natural Wonders</h3>
-            <p>Dive into untouched nature and national parks.</p>
-            <button class="btn-secondary" [routerLink]="['/browse', 'nature']">
-              Explore <i class="fas fa-arrow-right"></i>
-            </button>
-          </div>
-        </div>
-
-        <div class="destination-card">
-          <div class="destination-image adventure-image"></div>
-          <div class="destination-info">
-            <h3>Adventure Challenges</h3>
-            <p>For those seeking adrenaline and unique experiences.</p>
-            <button
-              class="btn-secondary"
-              [routerLink]="['/browse', 'adventure']"
-            >
-              Explore <i class="fas fa-arrow-right"></i>
-            </button>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <mat-icon>rate_review</mat-icon>
+            </div>
+            <h3>Real Reviews</h3>
+            <p>Read honest feedback from travelers who've experienced it firsthand.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Call to Action -->
-  <section class="cta-section">
-    <div class="cta-content">
-      <h2>Ready for your next trip?</h2>
-      <p>
-        Join thousands of happy travelers who have already found their perfect
-        tours.
-      </p>
-      <div class="cta-buttons">
-        <button class="btn-primary btn-large" [routerLink]="['/browse']">
-          Browse all tours
-        </button>
-        <button class="btn-secondary btn-large" [routerLink]="['/register']">
-          Sign up for free
-        </button>
+    <!-- How it Works Section -->
+    <section class="how-it-works-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label">How it works</span>
+          <h2 class="section-title">Book your perfect tour in minutes</h2>
+          <p class="section-description">
+            From discovery to adventure, we've made every step effortless.
+          </p>
+        </div>
+
+        <div class="steps-container">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Discover</h3>
+            <p>Browse tours by destination, activity type, or your interests.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Compare</h3>
+            <p>Read reviews, check guide profiles, and find your perfect match.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Book</h3>
+            <p>Secure your spot instantly with our simple checkout process.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">4</div>
+            <h3>Explore</h3>
+            <p>Show up and enjoy. We handle everything else.</p>
+          </div>
+        </div>
       </div>
-      <p class="cta-note">
-        Already have an account? <a [routerLink]="['/login']">Sign in here</a>
-      </p>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
-  <footer class="home-footer">
-    <div class="footer-content">
-      <div class="footer-logo">
-        <h3>Explorer</h3>
-        <p>Your place for the best tours!</p>
+    <!-- Destinations Section -->
+    <section class="destinations-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-label">Popular Categories</span>
+          <h2 class="section-title">Find your type of adventure</h2>
+          <p class="section-description">
+            Whatever kind of experience you're looking for, we've got you covered.
+          </p>
+        </div>
+
+        <div class="destinations-grid">
+          <div class="destination-card" [routerLink]="['/browse', 'city']">
+            <div class="destination-image city-image"></div>
+            <div class="destination-overlay"></div>
+            <div class="destination-info">
+              <h3>City Tours</h3>
+              <p>Explore urban culture, history, and hidden gems</p>
+              <span class="destination-link">
+                Explore <mat-icon>arrow_forward</mat-icon>
+              </span>
+            </div>
+          </div>
+
+          <div class="destination-card" [routerLink]="['/browse', 'nature']">
+            <div class="destination-image nature-image"></div>
+            <div class="destination-overlay"></div>
+            <div class="destination-info">
+              <h3>Nature & Wildlife</h3>
+              <p>Immerse yourself in the great outdoors</p>
+              <span class="destination-link">
+                Explore <mat-icon>arrow_forward</mat-icon>
+              </span>
+            </div>
+          </div>
+
+          <div class="destination-card" [routerLink]="['/browse', 'adventure']">
+            <div class="destination-image adventure-image"></div>
+            <div class="destination-overlay"></div>
+            <div class="destination-info">
+              <h3>Adventure</h3>
+              <p>Push your limits with thrilling experiences</p>
+              <span class="destination-link">
+                Explore <mat-icon>arrow_forward</mat-icon>
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="footer-links">
-        <div class="footer-column">
-          <h4>Platform</h4>
-          <a [routerLink]="['/browse']">All tours</a>
-          <a [routerLink]="['/about']">About us</a>
-          <a [routerLink]="['/blog']">Blog</a>
-          <a [routerLink]="['/contact']">Contact</a>
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="section-container">
+        <div class="cta-content">
+          <h2>Ready to start exploring?</h2>
+          <p>
+            Join thousands of travelers who've discovered their perfect adventures with Oops! I traveled.
+          </p>
+          <div class="cta-buttons">
+            <a class="hero-btn-primary" [routerLink]="['/browse']">
+              <span>Browse all tours</span>
+              <mat-icon>arrow_forward</mat-icon>
+            </a>
+            <a class="hero-btn-secondary" [routerLink]="['/register']">
+              <span>Sign up free</span>
+            </a>
+          </div>
+          <p class="cta-note">
+            Already have an account? <a [routerLink]="['/login']">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="home-footer">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <h3>Oops! I traveled</h3>
+          <p>Connecting travelers with unforgettable experiences since 2024.</p>
         </div>
 
         <div class="footer-column">
-          <h4>Support</h4>
-          <a [routerLink]="['/help']">Help & FAQ</a>
-          <a [routerLink]="['/terms']">Terms of use</a>
-          <a [routerLink]="['/privacy']">Privacy policy</a>
-          <a [routerLink]="['/safety']">Safety tips</a>
+          <h4>Platform</h4>
+          <a [routerLink]="['/browse']">Browse Tours</a>
+          <a [routerLink]="['/blogs']">Blog</a>
+          <a [routerLink]="['/register']">Get Started</a>
         </div>
 
         <div class="footer-column">
-          <h4>Follow us</h4>
+          <h4>Account</h4>
+          <a [routerLink]="['/login']">Sign In</a>
+          <a [routerLink]="['/register']">Create Account</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Connect</h4>
           <div class="social-links">
-            <a href="#" aria-label="Facebook"
-              ><i class="fab fa-facebook"></i
-            ></a>
-            <a href="#" aria-label="Instagram"
-              ><i class="fab fa-instagram"></i
-            ></a>
-            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="Facebook"><mat-icon>facebook</mat-icon></a>
+            <a href="#" aria-label="Instagram"><mat-icon>photo_camera</mat-icon></a>
+            <a href="#" aria-label="Twitter"><mat-icon>alternate_email</mat-icon></a>
+            <a href="#" aria-label="YouTube"><mat-icon>smart_display</mat-icon></a>
           </div>
-          <p>Subscribe to our newsletter</p>
           <div class="newsletter">
-            <input type="email" placeholder="Your email" />
-            <button class="btn-small">Subscribe</button>
+            <p>Get travel tips and deals</p>
+            <div class="newsletter-form">
+              <input type="email" placeholder="Enter your email" />
+              <button>Subscribe</button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </footer>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 Oops! I traveled. All rights reserved.</p>
+      </div>
+    </footer>
 
   </ng-container>
 

@@ -10,6 +10,7 @@ h2[mat-dialog-title] {
   padding: 20px 24px 16px;
   font-size: 22px;
   font-weight: 500;
+  color: var(--color-text-main);
 }
 
 .title-icon {
@@ -28,7 +29,7 @@ mat-dialog-content {
   font-size: 16px;
   font-weight: 500;
   margin: 0 0 12px 0;
-  color: #555;
+  color: var(--color-text-muted);
 }
 
 .cart-items-list {
@@ -38,16 +39,17 @@ mat-dialog-content {
 
 .item-name {
   font-weight: 500;
+  color: var(--color-text-main);
 }
 
 .item-details {
-  color: #757575;
+  color: var(--color-text-secondary);
   font-size: 14px;
 }
 
 .item-price {
   font-weight: 600;
-  color: #1976d2;
+  color: var(--color-accent);
 }
 
 .total-section {
@@ -55,20 +57,21 @@ mat-dialog-content {
   justify-content: space-between;
   align-items: center;
   padding: 16px;
-  background-color: #f5f5f5;
-  border-radius: 4px;
+  background-color: var(--color-bg-muted);
+  border-radius: var(--radius-sm);
   margin-top: 16px;
 }
 
 .total-label {
   font-size: 16px;
   font-weight: 500;
+  color: var(--color-text-main);
 }
 
 .total-amount {
   font-size: 20px;
   font-weight: 700;
-  color: #1976d2;
+  color: var(--color-accent);
 }
 
 .error-message {
@@ -77,22 +80,22 @@ mat-dialog-content {
   gap: 8px;
   padding: 12px;
   margin-top: 16px;
-  background-color: #ffebee;
-  border-left: 3px solid #f44336;
-  border-radius: 4px;
+  background: rgba(244, 67, 54, 0.08);
+  border-left: 3px solid #dc2626;
+  border-radius: var(--radius-sm);
   color: #c62828;
 }
 
 .error-message mat-icon {
-  color: #f44336;
+  color: #dc2626;
 }
 
 .processing-indicator {
   padding: 12px;
   margin-top: 16px;
-  background-color: #e3f2fd;
-  border-radius: 4px;
-  color: #1976d2;
+  background-color: var(--color-accent-soft);
+  border-radius: var(--radius-sm);
+  color: var(--color-accent);
   text-align: center;
 }
 
@@ -105,3 +108,11 @@ mat-dialog-actions {
   margin-right: 4px;
 }
 
+:host-context(body.dark-theme) .error-message {
+  background: rgba(244, 67, 54, 0.12);
+  color: #ef5350;
+}
+
+:host-context(body.dark-theme) .error-message mat-icon {
+  color: #ef5350;
+}

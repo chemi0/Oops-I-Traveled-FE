@@ -1,58 +1,195 @@
-#equipment {
-    padding: 20px;
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
 }
 
-#equipment h1 {
-    color: #333;
-    margin: 0 0 20px 0;
-    font-size: 28px;
-    font-weight: 600;
+/* Equipment page styles */
+
+.equipment-container {
+  min-height: calc(100vh - 100px);
+  padding: 120px 24px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+  animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-#equipment hr {
-    border: none;
-    border-top: 1px solid #e0e0e0;
-    margin: 0 0 20px 0;
+/* Header */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
-#equipment-details {
-    display: flex;
-    flex-direction: row;
-    gap: 50px;
-    align-items: flex-start;
+.header-section h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  letter-spacing: -0.03em;
+  margin: 0 0 4px 0;
 }
 
+.header-section .subtitle {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(77, 101, 255, 0.3);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--color-border-soft);
+  margin: 24px 0;
+}
+
+/* Layout */
+.equipment-layout {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.table-section {
+  flex: 2;
+  min-width: 0;
+}
+
+.form-section {
+  flex: 1;
+  min-width: 320px;
+  position: sticky;
+  top: 120px;
+}
+
+/* Content card */
+.content-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-soft);
+  padding: 0;
+  overflow: hidden;
+}
+
+.form-section .content-card {
+  padding: 24px;
+}
+
+/* Table styling */
 table {
-    border-collapse: collapse;
-    font-size: 0.9em;
-    font-family: sans-serif;
-    min-width: 300px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  border-collapse: collapse;
 }
 
 thead tr {
-    background-color: #3f51b5;
-    color: #ffffff;
-    text-align: left;
+  background: var(--color-bg-muted);
 }
 
-th, td {
-    padding: 12px 15px;
+th {
+  padding: 14px 20px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+}
+
+td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border-soft);
+  font-size: 14px;
+  color: var(--color-text-main);
 }
 
 tbody tr {
-    border-bottom: 1px solid #dddddd;
+  transition: background-color var(--transition-fast);
 }
 
-tbody tr:nth-of-type(even) {
-    background-color: #f3f3f3;
+tbody tr:hover {
+  background: var(--color-accent-soft);
 }
 
-tbody tr:last-of-type {
-    border-bottom: 2px solid #3f51b5;
+tbody tr:last-of-type td {
+  border-bottom: none;
 }
 
-tbody tr.active-row {
-    font-weight: bold;
-    color: #3f51b5;
+.actions-cell {
+  white-space: nowrap;
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.empty-state mat-icon {
+  font-size: 56px;
+  width: 56px;
+  height: 56px;
+  color: var(--color-text-disabled);
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  font-size: 1.1rem;
+  color: var(--color-text-main);
+  margin: 0 0 6px 0;
+}
+
+.empty-state p {
+  color: var(--color-text-secondary);
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .equipment-layout {
+    flex-direction: column;
+  }
+
+  .form-section {
+    position: static;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .equipment-container {
+    padding: 100px 16px 32px;
+  }
+
+  .header-section h1 {
+    font-size: 1.5rem;
+  }
+
+  .header-section {
+    flex-direction: column;
+  }
 }

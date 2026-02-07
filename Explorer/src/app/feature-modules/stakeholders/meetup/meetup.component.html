@@ -1,7 +1,10 @@
 <div class="meetups-container">
     <div class="header-section">
-        <h1 *ngIf="!viewingMyMeetups">Meet-Ups</h1>
-        <h1 *ngIf="viewingMyMeetups">My Meet-Ups</h1>
+        <div class="header-text">
+          <h1 *ngIf="!viewingMyMeetups">Meet-Ups</h1>
+          <h1 *ngIf="viewingMyMeetups">My Meet-Ups</h1>
+          <p class="subtitle">Organize and join community meetups</p>
+        </div>
         <div class="header-actions">
             <button mat-raised-button color="primary" (click)="onAddClicked()" class="meetup-action-btn">
                 <mat-icon>add</mat-icon>
@@ -23,11 +26,11 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>Naziv</th>
-                            <th>Opis</th>
-                            <th>Datum</th>
-                            <th>Longituda</th>
-                            <th>Latituda</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Date</th>
+                            <th>Longitude</th>
+                            <th>Latitude</th>
                             <th *ngIf="viewingMyMeetups">Actions</th>
                         </tr>
                     </thead>

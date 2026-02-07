@@ -1,33 +1,39 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
 .browser-container {
     max-width: 100%;
     margin: 0;
-    padding: 0;
-    font-family: 'Inter', sans-serif;
+    padding: 120px 24px 48px;
+    font-family: var(--font-family-base);
     min-height: 100vh;
-    background-color: #e3e8ef;
+    background-color: var(--color-bg-main);
 }
 
 .header-section {
     margin-bottom: 0;
-    padding: 20px 20px 0 20px;
+    padding: 0 0 0 0;
 }
 
 .header-section h1 {
-    color: #333;
+    color: var(--color-text-main);
     margin: 0 0 5px 0;
     font-size: 28px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .subtitle {
-    color: #666;
+    color: var(--color-text-secondary);
     font-size: 14px;
     margin: 0;
 }
 
 hr {
     border: none;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid var(--color-border-soft);
     margin: 20px 0;
 }
 
@@ -35,34 +41,34 @@ hr {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 2.5rem;
-    padding: 0 20px 20px 20px;
+    padding: 0;
 }
 
 .bundle-card {
-    background: #fff;
-    border-radius: 30px;
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
     padding: 2rem;
     position: relative;
-    border: 1px solid #f0f0f0;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid var(--color-border-soft);
+    transition: all var(--transition-base) cubic-bezier(0.175, 0.885, 0.32, 1.275);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+    box-shadow: var(--shadow-soft);
 }
 
 .bundle-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-    border-color: #4ca1af33;
+    box-shadow: var(--shadow-large);
+    border-color: var(--color-accent-soft);
 }
 
 .bundle-badge {
     position: absolute;
     top: 1.5rem;
     right: -2rem;
-    background: #3f51b5;
+    background: var(--color-accent);
     color: #fff;
     padding: 0.5rem 3rem;
     transform: rotate(45deg);
@@ -74,7 +80,7 @@ hr {
 .content h2 {
     font-size: 1.75rem;
     font-weight: 800;
-    color: #2d3436;
+    color: var(--color-text-main);
     margin-bottom: 1.5rem;
     line-height: 1.2;
 }
@@ -89,13 +95,13 @@ hr {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    color: #636e72;
+    color: var(--color-text-secondary);
     font-weight: 600;
     font-size: 0.9rem;
 }
 
 .stat i {
-    color: #4ca1af;
+    color: var(--color-accent);
 }
 
 .price-section {
@@ -108,37 +114,37 @@ hr {
 .currency {
     font-size: 1rem;
     font-weight: normal;
-    color: #000000;
+    color: var(--color-text-main);
 }
 
 .amount {
     font-size: 2.5rem;
     font-weight: normal;
-    color: #000000;
+    color: var(--color-text-main);
     letter-spacing: -1px;
 }
 
 .buy-btn {
     width: 100%;
     padding: 0.75rem 1rem;
-    background: #3f51b5;
+    background: var(--color-accent);
     color: #fff;
     border: none;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     font-weight: 500;
     font-size: 0.9rem;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all var(--transition-base) ease;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.8rem;
-    box-shadow: 0 3px 1px -2px rgba(0,0,0,.2), 0 2px 2px 0 rgba(0,0,0,.14), 0 1px 5px 0 rgba(0,0,0,.12);
+    box-shadow: var(--shadow-soft);
 }
 
 .buy-btn:hover {
-    background: #303f9f;
-    box-shadow: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px 0 rgba(0,0,0,.14), 0 1px 10px 0 rgba(0,0,0,.12);
+    background: var(--color-accent-hover);
+    box-shadow: var(--shadow-medium);
 }
 
 .loading-state,
@@ -148,13 +154,13 @@ hr {
     align-items: center;
     justify-content: center;
     padding: 5rem 20px;
-    color: #b2bec3;
+    color: var(--color-text-disabled);
 }
 
 .empty-state i {
     font-size: 5rem;
     margin-bottom: 2rem;
-    color: #dfe6e9;
+    color: var(--color-text-disabled);
 }
 
 .empty-state p {

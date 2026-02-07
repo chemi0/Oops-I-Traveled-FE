@@ -1,7 +1,15 @@
-<div class="shop-container">
-  <!-- LEFT SIDE: TOURS -->
-  <div class="tours-column">
-    <h2>Available Tours</h2>
+<div class="shop-page">
+  <div class="header-section">
+    <div class="header-text">
+      <h1>Shop</h1>
+      <p class="subtitle">Browse tours and add them to your cart</p>
+    </div>
+  </div>
+  <hr>
+
+  <div class="shop-container">
+    <!-- LEFT SIDE: TOURS -->
+    <div class="tours-column">
 
     <!-- Filters and Sorting -->
     <div class="filters-container">
@@ -32,9 +40,9 @@
           -{{ tour.saleDiscountPercentage }}% OFF
         </div>
         <div class="price-display">
-          <span *ngIf="tour.isOnSale" class="original-price">{{ getOriginalPrice(tour) }} €</span>
+          <span *ngIf="tour.isOnSale" class="original-price">{{ getOriginalPrice(tour) }} AC</span>
           <span class="current-price" [class.discounted]="tour.isOnSale">
-            {{ getDisplayPrice(tour) }} €
+            {{ getDisplayPrice(tour) }} AC
           </span>
         </div>
       </div>
@@ -69,8 +77,9 @@
     </div>
   </div>
 
-  <!-- RIGHT SIDE: CART -->
-  <div class="cart-column">
-    <app-cart></app-cart>
+    <!-- RIGHT SIDE: CART -->
+    <div class="cart-column">
+      <app-cart></app-cart>
+    </div>
   </div>
 </div>

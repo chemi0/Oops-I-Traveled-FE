@@ -1,9 +1,15 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
 .preferences-container {
   max-width: 100%;
   margin: 0;
-  padding: 0;
+  padding: 120px 24px 48px;
   min-height: 100vh;
-  background-color: #e3e8ef;
+  background-color: var(--color-bg-main);
 }
 
 /* Header */
@@ -13,15 +19,15 @@
 }
 
 .header-section h1 {
-  color: #333;
+  color: var(--color-text-main);
   margin: 0 0 5px 0;
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 700;
   text-align: left;
 }
 
 .subtitle {
-  color: #666;
+  color: var(--color-text-secondary);
   font-size: 14px;
   margin: 0;
   padding-left: 0;
@@ -30,7 +36,7 @@
 
 hr {
   border: none;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--color-border-soft);
   margin: 20px 0;
 }
 
@@ -47,8 +53,8 @@ hr {
 .loading-state .spinner {
   width: 40px;
   height: 40px;
-  border: 4px solid var(--color-border);
-  border-top: 4px solid var(--color-primary);
+  border: 4px solid var(--color-border-soft);
+  border-top: 4px solid var(--color-accent);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -64,8 +70,8 @@ hr {
 
 /* Forma */
 .preferences-form {
-  background: var(--color-bg-main);
-  border: 2px solid var(--color-border);
+  background: var(--color-bg-card);
+  border: 2px solid var(--color-border-soft);
   border-radius: var(--radius-lg);
   padding: 2rem;
   box-shadow: var(--shadow-soft);
@@ -75,7 +81,7 @@ hr {
 .form-section {
   margin-bottom: 3rem;
   padding-bottom: 2rem;
-  border-bottom: 2px solid var(--color-border-light);
+  border-bottom: 2px solid var(--color-border-soft);
 }
 
 .form-section:last-child {
@@ -118,7 +124,7 @@ hr {
 }
 
 .form-label .required {
-  color: var(--color-error);
+  color: #e74c3c;
   margin-left: 0.25rem;
 }
 
@@ -129,7 +135,7 @@ hr {
   opacity: 0.8;
 }
 
-/* Slider za težinu */
+/* Slider za tezinu */
 .slider-container {
   margin: 1.5rem 0;
 }
@@ -138,7 +144,7 @@ hr {
   width: 100%;
   height: 8px;
   border-radius: 4px;
-  background: var(--color-accent);
+  background: var(--color-accent-soft);
   outline: none;
   -webkit-appearance: none;
   appearance: none;
@@ -150,7 +156,7 @@ hr {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--color-primary);
+  background: var(--color-accent);
   cursor: pointer;
   border: 3px solid white;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
@@ -160,9 +166,9 @@ hr {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--color-primary);
+  background: var(--color-accent);
   cursor: pointer;
-  border: 3px solid var(--color-primary-soft);
+  border: 3px solid var(--color-accent-soft);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
@@ -184,9 +190,9 @@ hr {
   gap: 0.5rem;
   margin-top: 1rem;
   padding: 0.75rem 1rem;
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-muted);
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-soft);
 }
 
 .value-label {
@@ -197,7 +203,7 @@ hr {
 .value-number {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-accent);
   min-width: 40px;
 }
 
@@ -210,8 +216,8 @@ hr {
 }
 
 .transport-card {
-  background: var(--color-bg-secondary);
-  border: 2px solid var(--color-border);
+  background: var(--color-bg-muted);
+  border: 2px solid var(--color-border-soft);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   transition: all 0.3s ease;
@@ -224,7 +230,7 @@ hr {
 .transport-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-medium);
-  border-color: var(--color-primary-light);
+  border-color: var(--color-accent);
 }
 
 .transport-icon {
@@ -256,8 +262,8 @@ hr {
 .rating-btn {
   width: 40px;
   height: 40px;
-  border: 2px solid var(--color-border);
-  background: white;
+  border: 2px solid var(--color-border-soft);
+  background: var(--color-bg-card);
   border-radius: var(--radius-md);
   font-weight: 600;
   font-size: 1rem;
@@ -270,19 +276,19 @@ hr {
 }
 
 .rating-btn:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
   transform: scale(1.1);
 }
 
 .rating-btn.active {
-  background: var(--color-primary);
+  background: var(--color-accent);
   color: white;
-  border-color: var(--color-primary);
+  border-color: var(--color-accent);
 }
 
 .rating-btn.active:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-accent-hover);
 }
 
 /* Tagovi */
@@ -293,19 +299,19 @@ hr {
 .tags-input {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 2px solid var(--color-border);
+  border: 2px solid var(--color-border-soft);
   border-radius: var(--radius-md);
   font-size: 1rem;
   transition: border-color 0.3s ease;
-  box-shadow: 0 0 0 3px var(--color-accent);
-  background: var(--color-bg-main);
+  box-shadow: none;
+  background: var(--color-bg-card);
   color: var(--color-text-main);
 }
 
 .tags-input:focus {
   outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
 }
 
 .tags-preview {
@@ -320,10 +326,10 @@ hr {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--color-primary-soft);
-  color: var(--color-primary-dark);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-hover);
   padding: 0.4rem 0.8rem;
-  border-radius: var(--radius-full);
+  border-radius: 999px;
   font-size: 0.9rem;
   font-weight: 500;
 }
@@ -338,7 +344,7 @@ hr {
 .tag-remove {
   background: none;
   border: none;
-  color: var(--color-primary-dark);
+  color: var(--color-accent-hover);
   font-size: 1.2rem;
   cursor: pointer;
   padding: 0;
@@ -358,7 +364,7 @@ hr {
 .tags-suggestions {
   margin-top: 1.5rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--color-border-light);
+  border-top: 1px solid var(--color-border-soft);
 }
 
 .suggestion-label {
@@ -376,8 +382,8 @@ hr {
 
 .suggestion-tag {
   padding: 0.4rem 0.8rem;
-  background: var(--color-bg-secondary);
-  border: 1px solid var(--color-border);
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-md);
   color: var(--color-text-secondary);
   font-size: 0.85rem;
@@ -386,9 +392,9 @@ hr {
 }
 
 .suggestion-tag:hover {
-  background: var(--color-primary-light);
-  color: var(--color-primary-dark);
-  border-color: var(--color-primary);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-hover);
+  border-color: var(--color-accent);
   transform: translateY(-1px);
 }
 
@@ -399,7 +405,7 @@ hr {
   justify-content: center;
   margin: 3rem 0 2rem;
   padding-top: 2rem;
-  border-top: 2px solid var(--color-border-light);
+  border-top: 2px solid var(--color-border-soft);
 }
 
 .btn-primary,
@@ -417,12 +423,13 @@ hr {
 }
 
 .btn-primary {
-  background: var(--color-primary-soft);
-  color: var(--color-text-main);
+  background: var(--color-accent);
+  color: white;
   box-shadow: var(--shadow-soft);
 }
 
 .btn-primary:hover:not(:disabled) {
+  background: var(--color-accent-hover);
   transform: translateY(-2px);
   box-shadow: var(--shadow-medium);
 }
@@ -435,11 +442,11 @@ hr {
 .btn-secondary {
   background: transparent;
   color: var(--color-text-secondary);
-  border-color: var(--color-border);
+  border-color: var(--color-border-soft);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-muted);
   color: var(--color-text-main);
   border-color: var(--color-text-secondary);
 }
@@ -454,15 +461,15 @@ hr {
   display: flex;
   gap: 1rem;
   padding: 1.5rem;
-  background: var(--color-info-bg, #e3f2fd);
+  background: var(--color-accent-soft);
   border-radius: var(--radius-md);
   margin-top: 2rem;
-  border-left: 4px solid var(--color-info, #2196f3);
+  border-left: 4px solid var(--color-accent);
 }
 
 .info-icon {
   font-size: 1.5rem;
-  color: var(--color-info);
+  color: var(--color-accent);
   flex-shrink: 0;
   margin-top: 0.25rem;
 }
@@ -550,7 +557,7 @@ button:disabled {
 
 /* Validacija */
 .form-error {
-  color: var(--color-error);
+  color: #e74c3c;
   font-size: 0.875rem;
   margin-top: 0.25rem;
   display: flex;

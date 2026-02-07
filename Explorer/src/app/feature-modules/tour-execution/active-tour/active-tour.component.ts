@@ -36,9 +36,9 @@ export enum FacilityCategory {
 }
 
 export enum EstimatedPrice {
-  $ = 0,
-  $$ = 2,
-  $$$ = 3
+  Low = 0,
+  Mid = 2,
+  High = 3
 }
 
 @Component({
@@ -715,7 +715,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   getEstimatedPrice(category: number): string {
-    return EstimatedPrice[category] || '$';
+    return EstimatedPrice[category] || 'Low';
   }
 
   closeDetails(): void {

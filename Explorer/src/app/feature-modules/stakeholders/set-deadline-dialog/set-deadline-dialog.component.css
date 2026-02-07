@@ -10,7 +10,7 @@ mat-dialog-content {
 
 mat-dialog-content p {
     margin-bottom: 20px;
-    color: #666;
+    color: var(--color-text-secondary);
 }
 
 mat-dialog-actions {

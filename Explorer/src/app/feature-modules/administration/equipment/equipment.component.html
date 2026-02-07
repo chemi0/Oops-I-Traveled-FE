@@ -1,39 +1,54 @@
-<div id="equipment">
-    <h1>Equipment</h1>
-    <hr>
-    <div id="equipment-details">
-    <div>
-        <table>
-            <thead>
-                <tr>
-                    <th>Naziv</th>
-                    <th>Opis</th>
-                    <th></th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let eq of equipment">
-                    <td>{{eq.name}}</td>
-                    <td>{{eq.description}}</td>
-                    <td>
-                        <button color="accent" (click)="deleteEquipment(eq.id || 0)" mat-icon-button>
-                            <mat-icon>delete</mat-icon>
-                        </button>
-                        <button color="primary" (click)="onEditClicked(eq)" mat-icon-button>
-                            <mat-icon>edit</mat-icon>
-                        </button>
-                    </td>
-                </tr>
-                <tr><button color="primary" (click)="onAddClicked()" mat-icon-button>
-                    <mat-icon>add</mat-icon>
-                </button></tr>
-            </tbody>
-        </table>
+<div class="equipment-container">
+  <div class="header-section">
+    <div class="header-text">
+      <h1>Equipment</h1>
+      <p class="subtitle">Manage the equipment catalog for tours</p>
     </div>
-    <div>
-        <xp-equipment-form *ngIf="shouldRenderEquipmentForm" [shouldEdit]="shouldEdit" [equipment]="selectedEquipment" (equimpentUpdated)="getEquipment()"></xp-equipment-form>
-    </div>
-    </div>
-</div>
+    <button class="action-btn" (click)="onAddClicked()">
+      <mat-icon>add</mat-icon>
+      Add Equipment
+    </button>
+  </div>
+  <hr>
 
+  <div class="equipment-layout">
+    <div class="table-section">
+      <div class="content-card">
+        <table *ngIf="equipment && equipment.length > 0">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let eq of equipment">
+              <td>{{eq.name}}</td>
+              <td>{{eq.description}}</td>
+              <td class="actions-cell">
+                <button mat-icon-button color="primary" (click)="onEditClicked(eq)" matTooltip="Edit">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="accent" (click)="deleteEquipment(eq.id || 0)" matTooltip="Delete">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div *ngIf="!equipment || equipment.length === 0" class="empty-state">
+          <mat-icon>inventory_2</mat-icon>
+          <h3>No equipment yet</h3>
+          <p>Click "Add Equipment" to create your first item.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section" *ngIf="shouldRenderEquipmentForm">
+      <div class="content-card">
+        <xp-equipment-form [shouldEdit]="shouldEdit" [equipment]="selectedEquipment" (equimpentUpdated)="getEquipment()"></xp-equipment-form>
+      </div>
+    </div>
+  </div>
+</div>

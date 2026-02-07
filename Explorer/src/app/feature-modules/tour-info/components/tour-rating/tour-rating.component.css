@@ -1,9 +1,15 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
 .rating-container {
   max-width: 500px;
-  margin: 40px auto;
-  padding: 24px;
-  background: #fff;
-  border-radius: 8px;
+  margin: 0 auto;
+  padding: 120px 24px 48px;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
 }
 
 label {
@@ -25,7 +31,7 @@ button {
 }
 
 .error {
-  color: #d32f2f;
+  color: #dc2626;
   font-size: 12px;
 }
 .stars {
@@ -35,33 +41,33 @@ button {
 }
 
 .stars span {
-  color: #ccc;
+  color: var(--color-text-muted);
   margin-right: 4px;
 }
 
 .stars span.active {
-  color: #f5a623;
+  color: var(--color-accent);
 }
 
 .star-label {
   font-size: 0.9rem;
   margin-left: 0.5rem;
-  color: #555;
+  color: var(--color-text-secondary);
 }
 .actions {
   display: flex;
-  justify-content: center; 
+  justify-content: center;
   margin-top: 16px;
 }
 button.save {
-  background-color: #0066cc; 
+  background-color: var(--color-accent);
   color: white;
-  padding: 0.35rem 0.65rem; 
-  border-radius: 4px;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
   border: none;
   cursor: pointer;
   font-size: 0.95rem;
-  width: auto; 
+  width: auto;
 }
 
 button.save:disabled {

@@ -1,26 +1,32 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
 .tokens-page {
-  padding: 0;
+  padding: 120px 24px 48px;
   max-width: 100%;
   margin: 0;
   min-height: 100vh;
-  background-color: #e3e8ef;
+  background-color: var(--color-bg-main);
 }
 
 .header-section {
   margin-bottom: 0;
-  padding: 20px 20px 0 20px;
+  padding: 0;
 }
 
 .header-section h1 {
-  color: #333;
+  color: var(--color-text-main);
   margin: 0 0 5px 0;
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 700;
   text-align: left;
 }
 
 .subtitle {
-  color: #666;
+  color: var(--color-text-secondary);
   font-size: 14px;
   margin: 0;
   padding-left: 0;
@@ -29,7 +35,7 @@
 
 hr {
   border: none;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--color-border-soft);
   margin: 20px 0;
 }
 
@@ -37,7 +43,7 @@ hr {
   display: flex;
   justify-content: flex-end;
   margin-bottom: 16px;
-  padding: 0 20px;
+  padding: 0;
 }
 
 .toolbar button mat-icon {
@@ -52,11 +58,12 @@ hr {
 }
 
 .error-text {
-  color: #c62828;
+  color: #dc2626;
 }
 
 .empty-text {
   opacity: 0.7;
+  color: var(--color-text-disabled);
 }
 
 .tokens-grid {
@@ -66,11 +73,13 @@ hr {
 }
 
 .token-card {
-  border-radius: 12px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  background: var(--color-bg-card);
 }
 
 .token-avatar {
-  background: #e3f2fd;
+  background: var(--color-accent-soft);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -78,6 +87,7 @@ hr {
 
 .token-avatar mat-icon {
   font-size: 20px;
+  color: var(--color-accent);
 }
 
 .token-row {
@@ -89,11 +99,12 @@ hr {
 
 .token-row .label {
   font-weight: 500;
-  opacity: 0.8;
+  color: var(--color-text-secondary);
 }
 
 .token-row .value {
   font-weight: 500;
+  color: var(--color-text-main);
 }
 
 .status-pill {
@@ -104,16 +115,16 @@ hr {
 }
 
 .status-active {
-  background: #e8f5e9;
+  background: rgba(76, 175, 80, 0.1);
   color: #2e7d32;
 }
 
 .status-used {
-  background: #fff8e1;
+  background: rgba(255, 193, 7, 0.1);
   color: #f9a825;
 }
 
 .status-expired {
-  background: #ffebee;
+  background: rgba(244, 67, 54, 0.08);
   color: #c62828;
 }

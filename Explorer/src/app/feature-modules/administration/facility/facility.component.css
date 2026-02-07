@@ -1,17 +1,23 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
 #facility {
-    padding: 20px;
+    padding: 120px 24px 48px;
 }
 
 #facility h1 {
-    color: #333;
+    color: var(--color-text-main);
     margin: 0 0 20px 0;
     font-size: 28px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 hr {
     border: none;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid var(--color-border-soft);
     margin: 20px 0;
 }
 
@@ -22,8 +28,8 @@ hr {
 #facilityMap {
     height: 400px;
     width: 100%;
-    border: 2px solid #ddd;
-    border-radius: 4px;
+    border: 2px solid var(--color-border-soft);
+    border-radius: var(--radius-md);
     margin-bottom: 20px;
 }
 
@@ -32,14 +38,15 @@ hr {
     gap: 15px;
     align-items: center;
     padding: 15px;
-    background-color: #f5f5f5;
-    border-radius: 4px;
+    background-color: var(--color-bg-muted);
+    border-radius: var(--radius-md);
     margin-bottom: 20px;
 }
 
 #route-controls p {
     margin: 0;
     font-weight: 500;
+    color: var(--color-text-main);
 }
 
 #route-controls mat-form-field {
@@ -60,5 +67,12 @@ table {
 th, td {
     padding: 10px;
     text-align: left;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--color-border-soft);
+    color: var(--color-text-main);
+}
+
+th {
+    background-color: var(--color-bg-muted);
+    color: var(--color-text-main);
+    font-weight: 600;
 }

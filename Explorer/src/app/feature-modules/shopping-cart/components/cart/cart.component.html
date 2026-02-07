@@ -13,7 +13,7 @@
     <tbody>
       <tr *ngFor="let item of cart.items">
         <td>{{ item.tourName }}</td>
-        <td>{{ item.price }} €</td>
+        <td>{{ item.price }} AC</td>
         <td>
           <button class="delete-btn" (click)="removeItem(item)">
             Remove
@@ -23,7 +23,7 @@
     </tbody>
   </table>
 
-  <h3 class="total">Total: {{ cart.totalPrice }} €</h3>
+  <h3 class="total">Total: {{ cart.totalPrice }} AC</h3>
   <button mat-raised-button color="primary" (click)="openCheckout()" [disabled]="!cart || cart.items.length === 0">
     <mat-icon>shopping_cart_checkout</mat-icon>
     Checkout

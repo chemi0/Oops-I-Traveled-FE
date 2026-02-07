@@ -1,127 +1,144 @@
 <section class="user-management">
   <header>
-    <h1>{{ header }}</h1>
+    <div class="header-row">
+      <div>
+        <h1>{{ header }}</h1>
+        <p class="subtitle">Manage users, roles, and wallet balances</p>
+      </div>
+      <button class="action-btn" type="button" (click)="toggleRegisterForm()">
+        <mat-icon>{{ showRegisterForm ? 'close' : 'person_add' }}</mat-icon>
+        {{ showRegisterForm ? 'Close Form' : 'Register User' }}
+      </button>
+    </div>
     <hr>
   </header>
 
+  <!-- Register Form (collapsible, outside table) -->
+  <div class="register-card" *ngIf="showRegisterForm">
+    <h3>Register New User</h3>
+    <form [formGroup]="registerForm" (ngSubmit)="registerUser()" class="register-form">
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" type="text" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Surname</mat-label>
+          <input matInput formControlName="surname" type="text" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Username</mat-label>
+          <input matInput formControlName="username" type="text" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput formControlName="password" type="password" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Role</mat-label>
+          <mat-select formControlName="role">
+            <mat-option *ngFor="let role of roles" [value]="role.value">
+              {{ role.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <button color="primary" type="submit" mat-raised-button class="submit-btn">
+        Register
+      </button>
+    </form>
+  </div>
+
   <article>
     <h2>Users</h2>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Username</th>
-          <th>Email</th>
-          <th>First name</th>
-          <th>Last name</th>
-          <th>Role</th>
-          <th>Status</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let user of users">
-          <td>{{ user.username }}</td>
-          <td>{{ user.email }}</td>
-          <td>{{ user.name }}</td>
-          <td>{{ user.surname }}</td>
-          <td>{{ convertRoleToSting(user.role) }}</td>
-          <td>
-            <span>
-              {{ user.isActive ? 'Active' : 'Blocked' }}
-            </span>
-          </td>
-          <td>
-            <button type="button" class="block-btn" [disabled]="!user.isActive" (click)="blockUser(user)">
-              Block
-            </button>
-          </td>
-        </tr>
-
-        <tr>
-          <td colspan="7">
-            <button class="register-btn" type="button" (click)="toggleRegisterForm()">
-              {{ showRegisterForm ? 'Close form' : 'Register new user' }}
-            </button>
-          </td>
-        </tr>
-
-        <tr *ngIf="showRegisterForm">
-          <td colspan="7">
-            <form [formGroup]="registerForm" (ngSubmit)="registerUser()" class="register-form">
-              <div class="form-grid">
-                <mat-form-field appearance="outline">
-                  <mat-label>Name</mat-label>
-                  <input matInput formControlName="name" type="text" />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Surname</mat-label>
-                  <input matInput formControlName="surname" type="text" />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Username</mat-label>
-                  <input matInput formControlName="username" type="text" />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Email</mat-label>
-                  <input matInput formControlName="email" type="email" />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Password</mat-label>
-                  <input matInput formControlName="password" type="password" />
-                </mat-form-field>
-
-                <mat-form-field appearance="outline">
-                  <mat-label>Role</mat-label>
-                  <mat-select formControlName="role">
-                    <mat-option *ngFor="let role of roles" [value]="role.value">
-                      {{ role.label }}
-                    </mat-option>
-                  </mat-select>
-                </mat-form-field>
-              </div>
-
-              <button color="primary" type="submit" mat-raised-button class="submit-btn">
-                Register
-              </button>
-            </form>
-          </td>
-        </tr>
-
-      </tbody>
-    </table>
-  </article>
-  <article>
-    <h2>Wallet Management</h2>
-    <table class="wallet-table">
-      <thead>
-        <tr>
-          <th>Username</th>
-          <th>Balance (AC)</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <ng-container *ngFor="let user of users">
-          <tr *ngIf="convertRoleToSting(user.role) === 'Tourist' && userWallets[user.id]">
-            <td>{{ user.username }}</td>
+    <div class="content-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>First name</th>
+            <th>Last name</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td class="username-cell">{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.surname }}</td>
             <td>
-              <mat-form-field appearance="outline" class="balance-input">
-                <input matInput type="number" [(ngModel)]="userWallets[user.id].balance" />
-              </mat-form-field>
+              <span class="role-badge"
+                [ngClass]="{
+                  'role-admin': convertRoleToSting(user.role) === 'Administrator',
+                  'role-author': convertRoleToSting(user.role) === 'Author',
+                  'role-tourist': convertRoleToSting(user.role) === 'Tourist'
+                }">
+                {{ convertRoleToSting(user.role) }}
+              </span>
             </td>
             <td>
-              <button color="primary" mat-raised-button (click)="updateWalletBalance(user)">
-                Update Balance
+              <span class="status-badge"
+                [ngClass]="{
+                  'status-active': user.isActive,
+                  'status-blocked': !user.isActive
+                }">
+                {{ user.isActive ? 'Active' : 'Blocked' }}
+              </span>
+            </td>
+            <td>
+              <button type="button" class="block-btn" [disabled]="!user.isActive" (click)="blockUser(user)">
+                Block
               </button>
             </td>
           </tr>
-        </ng-container>
-      </tbody>
-    </table>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article>
+    <h2>Wallet Management</h2>
+    <div class="content-card">
+      <table class="wallet-table">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Balance (AC)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let user of users">
+            <tr *ngIf="convertRoleToSting(user.role) === 'Tourist' && userWallets[user.id]">
+              <td>{{ user.username }}</td>
+              <td>
+                <mat-form-field appearance="outline" class="balance-input">
+                  <input matInput type="number" [(ngModel)]="userWallets[user.id].balance" />
+                </mat-form-field>
+              </td>
+              <td>
+                <button color="primary" mat-raised-button (click)="updateWalletBalance(user)">
+                  Update Balance
+                </button>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
   </article>
 </section>
