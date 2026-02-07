@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.hyperflow.co)",
+      "Bash(npx ng build:*)",
+      "WebSearch",
+      "WebFetch(domain:www.pexels.com)",
+      "WebFetch(domain:videos.pexels.com)",
+      "Bash(curl:*)"
+    ]
+  }
+}

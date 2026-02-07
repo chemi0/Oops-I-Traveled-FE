@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { StakeholdersService } from '../../stakeholders/stakeholders.service';
 import { AdministrationService } from '../../administration/administration.service';
@@ -21,7 +21,10 @@ interface TourWithRating extends Tour {
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css'],
 })
-export class HomeComponent implements OnInit, OnDestroy {
+export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
+
+  @ViewChild('heroVideo', { static: false }) heroVideo?: ElementRef<HTMLVideoElement>;
+  @ViewChild('publicHeroVideo', { static: false }) publicHeroVideo?: ElementRef<HTMLVideoElement>;
 
   // Admin dashboard data
   latestProblems: Problem[] = [];
@@ -118,6 +121,47 @@ export class HomeComponent implements OnInit, OnDestroy {
     if (this.isAdmin()) {
       this.loadAdminDashboard();
     }
+  }
+
+  ngAfterViewInit(): void {
+    // Use setTimeout to ensure the video element is available after *ngIf renders
+    setTimeout(() => {
+      // Admin video
+      if (this.heroVideo && this.heroVideo.nativeElement) {
+        const video = this.heroVideo.nativeElement;
+        video.muted = true;
+        video.load(); // Force reload the video
+        const playPromise = video.play();
+        
+        if (playPromise !== undefined) {
+          playPromise.catch(err => {
+            console.log('Admin video autoplay was prevented:', err);
+            // If autoplay is blocked, try playing on user interaction
+            document.addEventListener('click', () => {
+              video.play();
+            }, { once: true });
+          });
+        }
+      }
+      
+      // Public/Tourist video
+      if (this.publicHeroVideo && this.publicHeroVideo.nativeElement) {
+        const video = this.publicHeroVideo.nativeElement;
+        video.muted = true;
+        video.load(); // Force reload the video
+        const playPromise = video.play();
+        
+        if (playPromise !== undefined) {
+          playPromise.catch(err => {
+            console.log('Public video autoplay was prevented:', err);
+            // If autoplay is blocked, try playing on user interaction
+            document.addEventListener('click', () => {
+              video.play();
+            }, { once: true });
+          });
+        }
+      }
+    }, 0);
   }
 
   ngOnDestroy(): void {}

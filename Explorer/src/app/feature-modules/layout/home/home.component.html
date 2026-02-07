@@ -4,7 +4,7 @@
   <section class="admin-dashboard" *ngIf="isAdmin()">
     <!-- Dashboard Hero with Video -->
     <div class="dashboard-hero">
-      <video autoplay muted loop playsinline poster="assets/images/HomeHeroPic1.jpeg" class="dashboard-hero-video">
+      <video #heroVideo autoplay muted loop playsinline poster="assets/images/HomeHeroPic1.jpeg" class="dashboard-hero-video">
         <source src="https://videos.pexels.com/video-files/3121327/3121327-hd_1920_1080_24fps.mp4" type="video/mp4">
       </video>
       <div class="dashboard-hero-overlay"></div>
@@ -172,7 +172,7 @@
 
       <!-- Background video -->
       <div class="hero-background">
-        <video autoplay muted loop playsinline poster="assets/images/HomeHeroPic1.jpeg">
+        <video #publicHeroVideo autoplay muted loop playsinline poster="assets/images/HomeHeroPic1.jpeg">
           <source src="https://videos.pexels.com/video-files/3121327/3121327-hd_1920_1080_24fps.mp4" type="video/mp4">
         </video>
       </div>
