@@ -14,6 +14,8 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialogModule } from '@angular/material/dialog';
+import { MatListModule } from '@angular/material/list'; // Add this
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner'; // Add this for mat-spinner
 
 import { ToursFormComponent } from './tour-form/tour-form.component';
 import { ToursListComponent } from './tours-list/tours-list.component';
@@ -35,6 +37,7 @@ import { TourInfoModule } from '../tour-info/tour-info.module';
 import { LocalPlacesComponent } from './local-places/local-places.component';
 import { AdministrationModule } from '../administration/administration.module';
 import { TourMapMarkerFormComponent } from './tour-map-marker-form/tour-map-marker-form.component';
+import { YouTubePlaylistSearchComponent } from './youtube-playlist-search/youtube-playlist-search.component';
 
 @NgModule({
   declarations: [
@@ -42,7 +45,8 @@ import { TourMapMarkerFormComponent } from './tour-map-marker-form/tour-map-mark
     ToursListComponent,
     ToursFormComponent,
     TourKeypointsFormComponent,
-    FilterEquipmentPipe, // ovo je za filtriranje teksta unutar html-a
+    YouTubePlaylistSearchComponent,
+    FilterEquipmentPipe,
     TourEquipmentSelectorComponent,
     TransportTimeComponent,
     SalesListComponent,
@@ -63,6 +67,8 @@ import { TourMapMarkerFormComponent } from './tour-map-marker-form/tour-map-mark
     NgChartsModule,
     TourInfoModule,
     AdministrationModule,
+    MatListModule, // Add this
+    MatProgressSpinnerModule, // Add this,
 
   ],
   exports: [

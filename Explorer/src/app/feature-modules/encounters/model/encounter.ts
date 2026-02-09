@@ -6,6 +6,7 @@ export interface Encounter {
     latitude: number;
     xp: number;
     status: string;
+    approved: boolean;
     type: string;
     requiredPeopleCount?: number;
     range?: number;

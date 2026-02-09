@@ -4,7 +4,7 @@ import { MeetUp } from './model/meetup.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
-import { PersonInfo, Profile } from './model/profile.model';
+import { AuthorProfile, PersonInfo, Profile, TouristProfile } from './model/profile.model';
 import { AddCollaboratorRequestDto, Journal, JournalCreateDto } from './model/journal.model';
 import { TourPreference } from './tour-preference/model/tour-preference.model';
 import { Problem, ProblemMessage } from './model/problem.model';
@@ -233,5 +233,14 @@ export class StakeholdersService {
   // dont have a proper dto for this
   activateMarker(markerId: number): Observable<object> {
     return this.http.post<object>(`${environment.apiHost}tourist/mapMarkers/activate?mapMarkerId=${markerId}`, {});
+  }
+
+  // Helper functions
+  isTourist(profile: Profile): profile is TouristProfile {
+    return profile.role === 'Tourist';
+  }
+
+  isAuthor(profile: Profile): profile is AuthorProfile {
+      return profile.role === 'Author';
   }
 }

@@ -45,6 +45,10 @@ export class EncountersService {
     return this.http.put<void>(environment.apiHost + 'Encounter/' + id + '/archive', {});
   }
 
+  approve(id: number): Observable<void> {
+    return this.http.put<void>(environment.apiHost + 'Encounter/' + id + "/approve", {});
+  }
+
   // Tourist activates an encounter
   activateEncounter(encounterId: number, location: LocationDto): Observable<ActiveEncounter> {
     return this.http.post<ActiveEncounter>(

@@ -15,6 +15,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { interval, Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 
+import { ThemeService } from 'src/app/infrastructure/theme/theme.service';
+
 @Component({
   selector: 'xp-navbar',
   templateUrl: './navbar.component.html',

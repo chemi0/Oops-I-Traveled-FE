@@ -46,6 +46,10 @@ export class TourExecutionService {
     return this.http.get<UserLocation>(environment.apiHost + 'tourist/location');
   }
 
+  getKeyPoints(tourId: number) {
+    return this.http.get<Keypoint[]>(environment.apiHost +'tourist/tour-execution/tours/'+ tourId +'/keypoints');
+  }
+
   // Tour Execution methods
   startTour(tourId: number, latitude: number, longitude: number): Observable<any> {
     return this.http.post<any>(environment.apiHost + 'tourist/tour-execution/start', {

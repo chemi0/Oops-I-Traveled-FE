@@ -12,6 +12,10 @@ import { CheckoutDialogComponent } from '../checkout-dialog/checkout-dialog.comp
 export class CartComponent implements OnInit {
   cart?: ShoppingCart;
 
+  couponCode = '';
+  couponMessage: string | null = null;
+  couponError: string | null = null;
+
   constructor(
     private cartService: ShoppingCartService,
     private dialog: MatDialog
@@ -38,6 +42,42 @@ export class CartComponent implements OnInit {
     }
   }
 
+  applyCoupon(): void {
+    const code = (this.couponCode || '').trim();
+    if (!code) return;
+
+    this.couponMessage = null;
+    this.couponError = null;
+
+    this.cartService.applyCoupon(code).subscribe({
+      next: () => {
+        this.couponMessage = 'Coupon applied.';
+        this.cartService.getCart().subscribe();
+      },
+      error: (err) => {
+        // backend ti verovatno vraća poruku u err.error (string) ili err.error.message
+        this.couponError =
+          err?.error?.message ?? err?.error ?? 'Failed to apply coupon.';
+      },
+    });
+  }
+
+  removeCoupon(): void {
+    this.couponMessage = null;
+    this.couponError = null;
+
+    this.cartService.removeCoupon().subscribe({
+      next: () => {
+        this.couponMessage = 'Coupon removed.';
+        this.couponCode = '';
+        this.cartService.getCart().subscribe();
+      },
+      error: () => {
+        this.couponError = 'Failed to remove coupon.';
+      },
+    });
+  }
+
   openCheckout(): void {
     if (!this.cart || this.cart.items.length === 0) return;
 
@@ -47,3 +87,4 @@ export class CartComponent implements OnInit {
     });
   }
 }
+

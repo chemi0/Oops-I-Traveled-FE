@@ -28,6 +28,7 @@ import { MaterialModule } from 'src/app/infrastructure/material/material.module'
   ],
   exports: [
     RatingPanelComponent,
+    TourRatingComponent,
   ]
 })
 export class TourInfoModule {}
