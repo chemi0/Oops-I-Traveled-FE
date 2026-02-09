@@ -8,24 +8,24 @@
                 <!-- Active map marker overlay -->
                 <div
                     class="active-marker"
-                    *ngIf="profile.activeMapMarker"
+                    *ngIf="touristProfile?.activeMapMarker"
                     (click)="openMarkerCollection($event, markerDiv)"
                     #markerDiv
                     title="View active map marker"
                 >
                     <img
-                    [src]="profile.activeMapMarker.imageUrl"
+                    [src]="touristProfile!.activeMapMarker!.imageUrl"
                     alt="Active map marker"
                     />
                 </div>
             </div>
 
-            <xp-map-marker-menu 
+            <xp-map-marker-menu
             #mapMarkerMenu
-            *ngIf="showMapMarkerMenu"
+            *ngIf="showMapMarkerMenu && touristProfile"
             [ngStyle]="{'top': menuPosition.top, 'left': menuPosition.left, 'position': 'absolute'}"
-            [markerCollection]="profile.mapMarkers"
-            [activeMarker]="profile.activeMapMarker"
+            [markerCollection]="touristProfile.mapMarkers"
+            [activeMarker]="touristProfile.activeMapMarker"
             (activeMarkerChanged)="onActiveMarkerChanged($event)"
             (click)="$event.stopPropagation()"
             ></xp-map-marker-menu>

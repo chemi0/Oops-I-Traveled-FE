@@ -133,6 +133,10 @@ export class ProfileComponent implements OnInit {
     isAuthor(profile: Profile): profile is AuthorProfile {
         return this.service.isAuthor(profile);
     }
+
+    get touristProfile(): TouristProfile | null {
+        return this.isTourist(this.profile) ? this.profile : null;
+    }
     
 
 
