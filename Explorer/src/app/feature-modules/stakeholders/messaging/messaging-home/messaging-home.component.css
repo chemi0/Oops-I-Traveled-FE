@@ -23,3 +23,21 @@
   overflow-y: auto;
   background: var(--color-bg-card);
 }
+
+@media (max-width: 768px) {
+  .messaging-container {
+    flex-direction: column;
+    height: auto;
+    margin-top: 80px;
+  }
+
+  .left-panel {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border-soft);
+  }
+
+  .right-panel {
+    width: 100%;
+  }
+}

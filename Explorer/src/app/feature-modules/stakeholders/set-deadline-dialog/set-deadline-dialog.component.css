@@ -4,7 +4,8 @@
 }
 
 mat-dialog-content {
-    min-width: 400px;
+    max-width: 95vw;
+    width: 100%;
     padding: 20px 0;
 }
 

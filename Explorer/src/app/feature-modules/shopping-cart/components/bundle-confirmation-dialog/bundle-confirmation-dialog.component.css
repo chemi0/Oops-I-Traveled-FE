@@ -107,3 +107,17 @@ mat-dialog-actions {
   background-color: var(--color-accent-hover);
   box-shadow: var(--shadow-medium);
 }
+
+@media (max-width: 768px) {
+  mat-dialog-content {
+    max-height: 60vh;
+  }
+
+  mat-dialog-actions {
+    flex-direction: column;
+  }
+
+  mat-dialog-actions button {
+    width: 100%;
+  }
+}

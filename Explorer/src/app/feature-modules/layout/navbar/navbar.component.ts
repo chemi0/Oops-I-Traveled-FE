@@ -29,6 +29,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   showCartPanel: boolean = false;
   cart: ShoppingCart | null = null;
   cartItemCount: number = 0;
+  mobileMenuOpen = false;
   private pollingSubscription?: Subscription;
   private routerSubscription?: Subscription;
 
@@ -66,6 +67,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.routerSubscription = this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe(() => {
+        this.mobileMenuOpen = false;
         if (this.isLoggedIn && this.isAuthorOrTourist) {
           this.loadUnreadNotifications();
         }
@@ -93,12 +95,14 @@ export class NavbarComponent implements OnInit, OnDestroy {
   onDocumentClick(): void {
     this.isOpen = false;
     this.showCartPanel = false;
+    this.mobileMenuOpen = false;
   }
 
   @HostListener('document:keydown.escape')
   onEsc(): void {
     this.isOpen = false;
     this.showCartPanel = false;
+    this.mobileMenuOpen = false;
   }
 
   loadUnreadNotifications(): void {
@@ -239,6 +243,10 @@ export class NavbarComponent implements OnInit, OnDestroy {
   get isAuthorOrTourist(): boolean {
     const r = (this.user?.role || '').toLowerCase();
     return r === 'author' || r === 'tourist';
+  }
+
+  toggleMobileMenu(): void {
+    this.mobileMenuOpen = !this.mobileMenuOpen;
   }
 
   toggleTheme(): void {

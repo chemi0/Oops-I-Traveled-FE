@@ -172,3 +172,22 @@ xp-map {
 .encounter-sidebar mat-card-actions {
     padding: 8px 16px 16px;
 }
+
+@media (max-width: 768px) {
+    .header-section {
+        padding: 80px 16px 0 16px;
+    }
+
+    .encounter-layout {
+        flex-direction: column;
+        padding: 0 12px 20px 12px;
+    }
+
+    .encounter-sidebar {
+        width: 100%;
+    }
+
+    #encounter-map {
+        min-height: 350px;
+    }
+}

@@ -166,3 +166,14 @@ hr {
   overflow: hidden;
   padding: 0 20px;
 }
+
+@media (max-width: 768px) {
+  .journals-container {
+    padding: 80px 16px 32px;
+  }
+
+  .visited-map {
+    height: 250px;
+    padding: 0 12px;
+  }
+}

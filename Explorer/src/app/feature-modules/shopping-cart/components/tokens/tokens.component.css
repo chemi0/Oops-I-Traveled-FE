@@ -128,3 +128,13 @@ hr {
   background: rgba(244, 67, 54, 0.08);
   color: #c62828;
 }
+
+@media (max-width: 768px) {
+  .tokens-page {
+    padding: 80px 16px 32px;
+  }
+
+  .tokens-grid {
+    grid-template-columns: 1fr;
+  }
+}

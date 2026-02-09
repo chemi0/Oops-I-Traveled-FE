@@ -1,5 +1,6 @@
 .checkout-dialog {
-  min-width: 500px;
+  max-width: 95vw;
+  width: 100%;
 }
 
 h2[mat-dialog-title] {

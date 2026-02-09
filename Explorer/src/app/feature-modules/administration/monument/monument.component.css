@@ -55,3 +55,24 @@ th {
     padding: 30px;
     justify-content: center;
 }
+
+@media (max-width: 768px) {
+    #monument {
+        padding: 80px 16px 32px;
+    }
+
+    #monument-details {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    #monument-map {
+        padding: 16px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}

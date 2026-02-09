@@ -84,3 +84,18 @@ button mat-icon {
   text-align: center;
   padding: 20px;
 }
+
+@media (max-width: 768px) {
+  .sales-container {
+    padding: 80px 16px 32px;
+  }
+
+  .tour-names {
+    max-width: 150px;
+  }
+
+  mat-card {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

@@ -1,8 +1,10 @@
 .marker-award-container {
   position: fixed;
   z-index: 10000;
-  height: 500px;
+  max-height: 80vh;
+  max-width: 90vw;
   width: 800px;
+  height: 500px;
   margin: auto;
   top: 0;
   right: 0;
@@ -22,6 +24,8 @@
 .marker-img {
   width: 400px;
   height: 400px;
+  max-width: 60vw;
+  max-height: 50vh;
   object-fit: contain;
   transform: scale(0) rotate(0deg); /* start tiny */
   animation: markerGrowRotate 1s ease-out forwards; /* animate in 1s */
@@ -127,5 +131,23 @@
   }
   to {
     transform: translate(-50%, -50%) scale(0) rotate(180deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .award-text {
+    font-size: 28px;
+    margin: 16px;
+  }
+
+  .collect-button {
+    font-size: 20px;
+    width: 160px;
+    min-height: 48px;
+  }
+
+  .starburst-bg {
+    width: 500px;
+    height: 500px;
   }
 }

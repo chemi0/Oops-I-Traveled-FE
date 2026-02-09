@@ -242,3 +242,38 @@ form {
 
 .danger { background: rgba(244, 67, 54, 0.12); color: #c62828; }
 .uploading { margin-top: 10px; font-style: italic; color: var(--color-text-secondary); }
+
+@media (max-width: 768px) {
+  .blog-form-container {
+    padding: 80px 16px 32px;
+    max-width: 100%;
+  }
+
+  form {
+    padding: 20px;
+  }
+
+  .image-item {
+    width: 120px;
+    height: 120px;
+  }
+
+  .preview-img,
+  .preview-video {
+    width: 100%;
+    max-width: 220px;
+    height: 120px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+
+  .add-image {
+    flex-direction: column;
+  }
+}

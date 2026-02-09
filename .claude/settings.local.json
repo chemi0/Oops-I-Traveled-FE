@@ -6,7 +6,11 @@
       "WebSearch",
       "WebFetch(domain:www.pexels.com)",
       "WebFetch(domain:videos.pexels.com)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(npx stylelint:*)",
+      "Bash(npm run build:*)",
+      "Bash(git fetch:*)",
+      "Bash(git add:*)"
     ]
   }
 }

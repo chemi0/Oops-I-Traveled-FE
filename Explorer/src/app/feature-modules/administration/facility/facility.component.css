@@ -76,3 +76,32 @@ th {
     color: var(--color-text-main);
     font-weight: 600;
 }
+
+@media (max-width: 768px) {
+    #facility {
+        padding: 80px 16px 32px;
+    }
+
+    #facility-details {
+        grid-template-columns: 1fr;
+    }
+
+    #route-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #route-controls mat-form-field {
+        width: 100%;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #facilityMap {
+        height: 280px;
+    }
+}

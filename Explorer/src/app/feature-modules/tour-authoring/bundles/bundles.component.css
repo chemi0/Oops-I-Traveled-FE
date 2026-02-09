@@ -247,3 +247,17 @@ hr {
     overflow-y: auto;
     box-shadow: var(--shadow-large);
 }
+
+@media (max-width: 768px) {
+    .bundle-container {
+        padding: 80px 16px 32px;
+    }
+
+    .bundle-list {
+        grid-template-columns: 1fr;
+    }
+
+    .bundle-actions {
+        flex-wrap: wrap;
+    }
+}

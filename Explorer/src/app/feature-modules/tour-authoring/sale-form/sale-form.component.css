@@ -57,3 +57,22 @@ mat-form-field {
 button {
   min-width: 120px;
 }
+
+@media (max-width: 768px) {
+  .sale-form-container {
+    padding: 80px 16px 32px;
+  }
+
+  .date-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}

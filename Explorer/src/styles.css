@@ -1318,7 +1318,7 @@ a:hover {
 
 @media (max-width: 768px) {
   .page-container {
-    padding: 100px 16px 32px;
+    padding: 90px 16px 32px;
   }
 
   .page-header h1 {
@@ -1343,6 +1343,50 @@ a:hover {
 
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .data-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .image-preview {
+    width: 150px;
+    height: 110px;
+  }
+
+  .auth-form-wrapper .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .mat-mdc-dialog-container .mdc-dialog__surface {
+    max-width: 95vw !important;
+    min-width: unset !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-container {
+    padding: 80px 12px 24px;
+  }
+
+  .content-card {
+    padding: 16px;
+  }
+
+  .item-card {
+    padding: 14px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    padding: 12px 20px;
   }
 }
 

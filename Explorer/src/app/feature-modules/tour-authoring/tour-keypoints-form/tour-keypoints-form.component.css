@@ -172,3 +172,28 @@ form > * {
 .challenge-checkbox {
   margin-bottom: 15px;
 }
+
+@media (max-width: 768px) {
+  .keypoints-container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .keypoint-list {
+    width: 100%;
+    max-height: 200px;
+  }
+
+  .keypoint-info {
+    width: 100%;
+  }
+
+  .action-buttons {
+    width: 100%;
+  }
+
+  .image-preview {
+    width: 150px;
+    height: 110px;
+  }
+}

@@ -167,6 +167,18 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
+/* Nav links wrapper */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Hamburger toggle - hidden on desktop */
+.mobile-menu-toggle {
+  display: none !important;
+}
+
 /* Nav buttons */
 mat-toolbar button[mat-button] {
   color: var(--color-text-secondary) !important;
@@ -714,7 +726,23 @@ mat-toolbar .mat-mdc-menu-item {
   box-shadow: 0 12px 48px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* Responsive */
+/* =========================================
+   MOBILE MENU STYLES
+   ========================================= */
+
+/* Backdrop overlay */
+.mobile-menu-backdrop {
+  display: none;
+}
+
+/* Mobile menu panel */
+.mobile-menu {
+  display: none;
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE (<768px)
+   ========================================= */
 @media (max-width: 768px) {
   .mat-toolbar {
     top: 8px;
@@ -724,42 +752,52 @@ mat-toolbar .mat-mdc-menu-item {
   }
 
   .topbar-row {
-    flex-wrap: wrap;
-    padding: 0 4px;
+    flex-wrap: nowrap;
+    padding: 0 8px;
   }
 
-  .right-side-actions {
-    order: 3;
-    width: 100%;
-    justify-content: flex-end;
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid var(--color-border-soft);
-    gap: 6px;
+  /* Hide desktop nav links */
+  .nav-links {
+    display: none !important;
   }
 
-  .auth-btn span {
+  /* Hide brand tagline */
+  .brand-tagline {
     display: none;
   }
 
-  .auth-btn mat-icon {
-    margin: 0;
-  }
-
-  .logout-btn {
-    min-width: auto;
-    padding: 8px 12px !important;
-  }
-
+  /* Fix brand logo size */
   .brand {
-    margin-right: 12px;
-    font-size: 1rem;
+    margin-right: 8px;
   }
 
   .brand-logo {
-    height: 60px;
+    height: 34px;
   }
 
+  /* Show hamburger */
+  .mobile-menu-toggle {
+    display: flex !important;
+    color: var(--color-text-main) !important;
+    order: 10;
+  }
+
+  /* Right-side actions: keep single row, hide auth buttons */
+  .right-side-actions {
+    margin-left: auto;
+    gap: 4px;
+  }
+
+  .right-side-actions .auth-btn {
+    display: none !important;
+  }
+
+  /* Spacer not needed on mobile */
+  .spacer {
+    flex: 0 0 auto;
+  }
+
+  /* Notification & cart panels */
   .notification-panel,
   .cart-panel {
     right: 8px;
@@ -769,8 +807,131 @@ mat-toolbar .mat-mdc-menu-item {
     top: 70px;
   }
 
-  mat-toolbar button[mat-button] {
-    padding: 0 10px;
-    font-size: 12.5px;
+  /* ---- Mobile Menu Backdrop ---- */
+  .mobile-menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 999;
+    animation: fadeIn 0.2s ease;
   }
+
+  /* ---- Mobile Menu Panel ---- */
+  .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 72px;
+    left: 8px;
+    right: 8px;
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+    z-index: 1000;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow:
+      0 12px 48px rgba(26, 31, 54, 0.15),
+      0 4px 12px rgba(26, 31, 54, 0.06);
+    padding: 8px 0;
+    animation: slideDown 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  :host-context(body.dark-theme) .mobile-menu {
+    background: rgba(15, 17, 23, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow:
+      0 12px 48px rgba(0, 0, 0, 0.4),
+      0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Section headers */
+  .mobile-menu-section {
+    padding: 4px 0;
+    border-bottom: 1px solid var(--color-border-soft);
+  }
+
+  .mobile-menu-section:last-of-type {
+    border-bottom: none;
+  }
+
+  .mobile-menu-label {
+    display: block;
+    padding: 12px 20px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+  }
+
+  /* Nav items */
+  .mobile-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 20px;
+    min-height: 48px;
+    font-size: 14px;
+    font-weight: 450;
+    color: var(--color-text-main);
+    text-decoration: none;
+    border: none;
+    background: none;
+    width: 100%;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    font-family: var(--font-family-base), 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .mobile-menu-item:hover,
+  .mobile-menu-item:active {
+    background-color: var(--color-accent-soft);
+  }
+
+  .mobile-menu-item mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    color: var(--color-text-secondary);
+    flex-shrink: 0;
+  }
+
+  .mobile-menu-item:hover mat-icon {
+    color: var(--color-accent);
+  }
+
+  /* Footer section */
+  .mobile-menu-footer {
+    border-top: 1px solid var(--color-border-soft);
+    padding: 8px 0;
+    margin-top: 4px;
+  }
+
+  .mobile-menu-theme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 450;
+    color: var(--color-text-main);
+  }
+
+  .mobile-menu-register {
+    color: var(--color-accent) !important;
+    font-weight: 600;
+  }
+
+  .mobile-menu-logout {
+    color: var(--color-text-secondary) !important;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
