@@ -17,3 +17,8 @@
 /.vs/slnx.sqlite
 /.vs/slnx.sqlite-journal
 /.vs/VSWorkspaceState.json
+
+# Claude Code
+.claude.json
+.claude/
+*/.claude/
