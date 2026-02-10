@@ -100,7 +100,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
 
   // Subscriptions
   private statusCheckSubscription?: Subscription;
-  private readonly CHECK_INTERVAL = 10000;
+  private readonly CHECK_INTERVAL = 3000;
 
   get currentKeyPointLocation(): L.LatLng {
     if (this.nextKeypoint !== null)

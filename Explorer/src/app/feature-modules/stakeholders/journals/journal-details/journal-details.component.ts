@@ -81,7 +81,7 @@ export class JournalDetailsComponent implements OnInit {
     this.stakeholdersService.publishJournal(this.journal.id).subscribe({
       next: () => {
         // alert('Publish succeeded.');
-        this.router.navigate(['/journals']);
+        this.router.navigate(['/blogs']);
       },
       error: () => alert('Publish failed.'),
     });
