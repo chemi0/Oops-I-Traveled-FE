@@ -75,12 +75,12 @@ export class JournalDetailsComponent implements OnInit {
 
   publish(): void {
     if (!this.journal) return;
-    const ok = confirm('PUBLISHING WILL MAKE THIS JOURNAL PUBLIC AND CREATE A BLOG POST.\n\nContinue?');
-    if (!ok) return;
+    // const ok = confirm('PUBLISHING WILL MAKE THIS JOURNAL PUBLIC AND CREATE A BLOG POST.\n\nContinue?');
+    // if (!ok) return;
 
     this.stakeholdersService.publishJournal(this.journal.id).subscribe({
       next: () => {
-        alert('Publish succeeded.');
+        // alert('Publish succeeded.');
         this.router.navigate(['/journals']);
       },
       error: () => alert('Publish failed.'),

@@ -223,7 +223,7 @@ export class JournalFormComponent implements OnInit {
       this.stakeholdersService.addJournal(dto).subscribe({
         next: (response) => {
           console.log('Create successful:', response);
-          alert('Journal is created!');
+          // alert('Journal is created!');
           this.router.navigate(['/journals']);
         },
         error: (err) => {
