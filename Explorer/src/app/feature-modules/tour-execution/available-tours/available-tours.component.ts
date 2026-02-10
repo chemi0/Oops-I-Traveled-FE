@@ -6,7 +6,9 @@ import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { TourPurchaseTokenService } from '../../shopping-cart/services/tour-purchase-token.service';
 import { ShoppingCartService } from '../../shopping-cart/services/shopping-cart.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-
+import { MatDialog } from '@angular/material/dialog';
+import { StartTourDialogComponent } from '../start-tour-dialog/start-tour-dialog.component';
+import { TourService } from '../../tour-authoring/tour-authoring.service';
 @Component({
   selector: 'xp-available-tours',
   templateUrl: './available-tours.component.html',
@@ -35,10 +37,12 @@ export class AvailableToursComponent implements OnInit {
 
   constructor(
     private service: TourExecutionService,
+    private tourService: TourService,
     private router: Router,
     private tokenService: TourPurchaseTokenService,
     private shoppingCartService: ShoppingCartService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private dialog: MatDialog,
   ) {}
 
   ngOnInit(): void {
@@ -118,9 +122,30 @@ export class AvailableToursComponent implements OnInit {
     }
   }
 
+  private openStartTourDialog(tour: Tour): void {
+    const ref = this.dialog.open(StartTourDialogComponent, {
+      width: '520px',
+      data: { tour }
+    });
+
+    ref.afterClosed().subscribe(result => {
+      if (result === 'start') {
+        this.router.navigate(['/active-tour', tour.id]);
+      }
+    });
+  }
+
   handleTourAction(tourId: number): void {
     if (this.hasValidToken(tourId)) {
-      this.startTour(tourId);
+      // this.startTour(tourId);
+      this.tourService.getTourById(tourId).subscribe({
+        next: (tour: Tour) => {
+          this.openStartTourDialog(tour);
+        },
+        error: (err) => {
+          console.error("Error loading tour!");
+        }
+      });
     } else {
       this.shoppingCartService.addToCart(tourId).subscribe({
         next: () => {
