@@ -1,6 +1,7 @@
 import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, OnInit } from '@angular/core';
 import * as L from 'leaflet';
 import { MapService } from './map.service';
+import { environment } from 'src/env/environment';
 
 @Component({
   selector: 'xp-map',
@@ -22,12 +23,13 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   @Output() markerClicked = new EventEmitter<number>();
 
   // =============== LEAF ICON SECTION ===============
-  private defaultMarkerUrl: string = "https://localhost:44333/images/defaultMarker.png";
-  private shadowUrl: string = "https://localhost:44333/images/shadow.png";
-  private markerWidth: number = 60;
-  private markerHeight: number = 60;
-  private shadowWidth: number = 60;
-  private shadowHeight: number = 25;
+  // Using CDN URLs for reliability across all environments
+  private defaultMarkerUrl: string = "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png";
+  private shadowUrl: string = "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png";
+  private markerWidth: number = 25;
+  private markerHeight: number = 41;
+  private shadowWidth: number = 41;
+  private shadowHeight: number = 41;
   // Set to default marker
   @Input() currentMarkerUrl: string | undefined;
   

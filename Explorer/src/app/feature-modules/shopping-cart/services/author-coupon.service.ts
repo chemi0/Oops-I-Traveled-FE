@@ -2,10 +2,11 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AuthorTourLite, CouponDto, CreateCouponRequest } from '../models/coupon.model';
+import { environment } from 'src/env/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthorCouponService {
-  private api = 'https://localhost:44333/api'; // ili environment.apiHost
+  private api = environment.apiHost;
 
   constructor(private http: HttpClient) {}
 
