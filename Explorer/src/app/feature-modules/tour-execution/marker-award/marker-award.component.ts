@@ -10,8 +10,7 @@ import { environment } from 'src/env/environment';
 export class MarkerAwardComponent{
   @Input() awardedMarker: MapMarker;
   // Using a starburst icon from a public CDN or emoji as fallback
-  starburstUrl: string = "https://cdn-icons-png.flaticon.com/512/616/616490.png";
-
+  starburstUrl: string = "https://localhost:44333/images/starburst.png";
 
   isCollecting = false;
 
