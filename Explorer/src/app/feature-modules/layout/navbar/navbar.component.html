@@ -1,13 +1,13 @@
 <mat-toolbar color="primary" class="topbar">
   <mat-toolbar-row class="topbar-row">
     <!-- BRAND -->
-    <a class="brand" routerLink="/home">Explorer</a>
-     <a class="brand" routerLink="/home">
-      <img src="assets/images/logo.png" alt="Logo" class="brand-logo">
-      The world is too big to stay in one place.
+    <a class="brand" routerLink="/home">
+      <img src="assets/images/oops-logo.png" alt="Oops! I traveled" class="brand-logo">
+      <span class="brand-tagline">The world is too big to stay in one place.</span>
     </a>
     <span class="spacer"></span>
 
+    <div class="nav-links">
     <!-- EXPLORE -->
     <button *ngIf="isLoggedIn && isAuthorOrTourist" mat-button [matMenuTriggerFor]="menuExplore">
       Explore <mat-icon>expand_more</mat-icon>
@@ -178,6 +178,12 @@
         <span>My Profile</span>
       </button>
 
+      <!-- Passkeys Security -->
+      <button mat-menu-item routerLink="/passkeys">
+        <mat-icon>key</mat-icon>
+        <span>Security & Passkeys</span>
+      </button>
+
       <!-- Preferencije -->
       <button mat-menu-item routerLink="/preferences">
         <mat-icon>tune</mat-icon>
@@ -262,11 +268,30 @@
       </button>
     </mat-menu>
 
+    </div><!-- /nav-links -->
+
+    <!-- HAMBURGER TOGGLE (mobile only) -->
+    <button class="mobile-menu-toggle" mat-icon-button (click)="toggleMobileMenu(); $event.stopPropagation()" aria-label="Toggle menu">
+      <mat-icon>{{ mobileMenuOpen ? 'close' : 'menu' }}</mat-icon>
+    </button>
+
     <!-- Desna strana: Notifikacije i Auth dugmad -->
     <div class="right-side-actions">
-      <!-- THEME TOGGLE -->
-      <button mat-icon-button (click)="toggleTheme()" matTooltip="Toggle Light/Dark Mode" class="theme-toggle">
-        <mat-icon>{{ themeService.isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      <!-- THEME TOGGLE PILL -->
+      <div class="theme-toggle-pill" [class.dark]="isDark" (click)="toggleTheme()"
+        [matTooltip]="isDark ? 'Switch to light mode' : 'Switch to dark mode'">
+        <mat-icon class="toggle-icon sun-icon">light_mode</mat-icon>
+        <mat-icon class="toggle-icon moon-icon">dark_mode</mat-icon>
+        <span class="toggle-knob"></span>
+      </div>
+
+      <!-- CART -->
+      <button *ngIf="isLoggedIn && (user?.role === 'tourist')" mat-icon-button class="cart-btn"
+        (click)="toggleCartPanel(); $event.stopPropagation()" matTooltip="Shopping Cart">
+        <mat-icon [matBadge]="cartItemCount" [matBadgeHidden]="cartItemCount === 0" matBadgeColor="accent"
+          matBadgeSize="small" aria-hidden="false">
+          shopping_cart
+        </mat-icon>
       </button>
 
       <!-- NOTIFICATIONS -->
@@ -280,7 +305,7 @@
 
       <!-- AUTH BUTTONS -->
       <ng-container *ngIf="!isLoggedIn">
-        <button mat-button color="accent" routerLink="/login" class="auth-btn">
+        <button mat-button routerLink="/login" class="auth-btn login-btn">
           Login
         </button>
         <button mat-raised-button color="accent" routerLink="/register" class="auth-btn register-btn">
@@ -297,6 +322,176 @@
     </div>
   </mat-toolbar-row>
 </mat-toolbar>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu-backdrop" *ngIf="mobileMenuOpen" (click)="mobileMenuOpen = false"></div>
+<div class="mobile-menu" *ngIf="mobileMenuOpen" (click)="$event.stopPropagation()">
+  <!-- Tourist / Author Nav -->
+  <ng-container *ngIf="isLoggedIn && isAuthorOrTourist">
+    <div class="mobile-menu-section">
+      <span class="mobile-menu-label">Explore</span>
+      <a *ngIf="user?.role === 'tourist'" class="mobile-menu-item" routerLink="/browse" (click)="mobileMenuOpen = false">
+        <mat-icon>travel_explore</mat-icon> Browse Tours
+      </a>
+      <a *ngIf="user?.role === 'tourist'" class="mobile-menu-item" routerLink="/tourist-map" (click)="mobileMenuOpen = false">
+        <mat-icon>map</mat-icon> View Map
+      </a>
+      <a *ngIf="user?.role === 'tourist'" class="mobile-menu-item" routerLink="/encounter-map" (click)="mobileMenuOpen = false">
+        <mat-icon>star</mat-icon> Encounters Map
+      </a>
+      <a *ngIf="user?.role === 'tourist' || user?.role === 'author'" class="mobile-menu-item" routerLink="/local-foods" (click)="mobileMenuOpen = false">
+        <mat-icon>restaurant</mat-icon> Local Foods
+      </a>
+      <a *ngIf="user?.role === 'tourist' || user?.role === 'author'" class="mobile-menu-item" routerLink="/bundle-browser" (click)="mobileMenuOpen = false">
+        <mat-icon>inventory_2</mat-icon> Tour Packages
+      </a>
+      <a *ngIf="user?.role === 'author'" class="mobile-menu-item" routerLink="/browse" (click)="mobileMenuOpen = false">
+        <mat-icon>travel_explore</mat-icon> Browse Tours
+      </a>
+    </div>
+
+    <div class="mobile-menu-section">
+      <span class="mobile-menu-label">My Tours</span>
+      <a *ngIf="user?.role === 'tourist'" class="mobile-menu-item" routerLink="/active-tour" (click)="mobileMenuOpen = false">
+        <mat-icon>play_arrow</mat-icon> Active Tour
+      </a>
+      <a *ngIf="user?.role === 'tourist'" class="mobile-menu-item" routerLink="/tourist-location" (click)="mobileMenuOpen = false">
+        <mat-icon>my_location</mat-icon> My Location
+      </a>
+      <a *ngIf="user?.role === 'tourist'" class="mobile-menu-item" routerLink="/available-tours" (click)="mobileMenuOpen = false">
+        <mat-icon>confirmation_number</mat-icon> Purchased Tours
+      </a>
+      <a *ngIf="user?.role === 'tourist'" class="mobile-menu-item" routerLink="/active-encounters" (click)="mobileMenuOpen = false">
+        <mat-icon>star</mat-icon> My Active Encounters
+      </a>
+      <a *ngIf="user?.role === 'tourist'" class="mobile-menu-item" routerLink="/journals" (click)="mobileMenuOpen = false">
+        <mat-icon>menu_book</mat-icon> Tour Journals
+      </a>
+      <a *ngIf="user?.role === 'author'" class="mobile-menu-item" routerLink="/tour" (click)="mobileMenuOpen = false">
+        <mat-icon>edit_road</mat-icon> Manage Tours
+      </a>
+      <a *ngIf="user?.role === 'author'" class="mobile-menu-item" routerLink="/sales" (click)="mobileMenuOpen = false">
+        <mat-icon>local_offer</mat-icon> Tour Sales
+      </a>
+      <a *ngIf="user?.role === 'author'" class="mobile-menu-item" routerLink="/bundles" (click)="mobileMenuOpen = false">
+        <mat-icon>inventory_2</mat-icon> Tour Bundles
+      </a>
+      <a *ngIf="user?.role === 'author'" class="mobile-menu-item" routerLink="/local-places" (click)="mobileMenuOpen = false">
+        <mat-icon>location_on</mat-icon> Local Places
+      </a>
+    </div>
+
+    <div *ngIf="user?.role === 'tourist'" class="mobile-menu-section">
+      <span class="mobile-menu-label">Equipment</span>
+      <a class="mobile-menu-item" routerLink="/my-equipment" (click)="mobileMenuOpen = false">
+        <mat-icon>backpack</mat-icon> My Equipment
+      </a>
+    </div>
+
+    <div class="mobile-menu-section">
+      <span class="mobile-menu-label">Community</span>
+      <a class="mobile-menu-item" routerLink="/blogs" (click)="mobileMenuOpen = false">
+        <mat-icon>public</mat-icon> All Blogs
+      </a>
+      <a class="mobile-menu-item" routerLink="/my-blogs" (click)="mobileMenuOpen = false">
+        <mat-icon>article</mat-icon> My Blogs
+      </a>
+      <a class="mobile-menu-item" routerLink="/meetup" (click)="mobileMenuOpen = false">
+        <mat-icon>groups</mat-icon> Meetups
+      </a>
+      <a class="mobile-menu-item" routerLink="/stakeholders/messaging/conversations" (click)="mobileMenuOpen = false">
+        <mat-icon>chat</mat-icon> Chat
+      </a>
+      <a *ngIf="user?.role === 'tourist'" class="mobile-menu-item" routerLink="/problems" (click)="mobileMenuOpen = false">
+        <mat-icon>report_problem</mat-icon> My Problems
+      </a>
+      <a *ngIf="user?.role === 'author'" class="mobile-menu-item" routerLink="/problems" (click)="mobileMenuOpen = false">
+        <mat-icon>bug_report</mat-icon> Tour Problems
+      </a>
+    </div>
+
+    <div class="mobile-menu-section">
+      <span class="mobile-menu-label">Profile</span>
+      <a class="mobile-menu-item" [routerLink]="['/profile/', user?.id]" (click)="mobileMenuOpen = false">
+        <mat-icon>person</mat-icon> My Profile
+      </a>
+      <a class="mobile-menu-item" routerLink="/passkeys" (click)="mobileMenuOpen = false">
+        <mat-icon>key</mat-icon> Security & Passkeys
+      </a>
+      <a class="mobile-menu-item" routerLink="/preferences" (click)="mobileMenuOpen = false">
+        <mat-icon>tune</mat-icon> Tour Preferences
+      </a>
+      <a class="mobile-menu-item" routerLink="/ratings" (click)="mobileMenuOpen = false">
+        <mat-icon>star</mat-icon> My Ratings
+      </a>
+      <a class="mobile-menu-item" routerLink="/ratings/new" (click)="mobileMenuOpen = false">
+        <mat-icon>rate_review</mat-icon> Rate the App
+      </a>
+      <a class="mobile-menu-item" routerLink="/tokens" (click)="mobileMenuOpen = false">
+        <mat-icon>payments</mat-icon> Tokens & Payments
+      </a>
+    </div>
+  </ng-container>
+
+  <!-- Admin Nav -->
+  <ng-container *ngIf="isLoggedIn && isAdmin">
+    <div class="mobile-menu-section">
+      <span class="mobile-menu-label">Users</span>
+      <a class="mobile-menu-item" routerLink="/users" (click)="mobileMenuOpen = false">
+        <mat-icon>group</mat-icon> Manage Users
+      </a>
+    </div>
+    <div class="mobile-menu-section">
+      <span class="mobile-menu-label">Content</span>
+      <a class="mobile-menu-item" routerLink="/equipment" (click)="mobileMenuOpen = false">
+        <mat-icon>handyman</mat-icon> Manage Equipment
+      </a>
+      <a class="mobile-menu-item" routerLink="/facility" (click)="mobileMenuOpen = false">
+        <mat-icon>domain</mat-icon> Manage Facilities
+      </a>
+      <a class="mobile-menu-item" routerLink="/encounter-controls" (click)="mobileMenuOpen = false">
+        <mat-icon>star</mat-icon> Encounter Controls
+      </a>
+    </div>
+    <div class="mobile-menu-section">
+      <span class="mobile-menu-label">Problems</span>
+      <a class="mobile-menu-item" routerLink="/admin-problems" (click)="mobileMenuOpen = false">
+        <mat-icon>report</mat-icon> All Problems
+      </a>
+    </div>
+    <div class="mobile-menu-section">
+      <span class="mobile-menu-label">Ratings</span>
+      <a class="mobile-menu-item" routerLink="/ratings/admin" (click)="mobileMenuOpen = false">
+        <mat-icon>admin_panel_settings</mat-icon> Admin Ratings
+      </a>
+    </div>
+  </ng-container>
+
+  <!-- Mobile menu footer: theme toggle + auth -->
+  <div class="mobile-menu-footer">
+    <div class="mobile-menu-theme">
+      <span>Theme</span>
+      <div class="theme-toggle-pill" [class.dark]="isDark" (click)="toggleTheme()">
+        <mat-icon class="toggle-icon sun-icon">light_mode</mat-icon>
+        <mat-icon class="toggle-icon moon-icon">dark_mode</mat-icon>
+        <span class="toggle-knob"></span>
+      </div>
+    </div>
+    <ng-container *ngIf="!isLoggedIn">
+      <a class="mobile-menu-item" routerLink="/login" (click)="mobileMenuOpen = false">
+        <mat-icon>login</mat-icon> Login
+      </a>
+      <a class="mobile-menu-item mobile-menu-register" routerLink="/register" (click)="mobileMenuOpen = false">
+        <mat-icon>person_add</mat-icon> Register
+      </a>
+    </ng-container>
+    <ng-container *ngIf="isLoggedIn">
+      <button class="mobile-menu-item mobile-menu-logout" (click)="onLogout(); mobileMenuOpen = false">
+        <mat-icon>exit_to_app</mat-icon> Logout
+      </button>
+    </ng-container>
+  </div>
+</div>
 
 <!-- Notification Panel -->
 <div class="notification-panel" *ngIf="showNotificationPanel" (click)="$event.stopPropagation()">
@@ -328,6 +523,50 @@
   <div class="notification-footer">
     <button mat-button color="primary" (click)="viewAllNotifications()">
       View All Notifications
+    </button>
+  </div>
+</div>
+
+<!-- Cart Panel -->
+<div class="cart-panel" *ngIf="showCartPanel" (click)="$event.stopPropagation()">
+  <div class="cart-panel-header">
+    <h3>Shopping Cart</h3>
+    <button mat-icon-button (click)="showCartPanel = false">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="cart-panel-list">
+    <div *ngIf="!cart || cart.items.length === 0" class="cart-empty">
+      <mat-icon>shopping_cart</mat-icon>
+      <p>Your cart is empty</p>
+      <button mat-stroked-button color="primary" routerLink="/browse" (click)="showCartPanel = false">
+        Browse Tours
+      </button>
+    </div>
+
+    <div *ngFor="let item of cart?.items" class="cart-panel-item">
+      <div class="cart-item-info">
+        <mat-icon class="cart-item-icon">{{ item.bundleId ? 'inventory_2' : 'tour' }}</mat-icon>
+        <div class="cart-item-details">
+          <span class="cart-item-name">{{ item.tourName }}</span>
+          <span class="cart-item-price">{{ item.price | number:'1.2-2' }} AC</span>
+        </div>
+      </div>
+      <button mat-icon-button class="cart-remove-btn" (click)="removeCartItem(item)" matTooltip="Remove">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="cart-panel-footer" *ngIf="cart && cart.items.length > 0">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong>{{ cart.totalPrice | number:'1.2-2' }} AC</strong>
+    </div>
+    <button mat-raised-button class="cart-checkout-btn" (click)="openCheckout()">
+      <mat-icon>shopping_cart_checkout</mat-icon>
+      Checkout
     </button>
   </div>
 </div>

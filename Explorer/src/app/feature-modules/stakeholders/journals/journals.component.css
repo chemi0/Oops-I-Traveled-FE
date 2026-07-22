@@ -1,9 +1,15 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
 .journals-container{
   max-width: 100%;
   margin: 0;
-  padding: 0;
+  padding: 120px 24px 48px;
   min-height: 100vh;
-  background-color: #e3e8ef;
+  background-color: var(--color-bg-main);
 }
 
 .header-section {
@@ -12,15 +18,15 @@
 }
 
 .header-section h1 {
-  color: #333;
+  color: var(--color-text-main);
   margin: 0 0 5px 0;
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 700;
   text-align: left;
 }
 
 .subtitle {
-  color: #666;
+  color: var(--color-text-secondary);
   font-size: 14px;
   margin: 0;
   padding-left: 0;
@@ -29,7 +35,7 @@
 
 hr {
   border: none;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--color-border-soft);
   margin: 20px 0;
 }
 
@@ -39,17 +45,17 @@ hr {
 }
 
 .btn-add {
-  background: #2f80ed;
+  background: var(--color-accent);
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 10px 18px;
   font-weight: 700;
   font-size: 14px;
   cursor: pointer;
 }
 .btn-add:hover {
-  filter: brightness(0.95);
+  background: var(--color-accent-hover);
 }
 
 /* VERTIKALNA LISTA */
@@ -62,17 +68,17 @@ hr {
 
 /* kartica */
 .journal-card {
-  border: 1px solid #e6e6e6;
-  border-radius: 12px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
   padding: 14px;
-  background: #fff;
+  background: var(--color-bg-card);
   cursor: pointer;
   transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
 .journal-card:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-medium);
 }
 
 .card-top {
@@ -86,18 +92,19 @@ hr {
   font-weight: 700;
   font-size: 18px;
   line-height: 1.2;
+  color: var(--color-text-main);
 }
 
 .meta {
   margin-top: 10px;
   display: flex;
   justify-content: space-between;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .hint {
   margin-top: 8px;
-  color: #999;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
@@ -109,36 +116,37 @@ hr {
   font-weight: 700;
 }
 .badge.draft {
-  background: #fff3cd;
-  color: #856404;
+  background: rgba(255, 152, 0, 0.1);
+  color: #ef6c00;
 }
 .badge.finished {
-  background: #d1ecf1;
-  color: #0c5460;
+  background: rgba(77, 101, 255, 0.1);
+  color: #3a52e0;
 }
 .badge.published {
-  background: #d4edda;
-  color: #155724;
+  background: rgba(76, 175, 80, 0.1);
+  color: #2e7d32;
 }
 
 .publish-note{
   margin-top: 10px;
   padding: 10px 12px;
-  border-radius: 10px;
-  background: #fff3cd;
-  border: 1px solid #ffe08a;
-  color: #856404;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 152, 0, 0.08);
+  border: 1px solid rgba(255, 152, 0, 0.2);
+  color: #ef6c00;
   font-size: 13px;
 }
 
 .btn-publish{
   margin-top: 8px;
   padding: 8px 12px;
-  border-radius: 10px;
-  border: 1px solid #ffe08a;
-  background: #fff3cd;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 152, 0, 0.2);
+  background: rgba(255, 152, 0, 0.08);
   cursor: pointer;
   font-weight: 700;
+  color: #ef6c00;
 }
 .btn-publish:hover{
   filter: brightness(0.97);
@@ -147,13 +155,25 @@ hr {
   margin: 16px 20px 8px 20px;
   font-weight: 700;
   padding-left: 0;
+  color: var(--color-text-main);
 }
 
 .visited-map {
   height: 360px;
   max-width: 1200px;
   margin: 0 auto 18px auto;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   padding: 0 20px;
+}
+
+@media (max-width: 768px) {
+  .journals-container {
+    padding: 80px 16px 32px;
+  }
+
+  .visited-map {
+    height: 250px;
+    padding: 0 12px;
+  }
 }

@@ -4,6 +4,7 @@ import { TourService } from '../tour-authoring.service';
 import { Tour } from '../model/tour.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { ShoppingCartService } from '../../shopping-cart/services/shopping-cart.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import * as L from 'leaflet';
 import { TransportType } from '../model/transport-time.model';
 import { StakeholdersService } from '../../stakeholders/stakeholders.service';
@@ -29,7 +30,8 @@ export class TourDetailsComponent implements OnInit {
     private tourService: TourService,
     private authService: AuthService,
     private cartService: ShoppingCartService,
-    private stakeholdersService: StakeholdersService
+    private stakeholdersService: StakeholdersService,
+    private snackBar: MatSnackBar
   ) { }
 
   ngOnInit(): void {
@@ -98,12 +100,12 @@ export class TourDetailsComponent implements OnInit {
     this.cartService.addToCart(this.tour.id).subscribe({
       next: () => {
         this.addingToCart = false;
-        // Navigate to shopping cart page
-        this.router.navigate(['/shopping-cart']);
+        this.snackBar.open('Tour added to cart!', 'Close', { duration: 3000 });
       },
       error: (err) => {
         console.error('Error adding to cart:', err);
         this.addingToCart = false;
+        this.snackBar.open('Failed to add tour to cart.', 'Close', { duration: 3000 });
       }
     });
   }

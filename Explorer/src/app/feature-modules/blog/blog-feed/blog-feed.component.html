@@ -1,70 +1,111 @@
-<div class="blog-list-container">
-  <div class="header-section">
-    <h1>Blogs</h1>
-    <p class="subtitle">Explore and discover blogs from our community</p>
-  </div>
-  <hr>
-
-  <div class="filters-section">
-    <h3>Filters</h3>
-    <div class="filter-section">
-    <span>Filter by Status:</span>
-    <input type="radio" 
-           name="statusFilter" 
-           value="null" 
-           (click)="changeFilter('All')"/>
-    <span class="status-badge status-draft">All</span>
-    <input type="radio"
-           name="statusFilter"
-           value="Active" 
-           (click)="changeFilter('Active')" />
-    <span class="status-badge status-active">Active</span>
-    <input type="radio" 
-           name="statusFilter" 
-           value="Famous" 
-           (click)="changeFilter('Famous')" />
-    <span class="status-badge status-famous">Famous</span>
+<div class="blog-feed-page">
+  <div class="feed-header">
+    <div class="feed-header-content">
+      <h1>Blog</h1>
+      <p class="feed-tagline">Stories, guides and insights from our community of explorers</p>
     </div>
   </div>
 
-  <div *ngIf="blogs.length === 0" class="no-blogs">
-    <p>No blogs to show.</p>
+  <div class="feed-toolbar">
+    <div class="filter-chips">
+      <button class="filter-chip" [class.active]="selectedFilter === 'All'" (click)="changeFilter('All')">
+        All Posts
+      </button>
+      <button class="filter-chip" [class.active]="selectedFilter === 'Active'" (click)="changeFilter('Active')">
+        Active
+      </button>
+      <button class="filter-chip" [class.active]="selectedFilter === 'Famous'" (click)="changeFilter('Famous')">
+        Popular
+      </button>
+    </div>
+    <span class="post-count" *ngIf="blogs.length > 0">{{ blogs.length }} {{ blogs.length === 1 ? 'post' : 'posts' }}</span>
   </div>
 
-  <div class="blog-cards">
-    <div *ngFor="let blog of blogs"
-         class="blog-card"
-         (click)="openDetails(blog)">
-      <div class="blog-header">
-        <h2>{{ blog.title }}</h2>
-        <span class="blog-date">{{ blog.creationDate | date:'medium' }}</span>
-      </div>
+  <div *ngIf="blogs.length === 0" class="empty-state">
+    <div class="empty-icon">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+      </svg>
+    </div>
+    <h3>No posts yet</h3>
+    <p>Check back later for new stories from our community.</p>
+  </div>
 
-      <div class="blog-images" *ngIf="blog.images && blog.images.length > 0">
-        <img *ngFor="let image of blog.images"
-             [src]="image"
+  <!-- Featured post (first post gets hero treatment) -->
+  <div class="featured-post" *ngIf="blogs.length > 0" (click)="openDetails(blogs[0])">
+    <div class="featured-image">
+      <img *ngIf="blogs[0].images && blogs[0].images.length > 0"
+           [src]="blogs[0].images[0]"
+           [alt]="blogs[0].title" />
+      <div class="featured-image-placeholder" *ngIf="!blogs[0].images || blogs[0].images.length === 0">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </div>
+      <div class="featured-overlay">
+        <span class="featured-label">Featured</span>
+      </div>
+    </div>
+    <div class="featured-content">
+      <div class="post-meta-row">
+        <span class="status-pill"
+              [ngClass]="{
+                'status-active': blogs[0].status === BlogStatus.Active || blogs[0].status.toString() === 'Active',
+                'status-famous': blogs[0].status === BlogStatus.Famous || blogs[0].status.toString() === 'Famous',
+                'status-published': blogs[0].status === BlogStatus.Published || blogs[0].status.toString() === 'Published'
+              }">
+          {{ blogs[0].status }}
+        </span>
+        <span class="post-date">{{ blogs[0].creationDate | date:'MMM d, y' }}</span>
+        <span class="reading-time">{{ getReadingTime(blogs[0]) }} min read</span>
+      </div>
+      <h2 class="featured-title">{{ blogs[0].title }}</h2>
+      <div class="featured-excerpt" [innerHtml]="blogs[0].htmlDescription"></div>
+      <span class="read-more">Read article <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+    </div>
+  </div>
+
+  <!-- Blog card grid (remaining posts) -->
+  <div class="blog-grid" *ngIf="blogs.length > 1">
+    <article *ngFor="let blog of blogs | slice:1"
+             class="blog-card"
+             (click)="openDetails(blog)">
+      <div class="card-image">
+        <img *ngIf="blog.images && blog.images.length > 0"
+             [src]="blog.images[0]"
              [alt]="blog.title" />
+        <div class="card-image-placeholder" *ngIf="!blog.images || blog.images.length === 0">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
       </div>
-
-      <div class="blog-description" [innerHtml]="blog.htmlDescription">
+      <div class="card-body">
+        <div class="post-meta-row">
+          <span class="status-pill"
+                [ngClass]="{
+                  'status-active': blog.status === BlogStatus.Active || blog.status.toString() === 'Active',
+                  'status-famous': blog.status === BlogStatus.Famous || blog.status.toString() === 'Famous',
+                  'status-published': blog.status === BlogStatus.Published || blog.status.toString() === 'Published',
+                  'status-draft': blog.status === BlogStatus.Draft || blog.status.toString() === 'Draft',
+                  'status-archived': blog.status === BlogStatus.Archived || blog.status.toString() === 'Archived',
+                  'status-closed': blog.status === BlogStatus.Closed || blog.status.toString() === 'Closed'
+                }">
+            {{ blog.status }}
+          </span>
+          <span class="post-date">{{ blog.creationDate | date:'MMM d, y' }}</span>
+        </div>
+        <h3 class="card-title">{{ blog.title }}</h3>
+        <div class="card-excerpt" [innerHtml]="blog.htmlDescription"></div>
+        <div class="card-footer">
+          <span class="reading-time">{{ getReadingTime(blog) }} min read</span>
+          <span class="read-more-link">Read more</span>
+        </div>
       </div>
-
-      <div class="blog-footer">
-        <span class="status-badge"[ngClass]="{
-            'status-draft': blog.status === BlogStatus.Draft || blog.status.toString() === 'Draft',
-            'status-published': blog.status === BlogStatus.Published || blog.status.toString() === 'Published',
-            'status-archived': blog.status === BlogStatus.Archived || blog.status.toString() === 'Archived',
-            'status-closed': blog.status === BlogStatus.Closed || blog.status.toString() === 'Closed',
-            'status-active': blog.status === BlogStatus.Active || blog.status.toString() === 'Active',
-            'status-famous': blog.status === BlogStatus.Famous || blog.status.toString() === 'Famous'
-          }">
-          {{ blog.status }}
-        </span>
-
-        <span class="last-modified" *ngIf="blog.lastModifiedDate">
-          Last edited: {{ blog.lastModifiedDate | date:'medium' }}
-        </span>
-      </div>
-    </div>
+    </article>
   </div>
 </div>

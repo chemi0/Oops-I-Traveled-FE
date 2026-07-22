@@ -1,17 +1,43 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
 .messaging-container {
   display: flex;
-  height: calc(100vh - 70px);
+  height: calc(100vh - 120px);
+  margin-top: 120px;
 }
 
 .left-panel {
   width: 35%;
-  border-right: 1px solid #ddd;
+  border-right: 1px solid var(--color-border-soft);
   padding: 20px;
-  background: #fafafa;
+  background: var(--color-bg-muted);
 }
 
 .right-panel {
   width: 65%;
   padding: 20px;
   overflow-y: auto;
+  background: var(--color-bg-card);
+}
+
+@media (max-width: 768px) {
+  .messaging-container {
+    flex-direction: column;
+    height: auto;
+    margin-top: 80px;
+  }
+
+  .left-panel {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border-soft);
+  }
+
+  .right-panel {
+    width: 100%;
+  }
 }

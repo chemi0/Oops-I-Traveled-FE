@@ -2,42 +2,56 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root',
 })
 export class ThemeService {
-    private darkMode = new BehaviorSubject<boolean>(this.getInitialTheme());
-    isDarkMode$ = this.darkMode.asObservable();
+  private readonly THEME_KEY = 'explorer-theme';
+  private isDarkSubject = new BehaviorSubject<boolean>(this.loadTheme());
 
-    constructor() {
-        this.applyTheme(this.darkMode.value);
-    }
+  isDark$ = this.isDarkSubject.asObservable();
+  isDarkMode$ = this.isDark$; // Alias for compatibility
 
-    private getInitialTheme(): boolean {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-            return savedTheme === 'dark';
-        }
-        return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
+  constructor() {
+    this.applyTheme(this.isDarkSubject.value);
+  }
 
-    toggleTheme(): void {
-        const newMode = !this.darkMode.value;
-        this.darkMode.next(newMode);
-        localStorage.setItem('theme', newMode ? 'dark' : 'light');
-        this.applyTheme(newMode);
-    }
+  toggle(): void {
+    const newValue = !this.isDarkSubject.value;
+    this.isDarkSubject.next(newValue);
+    this.applyTheme(newValue);
+    localStorage.setItem(this.THEME_KEY, newValue ? 'dark' : 'light');
+  }
 
-    private applyTheme(isDark: boolean): void {
-        if (isDark) {
-            document.body.classList.add('dark-theme');
-            document.body.classList.remove('light-theme');
-        } else {
-            document.body.classList.add('light-theme');
-            document.body.classList.remove('dark-theme');
-        }
-    }
+  toggleTheme(): void {
+    // Alias for compatibility with development version
+    this.toggle();
+  }
 
-    get isDarkMode(): boolean {
-        return this.darkMode.value;
+  get isDark(): boolean {
+    return this.isDarkSubject.value;
+  }
+
+  get isDarkMode(): boolean {
+    // Alias for compatibility with development version
+    return this.isDark;
+  }
+
+  private loadTheme(): boolean {
+    // Check both keys for compatibility
+    const saved = localStorage.getItem(this.THEME_KEY) || localStorage.getItem('theme');
+    if (saved) {
+      return saved === 'dark';
     }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  private applyTheme(isDark: boolean): void {
+    if (isDark) {
+      document.body.classList.add('dark-theme');
+      document.body.classList.remove('light-theme');
+    } else {
+      document.body.classList.add('light-theme');
+      document.body.classList.remove('dark-theme');
+    }
+  }
 }

@@ -1,8 +1,14 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
 /* Tours Container */
 .tours-container {
-  padding: var(--space-lg);
+  padding: 120px var(--space-lg) var(--space-lg);
   width: 100%;
-  height: calc(100vh - 100px);
+  height: calc(100vh);
   margin: 0;
   display: flex;
   flex-direction: row;
@@ -17,8 +23,8 @@
 }
 
 .header{
-  height: 105px;
-  margin-top: 50px;
+  height: auto;
+  margin-top: 0;
 }
 
 /* Progress Bar */
@@ -45,8 +51,8 @@
   justify-content: center;
   font-weight: 600;
   font-size: 16px;
-  transition: all 0.3s ease;
-  border: 2px solid var(--color-border-light);
+  transition: all var(--transition-base) ease;
+  border: 2px solid var(--color-border-soft);
   color: var(--color-text-secondary);
 }
 
@@ -57,14 +63,14 @@
   color: white;
 }
 
-/* Active state: success outline with grey fill */
+/* Active state: accent outline with muted fill */
 .progress-step.active .step-circle {
   background-color: var(--color-bg-muted);
   border: 2px solid var(--color-accent);
   color: var(--color-text-main);
 }
 
-/* Completed state: success with white checkmark */
+/* Completed state: accent with white checkmark */
 .progress-step.completed .step-circle {
   background-color: var(--color-accent);
   border: 2px solid var(--color-accent);
@@ -82,7 +88,7 @@
 .progress-line {
   width: 120px;
   height: 2px;
-  background-color: var(--color-border-light);
+  background-color: var(--color-border-soft);
   margin: 0 var(--space-md);
   position: relative;
   top: -15px;
@@ -172,7 +178,7 @@ mat-chip {
 }
 
 ::ng-deep .error-snackbar {
-  background-color: var(--color-accent);
+  background-color: var(--color-error, #f44336);
   color: white;
 }
 
@@ -210,48 +216,47 @@ button mat-icon {
   .two-columns {
     grid-template-columns: 1fr;
   }
-  
+
   .tour-form {
     width: 100%;
     min-width: 100%;
     padding-right: 0;
     margin-bottom: var(--space-md);
   }
-  
+
   .map {
     width: 100%;
     min-height: 400px;
   }
-  
+
   .button-row {
     flex-direction: column;
   }
-  
+
   .button-row .left-buttons {
     flex-direction: column;
     width: 100%;
   }
-  
+
   .button-row button {
     width: 100%;
   }
-  
+
   .progress-line {
     width: 60px;
   }
-  
+
   .step-circle {
     width: 32px;
     height: 32px;
     font-size: 14px;
   }
-  
+
   .step-label {
     font-size: 12px;
   }
-  
+
   .next_btn {
     margin-left: auto;
   }
 }
-

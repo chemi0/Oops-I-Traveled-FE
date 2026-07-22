@@ -1,26 +1,23 @@
 :host {
   display: block;
-  color: var(--color-text-main);
+  min-height: 100vh;
+  background: var(--color-bg-main);
 }
 
 .sale-form-container {
-  padding: var(--space-xl);
+  padding: 120px 24px 48px;
   max-width: 800px;
   margin: 0 auto;
-  color: var(--color-text-main);
 }
 
 mat-card {
-  padding: var(--space-lg);
-  background: var(--color-bg-card);
-  color: var(--color-text-main);
+  padding: 20px;
 }
 
 mat-card-title {
-  font-size: var(--font-size-xl);
-  margin-bottom: var(--space-lg);
+  font-size: 28px;
+  margin-bottom: 20px;
   color: var(--color-text-main);
-  font-family: var(--font-family-headings);
 }
 
 .loading-container {
@@ -30,12 +27,12 @@ mat-card-title {
 }
 
 .form-row {
-  margin-bottom: var(--space-lg);
+  margin-bottom: 20px;
 }
 
 .date-row {
   display: flex;
-  gap: var(--space-lg);
+  gap: 20px;
 }
 
 .date-field {
@@ -49,14 +46,33 @@ mat-card-title {
 .form-actions {
   display: flex;
   justify-content: flex-end;
-  gap: var(--space-sm);
-  margin-top: var(--space-xl);
+  gap: 10px;
+  margin-top: 30px;
 }
 
 mat-form-field {
-  font-size: var(--font-size-sm);
+  font-size: 14px;
 }
 
 button {
   min-width: 120px;
+}
+
+@media (max-width: 768px) {
+  .sale-form-container {
+    padding: 80px 16px 32px;
+  }
+
+  .date-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
 }

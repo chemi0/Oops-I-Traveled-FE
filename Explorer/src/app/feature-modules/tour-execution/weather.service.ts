@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from 'src/env/environment';
 
 export interface WeatherHourDto {
   time: string;               // backend vraca DateTime -> JSON string
@@ -19,8 +20,7 @@ export interface WeatherForecastResponseDto {
 
 @Injectable({ providedIn: 'root' })
 export class WeatherService {
-  // prilagodi base URL ako imaš environment.apiHost
-  private baseUrl = 'https://localhost:44333';
+  private baseUrl = environment.apiHost.replace('/api/', '');
 
   constructor(private http: HttpClient) {}
 

@@ -1,9 +1,15 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
 #equipment-management {
     margin: 0;
-    padding: 0;
+    padding: 120px 24px 48px;
     max-width: 100%;
     min-height: 100vh;
-    background-color: #e3e8ef;
+    background-color: var(--color-bg-main);
 }
 
 .equipment-section {
@@ -16,15 +22,15 @@
 }
 
 .header-section h1 {
-    color: #333;
+    color: var(--color-text-main);
     margin: 0 0 5px 0;
     font-size: 28px;
-    font-weight: 600;
+    font-weight: 700;
     text-align: left;
 }
 
 .subtitle {
-    color: #666;
+    color: var(--color-text-secondary);
     font-size: 14px;
     margin: 0;
     padding-left: 0;
@@ -33,7 +39,7 @@
 
 hr {
     border: none;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid var(--color-border-soft);
     margin: 20px 0;
 }
 
@@ -46,24 +52,24 @@ hr {
 }
 
 .equipment-card {
-    border: 2px solid #e0e0e0;
-    border-radius: 8px;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-md);
     padding: 20px;
     cursor: pointer;
     transition: all 0.3s ease;
-    background-color: #fff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: var(--color-bg-card);
+    box-shadow: var(--shadow-soft);
 }
 
 .equipment-card:hover {
-    border-color: #3f51b5;
-    box-shadow: 0 4px 8px rgba(63, 81, 181, 0.2);
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-medium);
     transform: translateY(-2px);
 }
 
 .equipment-card.selected {
-    border-color: #4caf50;
-    background-color: #f1f8e9;
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
 }
 
 .equipment-header {
@@ -75,20 +81,20 @@ hr {
 
 .equipment-header h3 {
     margin: 0;
-    color: #333;
+    color: var(--color-text-main);
     font-size: 18px;
 }
 
 .selected-icon {
-    color: #4caf50;
+    color: var(--color-accent);
 }
 
 .unselected-icon {
-    color: #ccc;
+    color: var(--color-text-secondary);
 }
 
 .equipment-description {
-    color: #666;
+    color: var(--color-text-secondary);
     font-size: 14px;
     margin: 10px 0;
     line-height: 1.4;
@@ -99,19 +105,19 @@ hr {
 }
 
 .status-owned {
-    background-color: #4caf50;
+    background-color: var(--color-accent);
     color: white;
     padding: 4px 12px;
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
     font-size: 12px;
     font-weight: bold;
 }
 
 .status-available {
-    background-color: #3f51b5;
-    color: white;
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
     padding: 4px 12px;
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
     font-size: 12px;
     font-weight: bold;
 }
@@ -121,15 +127,15 @@ hr {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.9em;
-    font-family: sans-serif;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
-    border-radius: 8px;
+    font-family: inherit;
+    box-shadow: var(--shadow-medium);
+    border-radius: var(--radius-md);
     overflow: hidden;
 }
 
 .equipment-table thead tr {
-    background-color: #3f51b5;
-    color: #ffffff;
+    background-color: var(--color-bg-muted);
+    color: var(--color-text-main);
     text-align: left;
 }
 
@@ -139,31 +145,31 @@ hr {
 }
 
 .equipment-table tbody tr {
-    border-bottom: 1px solid #dddddd;
+    border-bottom: 1px solid var(--color-border-soft);
     transition: background-color 0.2s ease;
 }
 
 .equipment-table tbody tr:nth-of-type(even) {
-    background-color: #f8f9fa;
+    background-color: var(--color-bg-main);
 }
 
 .equipment-table tbody tr:hover {
-    background-color: #e3f2fd;
+    background-color: var(--color-accent-soft);
 }
 
 .equipment-table tbody tr:last-of-type {
-    border-bottom: 2px solid #3f51b5;
+    border-bottom: 2px solid var(--color-accent);
 }
 
 /* No Data Styles */
 .no-data {
     text-align: center;
-    color: #999;
+    color: var(--color-text-secondary);
     font-style: italic;
     padding: 40px 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    border: 2px dashed #ddd;
+    background-color: var(--color-bg-muted);
+    border-radius: var(--radius-md);
+    border: 2px dashed var(--color-border-soft);
 }
 
 /* Responsive Design */
@@ -171,15 +177,15 @@ hr {
     #equipment-management {
         margin: 10px;
     }
-    
+
     .equipment-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .equipment-table {
         font-size: 0.8em;
     }
-    
+
     .equipment-table th,
     .equipment-table td {
         padding: 10px 8px;

@@ -1,27 +1,70 @@
-<form [formGroup]="registrationForm" (ngSubmit)="register()">
-    <div>
-        <mat-form-field>
-            <mat-label>Name</mat-label>
-            <input matInput formControlName="name" type="text"/>
-        </mat-form-field>
-        <mat-form-field>
-            <mat-label>Surname</mat-label>
-            <input matInput formControlName="surname" type="text"/>
-        </mat-form-field>
-        <mat-form-field>
-            <mat-label>Username</mat-label>
-            <input matInput formControlName="username" type="text"/>
-        </mat-form-field>
-        <mat-form-field>
-            <mat-label>Email</mat-label>
-            <input matInput formControlName="email" type="text"/>
-        </mat-form-field>
-        <mat-form-field>
-            <mat-label>Password</mat-label>
-            <input matInput formControlName="password" type="password"/>
-        </mat-form-field>
-    <button color="primary" type="submit" mat-raised-button>Register</button>
+<div class="auth-page">
+  <!-- Left: Brand Panel -->
+  <div class="auth-brand-panel">
+    <div class="auth-brand-content">
+      <img src="assets/images/oops-logo.png" alt="Oops! I traveled" class="auth-brand-logo-img" />
+      <h1 class="auth-brand-headline">Create your account</h1>
+      <p class="auth-brand-subtitle">
+        Join thousands of travelers exploring the world. Your next adventure starts here.
+      </p>
+      <div class="auth-brand-badges">
+        <div class="auth-badge">
+          <mat-icon>map</mat-icon>
+          <span><span class="auth-badge-value">50+</span> Destinations</span>
+        </div>
+        <div class="auth-badge">
+          <mat-icon>star</mat-icon>
+          <span><span class="auth-badge-value">4.9</span> Rating</span>
+        </div>
+      </div>
     </div>
-</form>
+  </div>
 
+  <!-- Right: Form Panel -->
+  <div class="auth-form-panel">
+    <div class="auth-form-wrapper">
+      <h1>Create your account</h1>
+      <p class="auth-subtitle">Start exploring the world today</p>
 
+      <form [formGroup]="registrationForm" (ngSubmit)="register()">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name" type="text" placeholder="First name"/>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Surname</mat-label>
+            <input matInput formControlName="surname" type="text" placeholder="Last name"/>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Username</mat-label>
+          <mat-icon matPrefix>person_outline</mat-icon>
+          <input matInput formControlName="username" type="text" placeholder="Choose a username"/>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input matInput formControlName="email" type="email" placeholder="your@email.com"/>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock_outline</mat-icon>
+          <input matInput formControlName="password" type="password" placeholder="Create a password"/>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" class="auth-submit-btn">
+          Create Account
+        </button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account?<a routerLink="/login">Sign In</a>
+      </p>
+    </div>
+  </div>
+</div>

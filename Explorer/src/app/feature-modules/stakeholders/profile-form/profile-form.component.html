@@ -1,5 +1,5 @@
 <form [formGroup]="profileForm" class="flex-col">
-    <div class="avatar-upload-minimal" style="text-align: center; margin-bottom: var(--space-md);">
+    <div class="avatar-upload-minimal">
         <button mat-stroked-button color="primary" type="button" (click)="fileInput.click()">
             <mat-icon>photo_camera</mat-icon>
             Change Photo
@@ -7,40 +7,40 @@
         <input type="file" #fileInput style="display:none" accept="image/*" (change)="onImageSelected($event)">
     </div>
 
-    <div class="form-row-minimal" style="display: flex; gap: var(--space-md);">
-        <mat-form-field appearance="fill" style="flex: 1;">
+    <div class="form-row-minimal">
+        <mat-form-field appearance="outline">
             <mat-label>First Name</mat-label>
             <input matInput formControlName="name" />
         </mat-form-field>
 
-        <mat-form-field appearance="fill" style="flex: 1;">
+        <mat-form-field appearance="outline">
             <mat-label>Last Name</mat-label>
             <input matInput formControlName="surname" />
         </mat-form-field>
     </div>
 
-    <mat-form-field appearance="fill" class="full-width">
+    <mat-form-field appearance="outline" class="full-width">
         <mat-label>Email Address</mat-label>
         <input matInput formControlName="email" type="email" />
     </mat-form-field>
 
-    <mat-form-field appearance="fill" class="full-width">
+    <mat-form-field appearance="outline" class="full-width">
         <mat-label>Biography</mat-label>
         <textarea matInput formControlName="biography" rows="4"></textarea>
     </mat-form-field>
 
-    <mat-form-field appearance="fill" class="full-width">
+    <mat-form-field appearance="outline" class="full-width">
         <mat-label>Signature / Quote</mat-label>
         <input matInput formControlName="quote" />
     </mat-form-field>
 
-    <div class="form-actions-minimal" style="display: flex; gap: var(--space-md); margin-top: var(--space-md);">
-        <button mat-flat-button color="primary" class="btn-primary" style="flex: 1;" (click)="updateProfile()">
+    <div class="form-actions-minimal">
+        <button mat-flat-button color="primary" class="btn-primary" (click)="updateProfile()">
             Save Profile
         </button>
     </div>
 
-    <mat-error *ngIf="error" style="text-align: center; margin-top: var(--space-sm);">
+    <mat-error *ngIf="error" class="form-error-message">
         Please check your info.
     </mat-error>
 </form>

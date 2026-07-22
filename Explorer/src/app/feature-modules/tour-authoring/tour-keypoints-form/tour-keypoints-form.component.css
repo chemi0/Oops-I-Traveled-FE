@@ -5,7 +5,7 @@
   padding: var(--space-xs);
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-sm);
-  background-color: var(--color-bg-card);
+  background-color: var(--color-bg-muted);
 }
 
 .title {
@@ -72,7 +72,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--color-bg-card);
+  background-color: var(--color-bg-muted);
 }
 
 /* Form */
@@ -81,7 +81,7 @@ form {
   flex-direction: column;
   justify-content: space-between;
   overflow-y: scroll;
-  padding: var(--space-xs)  
+  padding: var(--space-xs)
 }
 
 form > * {
@@ -90,7 +90,7 @@ form > * {
 
 .explanation {
   margin: var(--space-sm) 0 var(--space-sm) var(--space-md);
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 /* Action Buttons */
@@ -132,40 +132,68 @@ form > * {
 
 /* Challenge Section */
 .challenge-section {
-  margin-top: var(--space-lg);
-  padding: var(--space-md);
-  border: 2px solid var(--color-primary);
-  border-radius: var(--radius-md);
+  margin-top: 20px;
+  padding: 16px;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-lg);
 }
 
 .challenge-header {
   display: flex;
   align-items: center;
-  margin-bottom: var(--space-md);
+  margin-bottom: 15px;
 }
 
-.challenge-header mat-icon {
-  margin-right: var(--space-sm);
-  color: var(--color-primary);
+.challenge-icon {
+  margin-right: 10px;
+  color: var(--color-accent);
+}
+
+.challenge-title {
+  margin: 0;
 }
 
 .challenge-info-box {
-  background-color: rgba(108, 99, 255, 0.08);
-  padding: var(--space-sm);
-  border-radius: var(--radius-md);
-  margin-bottom: var(--space-sm);
+  background: var(--color-accent-soft);
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
 }
 
-.challenge-info-box p {
+.challenge-info-highlight {
   margin: 0;
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
-.challenge-info-box p + p {
-  margin-top: var(--space-xs);
-  color: var(--color-text-main);
+.challenge-info-detail {
+  margin: 5px 0 0 0;
 }
 
 .challenge-checkbox {
-  margin-bottom: var(--space-md);
+  margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+  .keypoints-container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .keypoint-list {
+    width: 100%;
+    max-height: 200px;
+  }
+
+  .keypoint-info {
+    width: 100%;
+  }
+
+  .action-buttons {
+    width: 100%;
+  }
+
+  .image-preview {
+    width: 150px;
+    height: 110px;
+  }
 }

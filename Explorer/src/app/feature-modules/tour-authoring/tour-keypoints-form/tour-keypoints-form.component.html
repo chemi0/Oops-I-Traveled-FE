@@ -9,7 +9,7 @@
       <div *ngFor="let keypoint of tour?.keypoints; let isLast = last" (click)="selectKeypoint(keypoint)" class="keypoint-item">
         <div class="keypoint-list-item">  
           <span class="keypoint-item__title">{{keypoint.title}}</span>
-          <button *ngIf="isLast" mat-icon-button color="warn" matTooltip="Delete" (click)="onDelete(keypoint.id); $event.stopPropagation()">
+          <button *ngIf="isLast" mat-icon-button color="warn" matTooltip="Delete" (click)="onDelete(keypoint.id)">
             <mat-icon>delete</mat-icon>
           </button>
         </div>
@@ -83,15 +83,15 @@
         <!-- Challenge Section -->
         <div class="challenge-section">
           <div class="challenge-header">
-            <mat-icon>emoji_events</mat-icon>
-            <h3>Challenge</h3>
+            <mat-icon class="challenge-icon">emoji_events</mat-icon>
+            <h3 class="challenge-title">Challenge</h3>
           </div>
 
           <!-- Show existing challenge info in view mode -->
           <div *ngIf="formMode === 'view' && existingKeypointHasChallenge" class="challenge-info-box">
-            <p><strong>This keypoint has a challenge!</strong></p>
-            <p><strong>Title:</strong> {{keypointForm.value.challengeTitle}}</p>
-            <p><strong>XP:</strong> {{keypointForm.value.challengeXp}}</p>
+            <p class="challenge-info-highlight"><strong>This keypoint has a challenge!</strong></p>
+            <p class="challenge-info-detail"><strong>Title:</strong> {{keypointForm.value.challengeTitle}}</p>
+            <p class="challenge-info-detail"><strong>XP:</strong> {{keypointForm.value.challengeXp}}</p>
           </div>
 
           <mat-checkbox

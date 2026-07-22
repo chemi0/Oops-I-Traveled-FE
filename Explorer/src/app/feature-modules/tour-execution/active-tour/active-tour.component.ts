@@ -15,6 +15,7 @@ import { StakeholdersService } from '../../stakeholders/stakeholders.service';
 import { Profile } from '../../stakeholders/model/profile.model';
 import { Tour } from '../../tour-authoring/model/tour.model';
 import { MapMarker } from '../../tour-authoring/model/map-marker.model';
+import { transformImageUrl } from 'src/app/shared/url-helper';
 
 enum KeypointState {
   NOT_REACHED,
@@ -36,9 +37,9 @@ export enum FacilityCategory {
 }
 
 export enum EstimatedPrice {
-  $ = 0,
-  $$ = 2,
-  $$$ = 3
+  Low = 0,
+  Mid = 2,
+  High = 3
 }
 
 @Component({
@@ -119,6 +120,10 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
 
   get keypointUnlocked(): boolean {
     return this.keypointState === KeypointState.UNLOCKED;
+  }
+
+  get touristMarkerUrl(): string | undefined {
+    return this.touristMarker?.imageUrl ? transformImageUrl(this.touristMarker.imageUrl) : undefined;
   }
 
   constructor(
@@ -718,7 +723,7 @@ export class ActiveTourComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   getEstimatedPrice(category: number): string {
-    return EstimatedPrice[category] || '$';
+    return EstimatedPrice[category] || 'Low';
   }
 
   closeDetails(): void {

@@ -7,10 +7,13 @@ import {
   Notification,
   NotificationType,
 } from '../../stakeholders/notifications/notifications.component';
+import { ThemeService } from 'src/app/infrastructure/theme/theme.service';
+import { ShoppingCartService } from '../../shopping-cart/services/shopping-cart.service';
+import { ShoppingCart } from '../../shopping-cart/models/shopping-cart.model';
+import { CheckoutDialogComponent } from '../../shopping-cart/components/checkout-dialog/checkout-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 import { interval, Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
-
-import { ThemeService } from 'src/app/infrastructure/theme/theme.service';
 
 @Component({
   selector: 'xp-navbar',
@@ -23,33 +26,48 @@ export class NavbarComponent implements OnInit, OnDestroy {
   unreadNotifications: Notification[] = [];
   unreadCount: number = 0;
   showNotificationPanel: boolean = false;
+  showCartPanel: boolean = false;
+  cart: ShoppingCart | null = null;
+  cartItemCount: number = 0;
+  mobileMenuOpen = false;
   private pollingSubscription?: Subscription;
   private routerSubscription?: Subscription;
+
+  isDark = false;
 
   constructor(
     private authService: AuthService,
     private stakeholdersService: StakeholdersService,
     private router: Router,
-    public themeService: ThemeService
-  ) { }
-
-  toggleTheme(): void {
-    this.themeService.toggleTheme();
-  }
+    public themeService: ThemeService,
+    private cartService: ShoppingCartService,
+    private dialog: MatDialog
+  ) {}
 
   ngOnInit(): void {
+    this.themeService.isDark$.subscribe((isDark) => {
+      this.isDark = isDark;
+    });
+
     this.authService.user$.subscribe((user) => {
       this.user = user;
       // Only load notifications for tourist and author, NOT for admin
       if (this.isLoggedIn && this.isAuthorOrTourist) {
         this.loadUnreadNotifications();
         this.startNotificationPolling();
+        this.loadCart();
       }
+    });
+
+    this.cartService.cart$.subscribe((cart) => {
+      this.cart = cart;
+      this.cartItemCount = cart?.items?.length ?? 0;
     });
 
     this.routerSubscription = this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe(() => {
+        this.mobileMenuOpen = false;
         if (this.isLoggedIn && this.isAuthorOrTourist) {
           this.loadUnreadNotifications();
         }
@@ -73,16 +91,18 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.isOpen = false;
   }
 
-  // klik bilo gde van dropdown-a -> zatvori
   @HostListener('document:click')
   onDocumentClick(): void {
     this.isOpen = false;
+    this.showCartPanel = false;
+    this.mobileMenuOpen = false;
   }
 
-  // ESC -> zatvori
   @HostListener('document:keydown.escape')
   onEsc(): void {
     this.isOpen = false;
+    this.showCartPanel = false;
+    this.mobileMenuOpen = false;
   }
 
   loadUnreadNotifications(): void {
@@ -107,6 +127,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   toggleNotificationPanel(): void {
     this.showNotificationPanel = !this.showNotificationPanel;
+    this.showCartPanel = false;
   }
 
   openNotification(notification: Notification): void {
@@ -179,6 +200,40 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
     return notificationDate.toLocaleDateString();
   }
+  // Cart panel
+  loadCart(): void {
+    this.cartService.getCart().subscribe();
+  }
+
+  toggleCartPanel(): void {
+    this.showCartPanel = !this.showCartPanel;
+    this.showNotificationPanel = false;
+    if (this.showCartPanel) {
+      this.cartService.getCart().subscribe();
+    }
+  }
+
+  removeCartItem(item: any): void {
+    if (item.tourId) {
+      this.cartService.removeFromCart(item.tourId).subscribe({
+        next: () => this.cartService.getCart().subscribe()
+      });
+    } else if (item.bundleId) {
+      this.cartService.removeBundleFromCart(item.bundleId).subscribe({
+        next: () => this.cartService.getCart().subscribe()
+      });
+    }
+  }
+
+  openCheckout(): void {
+    if (!this.cart || this.cart.items.length === 0) return;
+    this.showCartPanel = false;
+    this.dialog.open(CheckoutDialogComponent, {
+      width: '560px',
+      data: { cart: this.cart },
+    });
+  }
+
   get isLoggedIn(): boolean {
     return !!this.user && this.user.username !== '';
   }
@@ -188,6 +243,14 @@ export class NavbarComponent implements OnInit, OnDestroy {
   get isAuthorOrTourist(): boolean {
     const r = (this.user?.role || '').toLowerCase();
     return r === 'author' || r === 'tourist';
+  }
+
+  toggleMobileMenu(): void {
+    this.mobileMenuOpen = !this.mobileMenuOpen;
+  }
+
+  toggleTheme(): void {
+    this.themeService.toggle();
   }
 
   onLogout(): void {

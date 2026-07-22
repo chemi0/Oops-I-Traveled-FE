@@ -3,42 +3,42 @@
     <h1>Map of all Encounters</h1>
   </div>
   <hr>
-  
-  <div style="display: flex; gap: 20px; padding: 0 20px 20px 20px; max-width: 1800px; margin: 0 auto;">
-    <div id="encounter-map" style="flex: 1; min-width: 0;">
-      <xp-map *ngIf="showMap && mapType === 'showWaypoints'" 
-            [mapType]="'showWaypoints'" 
-            [waypoints]="waypoints" 
-            [waypointNames]="encounterNames" 
-            [width]="'100%'" 
+
+  <div class="encounter-layout">
+    <div id="encounter-map" class="encounter-map-panel">
+      <xp-map *ngIf="showMap && mapType === 'showWaypoints'"
+            [mapType]="'showWaypoints'"
+            [waypoints]="waypoints"
+            [waypointNames]="encounterNames"
+            [width]="'100%'"
             [height]="'600px'"
             (markerClicked)="onMarkerClick($event)"></xp-map>
-    <xp-map *ngIf="showMap && mapType === 'default'" 
-            [mapType]="'default'" 
-            [width]="'100%'" 
+    <xp-map *ngIf="showMap && mapType === 'default'"
+            [mapType]="'default'"
+            [width]="'100%'"
             [height]="'600px'"></xp-map>
   </div>
 
   <!-- Encounter Details Panel -->
-  <mat-card *ngIf="selectedEncounter" style="width: 350px; height: fit-content;">
+  <mat-card *ngIf="selectedEncounter" class="encounter-sidebar">
     <mat-card-header>
       <mat-card-title>{{ selectedEncounter.title }}</mat-card-title>
       <mat-card-subtitle>{{ selectedEncounter.type }} Encounter</mat-card-subtitle>
     </mat-card-header>
-    
+
     <mat-card-content>
       <p><strong>Description:</strong></p>
       <p>{{ selectedEncounter.description }}</p>
-      
+
       <p><strong>XP Reward:</strong> {{ selectedEncounter.xp }}</p>
-      
-      <div *ngIf="selectedEncounter.type === 'Social'" style="margin-top: 10px; padding: 10px; background-color: #f5f5f5; border-radius: 4px;">
+
+      <div *ngIf="selectedEncounter.type === 'Social'" class="encounter-detail-box">
         <p><strong>Social Challenge:</strong></p>
         <p>Required people: {{ selectedEncounter.requiredPeopleCount }}</p>
         <p>Range: {{ selectedEncounter.range }}m</p>
       </div>
 
-      <div *ngIf="selectedEncounter.type === 'Misc'" style="margin-top: 10px; padding: 10px; background-color: #f5f5f5; border-radius: 4px;">
+      <div *ngIf="selectedEncounter.type === 'Misc'" class="encounter-detail-box">
         <p><strong>Miscellaneous Challenge:</strong></p>
         <p>Required tasks:</p>
         <ul>
@@ -46,43 +46,24 @@
         </ul>
       </div>
 
-      <div *ngIf="selectedEncounter.type === 'Location'" style="margin-top: 10px; padding: 10px; background-color: #f5f5f5; border-radius: 4px;">
-        <div *ngIf="selectedEncounter.imagePath" class="encounter-image">
-              <img [src]="'https://localhost:44333/' + selectedEncounter.imagePath" 
-                  [alt]="selectedEncounter.title" 
-                  class="encounter-img"
-                  onerror="this.style.display='none'">
-            </div>
-            <div class="location-encounter-details">
-              <p><mat-icon class="challenge-icon">emoji_events</mat-icon>
-                Hidden Location Challenge
-              </p>
-              
-              <div class="treasure-status searching">
-                <mat-icon>search</mat-icon>
-                <span>Search the area to find the hidden location...</span>
-              </div>
-            </div>
+      <div *ngIf="isAlreadyActivated" class="encounter-alert encounter-alert-info">
+        <mat-icon>info</mat-icon>
+        <span>You activated this encounter</span>
       </div>
 
-      <div *ngIf="isAlreadyActivated" style="margin-top: 15px; padding: 10px; background-color: #d1ecf1; border-radius: 4px;">
-        <mat-icon style="color: #0c5460; vertical-align: middle;">info</mat-icon>
-        <span style="color: #0c5460;"> You activated this encounter</span>
+      <div *ngIf="!isAlreadyActivated && !canActivate" class="encounter-alert encounter-alert-warning">
+        <mat-icon>warning</mat-icon>
+        <span>You are too far from this encounter to activate it.</span>
       </div>
 
-      <div *ngIf="!isAlreadyActivated && !canActivate" style="margin-top: 15px; padding: 10px; background-color: #fff3cd; border-radius: 4px;">
-        <mat-icon style="color: #856404; vertical-align: middle;">warning</mat-icon>
-        <span style="color: #856404;"> You are too far from this encounter to activate it.</span>
-      </div>
-
-      <div *ngIf="!isAlreadyActivated && canActivate" style="margin-top: 15px; padding: 10px; background-color: #d4edda; border-radius: 4px;">
-        <mat-icon style="color: #155724; vertical-align: middle;">check_circle</mat-icon>
-        <span style="color: #155724;"> You can activate this encounter!</span>
+      <div *ngIf="!isAlreadyActivated && canActivate" class="encounter-alert encounter-alert-success">
+        <mat-icon>check_circle</mat-icon>
+        <span>You can activate this encounter!</span>
       </div>
     </mat-card-content>
-    
+
     <mat-card-actions>
-      <button *ngIf="!isAlreadyActivated" mat-raised-button color="primary" 
+      <button *ngIf="!isAlreadyActivated" mat-raised-button color="primary"
               [disabled]="!canActivate"
               (click)="activateEncounter()">
         <mat-icon>play_arrow</mat-icon>

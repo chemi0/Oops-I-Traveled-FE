@@ -47,8 +47,8 @@
     <!-- Sticky Add to Cart Button -->
     <div class="sticky-action-bar" *ngIf="shouldShowAddToCart()">
       <div class="price-wrapper">
-        <span *ngIf="tour.isOnSale" class="old-price">${{ tour.price }}</span>
-        <span class="current-price">${{ getDiscountedPrice(tour) | number:'1.2-2' }}</span>
+        <span *ngIf="tour.isOnSale" class="old-price">{{ tour.price }} AC</span>
+        <span class="current-price">{{ getDiscountedPrice(tour) | number:'1.2-2' }} AC</span>
       </div>
       <button mat-raised-button color="primary" class="buy-btn" (click)="addToCart()" [disabled]="addingToCart">
         <mat-spinner *ngIf="addingToCart" diameter="20" class="btn-spinner"></mat-spinner>

@@ -92,6 +92,7 @@ export class TourExecutionService {
     );
   }
 
+
   // Get available tours for tourists (published and archived)
   getAvailableTours(): Observable<PagedResults<Tour>> {
     return this.http.get<PagedResults<Tour>>(

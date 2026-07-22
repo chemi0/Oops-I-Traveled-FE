@@ -25,13 +25,7 @@
   <hr>
 
   <div class="tracking-controls">
-    <div [style.padding]="'8px 16px'" 
-         [style.border-radius]="'16px'"
-         [style.display]="'inline-flex'"
-         [style.align-items]="'center'"
-         [style.gap]="'8px'"
-         [style.background-color]="isTracking ? '#1976d2' : '#e0e0e0'"
-         [style.color]="isTracking ? 'white' : '#666'">
+    <div class="tracking-status" [class.active]="isTracking" [class.inactive]="!isTracking">
       <mat-icon>{{ isTracking ? 'gps_fixed' : 'gps_off' }}</mat-icon>
       {{ isTracking ? 'Location Tracking Active' : 'Location Tracking Inactive' }}
     </div>
@@ -67,9 +61,9 @@
   <div class="encounters-grid">
     <mat-card *ngFor="let ae of activeEncounters" class="encounter-card" [style.border-left-color]="getStatusColor(ae)">
       <mat-card-header>
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
-          <mat-card-title class="encounter-title" [style.border-bottom-color]="getStatusColor(ae)" style="flex: 1;">{{ ae.encounterTitle }}</mat-card-title>
-          <div *ngIf="ae.encounterType != 'Location'" class="range-indicator" [class.in-range]="ae.isWithinRange" [class.out-of-range]="!ae.isWithinRange" style="margin-left: 15px; flex-shrink: 0;">
+        <div class="encounter-card-header">
+          <mat-card-title class="encounter-title" [style.border-bottom-color]="getStatusColor(ae)">{{ ae.encounterTitle }}</mat-card-title>
+          <div *ngIf="ae.encounterType != 'Location'" class="range-indicator range-indicator-inline" [class.in-range]="ae.isWithinRange" [class.out-of-range]="!ae.isWithinRange">
             <mat-icon>{{ ae.isWithinRange ? 'location_on' : 'location_off' }}</mat-icon>
             {{ ae.isWithinRange ? 'In Range' : 'Out of Range' }}
           </div>
@@ -77,9 +71,9 @@
       </mat-card-header>
 
       <mat-card-content>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <div class="encounter-meta">
           <span>{{ ae.encounterType }} Encounter</span>
-          <span style="font-weight: 500;">{{ ae.encounterXp }} XP</span>
+          <span class="xp-value">{{ ae.encounterXp }} XP</span>
         </div>
         <p>{{ ae.encounterDescription }}</p>
         <!-- Encounter Image Above Hints -->

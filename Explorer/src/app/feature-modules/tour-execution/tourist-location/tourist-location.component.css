@@ -1,9 +1,15 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
 .tourist-location-container {
     max-width: 100%;
     margin: 0;
-    padding: 0;
+    padding: 120px 24px 48px;
     min-height: 100vh;
-    background-color: #e3e8ef;
+    background-color: var(--color-bg-main);
 }
 
 .header-section {
@@ -12,21 +18,21 @@
 }
 
 .header-section h1 {
-    color: #333;
+    color: var(--color-text-main);
     margin: 0 0 5px 0;
     font-size: 28px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .subtitle {
-    color: #666;
+    color: var(--color-text-secondary);
     font-size: 14px;
     margin: 0;
 }
 
 hr {
     border: none;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid var(--color-border-soft);
     margin: 20px 0;
 }
 
@@ -37,9 +43,9 @@ hr {
 .map-container {
     height: 70vh;
     width: 100%;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-soft);
     margin-bottom: 20px;
 }
 

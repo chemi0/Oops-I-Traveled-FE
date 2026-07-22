@@ -1,23 +1,16 @@
-:host {
-  display: block;
-  color: var(--color-text-main);
-}
-
 .bundle-confirmation-dialog {
-  font-family: var(--font-family-base);
-  color: var(--color-text-main);
+  font-family: inherit;
 }
 
 h2[mat-dialog-title] {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  color: var(--color-primary);
+  gap: 12px;
+  color: var(--color-accent);
   font-weight: 500;
   margin: 0;
-  padding: var(--space-lg) var(--space-lg);
+  padding: 20px 24px;
   border-bottom: 1px solid var(--color-border-soft);
-  font-family: var(--font-family-headings);
 }
 
 .title-icon {
@@ -27,62 +20,45 @@ h2[mat-dialog-title] {
 }
 
 mat-dialog-content {
-  padding: var(--space-lg);
+  padding: 24px;
   max-height: 500px;
   overflow-y: auto;
-  color: var(--color-text-main);
 }
 
 .dialog-section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
-}
-
-h3 {
-  color: var(--color-text-main);
+  gap: 16px;
 }
 
 .bundle-name {
-  font-size: var(--font-size-lg);
+  font-size: 20px;
   font-weight: 500;
   color: var(--color-text-main);
   margin: 0;
-  padding-bottom: var(--space-sm);
-  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--color-accent);
 }
 
 .tours-section {
-  margin-top: var(--space-sm);
-}
-
-p {
-  color: var(--color-text-main);
+  margin-top: 8px;
 }
 
 .section-label {
-  font-size: var(--font-size-sm);
+  font-size: 14px;
   font-weight: 500;
   color: var(--color-text-secondary);
-  margin: 0 0 var(--space-sm) 0;
+  margin: 0 0 8px 0;
 }
 
 .tours-list {
   padding: 0;
 }
 
-::ng-deep .tours-list .mat-mdc-list-item {
-  color: var(--color-text-main);
-}
-
-::ng-deep .mat-mdc-list-item-title {
-  color: var(--color-text-main) !important;
-}
-
 .tour-item {
   height: auto !important;
   min-height: 48px;
-  padding: var(--space-sm) 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--color-border-soft);
 }
 
@@ -91,28 +67,29 @@ p {
 }
 
 .tour-item mat-icon {
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 .confirmation-text {
   font-size: 15px;
-  color: var(--color-text-secondary);
-  margin: var(--space-md) 0 0 0;
-  padding: var(--space-md);
+  color: var(--color-text-muted);
+  margin: 16px 0 0 0;
+  padding: 16px;
   background-color: var(--color-bg-muted);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   text-align: center;
 }
 
 mat-dialog-actions {
-  padding: var(--space-md) var(--space-lg);
+  padding: 16px 24px;
   border-top: 1px solid var(--color-border-soft);
-  gap: var(--space-sm);
+  gap: 12px;
 }
 
 .cancel-button {
   color: var(--color-text-secondary);
-  border-color: var(--color-border-light);
+  border-color: var(--color-border-soft);
+  transition: background-color var(--transition-fast);
 }
 
 .cancel-button:hover {
@@ -120,17 +97,27 @@ mat-dialog-actions {
 }
 
 .confirm-button {
-  background-color: var(--color-primary) !important;
-  color: var(--color-text-on-primary) !important;
+  background-color: var(--color-accent);
+  color: white;
   box-shadow: var(--shadow-soft);
+  transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .confirm-button:hover {
-  background-color: var(--color-primary-dark) !important;
+  background-color: var(--color-accent-hover);
   box-shadow: var(--shadow-medium);
 }
 
-/* Material overrides for dialog */
-::ng-deep .mat-mdc-dialog-container {
-  --mdc-dialog-supporting-text-color: var(--color-text-main);
+@media (max-width: 768px) {
+  mat-dialog-content {
+    max-height: 60vh;
+  }
+
+  mat-dialog-actions {
+    flex-direction: column;
+  }
+
+  mat-dialog-actions button {
+    width: 100%;
+  }
 }

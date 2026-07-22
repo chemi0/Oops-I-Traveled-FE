@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
+import { Observable, tap, firstValueFrom } from 'rxjs';
 import { environment } from 'src/env/environment';
 import { TokenStorage } from './jwt/token.service';
 import {
@@ -68,7 +68,7 @@ export class PasskeyService {
   }
 
   async registerPasskey(deviceName?: string, user$?: BehaviorSubject<User>): Promise<PasskeyCredential> {
-    const optionsResponse = await this.getRegistrationOptions(deviceName).toPromise();
+    const optionsResponse = await firstValueFrom(this.getRegistrationOptions(deviceName));
     if (!optionsResponse) {
       throw new Error('Failed to get registration options');
     }
@@ -105,10 +105,10 @@ export class PasskeyService {
       }
     };
 
-    const result = await this.completeRegistration(
+    const result = await firstValueFrom(this.completeRegistration(
       JSON.stringify(attestationObject),
       deviceName
-    ).toPromise();
+    ));
 
     if (!result) {
       throw new Error('Failed to complete registration');
@@ -118,7 +118,7 @@ export class PasskeyService {
   }
 
   async loginWithPasskey(username?: string): Promise<{ token: AuthenticationResponse; user: User }> {
-    const optionsResponse = await this.getLoginOptions(username).toPromise();
+    const optionsResponse = await firstValueFrom(this.getLoginOptions(username));
     if (!optionsResponse) {
       throw new Error('Failed to get login options');
     }
@@ -159,10 +159,10 @@ export class PasskeyService {
       }
     };
 
-    const authResponse = await this.completeLogin(
+    const authResponse = await firstValueFrom(this.completeLogin(
       JSON.stringify(assertionObject),
       sessionId
-    ).toPromise();
+    ));
 
     if (!authResponse) {
       throw new Error('Failed to complete login');

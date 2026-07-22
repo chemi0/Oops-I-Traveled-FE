@@ -1,17 +1,52 @@
+/* Tours Browser - Premium Styling */
+
 :host {
   display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
+/* Shop page wrapper */
+.shop-page {
+  min-height: calc(100vh - 100px);
+  padding: 120px 24px 48px;
+  max-width: 1600px;
+  margin: 0 auto;
+  animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.header-section h1 {
+  font-size: 2rem;
+  font-weight: 700;
   color: var(--color-text-main);
+  letter-spacing: -0.03em;
+  margin: 0 0 4px 0;
+}
+
+.header-section .subtitle {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--color-border-soft);
+  margin: 24px 0;
 }
 
 /* MAIN LAYOUT */
 .shop-container {
   display: flex;
-  gap: var(--space-xl);
+  gap: 32px;
   align-items: flex-start;
-  margin-top: var(--space-lg);
-  min-height: 100vh;
-  background-color: var(--color-bg-main);
-  color: var(--color-text-main);
 }
 
 /* LEFT SIDE */
@@ -19,52 +54,32 @@
   flex: 2;
 }
 
-h2 {
-  color: var(--color-text-main);
-  font-family: var(--font-family-headings);
-}
-
-h3 {
-  color: var(--color-text-main);
-  font-family: var(--font-family-headings);
-}
-
 .empty-message {
-  opacity: 0.6;
-  font-style: italic;
   color: var(--color-text-secondary);
+  font-style: italic;
+  text-align: center;
+  padding: 48px;
 }
 
 /* FILTERS */
 .filters-container {
   display: flex;
-  gap: var(--space-lg);
+  gap: 20px;
   align-items: center;
-  margin-bottom: var(--space-lg);
-  padding: var(--space-md);
+  margin-bottom: 24px;
+  padding: 20px;
   background: var(--color-bg-card);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-border-soft);
-  color: var(--color-text-main);
+  flex-wrap: wrap;
 }
 
-/* Checkbox styling using primary color */
 ::ng-deep .filters-container .mat-mdc-checkbox.mat-accent {
-  --mdc-checkbox-selected-checkmark-color: var(--color-text-on-primary);
-  --mdc-checkbox-selected-focus-icon-color: var(--color-primary);
-  --mdc-checkbox-selected-hover-icon-color: var(--color-primary);
-  --mdc-checkbox-selected-icon-color: var(--color-primary);
-  --mdc-checkbox-selected-pressed-icon-color: var(--color-primary);
-  --mat-checkbox-checked-ripple-color: var(--color-primary);
-  --mat-checkbox-selected-ripple-color: var(--color-primary);
-}
-
-::ng-deep .filters-container .mat-mdc-checkbox label {
-  color: var(--color-text-main);
-}
-
-::ng-deep .filters-container .mdc-form-field label {
-  color: var(--color-text-main);
+  --mdc-checkbox-selected-checkmark-color: #fff;
+  --mdc-checkbox-selected-focus-icon-color: var(--color-accent);
+  --mdc-checkbox-selected-hover-icon-color: var(--color-accent);
+  --mdc-checkbox-selected-icon-color: var(--color-accent);
+  --mdc-checkbox-selected-pressed-icon-color: var(--color-accent);
 }
 
 .sort-field {
@@ -75,45 +90,46 @@ h3 {
 .tour-card {
   background: var(--color-bg-card);
   border: 1px solid var(--color-border-soft);
-  padding: var(--space-lg);
-  margin-bottom: var(--space-lg);
-  border-radius: var(--radius-md);
-  transition: all var(--transition-normal);
-  box-shadow: var(--shadow-soft);
-  color: var(--color-text-main);
+  padding: 24px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
 }
 
 .tour-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-medium);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(77, 101, 255, 0.15);
+  border-color: var(--color-accent);
 }
 
 .tour-title {
-  margin: 0;
-  font-size: var(--font-size-lg);
+  margin: 0 0 8px 0;
+  font-size: 1.25rem;
   font-weight: 600;
   color: var(--color-text-main);
-  font-family: var(--font-family-headings);
+}
+
+.tour-description {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin: 0 0 16px 0;
+  line-height: 1.6;
 }
 
 /* PRICE DISPLAY */
 .price-container {
-  margin: var(--space-sm) 0;
+  margin: 16px 0;
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-}
-
-span {
-  color: var(--color-text-main);
+  gap: 12px;
 }
 
 .sale-badge {
-  background: transparent;
-  color: var(--color-accent);
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-base);
+  background: rgba(244, 67, 54, 0.12);
+  color: #c62828;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
   font-weight: 700;
   animation: pulse 2s infinite;
 }
@@ -126,74 +142,162 @@ span {
 .price-display {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 12px;
 }
 
 .original-price {
   text-decoration: line-through;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-base);
+  color: var(--color-text-disabled);
+  font-size: 0.875rem;
 }
 
 .current-price {
-  font-size: var(--font-size-lg);
-  color: var(--color-text-main);
-  font-weight: normal;
+  font-size: 1.25rem;
+  color: var(--color-accent);
+  font-weight: 700;
 }
 
 .current-price.discounted {
-  color: var(--color-accent);
-  font-size: var(--font-size-xl);
-  font-weight: normal;
+  color: #dc2626;
+  font-size: 1.5rem;
 }
 
 .tour-price {
-  margin: var(--space-xs) 0 var(--space-sm);
-  font-size: 17px;
-  color: var(--color-text-secondary);
+  margin: 8px 0 16px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-accent);
 }
 
 /* BUTTONS */
 .add-btn {
-  padding: var(--space-sm) var(--space-md);
+  padding: 12px 24px;
   border: none;
-  background: var(--color-primary);
-  color: var(--color-text-on-primary);
-  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: white;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  font-weight: 600;
-  transition: all var(--transition-normal);
-  box-shadow: var(--shadow-soft);
+  font-weight: 500;
+  font-size: 14px;
+  transition: all var(--transition-base);
 }
 
 .add-btn:hover:not(:disabled):not(.in-cart) {
-  background: var(--color-primary-dark);
-  box-shadow: var(--shadow-medium);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(77, 101, 255, 0.3);
 }
 
 .add-btn.in-cart,
 .add-btn:disabled {
   background: var(--color-bg-muted);
-  color: var(--color-text-muted);
+  color: var(--color-text-disabled);
   cursor: not-allowed;
   box-shadow: none;
-}
-
-div {
-  color: var(--color-text-main);
-}
-
-.token-hint {
-  margin-top: var(--space-sm);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
-  font-style: italic;
+  transform: none;
 }
 
 /* RIGHT SIDE - CART */
 .cart-column {
   flex: 1;
   position: sticky;
-  top: var(--space-lg);
+  top: 140px;
+  max-width: 400px;
+}
+
+/* Tour Meta */
+.tour-meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--color-bg-muted);
+  border-radius: 100px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.meta-item mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+/* Difficulty Stars */
+.difficulty-stars {
+  color: #f59e0b;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+/* Token hint */
+.token-hint {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: rgba(76, 175, 80, 0.08);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: #2e7d32;
+  border-left: 3px solid #4caf50;
+}
+
+:host-context(body.dark-theme) .token-hint {
+  background: rgba(76, 175, 80, 0.12);
+  color: #66bb6a;
+}
+
+.add-btn.already-owned {
+  background: rgba(76, 175, 80, 0.1);
+  color: #2e7d32;
+  border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+:host-context(body.dark-theme) .add-btn.already-owned {
+  background: rgba(76, 175, 80, 0.15);
+  color: #66bb6a;
+  border-color: rgba(76, 175, 80, 0.3);
+}
+
+:host-context(body.dark-theme) .sale-badge {
+  background: rgba(244, 67, 54, 0.15);
+  color: #ef5350;
+}
+
+:host-context(body.dark-theme) .current-price.discounted {
+  color: #ef5350;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .shop-container {
+    flex-direction: column;
+  }
+
+  .cart-column {
+    position: static;
+    max-width: 100%;
+    width: 100%;
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .shop-page {
+    padding: 100px 16px 32px;
+  }
+
+  .filters-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sort-field {
+    width: 100%;
+  }
 }

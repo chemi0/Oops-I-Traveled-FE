@@ -1,8 +1,10 @@
 .marker-award-container {
   position: fixed;
   z-index: 10000;
-  height: 500px;
+  max-height: 80vh;
+  max-width: 90vw;
   width: 800px;
+  height: 500px;
   margin: auto;
   top: 0;
   right: 0;
@@ -22,6 +24,8 @@
 .marker-img {
   width: 400px;
   height: 400px;
+  max-width: 60vw;
+  max-height: 50vh;
   object-fit: contain;
   transform: scale(0) rotate(0deg); /* start tiny */
   animation: markerGrowRotate 1s ease-out forwards; /* animate in 1s */
@@ -49,10 +53,10 @@
   border-radius: 50%;
   background: radial-gradient(
     circle at center,
-    rgba(255, 223, 0, 1) 0%,
-    rgba(255, 223, 0, 0.8) 20%,
-    rgba(255, 223, 0, 0.3) 50%,
-    rgba(255, 223, 0, 0) 70%
+    rgba(77, 101, 255, 1) 0%,
+    rgba(77, 101, 255, 0.8) 20%,
+    rgba(77, 101, 255, 0.3) 50%,
+    rgba(77, 101, 255, 0) 70%
   ) no-repeat;
   z-index: -1;
   animation: starburstGrowRotate 1s ease-out 1s forwards, starburstRotate 4s linear 2s infinite;
@@ -77,9 +81,10 @@
 /* ======================== */
 .award-text {
   font-weight: 700;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-base);
   font-size: 50px;
   margin: 30px;
+  color: var(--color-text-main);
 }
 
 .grow {
@@ -126,5 +131,23 @@
   }
   to {
     transform: translate(-50%, -50%) scale(0) rotate(180deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .award-text {
+    font-size: 28px;
+    margin: 16px;
+  }
+
+  .collect-button {
+    font-size: 20px;
+    width: 160px;
+    min-height: 48px;
+  }
+
+  .starburst-bg {
+    width: 500px;
+    height: 500px;
   }
 }

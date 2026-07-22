@@ -1,5 +1,6 @@
 div {
-    width: 400px;
+    max-width: 400px;
+    width: 100%;
     display:flex;
     gap: 20px;
     flex-direction: column;
@@ -10,7 +11,7 @@ div {
 }
 
 .error-message {
-  color: #f44336;
+  color: #d32f2f;
   font-size: 0.85em;
   margin-top: -30px;
 }

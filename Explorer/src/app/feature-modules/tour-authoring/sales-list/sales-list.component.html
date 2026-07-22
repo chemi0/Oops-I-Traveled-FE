@@ -5,7 +5,7 @@
     <p class="subtitle">Manage and view all your active and archived sales</p>
   </div>
   <hr>
-  <div style="text-align:right; padding: 0 20px 10px 20px;">
+  <div class="action-bar">
     <button mat-raised-button color="primary" (click)="createSale()">
       <mat-icon>add</mat-icon>
       Create Sale
@@ -65,7 +65,7 @@
       <tr mat-row *matRowDef="let row; columns: displayColumns"></tr>
 
       <tr class="mat-row" *matNoDataRow>
-        <td class="mat-cell" [attr.colspan]="displayColumns.length" style="text-align: center; padding: 20px;">
+        <td class="mat-cell no-data-cell" [attr.colspan]="displayColumns.length">
           No sales found. Click "Create Sale" to get started.
         </td>
       </tr>

@@ -1,11 +1,17 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
 .rating-container {
   max-width: 600px;
-  margin: 2rem auto;
-  padding: 2rem;
-  background: var(--color-bg-main);
+  margin: 0 auto;
+  padding: 120px 24px 48px;
+  background: var(--color-bg-card);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
-  border: 1px solid var(--color-border-light);
+  border: 1px solid var(--color-border-soft);
 }
 
 .rating-header {
@@ -48,7 +54,7 @@
 }
 
 .form-label .required {
-  color: var(--color-error);
+  color: #dc2626;
   margin-left: 0.25rem;
 }
 
@@ -77,12 +83,12 @@
 }
 
 .star-btn:hover {
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-muted);
   transform: scale(1.1);
 }
 
 .star-btn.active {
-  color: #3f51b5;
+  color: var(--color-accent);
 }
 
 .star-btn mat-icon {
@@ -101,7 +107,7 @@
 }
 
 .score-value {
-  color: #3f51b5;
+  color: var(--color-accent);
   font-size: 2rem;
 }
 
@@ -118,21 +124,21 @@
 .comment-textarea {
   width: 100%;
   padding: 1rem;
-  border: 2px solid #3f51b5;
+  border: 2px solid var(--color-border-soft);
   border-radius: var(--radius-md);
   font-family: inherit;
   font-size: 1rem;
   line-height: 1.5;
   resize: vertical;
   transition: border-color 0.3s ease;
-  background: var(--color-bg-main);
+  background: var(--color-bg-card);
   color: var(--color-text-main);
 }
 
 .comment-textarea:focus {
   outline: none;
-  border-color: #3f51b5;
-  box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.1);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
 }
 
 .comment-textarea::placeholder {
@@ -146,13 +152,13 @@
   right: 0.75rem;
   font-size: 0.875rem;
   color: var(--color-text-secondary);
-  background: var(--color-bg-main);
+  background: var(--color-bg-card);
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius-sm);
 }
 
 .char-count .warning {
-  color: var(--color-warning);
+  color: var(--color-warning, #ff9800);
   font-weight: 600;
 }
 
@@ -163,7 +169,7 @@
   justify-content: flex-end;
   margin-top: 2rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--color-border-light);
+  border-top: 1px solid var(--color-border-soft);
 }
 
 .submit-btn {
@@ -174,18 +180,18 @@
   font-weight: 500;
   min-width: 160px;
   justify-content: center;
-  background: #3f51b5;
+  background: var(--color-accent);
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px 0 rgba(0,0,0,.14), 0 1px 10px 0 rgba(0,0,0,.12);
+  box-shadow: var(--shadow-soft);
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: #303f9f;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  background: var(--color-accent-hover);
+  box-shadow: var(--shadow-medium);
 }
 
 .submit-btn:disabled {
@@ -199,16 +205,16 @@
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
   background: transparent;
-  color: #666;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.3s ease;
   font-weight: 500;
 }
 
 .cancel-btn:hover {
-  background: #f5f5f5;
+  background: var(--color-bg-muted);
 }
 
 /* Tips section */
@@ -216,14 +222,14 @@
   display: flex;
   gap: 1rem;
   padding: 1.5rem;
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-muted);
   border-radius: var(--radius-md);
   margin-top: 2rem;
-  border-left: 4px solid var(--color-info);
+  border-left: 4px solid var(--color-accent);
 }
 
 .tips-section mat-icon {
-  color: var(--color-info);
+  color: var(--color-accent);
   flex-shrink: 0;
   margin-top: 0.25rem;
 }
@@ -249,8 +255,8 @@
 /* Responsive */
 @media (max-width: 600px) {
   .rating-container {
-    margin: 1rem;
-    padding: 1.5rem;
+    margin: 0 1rem;
+    padding: 120px 1rem 48px;
   }
 
   .star-btn mat-icon {
@@ -273,8 +279,8 @@
 .spinner {
   width: 20px;
   height: 20px;
-  border: 2px solid #f3f3f3;
-  border-top: 2px solid #3f51b5;
+  border: 2px solid var(--color-bg-muted);
+  border-top: 2px solid var(--color-accent);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   display: inline-block;
@@ -309,14 +315,14 @@
 .comment-textarea {
   width: 100%;
   padding: 1rem;
-  border: 2px solid #3f51b5;
+  border: 2px solid var(--color-border-soft);
   border-radius: var(--radius-md);
   font-family: inherit;
   font-size: 1rem;
   line-height: 1.5;
   resize: vertical;
   transition: all 0.3s ease;
-  background: var(--color-bg-main);
+  background: var(--color-bg-card);
   color: var(--color-text-main);
   box-shadow: 0 0 0 0px transparent;
   min-height: 120px;
@@ -324,12 +330,12 @@
 
 .comment-textarea:focus {
   outline: none;
-  border-color: #3f51b5;
-  box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.1);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
   color: var(--color-text-main);
 }
 
-/* Box za brojač karaktera */
+/* Box za brojac karaktera */
 .char-counter-box {
   margin-top: 0.75rem;
   display: flex;
@@ -337,17 +343,17 @@
 }
 
 .char-counter-border {
-  border: 2px solid var(--color-border);
+  border: 2px solid var(--color-border-soft);
   border-radius: var(--radius-md);
   padding: 0.5rem 1rem;
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-muted);
   display: inline-flex;
   align-items: center;
   transition: border-color 0.3s ease;
 }
 
 .char-counter-border:hover {
-  border-color: #3f51b5;
+  border-color: var(--color-accent);
 }
 
 .char-counter {
@@ -386,14 +392,14 @@
 
 /* Dizajniranje bordera kada je textarea fokusirana */
 .comment-textarea:focus + .char-counter-box .char-counter-border {
-  border-color: #3f51b5;
+  border-color: var(--color-accent);
 }
 
 /* Progress bar stil (opciono) */
 .char-progress {
   width: 100%;
   height: 4px;
-  background: var(--color-border);
+  background: var(--color-border-soft);
   border-radius: 2px;
   margin-top: 0.5rem;
   overflow: hidden;
@@ -401,29 +407,7 @@
 
 .char-progress-bar {
   height: 100%;
-  background: #3f51b5;
-  transition: width 0.3s ease, background-color 0.3s ease;
-}
-
-.char-progress-bar.warning {
-  background: var(--color-warning);
-}
-
-.char-progress-bar.danger {
-  background: var(--color-error);
-}
-.char-progress {
-  width: 100%;
-  height: 4px;
-  background: var(--color-border);
-  border-radius: 2px;
-  margin-top: 0.5rem;
-  overflow: hidden;
-}
-
-.char-progress-bar {
-  height: 100%;
-  background: #3f51b5;
+  background: var(--color-accent);
   transition: width 0.3s ease, background-color 0.3s ease;
 }
 
@@ -432,5 +416,27 @@
 }
 
 .char-progress-bar.danger {
-  background: var(--color-error, #f44336);
+  background: #dc2626;
+}
+.char-progress {
+  width: 100%;
+  height: 4px;
+  background: var(--color-border-soft);
+  border-radius: 2px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+}
+
+.char-progress-bar {
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.char-progress-bar.warning {
+  background: var(--color-warning, #ff9800);
+}
+
+.char-progress-bar.danger {
+  background: var(--color-error, #dc2626);
 }

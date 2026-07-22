@@ -1,103 +1,100 @@
-<div class="available-tours-container">
-  <div class="header-section">
-    <h1>Browse Tours</h1>
+<div class="browse-page">
+  <div class="browse-header">
+    <div class="header-text">
+      <h1>Browse Tours</h1>
+      <p class="subtitle">Discover and start your next adventure</p>
+    </div>
+    <button mat-raised-button routerLink="/shopping-cart" class="cart-btn">
+      <mat-icon>shopping_cart</mat-icon>
+      Shopping Cart
+    </button>
   </div>
-  <p class="subtitle">Browse and start published and archived tours</p>
-  <hr>
 
-  <div class="loading-container" *ngIf="loading">
-    <p>Loading tours...</p>
+  <div class="loading-state" *ngIf="loading">
+    <div class="loading-spinner"></div>
+    <p>Discovering tours for you...</p>
   </div>
 
-  <div class="tours-content" *ngIf="!loading">
-    <div class="tours-list-section" *ngIf="tours.length > 0">
-      <div class="table-container">
-        <table mat-table [dataSource]="tours" class="tours-table">
-            
-            <ng-container matColumnDef="title">
-              <th mat-header-cell *matHeaderCellDef>Title</th>
-              <td mat-cell *matCellDef="let tour">
-                <strong>{{ tour.title }}</strong>
-              </td>
-            </ng-container>
+  <div class="browse-content" *ngIf="!loading">
+    <!-- Stats bar -->
+    <div class="stats-bar" *ngIf="tours.length > 0">
+      <span class="tour-count">{{ tours.length }} {{ tours.length === 1 ? 'tour' : 'tours' }} available</span>
+    </div>
 
-            <ng-container matColumnDef="description">
-              <th mat-header-cell *matHeaderCellDef>Description</th>
-              <td mat-cell *matCellDef="let tour">
-                <div class="description-cell">{{ tour.description }}</div>
-              </td>
-            </ng-container>
+    <!-- Tour cards grid -->
+    <div class="tours-grid" *ngIf="tours.length > 0">
+      <article *ngFor="let tour of tours" class="tour-card" (click)="handleTourAction(tour.id)">
+        <!-- Card image area -->
+        <div class="card-visual">
+          <div class="card-gradient"
+               [style.background]="getCardGradient(tour)">
+            <mat-icon class="card-icon">landscape</mat-icon>
+          </div>
+          <!-- Sale badge -->
+          <div class="sale-tag" *ngIf="tour.isOnSale">
+            -{{ tour.saleDiscountPercentage }}%
+          </div>
+          <!-- Status badge -->
+          <div class="status-tag" [ngClass]="getStatusClass(tour.status)">
+            {{ getStatusText(tour.status) }}
+          </div>
+        </div>
 
-            <ng-container matColumnDef="difficulty">
-              <th mat-header-cell *matHeaderCellDef>Difficulty</th>
-              <td mat-cell *matCellDef="let tour">
-                <span class="difficulty-stars">{{ getDifficultyText(tour.difficulty) }}</span>
-              </td>
-            </ng-container>
+        <!-- Card body -->
+        <div class="card-content">
+          <h3 class="tour-name">{{ tour.title }}</h3>
+          <p class="tour-desc">{{ tour.description }}</p>
 
-            <ng-container matColumnDef="status">
-              <th mat-header-cell *matHeaderCellDef>Status</th>
-              <td mat-cell *matCellDef="let tour">
-                <span class="status-badge" [ngClass]="getStatusClass(tour.status)">
-                  {{ getStatusText(tour.status) }}
+          <div class="tour-meta">
+            <div class="meta-chip">
+              <span class="difficulty-dots">
+                <span *ngFor="let dot of [1,2,3,4,5]"
+                      class="dot"
+                      [class.filled]="dot <= tour.difficulty">
                 </span>
-              </td>
-            </ng-container>
+              </span>
+              <span class="meta-label">Difficulty</span>
+            </div>
+            <div class="meta-chip" *ngIf="tour.keypoints?.length">
+              <span class="meta-value">{{ tour.keypoints.length }}</span>
+              <span class="meta-label">Stops</span>
+            </div>
+          </div>
 
-            <ng-container matColumnDef="price">
-              <th mat-header-cell *matHeaderCellDef>Price</th>
-              <td mat-cell *matCellDef="let tour">
-                <div class="price-cell">
-                  <span *ngIf="tour.isOnSale" class="sale-badge-small">-{{ tour.saleDiscountPercentage }}%</span>
-                  <span *ngIf="tour.isOnSale" class="original-price-small">${{ (tour.originalPrice || tour.price).toFixed(2) }}</span>
-                  <span class="price" [class.discounted-price]="tour.isOnSale">
-                    ${{ tour.price.toFixed(2) }}
-                  </span>
-                </div>
-              </td>
-            </ng-container>
-
-            <ng-container matColumnDef="actions">
-              <th mat-header-cell *matHeaderCellDef>Actions</th>
-              <td mat-cell *matCellDef="let tour">
-                <button 
-                  mat-raised-button 
-                  [color]="hasValidToken(tour.id) ? 'primary' : 'accent'"
-                  (click)="handleTourAction(tour)"
-                  [disabled]="checkingTokenByTourId[tour.id]">
-                  <mat-icon>{{ hasValidToken(tour.id) ? 'play_arrow' : 'shopping_cart' }}</mat-icon>
-                  <ng-container *ngIf="checkingTokenByTourId[tour.id]">
-                    Checking...
-                  </ng-container>
-                  <ng-container *ngIf="!checkingTokenByTourId[tour.id]">
-                    {{ hasValidToken(tour.id) ? 'Start Tour' : 'Buy Tour' }}
-                  </ng-container>
-                </button>
-              </td>
-            </ng-container>
-
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-        </table>
-      </div>
+          <div class="card-bottom">
+            <div class="price-area">
+              <span class="original-price" *ngIf="tour.isOnSale">
+                {{ (tour.originalPrice || tour.price).toFixed(0) }} AC
+              </span>
+              <span class="current-price" [class.on-sale]="tour.isOnSale">
+                {{ tour.price.toFixed(0) }} AC
+              </span>
+            </div>
+            <button class="action-btn"
+                    [class.owned]="hasValidToken(tour.id)"
+                    [disabled]="checkingTokenByTourId[tour.id]"
+                    (click)="$event.stopPropagation(); handleTourAction(tour.id)">
+              <mat-icon>{{ hasValidToken(tour.id) ? 'play_arrow' : 'add_shopping_cart' }}</mat-icon>
+              <span *ngIf="checkingTokenByTourId[tour.id]">...</span>
+              <span *ngIf="!checkingTokenByTourId[tour.id]">
+                {{ hasValidToken(tour.id) ? 'Start' : 'Buy' }}
+              </span>
+            </button>
+          </div>
+        </div>
+      </article>
     </div>
 
-    <div class="no-tours" *ngIf="tours.length === 0">
-      <mat-icon>explore_off</mat-icon>
-      <p>No tours available at the moment</p>
-      <p class="hint">Check back later for new tours!</p>
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="tours.length === 0">
+      <div class="empty-illustration">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 8v4l3 3"/>
+        </svg>
+      </div>
+      <h3>No tours available</h3>
+      <p>Check back later for new adventures!</p>
     </div>
   </div>
-  <div class="shop-cta">
-  <button
-    mat-raised-button
-    color="accent"
-    routerLink="/shopping-cart"
-    class="cart-btn"
-  >
-    <mat-icon>shopping_cart</mat-icon>
-    Go to Shopping Cart
-  </button>
-</div>
-
 </div>

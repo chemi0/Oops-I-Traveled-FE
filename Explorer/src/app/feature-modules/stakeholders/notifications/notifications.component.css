@@ -1,9 +1,15 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
 .notifications-container {
   max-width: 100%;
   margin: 0;
-  padding: 0;
+  padding: 120px 24px 48px;
   min-height: 100vh;
-  background-color: #e3e8ef;
+  background-color: var(--color-bg-main);
 }
 
 .header-section {
@@ -12,15 +18,15 @@
 }
 
 .header-section h1 {
-  color: #333;
+  color: var(--color-text-main);
   margin: 0 0 5px 0;
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 700;
   text-align: left;
 }
 
 .subtitle {
-  color: #666;
+  color: var(--color-text-secondary);
   font-size: 14px;
   margin: 0;
   padding-left: 0;
@@ -29,7 +35,7 @@
 
 hr {
   border: none;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--color-border-soft);
   margin: 20px 0;
 }
 
@@ -39,7 +45,7 @@ hr {
 }
 
 .unread-badge {
-  background-color: #f44336;
+  background-color: #d32f2f;
   color: white;
   padding: 6px 12px;
   border-radius: 16px;
@@ -50,14 +56,14 @@ hr {
 .no-notifications {
   text-align: center;
   padding: 60px 20px;
-  color: #999;
+  color: var(--color-text-muted);
 }
 
 .no-notifications mat-icon {
   font-size: 64px;
   width: 64px;
   height: 64px;
-  color: #ddd;
+  color: var(--color-text-disabled);
   margin-bottom: 20px;
 }
 
@@ -80,17 +86,17 @@ hr {
 
 .notification-card:hover {
   transform: translateX(5px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-medium);
 }
 
 .notification-card.unread {
-  background-color: #e3f2fd;
-  border-left: 4px solid #2196f3;
+  background-color: var(--color-accent-soft);
+  border-left: 4px solid var(--color-accent);
 }
 
 .notification-card.read {
-  background-color: #fafafa;
-  border-left: 4px solid #e0e0e0;
+  background-color: var(--color-bg-muted);
+  border-left: 4px solid var(--color-border-soft);
 }
 
 .notification-content {
@@ -117,7 +123,7 @@ hr {
 
 .notification-message {
   margin: 0 0 8px 0;
-  color: #333;
+  color: var(--color-text-main);
   font-size: 1em;
   line-height: 1.5;
   word-wrap: break-word;
@@ -128,7 +134,7 @@ hr {
 }
 
 .notification-time {
-  color: #999;
+  color: var(--color-text-muted);
   font-size: 0.85em;
 }
 
@@ -143,11 +149,11 @@ hr {
 }
 
 .notification-actions button {
-  color: #999;
+  color: var(--color-text-muted);
 }
 
 .notification-actions button:hover {
-  color: #f44336;
+  color: #dc2626;
 }
 
 .unread-indicator {
@@ -157,7 +163,7 @@ hr {
   transform: translateY(-50%);
   width: 10px;
   height: 10px;
-  background-color: #2196f3;
+  background-color: var(--color-accent);
   border-radius: 50%;
   animation: pulse 2s infinite;
 }

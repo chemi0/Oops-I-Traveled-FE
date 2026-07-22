@@ -1,9 +1,48 @@
+/* Tour Player - Hyperflow Redesign */
+
 .tour-player-panel {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 10px;
-  background-color: #f5f5f5;
-  border-top: 1px solid #ccc;
-  gap: 15px;
+  padding: var(--space-lg);
+  background: var(--color-bg-card);
+  border-top: 1px solid var(--color-border-soft);
+  gap: var(--space-lg);
+  box-shadow: 0 -4px 12px rgba(26, 31, 54, 0.04);
+  transition: all var(--transition-base);
+}
+
+.tour-player-panel button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.tour-player-panel button:hover {
+  transform: scale(1.05);
+}
+
+.tour-player-panel button mat-icon {
+  transition: all var(--transition-fast);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tour-player-panel {
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .tour-player-panel {
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .tour-player-panel button {
+    flex: 1 1 calc(33.333% - var(--space-sm));
+    min-width: 0;
+  }
 }

@@ -1,33 +1,18 @@
-:host {
-  display: block;
-  color: var(--color-text-main);
-}
-
-h2 {
-  color: var(--color-text-main);
-  font-family: var(--font-family-headings);
-}
-
-h3 {
-  color: var(--color-text-main);
-  font-family: var(--font-family-headings);
-}
-
 .cart-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: var(--space-lg);
+  margin-top: 20px;
   background: var(--color-bg-card);
   border-radius: var(--radius-md);
   overflow: hidden;
+  box-shadow: var(--shadow-soft);
 }
 
 .cart-table th,
 .cart-table td {
-  padding: var(--space-sm) var(--space-md);
+  padding: 12px 15px;
   text-align: left;
   border: 1px solid var(--color-border-soft);
-  color: var(--color-text-main);
 }
 
 .cart-table thead {
@@ -39,27 +24,21 @@ h3 {
 .cart-table th {
   color: var(--color-text-main);
   font-weight: 600;
-  font-family: var(--font-family-base);
 }
 
-.cart-table td {
-  color: var(--color-text-main);
-  font-family: var(--font-family-base);
-}
-
-/* Tour name column */
+/* Uza kolona za tour name */
 .cart-table th:nth-child(1),
 .cart-table td:nth-child(1) {
   width: 200px;
 }
 
-/* Price column */
+/* Uza kolona za cenu */
 .cart-table th:nth-child(2),
 .cart-table td:nth-child(2) {
   width: 80px;
 }
 
-/* Remove button column */
+/* Uza kolona za remove dugme */
 .cart-table th:nth-child(3),
 .cart-table td:nth-child(3) {
   width: 100px;
@@ -69,44 +48,47 @@ h3 {
 .delete-btn {
   background-color: transparent;
   border: none;
-  color: var(--color-accent);
-  padding: var(--space-xs) var(--space-sm);
+  color: #e74c3c;
+  padding: 6px 10px;
   cursor: pointer;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   font-weight: 600;
-  font-family: var(--font-family-base);
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .delete-btn:hover {
-  background-color: rgba(255, 139, 167, 0.1);
-  color: var(--color-accent);
+  background-color: rgba(231, 76, 60, 0.1);
+  color: #c0392b;
 }
 
 .total {
-  margin-top: var(--space-lg);
+  margin-top: 20px;
   color: var(--color-text-main);
-  font-family: var(--font-family-headings);
 }
 
-.coupon-row {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  margin: 12px 0;
+.cart-table td {
+  color: var(--color-text-main);
 }
 
-.coupon-field {
-  flex: 1;
+:host-context(body.dark-theme) .delete-btn {
+  color: #ef5350;
 }
 
-.coupon-msg {
-  margin: 6px 0;
-  color: #2e7d32;
+:host-context(body.dark-theme) .delete-btn:hover {
+  background-color: rgba(239, 83, 80, 0.12);
+  color: #f44336;
 }
 
-.coupon-err {
-  margin: 6px 0;
-  color: #c62828;
-}
+@media (max-width: 768px) {
+  .cart-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 
+  .cart-table th:nth-child(1),
+  .cart-table td:nth-child(1) {
+    width: auto;
+    min-width: 140px;
+  }
+}

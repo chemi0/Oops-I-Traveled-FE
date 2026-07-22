@@ -1,60 +1,106 @@
+/* YouTube Playlist Search - Hyperflow Redesign */
+
 .youtube-playlist-search {
-  margin: 20px 0;
+  margin: var(--space-xl) 0;
 }
 
 .selected-playlist {
-  margin-bottom: 15px;
+  margin-bottom: var(--space-lg);
+}
+
+.selected-playlist mat-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transition: all var(--transition-base);
+}
+
+.selected-playlist mat-card:hover {
+  box-shadow: var(--shadow-medium);
+  transform: translateY(-2px);
 }
 
 .selected-playlist mat-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--color-border-soft);
 }
 
 .clear-button {
   margin-left: auto;
+  transition: all var(--transition-fast);
+}
+
+.clear-button:hover {
+  transform: scale(1.05);
 }
 
 .playlist-details {
   display: flex;
-  gap: 15px;
+  gap: var(--space-lg);
   align-items: flex-start;
+  padding: var(--space-lg);
 }
 
 .playlist-thumbnail {
-  width: 120px;
-  height: 90px;
+  width: 160px;
+  height: 120px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  transition: all var(--transition-base);
+}
+
+.playlist-thumbnail:hover {
+  box-shadow: var(--shadow-medium);
+  transform: scale(1.02);
 }
 
 .playlist-info {
   flex: 1;
 }
 
+.playlist-info h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin-bottom: var(--space-sm);
+  letter-spacing: -0.01em;
+}
+
 .description {
-  margin: 8px 0;
-  color: rgba(0, 0, 0, 0.6);
-  font-size: 14px;
+  margin: var(--space-sm) 0;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 .video-count {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-xs);
   margin: 0;
   font-weight: 500;
+  color: var(--color-accent);
+  font-size: 0.875rem;
 }
 
 .video-count mat-icon {
   font-size: 18px;
   height: 18px;
   width: 18px;
+  color: var(--color-accent);
 }
 
 .search-section {
-  margin-top: 10px;
+  margin-top: var(--space-lg);
+}
+
+.search-section mat-form-field {
+  width: 100%;
 }
 
 .full-width {
@@ -62,32 +108,97 @@
 }
 
 .search-results {
-  max-height: 400px;
+  max-height: 500px;
   overflow-y: auto;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
-  margin-top: 10px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  margin-top: var(--space-md);
+  background: var(--color-bg-card);
 }
 
 .playlist-result {
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: all var(--transition-fast);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.playlist-result:last-child {
+  border-bottom: none;
 }
 
 .playlist-result:hover {
-  background-color: #f5f5f5;
+  background-color: var(--color-bg-muted);
+}
+
+.playlist-result mat-list-item {
+  padding: var(--space-md);
 }
 
 .video-count-small {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  color: rgba(0, 0, 0, 0.6);
+  gap: var(--space-xs);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
 }
 
 .small-icon {
   font-size: 14px;
   height: 14px;
   width: 14px;
+}
+
+/* Loading state */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-2xl);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-xl);
+  color: var(--color-text-secondary);
+}
+
+.empty-state mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: var(--color-text-disabled);
+  margin-bottom: var(--space-md);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .playlist-details {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .playlist-thumbnail {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+  }
+
+  .search-results {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .youtube-playlist-search {
+    margin: var(--space-md) 0;
+  }
+
+  .playlist-details {
+    padding: var(--space-md);
+  }
+
+  .selected-playlist mat-card-header {
+    padding: var(--space-md);
+  }
 }
